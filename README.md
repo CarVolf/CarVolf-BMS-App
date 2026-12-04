@@ -22,9 +22,7 @@ Versions are pinned in `gradle/libs.versions.toml`.
 
 1. Open this folder (`CarVolf-BMS-Android/`) in Android Studio — not the parent folder.
 2. Let Gradle sync (it downloads Gradle 8.14.3 per `gradle/wrapper/gradle-wrapper.properties`).
-3. Generate the wrapper scripts once so CLI builds work, from the Studio terminal:
-   `gradle wrapper` (or run the `wrapper` task in the Gradle tool window). Commit `gradlew`, `gradlew.bat` and `gradle/wrapper/gradle-wrapper.jar`.
-4. If Studio suggests an AGP/Kotlin upgrade, accept it via the AGP Upgrade Assistant.
+3. If Studio suggests an AGP/Kotlin upgrade, accept it via the AGP Upgrade Assistant.
 
 ## Common commands
 
