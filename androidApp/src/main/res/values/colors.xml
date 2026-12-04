@@ -1,3 +1,6 @@
 <resources>
     <color name="carvolf_blue">#1C70D4</color>
+    <!-- Splash: matches the app background (ui/Theme.kt) so the hand-off to the first screen is seamless. -->
+    <color name="splash_background">#FAFAFA</color>
+    <color name="splash_ink">#202020</color>
 </resources>

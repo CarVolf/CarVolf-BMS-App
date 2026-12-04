@@ -49,3 +49,32 @@ val User: ImageVector = icon("User") {
     arcTo(4f, 4f, 0f, true, true, 16f, 7f)
     close()
 }
+
+/** Lucide icons given as SVG path data, for shapes with arcs that are easier to keep as the source text. */
+private fun svgIcon(name: String, vararg paths: String): ImageVector {
+    val builder = ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f)
+    paths.forEach { d ->
+        builder.addPath(
+            androidx.compose.ui.graphics.vector.PathParser().parsePathString(d).toNodes(),
+            stroke = SolidColor(Color.Black),
+            strokeLineWidth = 2f,
+            strokeLineCap = StrokeCap.Round,
+            strokeLineJoin = StrokeJoin.Round,
+        )
+    }
+    return builder.build()
+}
+
+val Eye: ImageVector = svgIcon(
+    "Eye",
+    "M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0",
+    "M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0",
+)
+
+val EyeOff: ImageVector = svgIcon(
+    "EyeOff",
+    "M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49",
+    "M14.084 14.158a3 3 0 0 1-4.242-4.242",
+    "M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143",
+    "M2 2l20 20",
+)
