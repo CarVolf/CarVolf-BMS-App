@@ -29,7 +29,7 @@ Versions are pinned in `gradle/libs.versions.toml`.
 ```bash
 ./gradlew :androidApp:assembleDebug     # build debug APK
 ./gradlew :androidApp:installDebug      # install on emulator/device
-./gradlew :shared:allTests              # run shared tests
+./gradlew :shared:testDebugUnitTest     # run shared tests (use :shared:allTests once iOS targets exist)
 ```
 
 Debug builds use applicationId `com.carvolf.carvolfbms.debug` so they can sit beside release builds on one device.
