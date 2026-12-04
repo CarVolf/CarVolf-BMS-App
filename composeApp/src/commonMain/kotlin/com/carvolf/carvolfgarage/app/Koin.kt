@@ -3,7 +3,9 @@ package com.carvolf.carvolfgarage.app
 import com.carvolf.carvolfgarage.app.account.AccountViewModel
 import com.carvolf.carvolfgarage.app.jobs.JobCardViewModel
 import com.carvolf.carvolfgarage.app.jobs.JobCardsViewModel
+import com.carvolf.carvolfgarage.app.signin.BiometricLogin
 import com.carvolf.carvolfgarage.app.signin.SignInViewModel
+import com.carvolf.carvolfgarage.app.signin.UnavailableBiometricLogin
 import com.carvolf.carvolfgarage.shared.api.ApiClient
 import com.carvolf.carvolfgarage.shared.api.ApiConfig
 import com.carvolf.carvolfgarage.shared.auth.AuthRepository
@@ -16,10 +18,16 @@ import org.koin.dsl.module
 data class AppEnvironment(val developerTools: Boolean = false)
 
 /** Everything the screens need. The platform supplies [ApiConfig], [SessionStore] and [AppEnvironment]. */
-fun appModule(config: ApiConfig, session: SessionStore, environment: AppEnvironment = AppEnvironment()) = module {
+fun appModule(
+    config: ApiConfig,
+    session: SessionStore,
+    environment: AppEnvironment = AppEnvironment(),
+    biometricLogin: BiometricLogin = UnavailableBiometricLogin,
+) = module {
     single { config }
     single { session }
     single { environment }
+    single { biometricLogin }
     single { ApiClient(get(), get()) }
     single { AuthRepository(get(), get()) }
     viewModelOf(::SignInViewModel)
