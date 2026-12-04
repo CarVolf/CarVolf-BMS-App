@@ -13,6 +13,8 @@ kotlin {
             version = release(libs.versions.android.compileSdk.get().toInt()) { minorApiLevel = 1 }
         }
         minSdk = libs.versions.android.minSdk.get().toInt()
+        // Compose resources (the SJ Pro fonts, images) ship as Android assets: the KMP library plugin leaves them off by default.
+        androidResources { enable = true }
     }
 
     listOf(iosArm64(), iosSimulatorArm64()).forEach { target ->
@@ -30,6 +32,7 @@ kotlin {
             implementation(libs.compose.foundation)
             implementation(libs.compose.ui)
             implementation(libs.compose.material3)
+            implementation(libs.compose.components.resources)
             implementation(libs.compose.ui.tooling.preview)
             implementation(libs.androidx.lifecycle.viewmodel.compose)
             implementation(libs.androidx.lifecycle.runtime.compose)

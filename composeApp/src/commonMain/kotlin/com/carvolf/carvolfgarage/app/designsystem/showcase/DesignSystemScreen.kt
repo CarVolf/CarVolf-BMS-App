@@ -91,6 +91,7 @@ import com.carvolf.carvolfgarage.app.designsystem.components.FieldKind
 import com.carvolf.carvolfgarage.app.designsystem.components.TabStyle
 import com.carvolf.carvolfgarage.app.designsystem.tokens.CvElevation
 import com.carvolf.carvolfgarage.app.designsystem.tokens.CvIconSize
+import com.carvolf.carvolfgarage.app.designsystem.tokens.CvPalette
 import com.carvolf.carvolfgarage.app.designsystem.tokens.CvRadius
 import com.carvolf.carvolfgarage.app.designsystem.tokens.CvSpacing
 import com.carvolf.carvolfgarage.app.designsystem.tokens.CvStroke
@@ -139,14 +140,18 @@ private fun Foundations() {
 
     CvSection("Colour", description = "From packages/design-tokens/colors.css. Blue marks one thing per screen.") {
         Swatches("Brand", c.primary to "primary", c.primaryHover to "primaryHover", c.primaryActive to "primaryActive", c.primarySubtle to "primarySubtle")
+        Swatches("Brand Red", c.brandSecondary to "brandSecondary", c.brandSecondaryHover to "brandSecondaryHover", c.brandSecondaryActive to "brandSecondaryActive", c.brandSecondarySubtle to "brandSecondarySubtle")
         Swatches("Surfaces", c.background to "background", c.muted to "muted", c.surface to "surface", c.surfaceElevated to "surfaceElevated")
         Swatches("Lines", c.border to "border", c.borderStrong to "borderStrong", c.divider to "divider", c.focusRing to "focusRing")
         Swatches("Text", c.textPrimary to "textPrimary", c.textSecondary to "textSecondary", c.textMuted to "textMuted", c.textPlaceholder to "textPlaceholder", c.textLink to "textLink")
         Swatches("Status", c.success to "success", c.warning to "warning", c.error to "error", c.info to "info", c.pending to "pending", c.neutral to "neutral")
         Swatches("Disabled", c.disabledBackground to "disabledBackground", c.disabledText to "disabledText")
+        Swatches("Charts", c.chart1 to "chart1", c.chart2 to "chart2", c.chart3 to "chart3", c.chart4 to "chart4", c.chart5 to "chart5", c.chartMuted to "chartMuted")
+        Swatches("Blue Scale", *CvPalette.blues.mapIndexed { i, color -> color to "blue" + listOf(50, 100, 200, 300, 400, 500, 600, 700, 800, 900)[i] }.toTypedArray())
+        Swatches("Gray Scale", *CvPalette.grays.mapIndexed { i, color -> color to "gray" + listOf(0, 50, 100, 200, 300, 400, 500, 600, 700, 800, 850, 900)[i] }.toTypedArray())
     }
 
-    CvSection("Typography", description = "Platform font until the brand font is bundled. At most three sizes per screen.") {
+    CvSection("Typography", description = "SJ Pro, as on the web; codes in the platform mono. At most three sizes per screen.") {
         CvCard {
             listOf(
                 "display 28" to CvType.display, "h1 24" to CvType.h1, "h2 20" to CvType.h2, "h3 18" to CvType.h3, "h4 16" to CvType.h4,

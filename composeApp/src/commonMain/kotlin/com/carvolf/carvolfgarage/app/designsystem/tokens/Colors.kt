@@ -21,6 +21,12 @@ data class CvColors(
     val primarySubtle: Color,
     val onPrimary: Color,
 
+    // Brand red, from the logo's flag. Chart series 4 and brand moments only: never errors (use `error`).
+    val brandSecondary: Color,
+    val brandSecondaryHover: Color,
+    val brandSecondaryActive: Color,
+    val brandSecondarySubtle: Color,
+
     // Surfaces
     val background: Color, // the page behind cards
     val muted: Color, // tab tracks, secondary buttons, skeletons, inner blocks
@@ -58,12 +64,22 @@ data class CvColors(
     val plateText: Color,
     val plateBorder: Color,
 
+    // Charts, in series order: blue, green, amber, brand red, grey. `chartMuted` = earlier periods beside the current one.
+    val chart1: Color,
+    val chart2: Color,
+    val chart3: Color,
+    val chart4: Color,
+    val chart5: Color,
+    val chartMuted: Color,
+
     val isDark: Boolean,
 )
 
 val LightColors = CvColors(
     primary = Color(0xFF1C70D4), primaryHover = Color(0xFF1862BC), primaryActive = Color(0xFF14529E),
     primarySubtle = Color(0xFFE8F1FC), onPrimary = Color(0xFFFFFFFF),
+    brandSecondary = Color(0xFFFF1619), brandSecondaryHover = Color(0xFFE00F12), brandSecondaryActive = Color(0xFFBF0C0F),
+    brandSecondarySubtle = Color(0xFFFFE9E9),
     background = Color(0xFFF6F8F9), muted = Color(0xFFEEF1F4), surface = Color(0xFFFFFFFF),
     surfaceElevated = Color(0xFFFFFFFF), scrim = Color(0x1A000000),
     border = Color(0xFFECEDF0), borderStrong = Color(0xFFE0E2E7), divider = Color(0xFFF0F1F4), focusRing = Color(0xFF1C70D4),
@@ -77,12 +93,17 @@ val LightColors = CvColors(
     neutral = Color(0xFF808089), neutralSubtle = Color(0xFFF4F4F6), neutralText = Color(0xFF52525B),
     disabledBackground = Color(0xFFEBEBF0), disabledText = Color(0xFFA1A1AA),
     plateBackground = Color(0xFFFFFFFF), plateText = Color(0xFF09090B), plateBorder = Color(0xFF09090B),
+    chart1 = Color(0xFF1C70D4), chart2 = Color(0xFF00A965), chart3 = Color(0xFFD1A04A), chart4 = Color(0xFFFF1619),
+    chart5 = Color(0xFF808089), chartMuted = CvPalette.blue200,
     isDark = false,
 )
 
 val DarkColors = CvColors(
     primary = Color(0xFF4C93EA), primaryHover = Color(0xFF6AA6EF), primaryActive = Color(0xFF8BBAF3),
     primarySubtle = Color(0xFF14284A), onPrimary = Color(0xFF0A1526),
+    // No dark value for the pressed state on the web: it keeps the light one.
+    brandSecondary = Color(0xFFFF4A4D), brandSecondaryHover = Color(0xFFFF6366), brandSecondaryActive = Color(0xFFBF0C0F),
+    brandSecondarySubtle = Color(0xFF3A1517),
     background = Color(0xFF131416), muted = Color(0xFF1A1B1E), surface = Color(0xFF1E1F23),
     surfaceElevated = Color(0xFF26272C), scrim = Color(0x66000000),
     border = Color(0xFF28292F), borderStrong = Color(0xFF34353C), divider = Color(0xFF222328), focusRing = Color(0xFF6AA6EF),
@@ -96,8 +117,43 @@ val DarkColors = CvColors(
     neutral = Color(0xFFA1A1AA), neutralSubtle = Color(0xFF27272A), neutralText = Color(0xFFD4D4D8),
     disabledBackground = Color(0xFF26272C), disabledText = Color(0xFF5B5C63),
     plateBackground = Color(0xFFFFFFFF), plateText = Color(0xFF09090B), plateBorder = Color(0xFF09090B),
+    chart1 = Color(0xFF4C93EA), chart2 = Color(0xFF2CC98A), chart3 = Color(0xFFE0B466), chart4 = Color(0xFFFF4A4D),
+    chart5 = Color(0xFFA1A1AA), chartMuted = CvPalette.blue800,
     isDark = true,
 )
+
+/**
+ * The raw blue and gray scales (the same in both themes). Screens use the semantic [CvColors] above;
+ * reach for a scale step only where no semantic colour fits, such as a chart or an illustration.
+ */
+object CvPalette {
+    val blue50 = Color(0xFFF2F7FF)
+    val blue100 = Color(0xFFE8F1FC)
+    val blue200 = Color(0xFFCBDEFF)
+    val blue300 = Color(0xFF9EC2F2)
+    val blue400 = Color(0xFF5C9AE4)
+    val blue500 = Color(0xFF1C70D4)
+    val blue600 = Color(0xFF1862BC)
+    val blue700 = Color(0xFF14529E)
+    val blue800 = Color(0xFF2C5391)
+    val blue900 = Color(0xFF0F2F5C)
+
+    val gray0 = Color(0xFFFFFFFF)
+    val gray50 = Color(0xFFF6F8F9)
+    val gray100 = Color(0xFFEBEBF0)
+    val gray200 = Color(0xFFE4E4E7)
+    val gray300 = Color(0xFFE6E6E6)
+    val gray400 = Color(0xFF8D9EB2)
+    val gray500 = Color(0xFF808089)
+    val gray600 = Color(0xFF71717A)
+    val gray700 = Color(0xFF363636)
+    val gray800 = Color(0xFF27272A)
+    val gray850 = Color(0xFF202020)
+    val gray900 = Color(0xFF09090B)
+
+    val blues = listOf(blue50, blue100, blue200, blue300, blue400, blue500, blue600, blue700, blue800, blue900)
+    val grays = listOf(gray0, gray50, gray100, gray200, gray300, gray400, gray500, gray600, gray700, gray800, gray850, gray900)
+}
 
 internal val LocalCvColors = staticCompositionLocalOf { LightColors }
 

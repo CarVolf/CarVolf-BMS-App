@@ -21,6 +21,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -54,11 +55,15 @@ import com.carvolf.carvolfgarage.app.designsystem.tokens.CvType
 
 enum class ButtonVariant { Primary, Outline, Secondary, Ghost, Destructive, Link }
 
-enum class ButtonSize(internal val height: Dp, internal val padding: Dp, internal val icon: Dp, internal val text: TextStyle) {
-    Small(CvControlSize.sm, 12.dp, CvIconSize.xs, CvType.label.copy(fontSize = 13.sp)),
-    Medium(CvControlSize.md, CvSpacing.lg, CvIconSize.sm, CvType.label),
+enum class ButtonSize(internal val height: Dp, internal val padding: Dp, internal val icon: Dp) {
+    Small(CvControlSize.sm, 12.dp, CvIconSize.xs),
+    Medium(CvControlSize.md, CvSpacing.lg, CvIconSize.sm),
     /** Workshop screens (job card steps, QC, gate) and sign-in. */
-    Large(CvControlSize.lg, CvSpacing.xl, CvIconSize.sm, CvType.label),
+    Large(CvControlSize.lg, CvSpacing.xl, CvIconSize.sm);
+
+    /** Read from the theme, so it carries the brand font. */
+    internal val text: TextStyle
+        @Composable @ReadOnlyComposable get() = if (this == Small) CvType.label.copy(fontSize = 13.sp) else CvType.label
 }
 
 private data class ButtonColors(val container: Color, val pressed: Color, val content: Color, val border: Color?)

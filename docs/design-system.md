@@ -55,10 +55,17 @@ Domain mappings that use the system stay outside it: `app/ui/Status.kt` (job and
 | `success*`, `warning*`, `error*`, `info*`, `pending*`, `neutral*` | colors.css | colors.css | Each has the tone, `Subtle` (fills) and `Text` (readable text) |
 | `disabledBackground` / `disabledText` | `#EBEBF0` / `#A1A1AA` | `#26272C` / `#5B5C63` | Disabled controls |
 | `plate*` | white, black | same | Number plates stay white in both themes |
+| `brandSecondary` / `Hover` / `Active` / `Subtle` | `#FF1619` / `#E00F12` / `#BF0C0F` / `#FFE9E9` | `#FF4A4D` / `#FF6366` / `#BF0C0F` / `#3A1517` | Brand red from the logo's flag: chart series 4 and brand moments only |
+| `chart1`…`chart5` | `#1C70D4` `#00A965` `#D1A04A` `#FF1619` `#808089` | `#4C93EA` `#2CC98A` `#E0B466` `#FF4A4D` `#A1A1AA` | Chart series in order: blue, green, amber, brand red, grey |
+| `chartMuted` | `#CBDEFF` (blue200) | `#2C5391` (blue800) | Earlier periods beside the highlighted current one |
 
-"Secondary" in the Ghost-UI sense is the grey `muted` fill (`ButtonVariant.Secondary`). The brand red `#FF1619` belongs to the logo only and is deliberately not a token: it's never used for errors.
+"Secondary" in the Ghost-UI sense is the grey `muted` fill (`ButtonVariant.Secondary`). The brand red (`brandSecondary`) is for charts and brand moments only: never errors, which use `error`.
+
+`CvPalette` holds the raw scales, the same in both themes: `blue50`…`blue900` and `gray0`…`gray900` (with `gray850`). Screens use the semantic colours above; take a scale step only where none fits (a chart, an illustration).
 
 ### Type (`CvType`)
+
+SJ Pro, the web's typeface, in five weights (300–700), bundled in `composeResources/font` as a Latin subset (Latin, Latin Extended, punctuation, ₹). `CarVolfTheme` loads it and provides the scale; `CvType.body` and the rest read it, so they work only inside the theme (outside it they fall back to the platform font). Codes use the platform monospace: the web's Geist Mono isn't bundled.
 
 | Style | Size/line | Weight | Use |
 | --- | --- | --- | --- |
@@ -187,7 +194,7 @@ Built in, so screens get it by using the components:
 
 | Item | Here | Why |
 | --- | --- | --- |
-| Font | Platform font (Roboto, SF) | The web's SJ Pro needs bundling through Compose resources and its licence checked for apps. Open. |
+| Font | SJ Pro, Latin subset; platform mono for codes | The subset keeps the app small (about 350 KB for five weights). **Open: confirm the SJ Pro licence covers embedding in a distributed app before a store release.** |
 | Default field height | 48dp | Phones are touch-only; the web uses 48 on tablets for the same reason |
 | Navigation | Bottom navigation | Phones have no room for the matte sidebar |
 | Hover | Pressed state uses the web's hover colour | Touch screens have no hover |
