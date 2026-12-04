@@ -1,4 +1,4 @@
-package com.carvolf.carvolfgarage.app.designsystem
+package com.carvolf.carvolfgarage.app.ghostm
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -11,37 +11,37 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.remember
-import com.carvolf.carvolfgarage.app.designsystem.tokens.CvColors
-import com.carvolf.carvolfgarage.app.designsystem.tokens.CvRadius
-import com.carvolf.carvolfgarage.app.designsystem.tokens.CvTypography
-import com.carvolf.carvolfgarage.app.designsystem.tokens.DarkColors
-import com.carvolf.carvolfgarage.app.designsystem.tokens.LightColors
-import com.carvolf.carvolfgarage.app.designsystem.tokens.LocalCvColors
-import com.carvolf.carvolfgarage.app.designsystem.tokens.LocalCvTypography
-import com.carvolf.carvolfgarage.app.designsystem.tokens.sjProFamily
+import com.carvolf.carvolfgarage.app.ghostm.tokens.GmColors
+import com.carvolf.carvolfgarage.app.ghostm.tokens.GmRadius
+import com.carvolf.carvolfgarage.app.ghostm.tokens.GmTypography
+import com.carvolf.carvolfgarage.app.ghostm.tokens.DarkColors
+import com.carvolf.carvolfgarage.app.ghostm.tokens.LightColors
+import com.carvolf.carvolfgarage.app.ghostm.tokens.LocalGmColors
+import com.carvolf.carvolfgarage.app.ghostm.tokens.LocalGmTypography
+import com.carvolf.carvolfgarage.app.ghostm.tokens.sjProFamily
 
 /**
- * The CarVolf theme. Screens use the Cv* components and read tokens from [CvTheme]; Material 3 is the
+ * GhostM, CarVolf's mobile design system (Ghost UI on Compose). Screens use the Gm* components and read tokens from [GmTheme]; Material 3 is the
  * engine underneath, so its colour scheme, type and shapes are derived from the same tokens and any
  * Material piece we use directly (pull to refresh, the date picker, bottom sheets) matches.
  */
 @Composable
-fun CarVolfTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
+fun GhostMTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
     val colors = if (dark) DarkColors else LightColors
     val sans = sjProFamily()
-    val type = remember(sans) { CvTypography(sans) }
-    CompositionLocalProvider(LocalCvColors provides colors, LocalCvTypography provides type) {
+    val type = remember(sans) { GmTypography(sans) }
+    CompositionLocalProvider(LocalGmColors provides colors, LocalGmTypography provides type) {
         MaterialTheme(colorScheme = colors.toMaterial(), typography = type.toMaterial(), shapes = MaterialShapes, content = content)
     }
 }
 
-/** Token access: `CvTheme.colors.textMuted`; text styles through `CvType`. Spacing, radius and the rest are plain objects in `tokens`. */
-object CvTheme {
-    val colors: CvColors
-        @Composable @ReadOnlyComposable get() = LocalCvColors.current
+/** Token access: `GmTheme.colors.textMuted`; text styles through `GmType`. Spacing, radius and the rest are plain objects in `tokens`. */
+object GmTheme {
+    val colors: GmColors
+        @Composable @ReadOnlyComposable get() = LocalGmColors.current
 }
 
-private fun CvColors.toMaterial() = (if (isDark) darkColorScheme() else lightColorScheme()).copy(
+private fun GmColors.toMaterial() = (if (isDark) darkColorScheme() else lightColorScheme()).copy(
     primary = primary,
     onPrimary = onPrimary,
     primaryContainer = primarySubtle,
@@ -75,7 +75,7 @@ private fun CvColors.toMaterial() = (if (isDark) darkColorScheme() else lightCol
     scrim = scrim,
 )
 
-private fun CvTypography.toMaterial() = Typography(
+private fun GmTypography.toMaterial() = Typography(
     displaySmall = display,
     headlineLarge = display,
     headlineMedium = h1,
@@ -92,9 +92,9 @@ private fun CvTypography.toMaterial() = Typography(
 )
 
 private val MaterialShapes = Shapes(
-    extraSmall = RoundedCornerShape(CvRadius.xs),
-    small = CvRadius.controlShape,
-    medium = CvRadius.controlShape,
-    large = CvRadius.cardShape,
-    extraLarge = CvRadius.cardShape,
+    extraSmall = RoundedCornerShape(GmRadius.xs),
+    small = GmRadius.controlShape,
+    medium = GmRadius.controlShape,
+    large = GmRadius.cardShape,
+    extraLarge = GmRadius.cardShape,
 )

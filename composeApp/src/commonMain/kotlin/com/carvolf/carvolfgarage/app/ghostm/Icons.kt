@@ -1,4 +1,4 @@
-package com.carvolf.carvolfgarage.app.designsystem
+package com.carvolf.carvolfgarage.app.ghostm
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -13,7 +13,7 @@ import androidx.compose.ui.unit.dp
  * data so no icon library is pulled in. Add an icon here by copying its paths from lucide.dev; never draw
  * one inline in a screen. Icons are tinted by the component that shows them (black here is only a mask).
  */
-object CvIcons {
+object GmIcons {
     val ArrowLeft = icon("ArrowLeft", "m12 19-7-7 7-7", "M19 12H5")
     val Calendar = icon("Calendar", "M8 2v4", "M16 2v4", "M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z", "M3 10h18")
     val Check = icon("Check", "M20 6 9 17l-5-5")

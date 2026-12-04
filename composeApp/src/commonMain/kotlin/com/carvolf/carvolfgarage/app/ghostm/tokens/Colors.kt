@@ -1,4 +1,4 @@
-package com.carvolf.carvolfgarage.app.designsystem.tokens
+package com.carvolf.carvolfgarage.app.ghostm.tokens
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -9,11 +9,11 @@ import androidx.compose.ui.graphics.Color
  * BMS-CarVolf packages/design-tokens/colors.css (Ghost-UI palette, light and [data-theme="dark"]).
  * Change a value there first, then here, so the web and the app never drift.
  *
- * Screens and components read these through CvTheme.colors; nothing outside this file writes a hex value
+ * Screens and components read these through GmTheme.colors; nothing outside this file writes a hex value
  * (the logo vector and the Android splash resources are the only other places colours appear).
  */
 @Immutable
-data class CvColors(
+data class GmColors(
     // Brand: blue marks one thing per screen, the primary action, the current selection and links.
     val primary: Color,
     val primaryHover: Color,
@@ -75,7 +75,7 @@ data class CvColors(
     val isDark: Boolean,
 )
 
-val LightColors = CvColors(
+val LightColors = GmColors(
     primary = Color(0xFF1C70D4), primaryHover = Color(0xFF1862BC), primaryActive = Color(0xFF14529E),
     primarySubtle = Color(0xFFE8F1FC), onPrimary = Color(0xFFFFFFFF),
     brandSecondary = Color(0xFFFF1619), brandSecondaryHover = Color(0xFFE00F12), brandSecondaryActive = Color(0xFFBF0C0F),
@@ -94,11 +94,11 @@ val LightColors = CvColors(
     disabledBackground = Color(0xFFEBEBF0), disabledText = Color(0xFFA1A1AA),
     plateBackground = Color(0xFFFFFFFF), plateText = Color(0xFF09090B), plateBorder = Color(0xFF09090B),
     chart1 = Color(0xFF1C70D4), chart2 = Color(0xFF00A965), chart3 = Color(0xFFD1A04A), chart4 = Color(0xFFFF1619),
-    chart5 = Color(0xFF808089), chartMuted = CvPalette.blue200,
+    chart5 = Color(0xFF808089), chartMuted = GmPalette.blue200,
     isDark = false,
 )
 
-val DarkColors = CvColors(
+val DarkColors = GmColors(
     primary = Color(0xFF4C93EA), primaryHover = Color(0xFF6AA6EF), primaryActive = Color(0xFF8BBAF3),
     primarySubtle = Color(0xFF14284A), onPrimary = Color(0xFF0A1526),
     // No dark value for the pressed state on the web: it keeps the light one.
@@ -118,15 +118,15 @@ val DarkColors = CvColors(
     disabledBackground = Color(0xFF26272C), disabledText = Color(0xFF5B5C63),
     plateBackground = Color(0xFFFFFFFF), plateText = Color(0xFF09090B), plateBorder = Color(0xFF09090B),
     chart1 = Color(0xFF4C93EA), chart2 = Color(0xFF2CC98A), chart3 = Color(0xFFE0B466), chart4 = Color(0xFFFF4A4D),
-    chart5 = Color(0xFFA1A1AA), chartMuted = CvPalette.blue800,
+    chart5 = Color(0xFFA1A1AA), chartMuted = GmPalette.blue800,
     isDark = true,
 )
 
 /**
- * The raw blue and gray scales (the same in both themes). Screens use the semantic [CvColors] above;
+ * The raw blue and gray scales (the same in both themes). Screens use the semantic [GmColors] above;
  * reach for a scale step only where no semantic colour fits, such as a chart or an illustration.
  */
-object CvPalette {
+object GmPalette {
     val blue50 = Color(0xFFF2F7FF)
     val blue100 = Color(0xFFE8F1FC)
     val blue200 = Color(0xFFCBDEFF)
@@ -155,14 +155,14 @@ object CvPalette {
     val grays = listOf(gray0, gray50, gray100, gray200, gray300, gray400, gray500, gray600, gray700, gray800, gray850, gray900)
 }
 
-internal val LocalCvColors = staticCompositionLocalOf { LightColors }
+internal val LocalGmColors = staticCompositionLocalOf { LightColors }
 
 /** Status tones, the same six the web uses (src/components/carvolf/status-badge.tsx). */
 enum class Tone { Neutral, Info, Pending, Warning, Success, Error }
 
 data class ToneColors(val color: Color, val subtle: Color, val text: Color)
 
-fun CvColors.tone(tone: Tone): ToneColors = when (tone) {
+fun GmColors.tone(tone: Tone): ToneColors = when (tone) {
     Tone.Neutral -> ToneColors(neutral, neutralSubtle, neutralText)
     Tone.Info -> ToneColors(info, infoSubtle, infoText)
     Tone.Pending -> ToneColors(pending, pendingSubtle, pendingText)

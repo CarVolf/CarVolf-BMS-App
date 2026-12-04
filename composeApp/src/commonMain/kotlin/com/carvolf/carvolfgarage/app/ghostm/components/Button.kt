@@ -1,4 +1,4 @@
-package com.carvolf.carvolfgarage.app.designsystem.components
+package com.carvolf.carvolfgarage.app.ghostm.components
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -37,38 +37,38 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.carvolf.carvolfgarage.app.designsystem.CvTheme
-import com.carvolf.carvolfgarage.app.designsystem.tokens.CvColors
-import com.carvolf.carvolfgarage.app.designsystem.tokens.CvControlSize
-import com.carvolf.carvolfgarage.app.designsystem.tokens.CvIconSize
-import com.carvolf.carvolfgarage.app.designsystem.tokens.CvMotion
-import com.carvolf.carvolfgarage.app.designsystem.tokens.CvRadius
-import com.carvolf.carvolfgarage.app.designsystem.tokens.CvSpacing
-import com.carvolf.carvolfgarage.app.designsystem.tokens.CvStroke
-import com.carvolf.carvolfgarage.app.designsystem.tokens.CvType
+import com.carvolf.carvolfgarage.app.ghostm.GmTheme
+import com.carvolf.carvolfgarage.app.ghostm.tokens.GmColors
+import com.carvolf.carvolfgarage.app.ghostm.tokens.GmControlSize
+import com.carvolf.carvolfgarage.app.ghostm.tokens.GmIconSize
+import com.carvolf.carvolfgarage.app.ghostm.tokens.GmMotion
+import com.carvolf.carvolfgarage.app.ghostm.tokens.GmRadius
+import com.carvolf.carvolfgarage.app.ghostm.tokens.GmSpacing
+import com.carvolf.carvolfgarage.app.ghostm.tokens.GmStroke
+import com.carvolf.carvolfgarage.app.ghostm.tokens.GmType
 
 /*
  * Buttons, as Ghost-UI's .cn-button. Blue (Primary) for one action per screen or section; Outline for every
  * other action; Ghost for Cancel and row or toolbar actions; Destructive (a red tint) for destructive
- * actions, always behind CvConfirmDialog; Link for inline navigation. Secondary is a grey fill, rarely needed.
+ * actions, always behind GmConfirmDialog; Link for inline navigation. Secondary is a grey fill, rarely needed.
  */
 
 enum class ButtonVariant { Primary, Outline, Secondary, Ghost, Destructive, Link }
 
 enum class ButtonSize(internal val height: Dp, internal val padding: Dp, internal val icon: Dp) {
-    Small(CvControlSize.sm, 12.dp, CvIconSize.xs),
-    Medium(CvControlSize.md, CvSpacing.lg, CvIconSize.sm),
+    Small(GmControlSize.sm, 12.dp, GmIconSize.xs),
+    Medium(GmControlSize.md, GmSpacing.lg, GmIconSize.sm),
     /** Workshop screens (job card steps, QC, gate) and sign-in. */
-    Large(CvControlSize.lg, CvSpacing.xl, CvIconSize.sm);
+    Large(GmControlSize.lg, GmSpacing.xl, GmIconSize.sm);
 
     /** Read from the theme, so it carries the brand font. */
     internal val text: TextStyle
-        @Composable @ReadOnlyComposable get() = if (this == Small) CvType.label.copy(fontSize = 13.sp) else CvType.label
+        @Composable @ReadOnlyComposable get() = if (this == Small) GmType.label.copy(fontSize = 13.sp) else GmType.label
 }
 
 private data class ButtonColors(val container: Color, val pressed: Color, val content: Color, val border: Color?)
 
-private fun CvColors.button(variant: ButtonVariant) = when (variant) {
+private fun GmColors.button(variant: ButtonVariant) = when (variant) {
     ButtonVariant.Primary -> ButtonColors(primary, primaryHover, onPrimary, null)
     ButtonVariant.Outline -> ButtonColors(surface, muted, textPrimary, borderStrong)
     ButtonVariant.Secondary -> ButtonColors(muted, border, textPrimary, null)
@@ -82,7 +82,7 @@ private fun CvColors.button(variant: ButtonVariant) = when (variant) {
  * @param fullWidth fills the row, for the main action of a form or a sticky action bar.
  */
 @Composable
-fun CvButton(
+fun GmButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -103,7 +103,7 @@ fun CvButton(
         height = size.height,
         padding = if (variant == ButtonVariant.Link) PaddingValues(0.dp) else PaddingValues(horizontal = size.padding),
     ) { content ->
-        Row(horizontalArrangement = Arrangement.spacedBy(CvSpacing.inline, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
+        Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.inline, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
             when {
                 loading -> CircularProgressIndicator(Modifier.size(size.icon), color = content, strokeWidth = 1.5.dp)
                 leadingIcon != null -> Icon(leadingIcon, contentDescription = null, tint = content, modifier = Modifier.size(size.icon))
@@ -123,7 +123,7 @@ fun CvButton(
 
 /** Icon-only button. [contentDescription] is required: it is the button's only label for screen readers. */
 @Composable
-fun CvIconButton(
+fun GmIconButton(
     icon: ImageVector,
     contentDescription: String,
     onClick: () -> Unit,
@@ -141,7 +141,7 @@ fun CvIconButton(
         height = size.height,
         padding = PaddingValues(0.dp),
     ) { content ->
-        Icon(icon, contentDescription = null, tint = content, modifier = Modifier.size(if (size == ButtonSize.Large) CvIconSize.md else size.icon))
+        Icon(icon, contentDescription = null, tint = content, modifier = Modifier.size(if (size == ButtonSize.Large) GmIconSize.md else size.icon))
     }
 }
 
@@ -156,7 +156,7 @@ private fun ButtonFrame(
     padding: PaddingValues,
     content: @Composable (Color) -> Unit,
 ) {
-    val colors = CvTheme.colors
+    val colors = GmTheme.colors
     val spec = colors.button(variant)
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
@@ -168,21 +168,21 @@ private fun ButtonFrame(
             pressed -> spec.pressed
             else -> spec.container
         },
-        tween(CvMotion.fast),
+        tween(GmMotion.fast),
     )
     val content = if (enabled) spec.content else colors.disabledText
 
     Surface(
         onClick = onClick,
         enabled = active,
-        shape = CvRadius.controlShape,
+        shape = GmRadius.controlShape,
         color = container,
         contentColor = content,
-        border = spec.border?.let { BorderStroke(CvStroke.hairline, if (enabled) it else colors.border) },
+        border = spec.border?.let { BorderStroke(GmStroke.hairline, if (enabled) it else colors.border) },
         interactionSource = interaction,
         modifier = modifier
             .semantics(mergeDescendants = true) { if (loading) stateDescription = "Working" }
-            .then(if (focused) Modifier.border(CvStroke.focusHalo, colors.focusRing.copy(alpha = 0.5f), CvRadius.controlShape) else Modifier),
+            .then(if (focused) Modifier.border(GmStroke.focusHalo, colors.focusRing.copy(alpha = 0.5f), GmRadius.controlShape) else Modifier),
     ) {
         Box(Modifier.defaultMinSize(minHeight = height).height(height).padding(padding), contentAlignment = Alignment.Center) {
             content(content)
@@ -192,8 +192,8 @@ private fun ButtonFrame(
 
 /** Buttons in a row, primary action last (rightmost), as the web's page and dialog footers. */
 @Composable
-fun CvButtonRow(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    Row(modifier, horizontalArrangement = Arrangement.spacedBy(CvSpacing.control, Alignment.End), verticalAlignment = Alignment.CenterVertically) {
+fun GmButtonRow(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(GmSpacing.control, Alignment.End), verticalAlignment = Alignment.CenterVertically) {
         content()
     }
 }

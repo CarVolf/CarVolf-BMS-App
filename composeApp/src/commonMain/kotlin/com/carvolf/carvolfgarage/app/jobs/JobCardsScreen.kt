@@ -12,24 +12,24 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.carvolf.carvolfgarage.app.designsystem.components.CvAlert
-import com.carvolf.carvolfgarage.app.designsystem.components.CvDivider
-import com.carvolf.carvolfgarage.app.designsystem.components.CvEmptyState
-import com.carvolf.carvolfgarage.app.designsystem.components.CvErrorState
-import com.carvolf.carvolfgarage.app.designsystem.components.CvListRow
-import com.carvolf.carvolfgarage.app.designsystem.components.CvListSkeleton
-import com.carvolf.carvolfgarage.app.designsystem.components.CvTab
-import com.carvolf.carvolfgarage.app.designsystem.components.CvTabs
-import com.carvolf.carvolfgarage.app.designsystem.components.CvTopBar
-import com.carvolf.carvolfgarage.app.designsystem.tokens.CvSpacing
-import com.carvolf.carvolfgarage.app.designsystem.tokens.CvType
-import com.carvolf.carvolfgarage.app.designsystem.tokens.Tone
+import com.carvolf.carvolfgarage.app.ghostm.components.GmAlert
+import com.carvolf.carvolfgarage.app.ghostm.components.GmDivider
+import com.carvolf.carvolfgarage.app.ghostm.components.GmEmptyState
+import com.carvolf.carvolfgarage.app.ghostm.components.GmErrorState
+import com.carvolf.carvolfgarage.app.ghostm.components.GmListRow
+import com.carvolf.carvolfgarage.app.ghostm.components.GmListSkeleton
+import com.carvolf.carvolfgarage.app.ghostm.components.GmTab
+import com.carvolf.carvolfgarage.app.ghostm.components.GmTabs
+import com.carvolf.carvolfgarage.app.ghostm.components.GmTopBar
+import com.carvolf.carvolfgarage.app.ghostm.tokens.GmSpacing
+import com.carvolf.carvolfgarage.app.ghostm.tokens.GmType
+import com.carvolf.carvolfgarage.app.ghostm.tokens.Tone
 import com.carvolf.carvolfgarage.app.ui.WorkOrderBadge
 import com.carvolf.carvolfgarage.app.ui.formatDateTime
 import com.carvolf.carvolfgarage.shared.api.JobCardRow
 import org.koin.compose.viewmodel.koinViewModel
 
-private val SCOPES = listOf(JobScope.Mine to CvTab("My Jobs"), JobScope.All to CvTab("All Open"))
+private val SCOPES = listOf(JobScope.Mine to GmTab("My Jobs"), JobScope.All to GmTab("All Open"))
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -41,8 +41,8 @@ fun JobCardsScreen(onOpen: (String) -> Unit, viewModel: JobCardsViewModel = koin
     }
     Column(Modifier.fillMaxSize()) {
         // Primary tabs join the top bar: the bar drops its own hairline and the tabs draw theirs.
-        CvTopBar("Jobs", divider = false)
-        CvTabs(
+        GmTopBar("Jobs", divider = false)
+        GmTabs(
             tabs = SCOPES.map { it.second },
             selectedIndex = SCOPES.indexOfFirst { it.first == state.scope },
             onSelect = { viewModel.select(SCOPES[it].first) },
@@ -50,16 +50,16 @@ fun JobCardsScreen(onOpen: (String) -> Unit, viewModel: JobCardsViewModel = koin
         PullToRefreshBox(isRefreshing = state.refreshing, onRefresh = viewModel::refresh, modifier = Modifier.fillMaxSize()) {
             val rows = state.page?.rows
             when {
-                state.loading && rows == null -> CvListSkeleton()
-                state.error != null && rows == null -> CvErrorState(state.error!!, onRetry = viewModel::refresh)
-                rows.isNullOrEmpty() -> CvEmptyState(
+                state.loading && rows == null -> GmListSkeleton()
+                state.error != null && rows == null -> GmErrorState(state.error!!, onRetry = viewModel::refresh)
+                rows.isNullOrEmpty() -> GmEmptyState(
                     if (state.scope == JobScope.Mine) "No open job cards assigned to you. Pull down to check again." else "No open job cards at this branch.",
                 )
                 else -> LazyColumn(Modifier.fillMaxSize()) {
-                    state.error?.let { item { CvAlert(it, Modifier.padding(CvSpacing.page), tone = Tone.Error) } }
+                    state.error?.let { item { GmAlert(it, Modifier.padding(GmSpacing.page), tone = Tone.Error) } }
                     items(rows, key = { it.id }) { row ->
                         JobCardItem(row, onClick = { onOpen(row.id) })
-                        CvDivider()
+                        GmDivider()
                     }
                 }
             }
@@ -70,9 +70,9 @@ fun JobCardsScreen(onOpen: (String) -> Unit, viewModel: JobCardsViewModel = koin
 @Composable
 private fun JobCardItem(row: JobCardRow, onClick: () -> Unit) {
     val due = formatDateTime(row.expectedDeliveryAt)
-    CvListRow(
+    GmListRow(
         title = row.registrationNo,
-        titleStyle = CvType.code.copy(fontSize = CvType.bodyLarge.fontSize, lineHeight = CvType.bodyLarge.lineHeight),
+        titleStyle = GmType.code.copy(fontSize = GmType.bodyLarge.fontSize, lineHeight = GmType.bodyLarge.lineHeight),
         titleTrailing = { WorkOrderBadge(row.status) },
         description = "${row.vehicle} · ${row.customerName}",
         meta = listOfNotNull(row.number, row.engineer, row.bay, due?.let { if (row.overdue) "Overdue · due $it" else "Due $it" }).joinToString(" · "),

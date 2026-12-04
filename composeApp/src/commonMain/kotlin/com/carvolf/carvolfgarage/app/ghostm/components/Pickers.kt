@@ -1,4 +1,4 @@
-package com.carvolf.carvolfgarage.app.designsystem.components
+package com.carvolf.carvolfgarage.app.ghostm.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -36,14 +36,14 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
-import com.carvolf.carvolfgarage.app.designsystem.CvIcons
-import com.carvolf.carvolfgarage.app.designsystem.CvTheme
-import com.carvolf.carvolfgarage.app.designsystem.tokens.CvElevation
-import com.carvolf.carvolfgarage.app.designsystem.tokens.CvIconSize
-import com.carvolf.carvolfgarage.app.designsystem.tokens.CvRadius
-import com.carvolf.carvolfgarage.app.designsystem.tokens.CvSpacing
-import com.carvolf.carvolfgarage.app.designsystem.tokens.CvStroke
-import com.carvolf.carvolfgarage.app.designsystem.tokens.CvType
+import com.carvolf.carvolfgarage.app.ghostm.GmIcons
+import com.carvolf.carvolfgarage.app.ghostm.GmTheme
+import com.carvolf.carvolfgarage.app.ghostm.tokens.GmElevation
+import com.carvolf.carvolfgarage.app.ghostm.tokens.GmIconSize
+import com.carvolf.carvolfgarage.app.ghostm.tokens.GmRadius
+import com.carvolf.carvolfgarage.app.ghostm.tokens.GmSpacing
+import com.carvolf.carvolfgarage.app.ghostm.tokens.GmStroke
+import com.carvolf.carvolfgarage.app.ghostm.tokens.GmType
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.atStartOfDayIn
@@ -51,15 +51,15 @@ import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Instant
 
 /*
- * Select and date fields: the same box as CvTextField, opening Ghost-UI's popup list (.cn-select-content:
+ * Select and date fields: the same box as GmTextField, opening Ghost-UI's popup list (.cn-select-content:
  * surface, 1px ring, 6dp corners, 8dp list padding, a check on the current value) or the date picker.
  * Never the platform's own spinner pickers.
  */
 
 /** One value from a short fixed list (up to about twelve). */
 @Composable
-fun <T> CvSelectField(
-    options: List<CvOption<T>>,
+fun <T> GmSelectField(
+    options: List<GmOption<T>>,
     selected: T?,
     onSelect: (T) -> Unit,
     label: String?,
@@ -75,19 +75,19 @@ fun <T> CvSelectField(
     var width by remember { mutableStateOf(0.dp) }
     val density = LocalDensity.current
     val current = options.firstOrNull { it.value == selected }
-    CvFormField(label, modifier, helper = helper, error = error, required = required, enabled = enabled) {
+    GmFormField(label, modifier, helper = helper, error = error, required = required, enabled = enabled) {
         Box(Modifier.onSizeChanged { width = with(density) { it.width.toDp() } }) {
             PickerTrigger(
-                text = current?.label, placeholder = placeholder, icon = CvIcons.ChevronDown, focused = open,
+                text = current?.label, placeholder = placeholder, icon = GmIcons.ChevronDown, focused = open,
                 error = error, enabled = enabled, size = size, label = label, onClick = { open = true },
             )
-            CvMenu(expanded = open, onDismiss = { open = false }, modifier = Modifier.width(width)) {
+            GmMenu(expanded = open, onDismiss = { open = false }, modifier = Modifier.width(width)) {
                 options.forEach { option ->
-                    CvMenuItem(
+                    GmMenuItem(
                         text = option.label,
                         onClick = { open = false; onSelect(option.value) },
                         enabled = option.enabled,
-                        trailingIcon = if (option.value == selected) CvIcons.Check else null,
+                        trailingIcon = if (option.value == selected) GmIcons.Check else null,
                     )
                 }
             }
@@ -98,7 +98,7 @@ fun <T> CvSelectField(
 /** A calendar date. Shown as "12 Jan 2027", as the web formats dates. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CvDateField(
+fun GmDateField(
     value: LocalDate?,
     onValueChange: (LocalDate) -> Unit,
     label: String?,
@@ -110,23 +110,23 @@ fun CvDateField(
     enabled: Boolean = true,
 ) {
     var open by rememberSaveable { mutableStateOf(false) }
-    CvFormField(label, modifier, helper = helper, error = error, required = required, enabled = enabled) {
+    GmFormField(label, modifier, helper = helper, error = error, required = required, enabled = enabled) {
         PickerTrigger(
-            text = value?.let(::formatPickerDate), placeholder = placeholder, icon = CvIcons.Calendar, focused = open,
+            text = value?.let(::formatPickerDate), placeholder = placeholder, icon = GmIcons.Calendar, focused = open,
             error = error, enabled = enabled, size = FieldSize.Large, label = label, onClick = { open = true },
         )
     }
     if (open) {
-        val colors = CvTheme.colors
+        val colors = GmTheme.colors
         val state = rememberDatePickerState(initialSelectedDateMillis = value?.atStartOfDayIn(TimeZone.UTC)?.toEpochMilliseconds())
         DatePickerDialog(
             onDismissRequest = { open = false },
-            shape = CvRadius.cardShape,
+            shape = GmRadius.cardShape,
             colors = DatePickerDefaults.colors(containerColor = colors.surfaceElevated),
             confirmButton = {
-                CvButtonRow(Modifier.padding(end = CvSpacing.sm, bottom = CvSpacing.sm)) {
-                    CvButton("Cancel", onClick = { open = false }, variant = ButtonVariant.Ghost)
-                    CvButton("Choose Date", enabled = state.selectedDateMillis != null, onClick = {
+                GmButtonRow(Modifier.padding(end = GmSpacing.sm, bottom = GmSpacing.sm)) {
+                    GmButton("Cancel", onClick = { open = false }, variant = ButtonVariant.Ghost)
+                    GmButton("Choose Date", enabled = state.selectedDateMillis != null, onClick = {
                         state.selectedDateMillis?.let { onValueChange(Instant.fromEpochMilliseconds(it).toLocalDateTime(TimeZone.UTC).date) }
                         open = false
                     })
@@ -161,9 +161,9 @@ private fun PickerTrigger(
         FieldBox(
             focused = focused, error = error != null, enabled = enabled, readOnly = false, size = size, multiline = false,
             leadingIcon = null, prefix = null, suffix = null,
-            trailing = { Icon(icon, contentDescription = null, tint = CvTheme.colors.textMuted, modifier = Modifier.padding(end = CvSpacing.sm).size(CvIconSize.sm)) },
+            trailing = { Icon(icon, contentDescription = null, tint = GmTheme.colors.textMuted, modifier = Modifier.padding(end = GmSpacing.sm).size(GmIconSize.sm)) },
             placeholder = if (text == null) placeholder else null,
-            inner = { if (text != null) Text(text, style = CvType.body, color = if (enabled) CvTheme.colors.textPrimary else CvTheme.colors.disabledText, maxLines = 1) },
+            inner = { if (text != null) Text(text, style = GmType.body, color = if (enabled) GmTheme.colors.textPrimary else GmTheme.colors.disabledText, maxLines = 1) },
         )
     }
 }
@@ -178,22 +178,22 @@ internal fun formatPickerDate(date: LocalDate) = "${date.day} ${MONTHS[date.mont
  */
 
 @Composable
-fun CvMenu(expanded: Boolean, onDismiss: () -> Unit, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    val colors = CvTheme.colors
+fun GmMenu(expanded: Boolean, onDismiss: () -> Unit, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    val colors = GmTheme.colors
     DropdownMenu(
         expanded = expanded,
         onDismissRequest = onDismiss,
-        modifier = modifier.padding(horizontal = CvSpacing.sm),
-        shape = CvRadius.controlShape,
+        modifier = modifier.padding(horizontal = GmSpacing.sm),
+        shape = GmRadius.controlShape,
         containerColor = colors.surfaceElevated,
-        shadowElevation = CvElevation.overlay,
+        shadowElevation = GmElevation.overlay,
         tonalElevation = 0.dp,
-        border = BorderStroke(CvStroke.hairline, colors.border),
+        border = BorderStroke(GmStroke.hairline, colors.border),
     ) { content() }
 }
 
 @Composable
-fun CvMenuItem(
+fun GmMenuItem(
     text: String,
     onClick: () -> Unit,
     leadingIcon: ImageVector? = null,
@@ -201,29 +201,29 @@ fun CvMenuItem(
     destructive: Boolean = false,
     enabled: Boolean = true,
 ) {
-    val colors = CvTheme.colors
+    val colors = GmTheme.colors
     val tint = if (destructive) colors.errorText else colors.textPrimary
     DropdownMenuItem(
-        text = { Text(text, style = CvType.body) },
+        text = { Text(text, style = GmType.body) },
         onClick = onClick,
         enabled = enabled,
-        leadingIcon = leadingIcon?.let { { Icon(it, contentDescription = null, modifier = Modifier.size(CvIconSize.sm)) } },
-        trailingIcon = trailingIcon?.let { { Icon(it, contentDescription = null, modifier = Modifier.size(CvIconSize.sm)) } },
+        leadingIcon = leadingIcon?.let { { Icon(it, contentDescription = null, modifier = Modifier.size(GmIconSize.sm)) } },
+        trailingIcon = trailingIcon?.let { { Icon(it, contentDescription = null, modifier = Modifier.size(GmIconSize.sm)) } },
         colors = MenuDefaults.itemColors(
             textColor = tint, leadingIconColor = if (destructive) tint else colors.textMuted, trailingIconColor = colors.primary,
             disabledTextColor = colors.disabledText, disabledLeadingIconColor = colors.disabledText, disabledTrailingIconColor = colors.disabledText,
         ),
-        contentPadding = PaddingValues(horizontal = CvSpacing.md),
-        modifier = Modifier.clip(CvRadius.controlShape),
+        contentPadding = PaddingValues(horizontal = GmSpacing.md),
+        modifier = Modifier.clip(GmRadius.controlShape),
     )
 }
 
-/** Overflow menu: a ⋮ button that opens [CvMenu]. Use for row and toolbar actions beyond the first one. */
+/** Overflow menu: a ⋮ button that opens [GmMenu]. Use for row and toolbar actions beyond the first one. */
 @Composable
-fun CvOverflowMenu(contentDescription: String, modifier: Modifier = Modifier, content: @Composable (close: () -> Unit) -> Unit) {
+fun GmOverflowMenu(contentDescription: String, modifier: Modifier = Modifier, content: @Composable (close: () -> Unit) -> Unit) {
     var open by remember { mutableStateOf(false) }
     Box(modifier) {
-        CvIconButton(CvIcons.MoreVertical, contentDescription, onClick = { open = true })
-        CvMenu(expanded = open, onDismiss = { open = false }) { content { open = false } }
+        GmIconButton(GmIcons.MoreVertical, contentDescription, onClick = { open = true })
+        GmMenu(expanded = open, onDismiss = { open = false }) { content { open = false } }
     }
 }

@@ -1,4 +1,4 @@
-package com.carvolf.carvolfgarage.app.designsystem.components
+package com.carvolf.carvolfgarage.app.ghostm.components
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
@@ -29,14 +29,14 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import com.carvolf.carvolfgarage.app.designsystem.CvIcons
-import com.carvolf.carvolfgarage.app.designsystem.CvTheme
-import com.carvolf.carvolfgarage.app.designsystem.tokens.CvControlSize
-import com.carvolf.carvolfgarage.app.designsystem.tokens.CvMotion
-import com.carvolf.carvolfgarage.app.designsystem.tokens.CvRadius
-import com.carvolf.carvolfgarage.app.designsystem.tokens.CvSpacing
-import com.carvolf.carvolfgarage.app.designsystem.tokens.CvStroke
-import com.carvolf.carvolfgarage.app.designsystem.tokens.CvType
+import com.carvolf.carvolfgarage.app.ghostm.GmIcons
+import com.carvolf.carvolfgarage.app.ghostm.GmTheme
+import com.carvolf.carvolfgarage.app.ghostm.tokens.GmControlSize
+import com.carvolf.carvolfgarage.app.ghostm.tokens.GmMotion
+import com.carvolf.carvolfgarage.app.ghostm.tokens.GmRadius
+import com.carvolf.carvolfgarage.app.ghostm.tokens.GmSpacing
+import com.carvolf.carvolfgarage.app.ghostm.tokens.GmStroke
+import com.carvolf.carvolfgarage.app.ghostm.tokens.GmType
 
 /*
  * Checkbox, radio and switch, as Ghost-UI's .cn-checkbox (16dp, 4dp corners), .cn-radio-group-item (16dp,
@@ -45,7 +45,7 @@ import com.carvolf.carvolfgarage.app.designsystem.tokens.CvType
  */
 
 @Composable
-fun CvCheckbox(
+fun GmCheckbox(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
     label: String,
@@ -54,8 +54,8 @@ fun CvCheckbox(
     enabled: Boolean = true,
     error: String? = null,
 ) {
-    val colors = CvTheme.colors
-    val fill by animateColorAsState(if (checked) (if (enabled) colors.primary else colors.disabledText) else colors.surface, tween(CvMotion.fast))
+    val colors = GmTheme.colors
+    val fill by animateColorAsState(if (checked) (if (enabled) colors.primary else colors.disabledText) else colors.surface, tween(GmMotion.fast))
     val stroke = when {
         error != null -> colors.error
         checked && enabled -> colors.primary
@@ -66,20 +66,20 @@ fun CvCheckbox(
         modifier.toggleable(checked, enabled = enabled, role = Role.Checkbox, onValueChange = onCheckedChange),
     ) {
         Box(
-            Modifier.size(16.dp).background(fill, CvRadius.xsShape).border(CvStroke.default, stroke, CvRadius.xsShape),
+            Modifier.size(16.dp).background(fill, GmRadius.xsShape).border(GmStroke.default, stroke, GmRadius.xsShape),
             contentAlignment = Alignment.Center,
         ) {
-            if (checked) Icon(CvIcons.Check, contentDescription = null, tint = colors.onPrimary, modifier = Modifier.size(14.dp))
+            if (checked) Icon(GmIcons.Check, contentDescription = null, tint = colors.onPrimary, modifier = Modifier.size(14.dp))
         }
     }
 }
 
-data class CvOption<T>(val value: T, val label: String, val description: String? = null, val enabled: Boolean = true)
+data class GmOption<T>(val value: T, val label: String, val description: String? = null, val enabled: Boolean = true)
 
-/** One choice from a short list (up to about five); longer lists use [CvSelectField]. */
+/** One choice from a short list (up to about five); longer lists use [GmSelectField]. */
 @Composable
-fun <T> CvRadioGroup(
-    options: List<CvOption<T>>,
+fun <T> GmRadioGroup(
+    options: List<GmOption<T>>,
     selected: T?,
     onSelect: (T) -> Unit,
     label: String?,
@@ -88,8 +88,8 @@ fun <T> CvRadioGroup(
     required: Boolean = false,
     enabled: Boolean = true,
 ) {
-    val colors = CvTheme.colors
-    CvFormField(label, modifier, error = error, required = required, enabled = enabled) {
+    val colors = GmTheme.colors
+    GmFormField(label, modifier, error = error, required = required, enabled = enabled) {
         Column(Modifier.selectableGroup()) {
             options.forEach { option ->
                 val on = option.value == selected
@@ -101,7 +101,7 @@ fun <T> CvRadioGroup(
                     Box(
                         Modifier.size(16.dp)
                             .background(if (on) (if (itemEnabled) colors.primary else colors.disabledText) else colors.surface, CircleShape)
-                            .border(CvStroke.default, if (on && itemEnabled) colors.primary else if (error != null) colors.error else colors.borderStrong, CircleShape),
+                            .border(GmStroke.default, if (on && itemEnabled) colors.primary else if (error != null) colors.error else colors.borderStrong, CircleShape),
                         contentAlignment = Alignment.Center,
                     ) {
                         if (on) Box(Modifier.size(6.dp).background(colors.onPrimary, CircleShape))
@@ -112,9 +112,9 @@ fun <T> CvRadioGroup(
     }
 }
 
-/** An on/off setting that takes effect at once. For a choice saved with a form, use [CvCheckbox]. */
+/** An on/off setting that takes effect at once. For a choice saved with a form, use [GmCheckbox]. */
 @Composable
-fun CvSwitch(
+fun GmSwitch(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
     label: String,
@@ -122,14 +122,14 @@ fun CvSwitch(
     description: String? = null,
     enabled: Boolean = true,
 ) {
-    val colors = CvTheme.colors
+    val colors = GmTheme.colors
     val track by animateColorAsState(
         when {
             !enabled -> colors.disabledBackground
             checked -> colors.primary
             else -> colors.borderStrong
         },
-        tween(CvMotion.fast),
+        tween(GmMotion.fast),
     )
     val thumb = when {
         !enabled -> colors.disabledText
@@ -137,17 +137,17 @@ fun CvSwitch(
         colors.isDark -> colors.textPrimary
         else -> colors.background
     }
-    val offset by animateDpAsState(if (checked) 14.dp else 0.dp, tween(CvMotion.medium, easing = CvMotion.easeOut))
+    val offset by animateDpAsState(if (checked) 14.dp else 0.dp, tween(GmMotion.medium, easing = GmMotion.easeOut))
     // Label first, control at the end, as Android settings rows.
     Row(
-        modifier.fillMaxWidth().heightIn(min = CvControlSize.minTouchTarget)
+        modifier.fillMaxWidth().heightIn(min = GmControlSize.minTouchTarget)
             .toggleable(checked, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(CvSpacing.md),
+        horizontalArrangement = Arrangement.spacedBy(GmSpacing.md),
     ) {
         ChoiceText(label, description, enabled, Modifier.weight(1f))
-        Box(Modifier.size(width = 34.dp, height = 20.dp).background(track, CvRadius.controlShape).padding(2.dp)) {
-            Box(Modifier.offset(x = offset).size(16.dp).background(thumb, RoundedCornerShape(CvRadius.xs)))
+        Box(Modifier.size(width = 34.dp, height = 20.dp).background(track, GmRadius.controlShape).padding(2.dp)) {
+            Box(Modifier.offset(x = offset).size(16.dp).background(thumb, RoundedCornerShape(GmRadius.xs)))
         }
     }
 }
@@ -163,22 +163,22 @@ private fun ChoiceRow(
 ) {
     Column(modifier.semantics { if (error != null) error(error) }) {
         Row(
-            Modifier.fillMaxWidth().heightIn(min = CvControlSize.minTouchTarget),
+            Modifier.fillMaxWidth().heightIn(min = GmControlSize.minTouchTarget),
             verticalAlignment = if (description == null) Alignment.CenterVertically else Alignment.Top,
-            horizontalArrangement = Arrangement.spacedBy(CvSpacing.md),
+            horizontalArrangement = Arrangement.spacedBy(GmSpacing.md),
         ) {
             Box(Modifier.padding(top = if (description == null) 0.dp else 14.dp)) { control() }
-            ChoiceText(label, description, enabled, Modifier.weight(1f).padding(vertical = if (description == null) 0.dp else CvSpacing.md))
+            ChoiceText(label, description, enabled, Modifier.weight(1f).padding(vertical = if (description == null) 0.dp else GmSpacing.md))
         }
-        if (error != null) Text(error, style = CvType.caption, color = CvTheme.colors.errorText, modifier = Modifier.padding(start = 28.dp))
+        if (error != null) Text(error, style = GmType.caption, color = GmTheme.colors.errorText, modifier = Modifier.padding(start = 28.dp))
     }
 }
 
 @Composable
 private fun ChoiceText(label: String, description: String?, enabled: Boolean, modifier: Modifier) {
-    val colors = CvTheme.colors
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(CvSpacing.xxs)) {
-        Text(label, style = CvType.body, color = if (enabled) colors.textPrimary else colors.disabledText)
-        if (description != null) Text(description, style = CvType.bodySmall, color = colors.textMuted)
+    val colors = GmTheme.colors
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(GmSpacing.xxs)) {
+        Text(label, style = GmType.body, color = if (enabled) colors.textPrimary else colors.disabledText)
+        if (description != null) Text(description, style = GmType.bodySmall, color = colors.textMuted)
     }
 }

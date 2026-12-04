@@ -11,7 +11,7 @@ Kotlin Multiplatform with Compose Multiplatform: one codebase for the Android ap
 
 ## Design system
 
-Every screen is built from the shared `Cv*` components and tokens, which follow the web's Ghost-UI design system. Read [docs/design-system.md](docs/design-system.md) before building a screen; debug builds show every component under Account → Developer → Design System.
+Every screen is built from **GhostM**, the shared `Gm*` components and tokens, which follow the web's Ghost UI design system. Read [docs/design-system.md](docs/design-system.md) before building a screen; debug builds show every component under Account → Developer → GhostM.
 
 ## Open in Android Studio
 

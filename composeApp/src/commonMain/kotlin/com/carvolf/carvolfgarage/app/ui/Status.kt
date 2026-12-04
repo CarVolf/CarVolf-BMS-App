@@ -2,8 +2,8 @@ package com.carvolf.carvolfgarage.app.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.carvolf.carvolfgarage.app.designsystem.components.CvStatusBadge
-import com.carvolf.carvolfgarage.app.designsystem.tokens.Tone
+import com.carvolf.carvolfgarage.app.ghostm.components.GmStatusBadge
+import com.carvolf.carvolfgarage.app.ghostm.tokens.Tone
 
 /*
  * Domain status → label and tone, copied from the web's src/config/status.ts so a status reads and looks
@@ -36,11 +36,11 @@ fun workOrderLabel(status: String) = WORK_ORDER[status]?.first ?: status.humanis
 @Composable
 fun WorkOrderBadge(status: String, modifier: Modifier = Modifier) {
     val (label, tone) = WORK_ORDER[status] ?: (status.humanised() to Tone.Neutral)
-    CvStatusBadge(label, tone, modifier)
+    GmStatusBadge(label, tone, modifier)
 }
 
 @Composable
 fun PartBadge(availability: String, modifier: Modifier = Modifier) {
     val (label, tone) = PART[availability] ?: (availability.humanised() to Tone.Neutral)
-    CvStatusBadge(label, tone, modifier)
+    GmStatusBadge(label, tone, modifier)
 }

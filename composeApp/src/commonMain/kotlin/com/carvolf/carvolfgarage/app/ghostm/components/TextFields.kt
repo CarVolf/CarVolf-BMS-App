@@ -1,4 +1,4 @@
-package com.carvolf.carvolfgarage.app.designsystem.components
+package com.carvolf.carvolfgarage.app.ghostm.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -41,25 +41,25 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.Dp
-import com.carvolf.carvolfgarage.app.designsystem.CvIcons
-import com.carvolf.carvolfgarage.app.designsystem.CvTheme
-import com.carvolf.carvolfgarage.app.designsystem.tokens.CvControlSize
-import com.carvolf.carvolfgarage.app.designsystem.tokens.CvIconSize
-import com.carvolf.carvolfgarage.app.designsystem.tokens.CvRadius
-import com.carvolf.carvolfgarage.app.designsystem.tokens.CvSpacing
-import com.carvolf.carvolfgarage.app.designsystem.tokens.CvStroke
-import com.carvolf.carvolfgarage.app.designsystem.tokens.CvType
+import com.carvolf.carvolfgarage.app.ghostm.GmIcons
+import com.carvolf.carvolfgarage.app.ghostm.GmTheme
+import com.carvolf.carvolfgarage.app.ghostm.tokens.GmControlSize
+import com.carvolf.carvolfgarage.app.ghostm.tokens.GmIconSize
+import com.carvolf.carvolfgarage.app.ghostm.tokens.GmRadius
+import com.carvolf.carvolfgarage.app.ghostm.tokens.GmSpacing
+import com.carvolf.carvolfgarage.app.ghostm.tokens.GmStroke
+import com.carvolf.carvolfgarage.app.ghostm.tokens.GmType
 
 /*
  * Text inputs, as Ghost-UI's .cn-input / .cn-input-group: surface fill, 1px input stroke, 6dp corners,
  * 14sp text, blue stroke when focused, red stroke and one line of error text when invalid. The label sits
- * above the field (CvFormField); the placeholder is an example, never the only label.
+ * above the field (GmFormField); the placeholder is an example, never the only label.
  *
  * Height: 48dp by default on phones (the web's tablet "large" size); 40dp ([FieldSize.Medium]) for dense
  * filters and toolbars.
  */
 
-enum class FieldSize(internal val height: Dp) { Medium(CvControlSize.md), Large(CvControlSize.lg) }
+enum class FieldSize(internal val height: Dp) { Medium(GmControlSize.md), Large(GmControlSize.lg) }
 
 /** What the keyboard offers. Each sets the keyboard type, capitalisation and autocorrect for that kind of value. */
 enum class FieldKind(internal val keyboard: KeyboardOptions) {
@@ -76,7 +76,7 @@ enum class FieldKind(internal val keyboard: KeyboardOptions) {
 }
 
 /**
- * A single- or multi-line text input with its label, help and error. For passwords use [CvPasswordField].
+ * A single- or multi-line text input with its label, help and error. For passwords use [GmPasswordField].
  * The text lives in a [TextFieldState] the screen or view model owns; restrict what can be typed with
  * [inputTransformation] (for example [DigitsOnly]) rather than filtering in a callback.
  *
@@ -84,7 +84,7 @@ enum class FieldKind(internal val keyboard: KeyboardOptions) {
  * @param prefix fixed text before the value, such as "+91" or "₹"; [suffix] after it, such as "km".
  */
 @Composable
-fun CvTextField(
+fun GmTextField(
     state: TextFieldState,
     label: String?,
     modifier: Modifier = Modifier,
@@ -110,15 +110,15 @@ fun CvTextField(
 ) {
     val interaction = remember { MutableInteractionSource() }
     val focused by interaction.collectIsFocusedAsState()
-    val colors = CvTheme.colors
-    CvFormField(label, modifier, description, helper, error, required, optional, enabled) {
+    val colors = GmTheme.colors
+    GmFormField(label, modifier, description, helper, error, required, optional, enabled) {
         BasicTextField(
             state = state,
             enabled = enabled,
             readOnly = readOnly,
             inputTransformation = inputTransformation,
             lineLimits = if (lines == 1) TextFieldLineLimits.SingleLine else TextFieldLineLimits.MultiLine(minHeightInLines = lines),
-            textStyle = CvType.body.copy(color = if (enabled) colors.textPrimary else colors.disabledText),
+            textStyle = GmType.body.copy(color = if (enabled) colors.textPrimary else colors.disabledText),
             cursorBrush = SolidColor(colors.primary),
             keyboardOptions = kind.keyboard.copy(imeAction = if (imeAction == ImeAction.Default) kind.keyboard.imeAction else imeAction),
             onKeyboardAction = onImeAction?.let { action -> KeyboardActionHandler { action() } },
@@ -152,7 +152,7 @@ val UpperCase = InputTransformation {
  * [TextFieldState] so the secret is never copied into Strings the screen keeps.
  */
 @Composable
-fun CvPasswordField(
+fun GmPasswordField(
     state: TextFieldState,
     label: String,
     modifier: Modifier = Modifier,
@@ -168,12 +168,12 @@ fun CvPasswordField(
     var visible by rememberSaveable { mutableStateOf(false) }
     val interaction = remember { MutableInteractionSource() }
     val focused by interaction.collectIsFocusedAsState()
-    val colors = CvTheme.colors
-    CvFormField(label, modifier, null, helper, error, required, false, enabled) {
+    val colors = GmTheme.colors
+    GmFormField(label, modifier, null, helper, error, required, false, enabled) {
         BasicSecureTextField(
             state = state,
             enabled = enabled,
-            textStyle = CvType.body.copy(color = if (enabled) colors.textPrimary else colors.disabledText),
+            textStyle = GmType.body.copy(color = if (enabled) colors.textPrimary else colors.disabledText),
             cursorBrush = SolidColor(colors.primary),
             textObfuscationMode = if (visible) TextObfuscationMode.Visible else TextObfuscationMode.RevealLastTyped,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = imeAction),
@@ -185,8 +185,8 @@ fun CvPasswordField(
                     focused = focused, error = error != null, enabled = enabled, readOnly = false, size = FieldSize.Large, multiline = false,
                     leadingIcon = null, prefix = null, suffix = null,
                     trailing = {
-                        CvIconButton(
-                            if (visible) CvIcons.EyeOff else CvIcons.Eye,
+                        GmIconButton(
+                            if (visible) GmIcons.EyeOff else GmIcons.Eye,
                             contentDescription = if (visible) "Hide password" else "Show password",
                             onClick = { visible = !visible },
                             size = ButtonSize.Small,
@@ -202,17 +202,17 @@ fun CvPasswordField(
 
 /** Search box: magnifier, clear button, Search key. Same height as the controls beside it. */
 @Composable
-fun CvSearchField(
+fun GmSearchField(
     state: TextFieldState,
     placeholder: String,
     modifier: Modifier = Modifier,
     onSearch: (() -> Unit)? = null,
     size: FieldSize = FieldSize.Medium,
 ) {
-    CvTextField(
+    GmTextField(
         state = state, label = null, placeholder = placeholder, modifier = modifier,
-        kind = FieldKind.Search, onImeAction = onSearch, leadingIcon = CvIcons.Search, size = size,
-        trailing = if (state.text.isEmpty()) null else ({ CvIconButton(CvIcons.X, "Clear search", onClick = { state.clearText() }, size = ButtonSize.Small) }),
+        kind = FieldKind.Search, onImeAction = onSearch, leadingIcon = GmIcons.Search, size = size,
+        trailing = if (state.text.isEmpty()) null else ({ GmIconButton(GmIcons.X, "Clear search", onClick = { state.clearText() }, size = ButtonSize.Small) }),
         fieldModifier = Modifier.semantics { contentDescription = placeholder },
     )
 }
@@ -238,13 +238,13 @@ internal fun FieldBox(
     placeholder: String?,
     inner: @Composable () -> Unit,
 ) {
-    val colors = CvTheme.colors
+    val colors = GmTheme.colors
     val stroke = when {
         error -> colors.error
         focused -> colors.focusRing
         else -> colors.borderStrong
     }
-    val width = if (focused) CvStroke.focus else CvStroke.default
+    val width = if (focused) GmStroke.focus else GmStroke.default
     val fill = when {
         !enabled -> colors.disabledBackground
         readOnly -> colors.muted
@@ -254,20 +254,20 @@ internal fun FieldBox(
         Modifier
             .fillMaxWidth()
             .heightIn(min = size.height)
-            .background(fill, CvRadius.controlShape)
-            .border(width, stroke, CvRadius.controlShape)
-            .padding(start = if (leadingIcon != null) CvSpacing.md else CvSpacing.md, end = if (trailing != null) CvSpacing.xs else CvSpacing.md)
-            .padding(vertical = if (multiline) CvSpacing.sm + CvSpacing.xs else CvSpacing.none),
+            .background(fill, GmRadius.controlShape)
+            .border(width, stroke, GmRadius.controlShape)
+            .padding(start = if (leadingIcon != null) GmSpacing.md else GmSpacing.md, end = if (trailing != null) GmSpacing.xs else GmSpacing.md)
+            .padding(vertical = if (multiline) GmSpacing.sm + GmSpacing.xs else GmSpacing.none),
         verticalAlignment = if (multiline) Alignment.Top else Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(CvSpacing.sm),
+        horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm),
     ) {
-        if (leadingIcon != null) Icon(leadingIcon, contentDescription = null, tint = colors.textMuted, modifier = Modifier.size(CvIconSize.sm))
-        if (prefix != null) Text(prefix, style = CvType.body, color = colors.textMuted)
+        if (leadingIcon != null) Icon(leadingIcon, contentDescription = null, tint = colors.textMuted, modifier = Modifier.size(GmIconSize.sm))
+        if (prefix != null) Text(prefix, style = GmType.body, color = colors.textMuted)
         Box(Modifier.weight(1f), contentAlignment = if (multiline) Alignment.TopStart else Alignment.CenterStart) {
-            if (placeholder != null) Text(placeholder, style = CvType.body, color = colors.textPlaceholder, maxLines = if (multiline) Int.MAX_VALUE else 1)
+            if (placeholder != null) Text(placeholder, style = GmType.body, color = colors.textPlaceholder, maxLines = if (multiline) Int.MAX_VALUE else 1)
             inner()
         }
-        if (suffix != null) Text(suffix, style = CvType.body, color = colors.textMuted)
+        if (suffix != null) Text(suffix, style = GmType.body, color = colors.textMuted)
         trailing?.invoke()
     }
 }
@@ -277,7 +277,7 @@ internal fun FieldBox(
  * error or helper text. Every form control goes through it so labels, gaps and errors look the same.
  */
 @Composable
-fun CvFormField(
+fun GmFormField(
     label: String?,
     modifier: Modifier = Modifier,
     description: String? = null,
@@ -288,29 +288,29 @@ fun CvFormField(
     enabled: Boolean = true,
     control: @Composable () -> Unit,
 ) {
-    val colors = CvTheme.colors
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(CvSpacing.label)) {
-        if (label != null || description != null) Column(verticalArrangement = Arrangement.spacedBy(CvSpacing.xxs)) {
-            if (label != null) Row(horizontalArrangement = Arrangement.spacedBy(CvSpacing.xs)) {
-                Text(label, style = CvType.label, color = if (enabled) colors.textPrimary else colors.disabledText)
-                if (required) Text("*", style = CvType.label, color = colors.errorText, modifier = Modifier.semantics { contentDescription = "required" })
-                if (optional) Text("(optional)", style = CvType.label, color = colors.textMuted)
+    val colors = GmTheme.colors
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(GmSpacing.label)) {
+        if (label != null || description != null) Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.xxs)) {
+            if (label != null) Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
+                Text(label, style = GmType.label, color = if (enabled) colors.textPrimary else colors.disabledText)
+                if (required) Text("*", style = GmType.label, color = colors.errorText, modifier = Modifier.semantics { contentDescription = "required" })
+                if (optional) Text("(optional)", style = GmType.label, color = colors.textMuted)
             }
-            if (description != null) Text(description, style = CvType.body, color = colors.textMuted)
+            if (description != null) Text(description, style = GmType.body, color = colors.textMuted)
         }
         control()
         when {
-            error != null -> Row(horizontalArrangement = Arrangement.spacedBy(CvSpacing.xs), verticalAlignment = Alignment.CenterVertically) {
-                Icon(CvIcons.CircleAlert, contentDescription = null, tint = colors.errorText, modifier = Modifier.size(CvIconSize.xs))
-                Text(error, style = CvType.caption, color = colors.errorText)
+            error != null -> Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.xs), verticalAlignment = Alignment.CenterVertically) {
+                Icon(GmIcons.CircleAlert, contentDescription = null, tint = colors.errorText, modifier = Modifier.size(GmIconSize.xs))
+                Text(error, style = GmType.caption, color = colors.errorText)
             }
-            helper != null -> Text(helper, style = CvType.caption, color = colors.textMuted)
+            helper != null -> Text(helper, style = GmType.caption, color = colors.textMuted)
         }
     }
 }
 
 /** Fields in a form: 20dp apart (Ghost-UI field-group), full width. */
 @Composable
-fun CvFieldGroup(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(CvSpacing.field)) { content() }
+fun GmFieldGroup(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(GmSpacing.field)) { content() }
 }

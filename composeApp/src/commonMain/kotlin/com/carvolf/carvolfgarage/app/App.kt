@@ -14,13 +14,13 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.carvolf.carvolfgarage.app.account.AccountScreen
-import com.carvolf.carvolfgarage.app.designsystem.CarVolfTheme
-import com.carvolf.carvolfgarage.app.designsystem.CvIcons
-import com.carvolf.carvolfgarage.app.designsystem.components.CvBottomNav
-import com.carvolf.carvolfgarage.app.designsystem.components.CvNavItem
-import com.carvolf.carvolfgarage.app.designsystem.components.CvPage
-import com.carvolf.carvolfgarage.app.designsystem.components.CvTopBar
-import com.carvolf.carvolfgarage.app.designsystem.showcase.DesignSystemScreen
+import com.carvolf.carvolfgarage.app.ghostm.GhostMTheme
+import com.carvolf.carvolfgarage.app.ghostm.GmIcons
+import com.carvolf.carvolfgarage.app.ghostm.components.GmBottomNav
+import com.carvolf.carvolfgarage.app.ghostm.components.GmNavItem
+import com.carvolf.carvolfgarage.app.ghostm.components.GmPage
+import com.carvolf.carvolfgarage.app.ghostm.components.GmTopBar
+import com.carvolf.carvolfgarage.app.ghostm.showcase.GhostMScreen
 import com.carvolf.carvolfgarage.app.jobs.JobCardScreen
 import com.carvolf.carvolfgarage.app.jobs.JobCardsScreen
 import com.carvolf.carvolfgarage.app.signin.SignInScreen
@@ -34,12 +34,12 @@ import org.koin.compose.koinInject
 @Serializable data object DesignSystemRoute
 
 /** Top-level sections, in bottom-navigation order. */
-private val TABS = listOf(CvNavItem("Jobs", CvIcons.Wrench) to JobsRoute, CvNavItem("Account", CvIcons.User) to AccountRoute)
+private val TABS = listOf(GmNavItem("Jobs", GmIcons.Wrench) to JobsRoute, GmNavItem("Account", GmIcons.User) to AccountRoute)
 
 /** Root: sign-in until a session exists, then the tabs. A 401 anywhere returns to sign-in. */
 @Composable
 fun App() {
-    CarVolfTheme {
+    GhostMTheme {
         val auth = koinInject<AuthRepository>()
         val signedIn by auth.signedIn.collectAsStateWithLifecycle()
         if (signedIn) Main() else SignInScreen()
@@ -54,14 +54,14 @@ private fun Main() {
     val current = TABS.indexOfFirst { (_, route) -> destination?.hasRoute(route::class) == true }
     val environment = koinInject<AppEnvironment>()
 
-    CvPage(
+    GmPage(
         systemBarInsets = false,
         topBar = {
             // Jobs draws its own bar so its tabs can join it; full-screen routes draw theirs.
-            if (current >= 0 && TABS[current].second != JobsRoute) CvTopBar(TABS[current].first.label)
+            if (current >= 0 && TABS[current].second != JobsRoute) GmTopBar(TABS[current].first.label)
         },
         bottomBar = {
-            if (current >= 0) CvBottomNav(TABS.map { it.first }, current, onSelect = { index ->
+            if (current >= 0) GmBottomNav(TABS.map { it.first }, current, onSelect = { index ->
                 nav.navigate(TABS[index].second) {
                     popUpTo(nav.graph.findStartDestination().id) { saveState = true }
                     launchSingleTop = true
@@ -77,7 +77,7 @@ private fun Main() {
                 composable<AccountRoute> {
                     AccountScreen(onOpenDesignSystem = if (environment.developerTools) ({ nav.navigate(DesignSystemRoute) }) else null)
                 }
-                if (environment.developerTools) composable<DesignSystemRoute> { DesignSystemScreen(onBack = { nav.popBackStack() }) }
+                if (environment.developerTools) composable<DesignSystemRoute> { GhostMScreen(onBack = { nav.popBackStack() }) }
             }
         }
     }

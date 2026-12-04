@@ -1,4 +1,4 @@
-package com.carvolf.carvolfgarage.app.designsystem.tokens
+package com.carvolf.carvolfgarage.app.ghostm.tokens
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType

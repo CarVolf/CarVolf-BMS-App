@@ -1,4 +1,4 @@
-package com.carvolf.carvolfgarage.app.designsystem.components
+package com.carvolf.carvolfgarage.app.ghostm.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -33,13 +33,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.carvolf.carvolfgarage.app.designsystem.CvTheme
-import com.carvolf.carvolfgarage.app.designsystem.tokens.CvLayout
-import com.carvolf.carvolfgarage.app.designsystem.tokens.CvSpacing
-import com.carvolf.carvolfgarage.app.designsystem.tokens.CvType
+import com.carvolf.carvolfgarage.app.ghostm.GmTheme
+import com.carvolf.carvolfgarage.app.ghostm.tokens.GmLayout
+import com.carvolf.carvolfgarage.app.ghostm.tokens.GmSpacing
+import com.carvolf.carvolfgarage.app.ghostm.tokens.GmType
 
 /*
- * Page layout. Every screen is a CvPage: top bar, optional bottom bar (navigation or a sticky action bar),
+ * Page layout. Every screen is a GmPage: top bar, optional bottom bar (navigation or a sticky action bar),
  * toasts, and content on the page background, capped at 840dp and centred on tablets so lines never run
  * too wide. Sections inside are 16dp apart with a 16dp page margin.
  */
@@ -49,7 +49,7 @@ import com.carvolf.carvolfgarage.app.designsystem.tokens.CvType
  *   Pass false only for a shell whose child screens handle the insets themselves (the tabbed root).
  */
 @Composable
-fun CvPage(
+fun GmPage(
     modifier: Modifier = Modifier,
     topBar: @Composable () -> Unit = {},
     bottomBar: @Composable () -> Unit = {},
@@ -61,14 +61,14 @@ fun CvPage(
         modifier = modifier,
         topBar = topBar,
         bottomBar = bottomBar,
-        snackbarHost = { if (toasts != null) CvToastHost(toasts) },
-        containerColor = CvTheme.colors.background,
-        contentColor = CvTheme.colors.textPrimary,
+        snackbarHost = { if (toasts != null) GmToastHost(toasts) },
+        containerColor = GmTheme.colors.background,
+        contentColor = GmTheme.colors.textPrimary,
         contentWindowInsets = if (systemBarInsets) WindowInsets.navigationBars.only(WindowInsetsSides.Bottom) else WindowInsets(0),
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
-            Box(Modifier.widthIn(max = CvLayout.contentMaxWidth).fillMaxSize()) {
-                content(PaddingValues(CvSpacing.page))
+            Box(Modifier.widthIn(max = GmLayout.contentMaxWidth).fillMaxSize()) {
+                content(PaddingValues(GmSpacing.page))
             }
         }
     }
@@ -76,13 +76,13 @@ fun CvPage(
 
 /** Scrolling page body: sections 16dp apart inside the page margin. For long lists use a LazyColumn. */
 @Composable
-fun CvPageColumn(modifier: Modifier = Modifier, maxWidth: Dp = CvLayout.contentMaxWidth, content: @Composable ColumnScope.() -> Unit) {
+fun GmPageColumn(modifier: Modifier = Modifier, maxWidth: Dp = GmLayout.contentMaxWidth, content: @Composable ColumnScope.() -> Unit) {
     Box(modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         Column(
             Modifier.widthIn(max = maxWidth).fillMaxWidth()
                 .verticalScroll(rememberScrollState())
-                .padding(CvSpacing.page),
-            verticalArrangement = Arrangement.spacedBy(CvSpacing.section),
+                .padding(GmSpacing.page),
+            verticalArrangement = Arrangement.spacedBy(GmSpacing.section),
             content = content,
         )
     }
@@ -93,13 +93,13 @@ fun CvPageColumn(modifier: Modifier = Modifier, maxWidth: Dp = CvLayout.contentM
  * equally on phones; the primary action is last.
  */
 @Composable
-fun CvActionBar(modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) {
-    val colors = CvTheme.colors
+fun GmActionBar(modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) {
+    val colors = GmTheme.colors
     Column(modifier.fillMaxWidth().background(colors.surface)) {
-        CvDivider()
+        GmDivider()
         Row(
-            Modifier.fillMaxWidth().navigationBarsPadding().padding(CvSpacing.page),
-            horizontalArrangement = Arrangement.spacedBy(CvSpacing.md),
+            Modifier.fillMaxWidth().navigationBarsPadding().padding(GmSpacing.page),
+            horizontalArrangement = Arrangement.spacedBy(GmSpacing.md),
             verticalAlignment = Alignment.CenterVertically,
             content = content,
         )
@@ -115,7 +115,7 @@ enum class CellAlign { Start, End }
  * @param weight share of the row on tablets.
  * @param align End for numbers and money; text stays at the start.
  */
-data class CvColumn<T>(
+data class GmColumn<T>(
     val header: String,
     val weight: Float = 1f,
     val align: CellAlign = CellAlign.Start,
@@ -129,50 +129,50 @@ data class CvColumn<T>(
  * its title and the rest as label–value lines, or your own [compactRow].
  */
 @Composable
-fun <T> CvTable(
+fun <T> GmTable(
     items: List<T>,
-    columns: List<CvColumn<T>>,
+    columns: List<GmColumn<T>>,
     key: (T) -> Any,
     modifier: Modifier = Modifier,
     onRowClick: ((T) -> Unit)? = null,
     compactRow: (@Composable (T) -> Unit)? = null,
 ) {
-    val colors = CvTheme.colors
+    val colors = GmTheme.colors
     BoxWithConstraints(modifier.fillMaxWidth()) {
-        if (maxWidth >= CvLayout.compact) {
+        if (maxWidth >= GmLayout.compact) {
             Column {
                 Row(Modifier.fillMaxWidth().heightIn(min = TableHeaderHeight), verticalAlignment = Alignment.CenterVertically) {
                     columns.forEach { col ->
                         Text(
-                            col.header, style = CvType.label, color = colors.textMuted, maxLines = 1,
+                            col.header, style = GmType.label, color = colors.textMuted, maxLines = 1,
                             textAlign = if (col.align == CellAlign.End) TextAlign.End else TextAlign.Start,
-                            modifier = Modifier.weight(col.weight).padding(horizontal = CvSpacing.xl),
+                            modifier = Modifier.weight(col.weight).padding(horizontal = GmSpacing.xl),
                         )
                     }
                 }
-                CvDivider()
+                GmDivider()
                 items.forEach { item ->
                     key(key(item)) {
                         Row(
                             Modifier.fillMaxWidth().then(if (onRowClick != null) Modifier.clickable { onRowClick(item) } else Modifier)
-                                .padding(vertical = CvSpacing.md),
+                                .padding(vertical = GmSpacing.md),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             columns.forEach { col ->
                                 Text(
                                     col.text(item),
                                     style = when {
-                                        col.mono -> CvType.code.copy(fontWeight = CvType.body.fontWeight)
-                                        col.numeric -> CvType.numeric
-                                        else -> CvType.body
+                                        col.mono -> GmType.code.copy(fontWeight = GmType.body.fontWeight)
+                                        col.numeric -> GmType.numeric
+                                        else -> GmType.body
                                     },
                                     color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis,
                                     textAlign = if (col.align == CellAlign.End) TextAlign.End else TextAlign.Start,
-                                    modifier = Modifier.weight(col.weight).padding(horizontal = CvSpacing.xl),
+                                    modifier = Modifier.weight(col.weight).padding(horizontal = GmSpacing.xl),
                                 )
                             }
                         }
-                        CvDivider()
+                        GmDivider()
                     }
                 }
             }
@@ -182,14 +182,14 @@ fun <T> CvTable(
                     key(key(item)) {
                         if (compactRow != null) compactRow(item) else Column(
                             Modifier.fillMaxWidth().then(if (onRowClick != null) Modifier.clickable { onRowClick(item) } else Modifier)
-                                .padding(horizontal = CvSpacing.rowHorizontal, vertical = CvSpacing.rowVertical),
-                            verticalArrangement = Arrangement.spacedBy(CvSpacing.xs),
+                                .padding(horizontal = GmSpacing.rowHorizontal, vertical = GmSpacing.rowVertical),
+                            verticalArrangement = Arrangement.spacedBy(GmSpacing.xs),
                         ) {
                             val first = columns.first()
-                            Text(first.text(item), style = if (first.mono) CvType.code else CvType.label, color = colors.textPrimary)
-                            columns.drop(1).forEach { col -> CvKeyValue(col.header, col.text(item), mono = col.mono, numeric = col.numeric) }
+                            Text(first.text(item), style = if (first.mono) GmType.code else GmType.label, color = colors.textPrimary)
+                            columns.drop(1).forEach { col -> GmKeyValue(col.header, col.text(item), mono = col.mono, numeric = col.numeric) }
                         }
-                        CvDivider()
+                        GmDivider()
                     }
                 }
             }

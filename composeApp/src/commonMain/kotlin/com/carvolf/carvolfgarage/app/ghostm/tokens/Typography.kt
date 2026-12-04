@@ -1,4 +1,4 @@
-package com.carvolf.carvolfgarage.app.designsystem.tokens
+package com.carvolf.carvolfgarage.app.ghostm.tokens
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -27,7 +27,7 @@ import org.jetbrains.compose.resources.Font
  * Codes use the platform monospace; the web's Geist Mono is not bundled.
  */
 
-/** SJ Pro in the five weights the web loads (300–700). Read once by CarVolfTheme. */
+/** SJ Pro in the five weights the web loads (300–700). Read once by GhostMTheme. */
 @Composable
 fun sjProFamily(): FontFamily = FontFamily(
     Font(Res.font.sj_pro_light, FontWeight.Light),
@@ -37,9 +37,9 @@ fun sjProFamily(): FontFamily = FontFamily(
     Font(Res.font.sj_pro_bold, FontWeight.Bold),
 )
 
-/** Every text style, built for one sans and one mono family. Screens read them through [CvType]. */
+/** Every text style, built for one sans and one mono family. Screens read them through [GmType]. */
 @Immutable
-class CvTypography(private val sans: FontFamily, private val mono: FontFamily = FontFamily.Monospace) {
+class GmTypography(private val sans: FontFamily, private val mono: FontFamily = FontFamily.Monospace) {
     private fun style(size: Int, line: Int, weight: FontWeight, family: FontFamily = sans, tracking: Float = 0f) =
         TextStyle(fontFamily = family, fontSize = size.sp, lineHeight = line.sp, fontWeight = weight, letterSpacing = tracking.em)
 
@@ -60,42 +60,42 @@ class CvTypography(private val sans: FontFamily, private val mono: FontFamily = 
     val numeric = body.copy(fontFeatureSettings = "tnum")
 }
 
-/** Platform sans until the theme provides SJ Pro (previews and tests outside CarVolfTheme). */
-internal val LocalCvTypography = staticCompositionLocalOf { CvTypography(FontFamily.Default) }
+/** Platform sans until the theme provides SJ Pro (previews and tests outside GhostMTheme). */
+internal val LocalGmTypography = staticCompositionLocalOf { GmTypography(FontFamily.Default) }
 
-/** The type scale: `style = CvType.body`. Read inside the theme, so every style carries SJ Pro. */
-object CvType {
+/** The type scale: `style = GmType.body`. Read inside the theme, so every style carries SJ Pro. */
+object GmType {
     /** One per screen at most: a figure or a sign-in heading. */
-    val display: TextStyle @Composable @ReadOnlyComposable get() = LocalCvTypography.current.display
+    val display: TextStyle @Composable @ReadOnlyComposable get() = LocalGmTypography.current.display
     /** Screen title. */
-    val h1: TextStyle @Composable @ReadOnlyComposable get() = LocalCvTypography.current.h1
+    val h1: TextStyle @Composable @ReadOnlyComposable get() = LocalGmTypography.current.h1
     /** Large section or sheet title. */
-    val h2: TextStyle @Composable @ReadOnlyComposable get() = LocalCvTypography.current.h2
+    val h2: TextStyle @Composable @ReadOnlyComposable get() = LocalGmTypography.current.h2
     /** Section and dialog title. */
-    val h3: TextStyle @Composable @ReadOnlyComposable get() = LocalCvTypography.current.h3
+    val h3: TextStyle @Composable @ReadOnlyComposable get() = LocalGmTypography.current.h3
     /** Card and panel title. */
-    val h4: TextStyle @Composable @ReadOnlyComposable get() = LocalCvTypography.current.h4
+    val h4: TextStyle @Composable @ReadOnlyComposable get() = LocalGmTypography.current.h4
 
     /** The main line of a list row. */
-    val bodyLarge: TextStyle @Composable @ReadOnlyComposable get() = LocalCvTypography.current.bodyLarge
+    val bodyLarge: TextStyle @Composable @ReadOnlyComposable get() = LocalGmTypography.current.bodyLarge
     /** Body, form values, list details. */
-    val body: TextStyle @Composable @ReadOnlyComposable get() = LocalCvTypography.current.body
+    val body: TextStyle @Composable @ReadOnlyComposable get() = LocalGmTypography.current.body
     /** Meta, timestamps. */
-    val bodySmall: TextStyle @Composable @ReadOnlyComposable get() = LocalCvTypography.current.bodySmall
+    val bodySmall: TextStyle @Composable @ReadOnlyComposable get() = LocalGmTypography.current.bodySmall
 
     /** Labels, buttons, tabs, nav. */
-    val label: TextStyle @Composable @ReadOnlyComposable get() = LocalCvTypography.current.label
+    val label: TextStyle @Composable @ReadOnlyComposable get() = LocalGmTypography.current.label
     /** Badges and compact labels. */
-    val labelSmall: TextStyle @Composable @ReadOnlyComposable get() = LocalCvTypography.current.labelSmall
+    val labelSmall: TextStyle @Composable @ReadOnlyComposable get() = LocalGmTypography.current.labelSmall
     /** Helper and error text under fields. */
-    val caption: TextStyle @Composable @ReadOnlyComposable get() = LocalCvTypography.current.caption
+    val caption: TextStyle @Composable @ReadOnlyComposable get() = LocalGmTypography.current.caption
     /** Small upper-case group labels over lists. Never for sentences. */
-    val overline: TextStyle @Composable @ReadOnlyComposable get() = LocalCvTypography.current.overline
+    val overline: TextStyle @Composable @ReadOnlyComposable get() = LocalGmTypography.current.overline
 
     /** Job IDs, part numbers, registration numbers. */
-    val code: TextStyle @Composable @ReadOnlyComposable get() = LocalCvTypography.current.code
-    val codeLarge: TextStyle @Composable @ReadOnlyComposable get() = LocalCvTypography.current.codeLarge
+    val code: TextStyle @Composable @ReadOnlyComposable get() = LocalGmTypography.current.code
+    val codeLarge: TextStyle @Composable @ReadOnlyComposable get() = LocalGmTypography.current.codeLarge
 
     /** Money, quantities, odometer and counters: tabular figures so columns line up. */
-    val numeric: TextStyle @Composable @ReadOnlyComposable get() = LocalCvTypography.current.numeric
+    val numeric: TextStyle @Composable @ReadOnlyComposable get() = LocalGmTypography.current.numeric
 }

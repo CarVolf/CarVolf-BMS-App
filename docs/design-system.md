@@ -1,6 +1,6 @@
-# CarVolf Garage app: design system
+# GhostM: the CarVolf Garage app's design system
 
-The app uses the same design language as the web app: **Ghost-UI** tokens and component specs with the CarVolf choices on top (the `#1C70D4` blue for one thing per screen, 16dp cards, 6dp controls, hairlines instead of shadows, no pill shapes). The web's spec is the source of truth:
+**GhostM** is Ghost UI for mobile: the app uses the same design language as the web app's **Ghost UI** tokens and component specs with the CarVolf choices on top (the `#1C70D4` blue for one thing per screen, 16dp cards, 6dp controls, hairlines instead of shadows, no pill shapes). The web's spec is the source of truth:
 
 | Web (BMS-CarVolf) | What it decides |
 | --- | --- |
@@ -11,25 +11,25 @@ The app uses the same design language as the web app: **Ghost-UI** tokens and co
 
 Change a value on the web first, then here, in the same week, so the two apps never drift.
 
-Everything lives in `composeApp/src/commonMain/.../app/designsystem` and is shared by Android and iOS:
+Everything lives in `composeApp/src/commonMain/.../app/ghostm` and is shared by Android and iOS:
 
 | Path | Holds |
 | --- | --- |
-| `tokens/Colors.kt` | `CvColors` (light and dark), status `Tone`s |
-| `tokens/Typography.kt` | `CvType` scale |
-| `tokens/Dimens.kt` | `CvSpacing`, `CvRadius`, `CvStroke`, `CvControlSize`, `CvIconSize`, `CvElevation`, `CvMotion`, `CvLayout` |
+| `tokens/Colors.kt` | `GmColors` (light and dark), status `Tone`s |
+| `tokens/Typography.kt` | `GmType` scale |
+| `tokens/Dimens.kt` | `GmSpacing`, `GmRadius`, `GmStroke`, `GmControlSize`, `GmIconSize`, `GmElevation`, `GmMotion`, `GmLayout` |
 | `tokens/LogoVector.kt` | The wordmark (generated from the web's SVG; regenerate, never hand-edit) |
-| `Theme.kt` | `CarVolfTheme`, `CvTheme.colors`; derives the Material 3 theme from the tokens |
-| `Icons.kt` | `CvIcons` (Lucide paths) |
-| `components/` | The `Cv*` components |
-| `showcase/DesignSystemScreen.kt` | Every token and component, light and dark (debug builds: Account → Developer → Design System) |
+| `Theme.kt` | `GhostMTheme`, `GmTheme.colors`; derives the Material 3 theme from the tokens |
+| `Icons.kt` | `GmIcons` (Lucide paths) |
+| `components/` | The `Gm*` components |
+| `showcase/GhostMScreen.kt` | Every token and component, light and dark (debug builds: Account → Developer → GhostM) |
 
 Domain mappings that use the system stay outside it: `app/ui/Status.kt` (job and part status → badge) and `app/ui/Format.kt` (dates, numbers).
 
 ## Rules
 
-1. **Screens use `Cv*` components only.** No `Button`, `OutlinedTextField`, `Card`, `TabRow`, `AlertDialog` or `NavigationBar` from Material in a screen. Material is the engine inside the components; the theme is derived from our tokens so pieces we use directly (pull to refresh, the date picker, bottom sheets) still match.
-2. **No raw values in screens.** Colours come from `CvTheme.colors`, text styles from `CvType`, sizes from `CvSpacing` / `CvRadius` / `CvControlSize` / `CvIconSize`. No hex, no `16.dp` in a feature file.
+1. **Screens use `Gm*` components only.** No `Button`, `OutlinedTextField`, `Card`, `TabRow`, `AlertDialog` or `NavigationBar` from Material in a screen. Material is the engine inside the components; the theme is derived from our tokens so pieces we use directly (pull to refresh, the date picker, bottom sheets) still match.
+2. **No raw values in screens.** Colours come from `GmTheme.colors`, text styles from `GmType`, sizes from `GmSpacing` / `GmRadius` / `GmControlSize` / `GmIconSize`. No hex, no `16.dp` in a feature file.
 3. **Blue for one thing.** One `Primary` button per screen or section; everything else `Outline` or `Ghost`.
 4. **Borders first.** Cards and bars have hairlines, not shadows. Shadows only on menus, dialogs and sheets.
 5. **Never fully rounded.** Radio buttons are the only circles; avatars, badges, switches and chips are 6dp rectangles.
@@ -41,7 +41,7 @@ Domain mappings that use the system stay outside it: `app/ui/Status.kt` (job and
 
 ## Tokens
 
-### Colour (`CvTheme.colors`)
+### Colour (`GmTheme.colors`)
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
@@ -61,11 +61,11 @@ Domain mappings that use the system stay outside it: `app/ui/Status.kt` (job and
 
 "Secondary" in the Ghost-UI sense is the grey `muted` fill (`ButtonVariant.Secondary`). The brand red (`brandSecondary`) is for charts and brand moments only: never errors, which use `error`.
 
-`CvPalette` holds the raw scales, the same in both themes: `blue50`…`blue900` and `gray0`…`gray900` (with `gray850`). Screens use the semantic colours above; take a scale step only where none fits (a chart, an illustration).
+`GmPalette` holds the raw scales, the same in both themes: `blue50`…`blue900` and `gray0`…`gray900` (with `gray850`). Screens use the semantic colours above; take a scale step only where none fits (a chart, an illustration).
 
-### Type (`CvType`)
+### Type (`GmType`)
 
-SJ Pro, the web's typeface, in five weights (300–700), bundled in `composeResources/font` as a Latin subset (Latin, Latin Extended, punctuation, ₹). `CarVolfTheme` loads it and provides the scale; `CvType.body` and the rest read it, so they work only inside the theme (outside it they fall back to the platform font). Codes use the platform monospace: the web's Geist Mono isn't bundled.
+SJ Pro, the web's typeface, in five weights (300–700), bundled in `composeResources/font` as a Latin subset (Latin, Latin Extended, punctuation, ₹). `GhostMTheme` loads it and provides the scale; `GmType.body` and the rest read it, so they work only inside the theme (outside it they fall back to the platform font). Codes use the platform monospace: the web's Geist Mono isn't bundled.
 
 | Style | Size/line | Weight | Use |
 | --- | --- | --- | --- |
@@ -89,14 +89,14 @@ H5 and H6 are not defined: a phone screen has no use for six heading levels, and
 
 | Token | Values |
 | --- | --- |
-| `CvSpacing` | `xs 4`, `sm 8`, `md 12`, `lg 16`, `xl 20`, `xxl 24`, `xxxl 32`, `huge 48`; semantic: `page 16`, `section 16`, `card 20` (`cardCompact 16`), `rowHorizontal 16`, `rowVertical 12`, `field 20` (between fields), `label 8` (label to control), `control 8` (between buttons), `inline 6` (icon to text) |
-| `CvRadius` | `xs 4` (checkbox, thumb), `control 6` (every control), `card 16` (cards, dialogs, sheets), `surface 20` |
-| `CvStroke` | `hairline` (1px), `default 1dp`, `focus 2dp`, `focusHalo 3dp` |
-| `CvControlSize` | `xs 28`, `sm 32`, `md 40`, `lg 48`; every touch target is at least 48dp |
-| `CvIconSize` | `xs 14`, `sm 16`, `md 20`, `lg 24`, `xl 40` |
-| `CvElevation` | `none`, `overlay 6dp` (menus), `modal 12dp` (dialogs, sheets) |
-| `CvMotion` | `fast 120ms` (press, colour), `medium 180ms` (tabs, switch), `slow 200ms` (overlays), `easeOut` |
-| `CvLayout` | `compact 600dp`, `expanded 840dp`, `contentMaxWidth 840`, `formMaxWidth 560`, `dialogMaxWidth 480` |
+| `GmSpacing` | `xs 4`, `sm 8`, `md 12`, `lg 16`, `xl 20`, `xxl 24`, `xxxl 32`, `huge 48`; semantic: `page 16`, `section 16`, `card 20` (`cardCompact 16`), `rowHorizontal 16`, `rowVertical 12`, `field 20` (between fields), `label 8` (label to control), `control 8` (between buttons), `inline 6` (icon to text) |
+| `GmRadius` | `xs 4` (checkbox, thumb), `control 6` (every control), `card 16` (cards, dialogs, sheets), `surface 20` |
+| `GmStroke` | `hairline` (1px), `default 1dp`, `focus 2dp`, `focusHalo 3dp` |
+| `GmControlSize` | `xs 28`, `sm 32`, `md 40`, `lg 48`; every touch target is at least 48dp |
+| `GmIconSize` | `xs 14`, `sm 16`, `md 20`, `lg 24`, `xl 40` |
+| `GmElevation` | `none`, `overlay 6dp` (menus), `modal 12dp` (dialogs, sheets) |
+| `GmMotion` | `fast 120ms` (press, colour), `medium 180ms` (tabs, switch), `slow 200ms` (overlays, sliding highlight), `chart 900ms` (bars grow in, `chartDelay 80` + `chartStagger 60` per bar); easings `easeOut` (standard), `easeExit`, `easeEmphasized` |
+| `GmLayout` | `compact 600dp`, `expanded 840dp`, `contentMaxWidth 840`, `formMaxWidth 560`, `dialogMaxWidth 480` |
 
 Z-order needs no tokens in Compose: dialogs, sheets, menus and toasts are windows or popups and always sit above the page.
 
@@ -104,51 +104,51 @@ Z-order needs no tokens in Compose: dialogs, sheets, menus and toasts are window
 
 | Component | Ghost-UI | Key parameters |
 | --- | --- | --- |
-| `CvButton` | `.cn-button` | `variant` (Primary, Outline, Secondary, Ghost, Destructive, Link), `size` (Small 32, Medium 40, Large 48), `leadingIcon`, `trailingIcon`, `loading`, `enabled`, `fullWidth` |
-| `CvIconButton` | `size-icon*` | `icon`, `contentDescription` (required), `variant`, `size` |
-| `CvButtonRow` | dialog footer | Buttons right-aligned, primary last |
-| `CvFormField` | `.cn-field` | `label`, `required`, `optional`, `description`, `helper`, `error`, and the control |
-| `CvTextField` | `.cn-input`, `.cn-textarea`, `.cn-input-group` | `state: TextFieldState`, `kind` (Text, Name, Email, Phone, Number, Decimal, Code, Search), `lines` (>1 = textarea), `prefix`, `suffix`, `leadingIcon`, `trailing`, `readOnly`, `inputTransformation` (`DigitsOnly(max)`, `UpperCase`), `size` |
-| `CvPasswordField` | `.cn-input` + show/hide | `state`, Show/Hide button built in |
-| `CvSearchField` | input group | magnifier, clear button, Search key |
-| `CvSelectField` | `.cn-select-*` | `options: List<CvOption>`, `selected`, `onSelect`; popup list with a check on the current value |
-| `CvDateField` | date picker | `LocalDate`, shown as "12 Jan 2027" |
-| `CvCheckbox`, `CvRadioGroup`, `CvSwitch` | `.cn-checkbox`, `.cn-radio-group-item`, `.cn-switch` | whole row is the target; `description`, `error`, `enabled` |
-| `CvFieldGroup` | `.cn-field-group` | fields 20dp apart |
-| `CvTabs` | `.cn-tabs-*` | `style` Underline (sections) or Segmented (views of one list), `CvTab(label, count)` |
-| `CvTopBar` | page header | `title`, `onBack`, `subtitle`, `monoTitle`, `divider`, `actions` |
-| `CvBottomNav` | — (web uses a sidebar) | `CvNavItem(label, icon)` |
-| `CvMenu`, `CvMenuItem`, `CvOverflowMenu` | `.cn-dropdown-menu-*` | `destructive` items, icons |
-| `CvFilterChip` | FilterChips | `selected`, `count` |
-| `CvCard` | `.cn-card` | `title`, `description`, `headerAction`, `footer`, `compact`, `onClick`, `contentPadding` |
-| `CvListRow` | `.cn-item` | `title`, `description`, `meta` (`metaIsError`), `leading`, `trailing`, `titleTrailing`, `showChevron`, `onClick` |
-| `CvKeyValue` | — | `label`, `value`, `mono`, `numeric`, `trailing` |
-| `CvStatCard`, `CvStatGrid` | StatCard | figure shrinks 24→18sp in narrow cards; 2 per row on phones, 4 from 600dp |
-| `CvTable`, `CvColumn` | `.cn-table-*` | a table from 600dp, stacked rows below; `align` End for numbers |
-| `CvSection`, `CvInset`, `CvDivider`, `CvIconText` | — | page groups, muted inner block, hairline |
-| `CvStatusBadge` | StatusBadge | `label`, `tone`, `icon` |
-| `CvPlate` | PlateNumber | registration on a white plate |
-| `CvAvatar`, `CvAvatarGroup` | `.cn-avatar` | initials, 6dp corners, sizes 24/32/40 |
-| `CvProgressBar`, `CvSpinner`, `CvSkeleton`, `CvListSkeleton` | `.cn-progress`, `.cn-skeleton` | progress has a required description |
-| `CvAlert` | `.cn-alert` | `tone`, `title`, `action`; errors and warnings are announced |
-| `CvEmptyState`, `CvErrorState`, `CvLoadingState` | `.cn-empty` | one sentence and the one next action; scrollable so pull to refresh works |
-| `CvDialog`, `CvConfirmDialog` | `.cn-dialog-*`, alert dialog | title names the object; `destructive` |
-| `CvBottomSheet` | Sheet | phone form of the web's drawer |
-| `CvToastHost` | `.cn-toast` | through `CvPage(toasts = …)` |
-| `CvPage`, `CvPageColumn`, `CvActionBar` | page layout | top bar, bottom bar, toasts; content capped at 840dp and centred |
+| `GmButton` | `.cn-button` | `variant` (Primary, Outline, Secondary, Ghost, Destructive, Link), `size` (Small 32, Medium 40, Large 48), `leadingIcon`, `trailingIcon`, `loading`, `enabled`, `fullWidth` |
+| `GmIconButton` | `size-icon*` | `icon`, `contentDescription` (required), `variant`, `size` |
+| `GmButtonRow` | dialog footer | Buttons right-aligned, primary last |
+| `GmFormField` | `.cn-field` | `label`, `required`, `optional`, `description`, `helper`, `error`, and the control |
+| `GmTextField` | `.cn-input`, `.cn-textarea`, `.cn-input-group` | `state: TextFieldState`, `kind` (Text, Name, Email, Phone, Number, Decimal, Code, Search), `lines` (>1 = textarea), `prefix`, `suffix`, `leadingIcon`, `trailing`, `readOnly`, `inputTransformation` (`DigitsOnly(max)`, `UpperCase`), `size` |
+| `GmPasswordField` | `.cn-input` + show/hide | `state`, Show/Hide button built in |
+| `GmSearchField` | input group | magnifier, clear button, Search key |
+| `GmSelectField` | `.cn-select-*` | `options: List<GmOption>`, `selected`, `onSelect`; popup list with a check on the current value |
+| `GmDateField` | date picker | `LocalDate`, shown as "12 Jan 2027" |
+| `GmCheckbox`, `GmRadioGroup`, `GmSwitch` | `.cn-checkbox`, `.cn-radio-group-item`, `.cn-switch` | whole row is the target; `description`, `error`, `enabled` |
+| `GmFieldGroup` | `.cn-field-group` | fields 20dp apart |
+| `GmTabs` | `.cn-tabs-*` | `style` Underline (sections) or Segmented (views of one list), `GmTab(label, count)` |
+| `GmTopBar` | page header | `title`, `onBack`, `subtitle`, `monoTitle`, `divider`, `actions` |
+| `GmBottomNav` | — (web uses a sidebar) | `GmNavItem(label, icon)` |
+| `GmMenu`, `GmMenuItem`, `GmOverflowMenu` | `.cn-dropdown-menu-*` | `destructive` items, icons |
+| `GmFilterChip` | FilterChips | `selected`, `count` |
+| `GmCard` | `.cn-card` | `title`, `description`, `headerAction`, `footer`, `compact`, `onClick`, `contentPadding` |
+| `GmListRow` | `.cn-item` | `title`, `description`, `meta` (`metaIsError`), `leading`, `trailing`, `titleTrailing`, `showChevron`, `onClick` |
+| `GmKeyValue` | — | `label`, `value`, `mono`, `numeric`, `trailing` |
+| `GmStatCard`, `GmStatGrid` | StatCard | figure shrinks 24→18sp in narrow cards; 2 per row on phones, 4 from 600dp |
+| `GmTable`, `GmColumn` | `.cn-table-*` | a table from 600dp, stacked rows below; `align` End for numbers |
+| `GmSection`, `GmInset`, `GmDivider`, `GmIconText` | — | page groups, muted inner block, hairline |
+| `GmStatusBadge` | StatusBadge | `label`, `tone`, `icon` |
+| `GmPlate` | PlateNumber | registration on a white plate |
+| `GmAvatar`, `GmAvatarGroup` | `.cn-avatar` | initials, 6dp corners, sizes 24/32/40 |
+| `GmProgressBar`, `GmSpinner`, `GmSkeleton`, `GmListSkeleton` | `.cn-progress`, `.cn-skeleton` | progress has a required description |
+| `GmAlert` | `.cn-alert` | `tone`, `title`, `action`; errors and warnings are announced |
+| `GmEmptyState`, `GmErrorState`, `GmLoadingState` | `.cn-empty` | one sentence and the one next action; scrollable so pull to refresh works |
+| `GmDialog`, `GmConfirmDialog` | `.cn-dialog-*`, alert dialog | title names the object; `destructive` |
+| `GmBottomSheet` | Sheet | phone form of the web's drawer |
+| `GmToastHost` | `.cn-toast` | through `GmPage(toasts = …)` |
+| `GmPage`, `GmPageColumn`, `GmActionBar` | page layout | top bar, bottom bar, toasts; content capped at 840dp and centred |
 | `BrandLogo` | `<Logo>` | follows light/dark |
 
 Example:
 
 ```kotlin
-CvPage(topBar = { CvTopBar("New Check-In", onBack = onBack) }, bottomBar = {
-    CvActionBar { CvButton("Create Job Card", onClick = vm::create, size = ButtonSize.Large, loading = state.busy, modifier = Modifier.weight(1f)) }
+GmPage(topBar = { GmTopBar("New Check-In", onBack = onBack) }, bottomBar = {
+    GmActionBar { GmButton("Create Job Card", onClick = vm::create, size = ButtonSize.Large, loading = state.busy, modifier = Modifier.weight(1f)) }
 }) {
-    CvPageColumn(maxWidth = CvLayout.formMaxWidth) {
-        CvFieldGroup {
-            CvTextField(vm.registration, label = "Registration Number", kind = FieldKind.Code, inputTransformation = UpperCase, required = true, error = state.registrationError)
-            CvTextField(vm.mobile, label = "Mobile Number", kind = FieldKind.Phone, prefix = "+91", inputTransformation = DigitsOnly(max = 10), required = true)
-            CvSelectField(FUEL_OPTIONS, state.fuel, vm::setFuel, label = "Fuel Type")
+    GmPageColumn(maxWidth = GmLayout.formMaxWidth) {
+        GmFieldGroup {
+            GmTextField(vm.registration, label = "Registration Number", kind = FieldKind.Code, inputTransformation = UpperCase, required = true, error = state.registrationError)
+            GmTextField(vm.mobile, label = "Mobile Number", kind = FieldKind.Phone, prefix = "+91", inputTransformation = DigitsOnly(max = 10), required = true)
+            GmSelectField(FUEL_OPTIONS, state.fuel, vm::setFuel, label = "Fuel Type")
         }
     }
 }
@@ -161,15 +161,15 @@ CvPage(topBar = { CvTopBar("New Check-In", onBack = onBack) }, bottomBar = {
 - Text lives in `TextFieldState` in the view model, so it survives rotation and secrets aren't copied into Strings. Restrict input with `inputTransformation`, not by filtering in a callback.
 - `kind` sets the keyboard. `imeAction` / `onImeAction` move to the next field or submit, so a form can be filled without touching the screen.
 - Fields are 48dp on phones; `FieldSize.Medium` (40dp) only for filters and toolbars.
-- Form actions: a sticky `CvActionBar` for task screens; otherwise a full-width primary button at the end of the form. Forms are at most 560dp wide on tablets.
+- Form actions: a sticky `GmActionBar` for task screens; otherwise a full-width primary button at the end of the form. Forms are at most 560dp wide on tablets.
 - Never a toast for a validation error.
 
 ## Responsive behaviour
 
 The app is designed and checked at 360dp (phone), 600dp (small tablet: the gate and QC) and 840dp+.
 
-- **Content width:** `CvPage` caps content at 840dp and centres it; forms at 560dp; dialogs at 480dp.
-- **Tables:** `CvTable` is a real table from 600dp and stacked label–value rows below, so nothing scrolls sideways on a phone.
+- **Content width:** `GmPage` caps content at 840dp and centres it; forms at 560dp; dialogs at 480dp.
+- **Tables:** `GmTable` is a real table from 600dp and stacked label–value rows below, so nothing scrolls sideways on a phone.
 - **Stat cards:** two per row below 600dp, four from 600dp; figures shrink so they're never clipped.
 - **Tabs:** underline tabs scroll sideways when they don't fit; segmented tabs share the width.
 - **Buttons:** sticky action bars split the width equally; `fullWidth` on phones for a form's main action.
@@ -184,7 +184,7 @@ Built in, so screens get it by using the components:
 - Every icon-only button requires a `contentDescription`.
 - Fields expose their label and error to TalkBack; required is announced.
 - Tabs, radios, checkboxes, switches and the select have the right roles and selected states.
-- Headings (`CvTopBar`, card and section titles) are marked as headings.
+- Headings (`GmTopBar`, card and section titles) are marked as headings.
 - Error and warning alerts are polite live regions; dialogs and sheets announce their title.
 - Focus: fields draw a 2dp blue stroke; buttons draw a halo under keyboard focus.
 - Contrast: text tokens meet 4.5:1 on their surfaces, except `textPlaceholder` (examples only, never information), and field strokes follow the web's open decision on WCAG 1.4.11 (see the web doc).
