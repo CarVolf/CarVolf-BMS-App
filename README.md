@@ -9,6 +9,10 @@ Kotlin Multiplatform with Compose Multiplatform: one codebase for the Android ap
 | `androidApp` | The Android app: `MainActivity`, Keystore-encrypted session storage, build types. |
 | `iosApp` | Not created yet. It needs Xcode; `composeApp` already builds the `ComposeApp` framework for it. |
 
+## Design system
+
+Every screen is built from the shared `Cv*` components and tokens, which follow the web's Ghost-UI design system. Read [docs/design-system.md](docs/design-system.md) before building a screen; debug builds show every component under Account → Developer → Design System.
+
 ## Open in Android Studio
 
 1. File → Open → this folder. Let Gradle sync finish.

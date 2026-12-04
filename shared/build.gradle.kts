@@ -6,7 +6,7 @@ plugins {
 
 kotlin {
     android {
-        namespace = "com.carvolf.garage.shared"
+        namespace = "com.carvolf.carvolfgarage.shared"
         compileSdk {
             version = release(libs.versions.android.compileSdk.get().toInt()) { minorApiLevel = 1 }
         }

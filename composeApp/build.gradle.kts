@@ -8,7 +8,7 @@ plugins {
 
 kotlin {
     android {
-        namespace = "com.carvolf.garage.app"
+        namespace = "com.carvolf.carvolfgarage.app"
         compileSdk {
             version = release(libs.versions.android.compileSdk.get().toInt()) { minorApiLevel = 1 }
         }
