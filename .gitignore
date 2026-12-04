@@ -1,0 +1,21 @@
+# Gradle / build
+.gradle/
+.kotlin/
+build/
+captures/
+*.apk
+*.aab
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# Machine-specific & secrets — never commit
+local.properties
+*.jks
+*.keystore
+keystore.properties
+google-services.json
+.env
+.env.*
