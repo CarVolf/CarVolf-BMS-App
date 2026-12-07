@@ -95,7 +95,7 @@ fun SignInScreen(viewModel: SignInViewModel = koinViewModel(), onExploreDemo: ((
         LoginPage.Verification -> "2FA Verification"
     }
     val subtitle = when (page) {
-        LoginPage.SignIn -> "Welcome back to CarVolf Garage."
+        LoginPage.SignIn -> "Welcome back to CarVolf BMS."
         LoginPage.ForgotPassword -> "Enter your registered workshop email below. We'll send you a secure link to reset your manager account password."
         LoginPage.NewPassword -> "Choose a strong, secure password for your workspace account."
         LoginPage.Verification -> "Enter the 6-digit verification code sent to your registered device."
@@ -132,7 +132,7 @@ fun SignInScreen(viewModel: SignInViewModel = koinViewModel(), onExploreDemo: ((
                         modifier = Modifier.align(Alignment.TopStart).padding(start = GmSpacing.md, top = GmSpacing.sm),
                         size = ButtonSize.Medium,
                     )
-                    Text("CarVolf Garage", style = GmType.h4, color = colors.textPrimary,
+                    Text("CarVolf BMS", style = GmType.h4, color = colors.textPrimary,
                         modifier = Modifier.align(Alignment.TopStart).padding(start = 58.dp, top = 19.dp))
                 }
             }

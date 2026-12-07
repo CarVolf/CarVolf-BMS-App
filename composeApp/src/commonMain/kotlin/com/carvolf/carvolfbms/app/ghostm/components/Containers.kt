@@ -142,8 +142,10 @@ fun GmListRow(
         leading?.invoke()
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-                Text(title, style = titleStyle, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
-                if (titleTrailing != null) { Box(Modifier.weight(1f)); titleTrailing() }
+                // With a badge, the title takes all the free width and pushes the badge to the end. (A spacer
+                // with its own weight would split the free width in half and truncate short titles.)
+                Text(title, style = titleStyle, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = titleTrailing != null))
+                titleTrailing?.invoke()
             }
             if (description != null) Text(description, style = GmType.body, color = colors.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (meta != null) Text(meta, style = GmType.bodySmall, color = if (metaIsError) colors.errorText else colors.textMuted, maxLines = 2)
