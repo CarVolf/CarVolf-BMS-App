@@ -63,7 +63,7 @@ Attendance, check-in and inspections, QC and delivery, and customers, vehicles a
 ## Module screens (sample data)
 
 The Modules tab lists the staff modules from the **CarVolf BMS Design System** Figma file (page "CRM Reference",
-sections "02 — Dashboard (Mobile)" to "27 — Vehicle Master (Mobile)"): leads, customers, vehicles, appointments,
+sections "02 — Dashboard (Mobile)" to "27 — Vehicle Master (Mobile)"), 89 screens in 26 modules: dashboard, leads, customers, vehicles, appointments,
 check-in, inspections, estimates, work orders, workshop, QC, inventory, billing, payments, feedback, membership,
 CRM, staff, branches, reports, notifications, audit, settings, AI, super admin and vehicle master. They are built
 from GhostM like every other screen, but **show sample data**: none of them calls the API yet. Each one moves to
