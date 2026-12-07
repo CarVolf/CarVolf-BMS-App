@@ -1,0 +1,100 @@
+# 24 — Settings (Mobile) / 24.3 — User Management [40005412:22476]
+FRAME "24.3 — User Management" 1024,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Main-Container" 0,0 432x776 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,2 16x7 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 1,2 13x7 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,2 24x8 fill=#202020
+    FRAME "Nav-Header" 0,41 432x72 AL:H gap=0 pad=16,24,16,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Left-Group" 24,16 173x40 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+        FRAME "Back-Icon" 0,0 40x40 fill=#ffffff stroke=#e6e6e6/1 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+          FRAME "arrow-left" 11,11 18x18
+            VECTOR "Vector" 4,4 11x11 stroke=#202020/2
+        TEXT "Title" 52,9 121x22 fill=#202020 font=Inter/Bold/18 T="Users & Roles"
+      FRAME "Right-Icon" 368,16 40x40 fill=#ffffff stroke=#e6e6e6/1 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+        FRAME "user-plus" 11,11 18x18
+          VECTOR "Vector" 1,2 15x14 stroke=#202020/2
+    FRAME "Scroll-Content" 0,113 432x663 AL:V gap=16 pad=20,20,20,20 stretch
+      FRAME "Search-Container" 20,20 392x38 fill=#ffffff stroke=#e6e6e6/1 r=100 AL:H gap=10 pad=10,16,10,16 cross=CENTER stretch
+        FRAME "search" 16,10 18x18
+          VECTOR "Vector" 2,2 14x14 stroke=#8d9eb2/2
+        TEXT "Search members..." 44,11 332x17 fill=#8d9eb2 grow font=Inter/Regular/14 T="Search members..."
+      TEXT "Section-Title" 20,74 392x17 fill=#1c70d4 stretch font=Inter/Bold/14 ls=1R T="Staff Directory"
+      FRAME "User-Card" 20,107 392x106 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Row" 16,16 360x40 AL:H gap=12 pad=0,0,0,0 cross=CENTER stretch
+          FRAME "Frame" 0,0 40x40 fill=#f6f8f9 r=100 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+            TEXT "S" 15,12 10x17 fill=#1c70d4 font=Inter/Bold/14 T="S"
+          FRAME "Frame" 52,3 240x35 AL:V gap=2 pad=0,0,0,0 grow
+            TEXT "Sufiyan Jin" 0,0 82x18 fill=#202020 font=Inter/Bold/15 T="Sufiyan Jin"
+            TEXT "sufiyan@carvolf.com" 0,20 118x15 fill=#8d9eb2 font=Inter/Regular/12 T="sufiyan@carvolf.com"
+          INST "Switch" 304,6 56x28 fill=#ffd600 r=60 AL:H gap=10 pad=4,6,4,6 main=MAX cross=CENTER of="Switch / Switch=True"
+            FRAME "Switch On" 30,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+              ELLIPSE "Switch" 0,0 20x20 fill=#202020 stretch
+        FRAME "Footer" 16,68 360x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          INST "Nano Chip" 0,0 41x22 fill=#2563eb*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Blue"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#2563eb font=SF Pro Rounded/Semibold/12 T="Label"
+          FRAME "Frame" 262,4 98x15 AL:H gap=12 pad=0,0,0,0
+            TEXT "Edit" 0,0 23x15 fill=#1c70d4 font=Inter/Semi Bold/12 T="Edit"
+            TEXT "Deactivate" 35,0 63x15 fill=#ff1619 font=Inter/Semi Bold/12 T="Deactivate"
+      FRAME "User-Card" 20,229 392x106 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Row" 16,16 360x40 AL:H gap=12 pad=0,0,0,0 cross=CENTER stretch
+          FRAME "Frame" 0,0 40x40 fill=#f6f8f9 r=100 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+            TEXT "R" 15,12 10x17 fill=#1c70d4 font=Inter/Bold/14 T="R"
+          FRAME "Frame" 52,3 240x35 AL:V gap=2 pad=0,0,0,0 grow
+            TEXT "Rahul Sharma" 0,0 102x18 fill=#202020 font=Inter/Bold/15 T="Rahul Sharma"
+            TEXT "rahul.s@carvolf.com" 0,20 115x15 fill=#8d9eb2 font=Inter/Regular/12 T="rahul.s@carvolf.com"
+          INST "Switch" 304,6 56x28 fill=#ffd600 r=60 AL:H gap=10 pad=4,6,4,6 main=MAX cross=CENTER of="Switch / Switch=True"
+            FRAME "Switch On" 30,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+              ELLIPSE "Switch" 0,0 20x20 fill=#202020 stretch
+        FRAME "Footer" 16,68 360x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          INST "Nano Chip" 0,0 41x22 fill=#2563eb*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Blue"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#2563eb font=SF Pro Rounded/Semibold/12 T="Label"
+          FRAME "Frame" 262,4 98x15 AL:H gap=12 pad=0,0,0,0
+            TEXT "Edit" 0,0 23x15 fill=#1c70d4 font=Inter/Semi Bold/12 T="Edit"
+            TEXT "Deactivate" 35,0 63x15 fill=#ff1619 font=Inter/Semi Bold/12 T="Deactivate"
+      FRAME "User-Card" 20,351 392x106 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Row" 16,16 360x40 AL:H gap=12 pad=0,0,0,0 cross=CENTER stretch
+          FRAME "Frame" 0,0 40x40 fill=#f6f8f9 r=100 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+            TEXT "A" 15,12 11x17 fill=#1c70d4 font=Inter/Bold/14 T="A"
+          FRAME "Frame" 52,3 240x35 AL:V gap=2 pad=0,0,0,0 grow
+            TEXT "Amit Patel" 0,0 76x18 fill=#202020 font=Inter/Bold/15 T="Amit Patel"
+            TEXT "amit.p@carvolf.com" 0,20 113x15 fill=#8d9eb2 font=Inter/Regular/12 T="amit.p@carvolf.com"
+          INST "Switch" 304,6 56x28 fill=#ffd600 r=60 AL:H gap=10 pad=4,6,4,6 main=MAX cross=CENTER of="Switch / Switch=True"
+            FRAME "Switch On" 30,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+              ELLIPSE "Switch" 0,0 20x20 fill=#202020 stretch
+        FRAME "Footer" 16,68 360x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          INST "Nano Chip" 0,0 41x22 fill=#2563eb*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Blue"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#2563eb font=SF Pro Rounded/Semibold/12 T="Label"
+          FRAME "Frame" 262,4 98x15 AL:H gap=12 pad=0,0,0,0
+            TEXT "Edit" 0,0 23x15 fill=#1c70d4 font=Inter/Semi Bold/12 T="Edit"
+            TEXT "Deactivate" 35,0 63x15 fill=#ff1619 font=Inter/Semi Bold/12 T="Deactivate"
+      FRAME "User-Card" 20,473 392x106 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Row" 16,16 360x40 AL:H gap=12 pad=0,0,0,0 cross=CENTER stretch
+          FRAME "Frame" 0,0 40x40 fill=#f6f8f9 r=100 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+            TEXT "A" 15,12 11x17 fill=#1c70d4 font=Inter/Bold/14 T="A"
+          FRAME "Frame" 52,3 240x35 AL:V gap=2 pad=0,0,0,0 grow
+            TEXT "Akram Khan" 0,0 90x18 fill=#202020 font=Inter/Bold/15 T="Akram Khan"
+            TEXT "akram@carvolf.com" 0,20 113x15 fill=#8d9eb2 font=Inter/Regular/12 T="akram@carvolf.com"
+          INST "Switch" 304,6 56x28 fill=#e0e7f3 r=60 AL:H gap=10 pad=4,6,4,6 cross=CENTER of="Switch / Switch=False"
+            FRAME "Switch Off" 6,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+              ELLIPSE "Switch" 0,0 20x20 fill=#ffffff stretch
+        FRAME "Footer" 16,68 360x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          INST "Nano Chip" 0,0 41x22 fill=#2563eb*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Blue"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#2563eb font=SF Pro Rounded/Semibold/12 T="Label"
+          FRAME "Frame" 262,4 98x15 AL:H gap=12 pad=0,0,0,0
+            TEXT "Edit" 0,0 23x15 fill=#1c70d4 font=Inter/Semi Bold/12 T="Edit"
+            TEXT "Deactivate" 35,0 63x15 fill=#ff1619 font=Inter/Semi Bold/12 T="Deactivate"
+      INST "Button-CVG" 20,595 392x48 fill=#ffd600 r=999 AL:H gap=8 pad=8,20,8,20 main=CENTER cross=CENTER stretch of="Button-CVG / Button Type=App, IsActive=True"
+        FRAME "Text" 20,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "Button" 0,0 52x18 fill=#262626 font=SF Pro Rounded/Medium/20 lh=20P align=CENTER T="Button"
+  FRAME "Home-Indicator" 0,911 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+    ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

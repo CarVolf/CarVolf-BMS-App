@@ -1,0 +1,99 @@
+# 14 — Billing & Invoicing (Mobile) / 14.2 — Invoice Details [40005412:19754]
+FRAME "14.2 — Invoice Details" 552,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Top-Section" 0,0 432x109 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,2 16x7 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 1,2 13x7 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,2 24x8 fill=#202020
+    FRAME "Mobile-Header" 0,41 432x68 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=16,24,16,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Header-Left" 24,16 177x36 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+        FRAME "Back-Icon" 0,0 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+          FRAME "arrow-left" 10,10 16x16
+            VECTOR "Vector" 3,3 9x9 stroke=#202020/2
+        TEXT "Invoice Details" 48,7 129x22 fill=#202020 font=Inter/Bold/18 T="Invoice Details"
+      FRAME "Header-Right" 372,16 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8
+        FRAME "Frame" 8,8 20x20
+          FRAME "printer" 0,0 20x20
+            VECTOR "Vector" 2,2 17x17 stroke=#202020/2
+  FRAME "Scroll-Content" 0,190 432x513 AL:V gap=20 pad=16,24,16,24 stretch
+    FRAME "Details-Card" 24,16 384x157 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=16 pad=18,18,18,18 stretch
+      FRAME "Frame" 18,18 348x36 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        FRAME "Frame" 0,0 205x36 AL:V gap=4 pad=0,0,0,0
+          TEXT "INV-2024-0756" 0,0 126x19 fill=#202020 font=Inter/Bold/16 T="INV-2024-0756"
+          TEXT "Date: 15 Oct 2024 • Job Card: JC-8941" 0,23 205x13 fill=#8d9eb2 font=Inter/Regular/11 T="Date: 15 Oct 2024 • Job Card: JC-8941"
+        FRAME "Frame" 306,8 42x21 fill=#00c080*0.10 r=6 AL:H gap=0 pad=4,8,4,8
+          TEXT "PAID" 8,4 26x13 fill=#00c080 font=Inter/Semi Bold/11 T="PAID"
+      LINE "Line" 18,70 348x0 stroke=#ebebf0/1 stretch
+      FRAME "Frame" 18,86 348x53 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+        FRAME "Frame" 0,0 174x53 AL:V gap=4 pad=0,0,0,0 grow
+          TEXT "Billed To" 0,0 56x13 fill=#8d9eb2 font=Inter/Bold/11 T="Billed To"
+          TEXT "Rahul Sharma" 0,17 94x17 fill=#202020 font=Inter/Semi Bold/14 T="Rahul Sharma"
+          TEXT "Google Pay UPI" 0,38 88x15 fill=#8d9eb2 font=Inter/Regular/12 T="Google Pay UPI"
+        FRAME "Frame" 174,0 174x53 AL:V gap=4 pad=0,0,0,0 cross=MAX grow
+          TEXT "Vehicle" 126,0 48x13 fill=#8d9eb2 font=Inter/Bold/11 T="Vehicle"
+          TEXT "Honda City i-VTEC" 47,17 127x17 fill=#202020 font=Inter/Semi Bold/14 T="Honda City i-VTEC"
+          TEXT "MH-02-AB-1234" 79,38 95x15 fill=#8d9eb2 font=Inter/Regular/12 T="MH-02-AB-1234"
+    FRAME "Itemized-Card" 24,193 384x304 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+      TEXT "ITEMS & LABOUR" 16,16 110x16 fill=#202020 font=Inter/Bold/13 T="ITEMS & LABOUR"
+      LINE "Line" 16,44 352x0 stroke=#ebebf0/1 stretch
+      FRAME "Frame" 16,56 352x31 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        FRAME "Frame" 0,0 148x31 AL:V gap=2 pad=0,0,0,0
+          TEXT "General Service Labour" 0,0 148x16 fill=#202020 font=Inter/Semi Bold/13 T="General Service Labour"
+          TEXT "SAC: 998714 • Qty: 1" 0,18 110x13 fill=#8d9eb2 font=Inter/Regular/11 T="SAC: 998714 • Qty: 1"
+        TEXT "₹1,800" 309,8 43x16 fill=#202020 font=Inter/Semi Bold/13 T="₹1,800"
+      FRAME "Frame" 16,99 352x31 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        FRAME "Frame" 0,0 119x31 AL:V gap=2 pad=0,0,0,0
+          TEXT "Shell Helix Ultra 4L" 0,0 119x16 fill=#202020 font=Inter/Semi Bold/13 T="Shell Helix Ultra 4L"
+          TEXT "HSN: 271019 • Qty: 1" 0,18 109x13 fill=#8d9eb2 font=Inter/Regular/11 T="HSN: 271019 • Qty: 1"
+        TEXT "₹3,850" 307,8 45x16 fill=#202020 font=Inter/Semi Bold/13 T="₹3,850"
+      FRAME "Frame" 16,142 352x31 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        FRAME "Frame" 0,0 142x31 AL:V gap=2 pad=0,0,0,0
+          TEXT "Brake Pads Set (Front)" 0,0 142x16 fill=#202020 font=Inter/Semi Bold/13 T="Brake Pads Set (Front)"
+          TEXT "HSN: 870830 • Qty: 1" 0,18 113x13 fill=#8d9eb2 font=Inter/Regular/11 T="HSN: 870830 • Qty: 1"
+        TEXT "₹2,450" 307,8 45x16 fill=#202020 font=Inter/Semi Bold/13 T="₹2,450"
+      LINE "Line" 16,185 352x0 stroke=#ebebf0/1 stretch
+      FRAME "Frame" 16,197 352x91 AL:V gap=6 pad=0,0,0,0 stretch
+        FRAME "Frame" 0,0 352x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          TEXT "Subtotal" 0,0 52x16 fill=#8d9eb2 font=Inter/Regular/13 T="Subtotal"
+          TEXT "₹8,100.00" 293,0 59x16 fill=#202020 font=Inter/Regular/13 T="₹8,100.00"
+        FRAME "Frame" 0,22 352x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          TEXT "GST (18%)" 0,0 64x16 fill=#8d9eb2 font=Inter/Regular/13 T="GST (18%)"
+          TEXT "₹1,458.00" 292,0 60x16 fill=#202020 font=Inter/Regular/13 T="₹1,458.00"
+        FRAME "Frame" 0,44 352x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          TEXT "Discount" 0,0 55x16 fill=#ff1619 font=Inter/Regular/13 T="Discount"
+          TEXT "-₹500.00" 292,0 60x16 fill=#ff1619 font=Inter/Semi Bold/13 T="-₹500.00"
+        LINE "Line" 0,66 352x0 stroke=#ebebf0/1 stretch
+        FRAME "Frame" 0,72 352x19 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          TEXT "Grand Total" 0,0 86x18 fill=#202020 font=Inter/Bold/15 T="Grand Total"
+          TEXT "₹9,058.00" 270,0 82x19 fill=#1c70d4 font=Inter/Bold/16 T="₹9,058.00"
+  FRAME "Bottom-Section" 0,783 432x153 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Sticky-Buttons" 0,0 432x65 fill=#ffffff stroke=#e6e6e6/1 AL:V gap=12 pad=12,24,12,24 stretch
+      FRAME "Button-Group" 24,12 384x41 AL:H gap=12 pad=0,0,0,0 stretch
+        FRAME "Outline-Btn" 0,0 187x41 stroke=#1c70d4/1 r=12 AL:H gap=0 pad=12,12,12,12 main=CENTER cross=CENTER grow
+          TEXT "Download PDF" 44,12 99x17 fill=#1c70d4 font=Inter/Semi Bold/14 T="Download PDF"
+        FRAME "Filled-Btn" 199,0 185x41 fill=#1c70d4 r=12 AL:H gap=0 pad=12,12,12,12 main=CENTER cross=CENTER grow
+          TEXT "Send Reminder" 41,12 103x17 fill=#ffffff font=Inter/Semi Bold/14 T="Send Reminder"
+    FRAME "Bottom-Nav-Bar" 0,65 432x63 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "home" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Home" 21,26 31x13 fill=#8d9eb2 font=Inter/Medium/11 T="Home"
+      FRAME "Inventory" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "inventory" 25,0 22x22
+          VECTOR "Vector" 3,2 17x18 stroke=#8d9eb2/2
+        TEXT "Inventory" 11,26 50x13 fill=#8d9eb2 font=Inter/Medium/11 T="Inventory"
+      FRAME "Invoices" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "invoices" 25,0 22x22
+          VECTOR "Vector" 4,2 15x18 stroke=#1c70d4/2
+        TEXT "Invoices" 14,26 45x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="Invoices"
+      FRAME "Payments" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "payments" 25,0 22x22
+          VECTOR "Vector" 2,5 18x13 stroke=#8d9eb2/2
+        TEXT "Payments" 10,26 52x13 fill=#8d9eb2 font=Inter/Medium/11 T="Payments"
+    FRAME "Home-Indicator" 0,128 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

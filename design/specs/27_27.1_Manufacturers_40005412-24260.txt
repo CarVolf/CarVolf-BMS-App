@@ -1,0 +1,106 @@
+# 27 — Vehicle Master (Mobile) / 27.1 — Manufacturers [40005412:24260]
+FRAME "27.1 — Manufacturers" 80,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Frame" 0,0 432x522 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,2 16x7 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 1,2 13x7 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,2 24x8 fill=#202020
+    FRAME "Nav-Header" 0,41 432x69 fill=#ffffff stroke=#e6e6e6/1 AL:V gap=8 pad=16,24,16,24 stretch
+      FRAME "Frame" 24,16 384x37 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        FRAME "Frame" 0,0 178x37 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+          FRAME "Back-Icon" 0,1 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+            FRAME "arrow-left" 10,10 16x16
+              VECTOR "Vector" 3,3 9x9 stroke=#202020/2
+          FRAME "Frame" 48,0 130x37 AL:V gap=2 pad=0,0,0,0
+            TEXT "Vehicle Master" 0,0 97x13 fill=#8d9eb2 font=Inter/Bold/11 ls=1R T="Vehicle Master"
+            TEXT "OEM Database" 0,15 130x22 fill=#202020 font=Inter/Bold/18 T="OEM Database"
+    FRAME "Frame" 0,110 432x51 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=8 pad=12,24,12,24 stretch
+      FRAME "Frame" 24,12 123x27 fill=#1c70d4 r=8 AL:H gap=0 pad=6,0,6,0 main=CENTER grow
+        TEXT "Manufacturers" 18,6 86x15 fill=#ffffff font=Inter/Semi Bold/12 T="Manufacturers"
+      FRAME "Frame" 155,12 123x27 fill=#f6f8f9 r=8 AL:H gap=0 pad=6,0,6,0 main=CENTER grow
+        TEXT "Models" 40,6 43x15 fill=#8d9eb2 font=Inter/Semi Bold/12 T="Models"
+      FRAME "Frame" 285,12 123x27 fill=#f6f8f9 r=8 AL:H gap=0 pad=6,0,6,0 main=CENTER grow
+        TEXT "Variants" 37,6 49x15 fill=#8d9eb2 font=Inter/Semi Bold/12 T="Variants"
+    FRAME "Body" 0,161 432x361 AL:V gap=12 pad=20,20,20,20 stretch
+      TEXT "OEM Records (4)" 20,20 392x17 fill=#202020 stretch font=Inter/Bold/14 T="OEM Records (4)"
+      FRAME "Frame" 20,49 392x64 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=0 pad=12,12,12,12 main=SPACE_BETWEEN cross=CENTER stretch
+        FRAME "Frame" 12,12 176x40 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+          FRAME "Frame" 0,0 40x40 fill=#f6f8f9 r=8 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+            TEXT "H" 14,11 12x19 fill=#8d9eb2 font=Inter/Bold/16 T="H"
+          FRAME "Frame" 52,4 124x33 AL:V gap=2 pad=0,0,0,0
+            TEXT "Honda Motor Co." 0,0 124x18 fill=#202020 font=Inter/Bold/15 T="Honda Motor Co."
+            TEXT "HQ: Japan • 14 Models" 0,20 120x13 fill=#8d9eb2 font=Inter/Regular/11 T="HQ: Japan • 14 Models"
+        FRAME "Frame" 321,17 59x31 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+          FRAME "Frame" 0,0 35x31 AL:V gap=2 pad=0,0,0,0 cross=MAX
+            TEXT "Linked" 0,0 35x13 fill=#8d9eb2 font=Inter/Regular/11 T="Linked"
+            TEXT "340" 8,15 27x16 fill=#1c70d4 font=Inter/Bold/13 T="340"
+          FRAME "Frame" 43,8 16x16 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+            FRAME "edit" 2,2 12x12
+              VECTOR "Vector" 2,1 9x9 stroke=#8d9eb2/2
+      FRAME "Frame" 20,125 392x64 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=0 pad=12,12,12,12 main=SPACE_BETWEEN cross=CENTER stretch
+        FRAME "Frame" 12,12 204x40 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+          FRAME "Frame" 0,0 40x40 fill=#f6f8f9 r=8 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+            TEXT "H" 14,11 12x19 fill=#8d9eb2 font=Inter/Bold/16 T="H"
+          FRAME "Frame" 52,4 152x33 AL:V gap=2 pad=0,0,0,0
+            TEXT "Hyundai Corp." 0,0 106x18 fill=#202020 font=Inter/Bold/15 T="Hyundai Corp."
+            TEXT "HQ: South Korea • 18 Models" 0,20 152x13 fill=#8d9eb2 font=Inter/Regular/11 T="HQ: South Korea • 18 Models"
+        FRAME "Frame" 321,17 59x31 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+          FRAME "Frame" 0,0 35x31 AL:V gap=2 pad=0,0,0,0 cross=MAX
+            TEXT "Linked" 0,0 35x13 fill=#8d9eb2 font=Inter/Regular/11 T="Linked"
+            TEXT "290" 9,15 26x16 fill=#1c70d4 font=Inter/Bold/13 T="290"
+          FRAME "Frame" 43,8 16x16 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+            FRAME "edit" 2,2 12x12
+              VECTOR "Vector" 2,1 9x9 stroke=#8d9eb2/2
+      FRAME "Frame" 20,201 392x64 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=0 pad=12,12,12,12 main=SPACE_BETWEEN cross=CENTER stretch
+        FRAME "Frame" 12,12 167x40 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+          FRAME "Frame" 0,0 40x40 fill=#f6f8f9 r=8 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+            TEXT "T" 15,11 11x19 fill=#8d9eb2 font=Inter/Bold/16 T="T"
+          FRAME "Frame" 52,4 115x33 AL:V gap=2 pad=0,0,0,0
+            TEXT "Tata Motors" 0,0 89x18 fill=#202020 font=Inter/Bold/15 T="Tata Motors"
+            TEXT "HQ: India • 22 Models" 0,20 115x13 fill=#8d9eb2 font=Inter/Regular/11 T="HQ: India • 22 Models"
+        FRAME "Frame" 321,17 59x31 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+          FRAME "Frame" 0,0 35x31 AL:V gap=2 pad=0,0,0,0 cross=MAX
+            TEXT "Linked" 0,0 35x13 fill=#8d9eb2 font=Inter/Regular/11 T="Linked"
+            TEXT "512" 12,15 23x16 fill=#1c70d4 font=Inter/Bold/13 T="512"
+          FRAME "Frame" 43,8 16x16 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+            FRAME "edit" 2,2 12x12
+              VECTOR "Vector" 2,1 9x9 stroke=#8d9eb2/2
+      FRAME "Frame" 20,277 392x64 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=0 pad=12,12,12,12 main=SPACE_BETWEEN cross=CENTER stretch
+        FRAME "Frame" 12,12 207x40 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+          FRAME "Frame" 0,0 40x40 fill=#f6f8f9 r=8 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+            TEXT "S" 15,11 11x19 fill=#8d9eb2 font=Inter/Bold/16 T="S"
+          FRAME "Frame" 52,4 155x33 AL:V gap=2 pad=0,0,0,0
+            TEXT "Suzuki India" 0,0 90x18 fill=#202020 font=Inter/Bold/15 T="Suzuki India"
+            TEXT "HQ: Japan / India • 16 Models" 0,20 155x13 fill=#8d9eb2 font=Inter/Regular/11 T="HQ: Japan / India • 16 Models"
+        FRAME "Frame" 321,17 59x31 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+          FRAME "Frame" 0,0 35x31 AL:V gap=2 pad=0,0,0,0 cross=MAX
+            TEXT "Linked" 0,0 35x13 fill=#8d9eb2 font=Inter/Regular/11 T="Linked"
+            TEXT "620" 9,15 26x16 fill=#1c70d4 font=Inter/Bold/13 T="620"
+          FRAME "Frame" 43,8 16x16 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+            FRAME "edit" 2,2 12x12
+              VECTOR "Vector" 2,1 9x9 stroke=#8d9eb2/2
+  FRAME "Nav-And-Indicator" 0,848 432x88 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Bottom-Nav-Bar" 0,0 432x63 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "home" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Dashboard" 7,26 58x13 fill=#8d9eb2 font=Inter/Medium/11 T="Dashboard"
+      FRAME "Leads" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "user" 25,0 22x22
+          VECTOR "Vector" 5,3 13x17 stroke=#8d9eb2/2
+        TEXT "Leads" 20,26 32x13 fill=#8d9eb2 font=Inter/Medium/11 T="Leads"
+      FRAME "Appointments" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "calendar" 25,0 22x22
+          VECTOR "Vector" 3,2 17x18 stroke=#8d9eb2/2
+        TEXT "Appointments" -1,26 74x13 fill=#8d9eb2 font=Inter/Medium/11 T="Appointments"
+      FRAME "More" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "settings" 25,0 22x22
+          VECTOR "Vector" 3,2 16x18 stroke=#1c70d4/2
+        TEXT "More" 22,26 28x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="More"
+    FRAME "Home-Indicator" 0,63 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

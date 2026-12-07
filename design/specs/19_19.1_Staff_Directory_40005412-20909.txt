@@ -1,0 +1,117 @@
+# 19 — Staff & HR (Mobile) / 19.1 — Staff Directory [40005412:20909]
+FRAME "19.1 — Staff Directory" 80,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0
+  FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+    TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+    FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+      FRAME "ios-signal" 0,1 17x11
+        VECTOR "Vector" 0,2 16x7 fill=#202020
+      FRAME "ios-wifi-signal" 23,1 15x11
+        VECTOR "Vector" 1,2 13x7 fill=#202020
+      FRAME "ios-battery-full" 44,0 25x12
+        VECTOR "Vector" 0,2 24x8 fill=#202020
+  FRAME "Header" 0,41 432x96 fill=#ffffff stroke=#e6e6e6/1 AL:V gap=12 pad=16,24,16,24 stretch
+    FRAME "Top-Row" 24,16 384x36 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Left-Nav" 0,0 190x36 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+        FRAME "Back-Icon" 0,0 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+          FRAME "arrow-left" 10,10 16x16
+            VECTOR "Vector" 3,3 9x9 stroke=#202020/2
+        TEXT "Title" 44,6 146x24 fill=#202020 font=Inter/Extra Bold/20 ls=-0.5R T="Staff Directory"
+      FRAME "Right-Actions" 308,0 76x36 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+        FRAME "Notif" 0,0 36x36 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+          FRAME "Icon-Wrapper" 1,1 34x34 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8
+            FRAME "bell" 8,8 18x18
+              VECTOR "Vector" 2,1 14x15 stroke=#202020/2
+          ELLIPSE "Dot" 26,2 8x8 fill=#ff1619 stroke=#ffffff/1.5
+        FRAME "Avatar-Small" 44,2 32x32 fill=#1c70d4 r=100 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "A" 12,9 9x15 fill=#ffffff font=Inter/Bold/12 T="A"
+    TEXT "Subtitle" 24,64 384x16 fill=#8d9eb2 stretch font=Inter/Regular/13 T="Manage workshop personnel & assignments"
+  FRAME "Scroll-Container" 0,137 432x577 AL:V gap=16 pad=20,20,20,20 stretch
+    FRAME "Search-Row" 20,20 392x37 AL:H gap=8 pad=0,0,0,0 cross=CENTER stretch
+      FRAME "Search-Input" 0,0 348x37 fill=#ffffff stroke=#e6e6e6/1 r=100 AL:H gap=10 pad=10,16,10,16 cross=CENTER grow
+        FRAME "Search-Icon" 16,11 16x16
+          VECTOR "Vector" 0,0 15x15 stroke=#8d9eb2/2
+        TEXT "Search technicians..." 42,10 137x17 fill=#8d9eb2 font=Inter/Regular/14 T="Search technicians..."
+      FRAME "Filter-Btn" 356,1 36x36 fill=#ffffff stroke=#e6e6e6/1 r=100 AL:H gap=0 pad=10,10,10,10
+        FRAME "icon" 10,10 16x16
+          VECTOR "Vector" 0,0 17x15 stroke=#202020/2
+    FRAME "Filter-Chips" 20,73 392x22 AL:H gap=8 pad=0,0,0,0 stretch
+      INST "Nano Chip" 0,0 41x22 fill=#2563eb*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Blue"
+        FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "Label" 0,0 29x14 fill=#2563eb font=SF Pro Rounded/Semibold/12 T="Label"
+      INST "Nano Chip" 49,0 41x22 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Default"
+        FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "Label" 0,0 29x14 fill=#202020 font=SF Pro Rounded/Semibold/12 T="Label"
+      INST "Nano Chip" 98,0 41x22 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Default"
+        FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "Label" 0,0 29x14 fill=#202020 font=SF Pro Rounded/Semibold/12 T="Label"
+    FRAME "Staff-Section" 20,111 392x446 AL:V gap=12 pad=0,0,0,0 stretch
+      FRAME "Section-Title-Row" 0,0 392x17 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "Workshop Personnel" 0,0 171x17 fill=#202020 font=Inter/Bold/14 ls=1R T="Workshop Personnel"
+        FRAME "Badge-Count" 368,0 24x17 fill=#f6f8f9 r=100 AL:H gap=0 pad=2,8,2,8
+          TEXT "4" 8,2 8x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="4"
+      FRAME "Staff-Card" 0,29 392x131 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Header-Info" 16,16 360x60 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Profile" 0,0 222x60 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+            INST "Initials & Picture" 0,0 40x60 fill=#f6f8f9 r=999 AL:V gap=0 pad=0,0,0,0 main=MAX cross=CENTER of="Initials & Picture / Picture Type=True" items=[]
+            FRAME "Details" 52,14 170x32 AL:V gap=2 pad=0,0,0,0
+              TEXT "Sufiyan Jin" 0,0 75x17 fill=#202020 font=Inter/Semi Bold/14 T="Sufiyan Jin"
+              TEXT "Lead Engineer • Diagnostic Dept" 0,19 170x13 fill=#8d9eb2 font=Inter/Regular/11 T="Lead Engineer • Diagnostic Dept"
+          INST "Nano Chip" 319,19 41x22 fill=#038c73*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Green"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#00c080 font=SF Pro Rounded/Semibold/12 T="Label"
+        LINE "Line" 16,88 360x0 stroke=#e6e6e6/0.6000000238418579 stretch
+        FRAME "Meta-Row" 16,100 360x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "+91 97856 69666" 0,0 102x15 fill=#202020 font=Inter/Regular/12 T="+91 97856 69666"
+          TEXT "ID: CVG-006" 288,0 72x15 fill=#8d9eb2 font=Inter/Regular/12 T="ID: CVG-006"
+      FRAME "Staff-Card" 0,172 392x131 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Header-Info" 16,16 360x60 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Profile" 0,0 215x60 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+            INST "Initials & Picture" 0,0 40x60 fill=#f6f8f9 r=999 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER of="Initials & Picture / Picture Type=False" items=["V"]
+            FRAME "Details" 52,14 163x32 AL:V gap=2 pad=0,0,0,0
+              TEXT "Vikram Singh" 0,0 90x17 fill=#202020 font=Inter/Semi Bold/14 T="Vikram Singh"
+              TEXT "Senior Mechanic • Engine Dept" 0,19 163x13 fill=#8d9eb2 font=Inter/Regular/11 T="Senior Mechanic • Engine Dept"
+          INST "Nano Chip" 319,19 41x22 fill=#038c73*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Green"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#00c080 font=SF Pro Rounded/Semibold/12 T="Label"
+        LINE "Line" 16,88 360x0 stroke=#e6e6e6/0.6000000238418579 stretch
+        FRAME "Meta-Row" 16,100 360x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "+91 98765 43212" 0,0 100x15 fill=#202020 font=Inter/Regular/12 T="+91 98765 43212"
+          TEXT "ID: CVG-009" 288,0 72x15 fill=#8d9eb2 font=Inter/Regular/12 T="ID: CVG-009"
+      FRAME "Staff-Card" 0,315 392x131 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Header-Info" 16,16 360x60 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Profile" 0,0 201x60 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+            INST "Initials & Picture" 0,0 40x60 fill=#f6f8f9 r=999 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER of="Initials & Picture / Picture Type=False" items=["A"]
+            FRAME "Details" 52,14 149x32 AL:V gap=2 pad=0,0,0,0
+              TEXT "Anjali Mehta" 0,0 85x17 fill=#202020 font=Inter/Semi Bold/14 T="Anjali Mehta"
+              TEXT "Parts Manager • Back Office" 0,19 149x13 fill=#8d9eb2 font=Inter/Regular/11 T="Parts Manager • Back Office"
+          INST "Nano Chip" 319,19 41x22 fill=#e3ab00*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Yellow"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#e3ab00 font=SF Pro Rounded/Semibold/12 T="Label"
+        LINE "Line" 16,88 360x0 stroke=#e6e6e6/0.6000000238418579 stretch
+        FRAME "Meta-Row" 16,100 360x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "+91 98765 43214" 0,0 100x15 fill=#202020 font=Inter/Regular/12 T="+91 98765 43214"
+          TEXT "ID: CVG-012" 290,0 70x15 fill=#8d9eb2 font=Inter/Regular/12 T="ID: CVG-012"
+  FRAME "FAB" 292,786 116x40 fill=#1c70d4 r=24 AL:H gap=8 pad=12,16,12,16 cross=CENTER fx=DROP_SHADOW/16(0,8)#1c70d4@0.25
+    FRAME "icon" 16,12 16x16
+      VECTOR "Vector" 0,0 14x14 stroke=#ffffff/2.5
+    TEXT "Add Staff" 40,12 60x16 fill=#ffffff font=Inter/Semi Bold/13 T="Add Staff"
+  FRAME "Nav-And-Indicator" 0,714 432x88 fill=#ffffff AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Bottom-Nav-Bar" 0,0 432x63 stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" 7,26 58x13 fill=#8d9eb2 font=Inter/Medium/11 T="Dashboard"
+      FRAME "Leads" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" 20,26 32x13 fill=#8d9eb2 font=Inter/Medium/11 T="Leads"
+      FRAME "Campaigns" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" 6,26 60x13 fill=#8d9eb2 font=Inter/Medium/11 T="Campaigns"
+      FRAME "More" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#1c70d4/2
+        TEXT "Label" 22,26 28x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="More"
+    FRAME "Home-Indicator" 0,63 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

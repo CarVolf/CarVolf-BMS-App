@@ -1,0 +1,70 @@
+# 09 — Estimates (Mobile) / 09.3 — Estimate Create Form [40005412:18610]
+FRAME "09.3 — Estimate Create Form" 1024,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0
+  FRAME "Header-Section" 0,0 432x121 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,2 16x7 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 1,2 13x7 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,2 24x8 fill=#202020
+    FRAME "Header" 0,41 432x80 fill=#ffffff stroke=#e6e6e6/1 AL:V gap=4 pad=8,24,16,24 stretch
+      FRAME "Frame" 24,8 384x36 AL:H gap=12 pad=0,0,0,0 cross=CENTER stretch
+        FRAME "Back-Icon" 0,0 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+          FRAME "arrow-left" 9,9 18x18
+            VECTOR "Vector" 4,4 11x11 stroke=#202020/2
+        TEXT "New Estimate" 48,5 336x27 fill=#202020 grow font=Inter/Bold/22 T="New Estimate"
+      TEXT "Create a new quote for customer approval" 24,48 384x16 fill=#8d9eb2 stretch font=Inter/Regular/13 T="Create a new quote for customer approval"
+  FRAME "Content" 0,121 432x789 AL:V gap=16 pad=16,16,16,16 stretch
+    FRAME "Frame" 16,16 400x63 AL:V gap=6 pad=0,0,0,0 stretch
+      TEXT "Select Customer" 0,0 105x16 fill=#202020 font=Inter/Semi Bold/13 T="Select Customer"
+      FRAME "Frame" 0,22 400x41 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=0 pad=12,12,12,12 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "Anjali Gupta (+91 98765 43210)" 12,12 210x17 fill=#202020 font=Inter/Regular/14 T="Anjali Gupta (+91 98765 43210)"
+        FRAME "chevron" 372,13 16x16
+          VECTOR "Vector" 0,0 7x4 stroke=#8d9eb2/2
+    FRAME "Frame" 16,95 400x63 AL:V gap=6 pad=0,0,0,0 stretch
+      TEXT "Select Vehicle" 0,0 90x16 fill=#202020 font=Inter/Semi Bold/13 T="Select Vehicle"
+      FRAME "Frame" 0,22 400x41 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=0 pad=12,12,12,12 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "Hyundai Creta (MH-12-CD-5678)" 12,12 220x17 fill=#202020 font=Inter/Regular/14 T="Hyundai Creta (MH-12-CD-5678)"
+        FRAME "chevron" 372,13 16x16
+          VECTOR "Vector" 0,0 7x4 stroke=#8d9eb2/2
+    FRAME "Frame" 16,174 400x239 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+      TEXT "Add Service / Part" 16,16 124x17 fill=#202020 font=Inter/Bold/14 T="Add Service / Part"
+      FRAME "Frame" 16,45 368x178 AL:V gap=10 pad=0,0,0,0 stretch
+        FRAME "Frame" 0,0 368x59 AL:V gap=6 pad=0,0,0,0 stretch
+          TEXT "ITEM NAME" 0,0 62x13 fill=#8d9eb2 font=Inter/Regular/11 T="ITEM NAME"
+          FRAME "Frame" 0,19 368x40 fill=#f6f8f9 stroke=#e6e6e6/1 r=8 AL:H gap=0 pad=12,12,12,12 stretch
+            TEXT "Brake Pad Replacement" 12,12 147x16 fill=#202020 font=Inter/Regular/13 T="Brake Pad Replacement"
+        FRAME "Frame" 0,69 368x59 AL:H gap=12 pad=0,0,0,0 stretch
+          FRAME "Frame" 0,0 178x59 AL:V gap=6 pad=0,0,0,0 grow
+            TEXT "RATE (₹)" 0,0 45x13 fill=#8d9eb2 font=Inter/Regular/11 T="RATE (₹)"
+            FRAME "Frame" 0,19 178x40 fill=#f6f8f9 stroke=#e6e6e6/1 r=8 AL:H gap=0 pad=12,12,12,12 stretch
+              TEXT "3,200" 12,12 36x16 fill=#202020 font=Inter/Regular/13 T="3,200"
+          FRAME "Frame" 190,0 178x59 AL:V gap=6 pad=0,0,0,0 grow
+            TEXT "QTY / HOURS" 0,0 72x13 fill=#8d9eb2 font=Inter/Regular/11 T="QTY / HOURS"
+            FRAME "Frame" 0,19 178x40 fill=#f6f8f9 stroke=#e6e6e6/1 r=8 AL:H gap=0 pad=12,12,12,12 stretch
+              TEXT "1" 12,12 7x16 fill=#202020 font=Inter/Regular/13 T="1"
+        FRAME "Frame" 0,138 368x40 fill=#eef2ff r=8 AL:H gap=0 pad=12,12,12,12 main=CENTER stretch
+          TEXT "+ Add Item to List" 129,12 111x16 fill=#1c70d4 font=Inter/Semi Bold/13 T="+ Add Item to List"
+    FRAME "Frame" 16,429 400x102 AL:V gap=6 pad=0,0,0,0 stretch
+      TEXT "Customer Notes" 0,0 103x16 fill=#202020 font=Inter/Semi Bold/13 T="Customer Notes"
+      FRAME "Frame" 0,22 400x80 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=0 pad=12,12,12,12 stretch
+        TEXT "Brake pads feel worn down, please check front rotor discs too..." 12,12 392x16 fill=#8d9eb2 font=Inter/Regular/13 T="Brake pads feel worn down, please check front rotor discs too..."
+    FRAME "Frame" 16,547 400x108 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+      FRAME "Frame" 16,16 368x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "Apply Discount (%)" 0,6 117x16 fill=#202020 font=Inter/Regular/13 T="Apply Discount (%)"
+        FRAME "Frame" 318,0 50x28 fill=#f6f8f9 stroke=#e6e6e6/1 r=6 AL:H gap=0 pad=6,12,6,12
+          TEXT "10%" 12,6 26x16 fill=#202020 font=Inter/Semi Bold/13 T="10%"
+      LINE "Line" 16,56 368x0 stroke=#e6e6e6/1 stretch
+      FRAME "Frame" 16,68 368x24 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "Total Preview" 0,4 93x17 fill=#202020 font=Inter/Bold/14 T="Total Preview"
+        TEXT "₹13,222" 288,0 80x24 fill=#1c70d4 font=Inter/Extra Bold/20 T="₹13,222"
+    FRAME "Frame" 16,671 400x102 AL:V gap=10 pad=0,0,0,0 stretch
+      FRAME "Frame" 0,0 400x46 fill=#1c70d4 r=12 AL:H gap=0 pad=14,14,14,14 main=CENTER stretch
+        TEXT "Send to Customer" 135,14 131x18 fill=#ffffff font=Inter/Semi Bold/15 T="Send to Customer"
+      FRAME "Frame" 0,56 400x46 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=0 pad=14,14,14,14 main=CENTER stretch
+        TEXT "Save Draft" 162,14 76x18 fill=#202020 font=Inter/Semi Bold/15 T="Save Draft"
+  FRAME "Home-Indicator" 0,910 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+    ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

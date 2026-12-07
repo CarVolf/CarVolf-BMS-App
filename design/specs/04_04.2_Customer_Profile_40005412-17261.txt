@@ -1,0 +1,98 @@
+# 04 — Customer Management (Mobile) / 04.2 — Customer Profile [40005412:17261]
+FRAME "04.2 — Customer Profile" 552,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0
+  FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+    TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+    FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+      FRAME "ios-signal" 0,1 17x11
+        VECTOR "Vector" 0,2 16x7 fill=#202020
+      FRAME "ios-wifi-signal" 23,1 15x11
+        VECTOR "Vector" 1,2 13x7 fill=#202020
+      FRAME "ios-battery-full" 44,0 25x12
+        VECTOR "Vector" 0,2 24x8 fill=#202020
+  FRAME "Mobile-Header" 0,41 432x72 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=12 pad=16,24,16,24 cross=CENTER stretch
+    FRAME "Back-Icon" 24,16 40x40 fill=#ffffff stroke=#e6e6e6/1 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+      FRAME "arrow-left" 11,11 18x18
+        VECTOR "Vector" 4,4 11x11 stroke=#202020/2
+    TEXT "Title" 76,25 332x22 fill=#202020 grow font=Inter/Bold/18 T="Customer Profile"
+  FRAME "Profile-Content" 0,113 432x735 AL:V gap=20 pad=24,24,24,24 grow stretch
+    FRAME "Profile-Card" 24,24 384x226 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=16 pad=20,20,20,20 stretch
+      FRAME "Identity" 20,20 344x60 AL:H gap=16 pad=0,0,0,0 cross=CENTER stretch
+        INST "Initials & Picture" 0,0 64x60 fill=#f6f8f9 r=999 AL:V gap=0 pad=0,0,0,0 main=MAX cross=CENTER of="Initials & Picture / Picture Type=True" items=[]
+        FRAME "Details" 80,5 264x50 AL:V gap=4 pad=0,0,0,0 grow
+          TEXT "Anjali Gupta" 0,0 120x24 fill=#202020 font=Inter/Bold/20 T="Anjali Gupta"
+          FRAME "Tier-Status" 0,28 155x22 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+            INST "Nano Chip" 0,0 41x22 fill=#f01616*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Red"
+              FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Label" 0,0 29x14 fill=#f01616 font=SF Pro Rounded/Semibold/12 T="Label"
+            TEXT "Client since 2021" 49,3 106x16 fill=#8d9eb2 font=Inter/Regular/13 T="Client since 2021"
+      LINE "Line" 20,96 344x0 stroke=#e6e6e6/1 stretch
+      FRAME "Contact-List" 20,112 344x94 AL:V gap=12 pad=0,0,0,0 stretch
+        FRAME "Detail-Row" 0,0 344x18 AL:H gap=12 pad=0,0,0,0 cross=CENTER stretch
+          FRAME "phone" 0,0 18x18
+            VECTOR "Vector" 2,1 15x15 stroke=#8d9eb2/2
+          TEXT "+91 98334 11223" 30,1 116x17 fill=#202020 font=Inter/Regular/14 T="+91 98334 11223"
+        FRAME "Detail-Row" 0,30 344x18 AL:H gap=12 pad=0,0,0,0 cross=CENTER stretch
+          FRAME "mail" 0,0 18x18
+            VECTOR "Vector" 1,3 15x12 stroke=#8d9eb2/2
+          TEXT "anjali.gupta@outlook.com" 30,1 171x17 fill=#202020 font=Inter/Regular/14 T="anjali.gupta@outlook.com"
+        FRAME "Detail-Row" 0,60 344x34 AL:H gap=12 pad=0,0,0,0 stretch
+          FRAME "map-pin" 0,0 18x18
+            VECTOR "Vector" 2,2 14x13 stroke=#8d9eb2/2
+          TEXT "Flat 502, Sky High Towers, Powai, Mumbai - 400076" 30,0 314x34 fill=#202020 grow font=Inter/Regular/14 T="Flat 502, Sky High Towers, Powai, Mumbai - 400076"
+    FRAME "Section-Vehicles" 24,270 384x188 AL:V gap=12 pad=0,0,0,0 stretch
+      TEXT "Vehicles Owned (2)" 0,0 144x18 fill=#202020 font=Inter/Bold/15 T="Vehicles Owned (2)"
+      FRAME "Vehicle-Card" 0,30 384x73 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=8 pad=16,16,16,16 stretch
+        FRAME "Vehicle-Header" 16,16 352x18 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Title" 0,0 131x18 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+            FRAME "car" 0,0 18x18
+              VECTOR "Vector" 1,5 15x9 stroke=#1c70d4/2
+            TEXT "Hyundai Creta" 26,0 105x18 fill=#202020 font=Inter/Bold/15 T="Hyundai Creta"
+          TEXT "MH-12-CD-5678" 246,1 106x16 fill=#1c70d4 font=Inter/Semi Bold/13 T="MH-12-CD-5678"
+        TEXT "1.5L CRDi Diesel • 2022" 16,42 135x15 fill=#8d9eb2 font=Inter/Regular/12 T="1.5L CRDi Diesel • 2022"
+      FRAME "Vehicle-Card" 0,115 384x73 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=8 pad=16,16,16,16 stretch
+        FRAME "Vehicle-Header" 16,16 352x18 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Title" 0,0 116x18 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+            FRAME "car" 0,0 18x18
+              VECTOR "Vector" 1,5 15x9 stroke=#1c70d4/2
+            TEXT "Maruti Swift" 26,0 90x18 fill=#202020 font=Inter/Bold/15 T="Maruti Swift"
+          TEXT "MH-03-EF-9012" 248,1 104x16 fill=#1c70d4 font=Inter/Semi Bold/13 T="MH-03-EF-9012"
+        TEXT "1.2L DualJet Petrol • 2019" 16,42 147x15 fill=#8d9eb2 font=Inter/Regular/12 T="1.2L DualJet Petrol • 2019"
+    FRAME "Insights-Card" 24,478 384x100 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+      TEXT "Engagement Summary" 16,16 167x18 fill=#202020 font=Inter/Bold/15 T="Engagement Summary"
+      FRAME "Summary-Grid" 16,46 352x38 AL:H gap=16 pad=0,0,0,0 stretch
+        FRAME "Item" 0,0 168x38 AL:V gap=4 pad=0,0,0,0 grow
+          TEXT "Total Spent" 0,0 65x15 fill=#8d9eb2 font=Inter/Regular/12 T="Total Spent"
+          TEXT "₹48,900" 0,19 68x19 fill=#202020 font=Inter/Bold/16 T="₹48,900"
+        FRAME "Item" 184,0 168x38 AL:V gap=4 pad=0,0,0,0 grow
+          TEXT "Visits Count" 0,0 69x15 fill=#8d9eb2 font=Inter/Regular/12 T="Visits Count"
+          TEXT "6 Services" 0,19 83x19 fill=#202020 font=Inter/Bold/16 T="6 Services"
+    FRAME "Action-Bar" 24,598 384x41 AL:H gap=12 pad=0,0,0,0 stretch
+      FRAME "Action" 0,0 121x41 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=8 pad=12,12,12,12 main=CENTER cross=CENTER grow
+        FRAME "phone" 35,13 16x16
+          VECTOR "Vector" 1,1 13x13 stroke=#1c70d4/2
+        TEXT "Call" 59,12 26x17 fill=#1c70d4 font=Inter/Semi Bold/14 T="Call"
+      FRAME "Action" 133,0 121x41 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=8 pad=12,12,12,12 main=CENTER cross=CENTER grow
+        FRAME "message-square" 17,13 16x16
+          VECTOR "Vector" 2,4 12x8 stroke=#1c70d4/2
+        TEXT "Message" 41,12 62x17 fill=#1c70d4 font=Inter/Semi Bold/14 T="Message"
+      FRAME "Action" 265,0 119x41 fill=#1c70d4 r=12 AL:H gap=8 pad=12,12,12,12 main=CENTER cross=CENTER grow
+        TEXT "Edit Profile" 22,12 74x17 fill=#ffffff font=Inter/Semi Bold/14 T="Edit Profile"
+  FRAME "Bottom-Nav-Bar" 0,848 432x63 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+    FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+      FRAME "icon" 25,0 22x22
+        VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+      TEXT "Label" 7,26 58x13 fill=#8d9eb2 font=Inter/Medium/11 T="Dashboard"
+    FRAME "Leads" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+      FRAME "icon" 25,0 22x22
+        VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+      TEXT "Label" 20,26 32x13 fill=#8d9eb2 font=Inter/Medium/11 T="Leads"
+    FRAME "Appointments" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+      FRAME "icon" 25,0 22x22
+        VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+      TEXT "Label" -1,26 74x13 fill=#8d9eb2 font=Inter/Medium/11 T="Appointments"
+    FRAME "Customers" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+      FRAME "icon" 25,0 22x22
+        VECTOR "Vector" 3,2 17x17 stroke=#1c70d4/2
+      TEXT "Label" 7,26 59x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="Customers"
+  FRAME "Home-Indicator" 0,911 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+    ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

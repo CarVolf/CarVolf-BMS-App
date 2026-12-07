@@ -1,0 +1,88 @@
+# 05 — Vehicle Management (Mobile) / 05.2 — Vehicle Details [40005412:17574]
+FRAME "05.2 — Vehicle Details" 552,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0
+  FRAME "Mobile-Status-Bar" 0,0 432x43 AL:H gap=0 pad=14,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+    TEXT "Time" 24,14 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+    FRAME "Icons" 339,17 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+      FRAME "ios-signal" 0,1 17x11
+        VECTOR "Vector" 0,2 16x7 fill=#202020
+      FRAME "ios-wifi-signal" 23,1 15x11
+        VECTOR "Vector" 1,2 13x7 fill=#202020
+      FRAME "ios-battery-full" 44,0 25x12
+        VECTOR "Vector" 0,2 24x8 fill=#202020
+  FRAME "Mobile-Header" 0,43 432x60 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,20,12,20 main=SPACE_BETWEEN cross=CENTER stretch
+    FRAME "Left-Section" 20,12 194x36 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+      FRAME "Back-Icon" 0,0 36x36 fill=#f6f8f9 stroke=#e6e6e6/1 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+        FRAME "arrow-left" 10,10 16x16
+          VECTOR "Vector" 3,3 9x9 stroke=#202020/2
+      TEXT "Header-Title" 48,6 146x24 fill=#202020 font=Inter/Bold/20 T="Vehicle Details"
+  FRAME "Scroll-Content" 0,103 432x740 AL:V gap=16 pad=16,16,16,16 grow stretch
+    FRAME "Vehicle-Banner" 16,16 400x200 r=20 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Frame" 16,232 400x50 AL:H gap=0 pad=0,4,0,4 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Frame" 4,0 243x50 AL:V gap=4 pad=0,0,0,0
+        TEXT "Volkswagen Polo GT" 0,0 243x29 fill=#202020 font=Inter/Extra Bold/24 T="Volkswagen Polo GT"
+        TEXT "Model Year: 2020" 0,33 120x17 fill=#8d9eb2 font=Inter/Semi Bold/14 T="Model Year: 2020"
+      FRAME "Frame" 330,14 66x23 fill=#e6f4ea r=8 AL:H gap=0 pad=4,10,4,10
+        TEXT "ACTIVE" 10,4 46x15 fill=#137333 font=Inter/Bold/12 T="ACTIVE"
+    INST "Specification Form" 16,298 400x201 fill=#ffffff r=12 AL:V gap=12 pad=8,8,8,8 main=CENTER stretch of="Specification Form"
+      INST "Text" 8,8 167x21 r=12 AL:H gap=6 pad=0,2,0,2 cross=CENTER of="Text"
+        FRAME "Text" 2,0 67x17 AL:V gap=6 pad=0,0,0,0 main=CENTER
+          FRAME "Title" 0,0 67x17 AL:H gap=4 pad=0,0,0,0 main=CENTER cross=CENTER
+            TEXT "Sufiyan Jin" 0,0 67x17 fill=#202020 font=SF Pro Rounded/Semibold/18 lh=14P T="Engine Specification"
+      FRAME "Inputs" 8,41 384x152 r=16 AL:V gap=4 pad=0,0,0,0 stretch
+        FRAME "Input" 0,0 384x48 stroke=#e6e6e6/0.6000000238418579 AL:H gap=8 pad=8,20,8,20 cross=CENTER stretch
+          INST "Text" 20,16 100x17 r=12 AL:H gap=6 pad=0,2,0,2 cross=CENTER of="Text"
+            FRAME "Text" 2,0 67x17 AL:V gap=6 pad=0,0,0,0 main=CENTER
+              FRAME "Title" 0,0 67x17 AL:H gap=4 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Sufiyan Jin" 0,0 67x17 fill=#202020 font=SF Pro Rounded/Medium/14 lh=14P T="Engine"
+          FRAME "Text" 128,16 236x17 stroke=#8d9eb2/1 AL:H gap=12 pad=0,8,0,8 cross=CENTER grow
+            INST "Text" 8,0 159x17 r=12 AL:H gap=6 pad=0,2,0,2 cross=CENTER of="Text"
+              FRAME "Text" 2,0 67x17 AL:V gap=6 pad=0,0,0,0 main=CENTER
+                FRAME "Title" 0,0 67x17 AL:H gap=4 pad=0,0,0,0 main=CENTER cross=CENTER
+                  TEXT "Sufiyan Jin" 0,0 67x17 fill=#202020 font=SF Pro Rounded/Medium/14 lh=14P T="3.8L-V6 Twin Turbo Diesel"
+        FRAME "Input" 0,52 384x48 stroke=#e6e6e6/0.6000000238418579 AL:H gap=8 pad=8,20,8,20 cross=CENTER stretch
+          INST "Text" 20,16 100x17 r=12 AL:H gap=6 pad=0,2,0,2 cross=CENTER of="Text"
+            FRAME "Text" 2,0 67x17 AL:V gap=6 pad=0,0,0,0 main=CENTER
+              FRAME "Title" 0,0 67x17 AL:H gap=4 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Sufiyan Jin" 0,0 67x17 fill=#202020 font=SF Pro Rounded/Medium/14 lh=14P T="Transmission"
+          FRAME "Text" 128,16 236x17 stroke=#8d9eb2/1 AL:H gap=12 pad=0,8,0,8 cross=CENTER grow
+            INST "Text" 8,0 100x17 r=12 AL:H gap=6 pad=0,2,0,2 cross=CENTER of="Text"
+              FRAME "Text" 2,0 67x17 AL:V gap=6 pad=0,0,0,0 main=CENTER
+                FRAME "Title" 0,0 67x17 AL:H gap=4 pad=0,0,0,0 main=CENTER cross=CENTER
+                  TEXT "Sufiyan Jin" 0,0 67x17 fill=#202020 font=SF Pro Rounded/Medium/14 lh=14P T="5 Speed Manual"
+        FRAME "Input" 0,104 384x48 stroke=#e6e6e6/0.6000000238418579 AL:H gap=8 pad=8,20,8,20 cross=CENTER stretch
+          INST "Text" 20,16 100x17 r=12 AL:H gap=6 pad=0,2,0,2 cross=CENTER of="Text"
+            FRAME "Text" 2,0 67x17 AL:V gap=6 pad=0,0,0,0 main=CENTER
+              FRAME "Title" 0,0 67x17 AL:H gap=4 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Sufiyan Jin" 0,0 67x17 fill=#202020 font=SF Pro Rounded/Medium/14 lh=14P T="Engine"
+          FRAME "Text" 128,16 236x17 stroke=#8d9eb2/1 AL:H gap=12 pad=0,8,0,8 cross=CENTER grow
+            INST "Text" 8,0 159x17 r=12 AL:H gap=6 pad=0,2,0,2 cross=CENTER of="Text"
+              FRAME "Text" 2,0 67x17 AL:V gap=6 pad=0,0,0,0 main=CENTER
+                FRAME "Title" 0,0 67x17 AL:H gap=4 pad=0,0,0,0 main=CENTER cross=CENTER
+                  TEXT "Sufiyan Jin" 0,0 67x17 fill=#202020 font=SF Pro Rounded/Medium/14 lh=14P T="3.8L-V6 Twin Turbo Diesel"
+    FRAME "Frame" 16,515 400x102 fill=#ffffff stroke=#ebebf0/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+      TEXT "Owner Details" 16,16 104x18 fill=#202020 font=Inter/Bold/15 T="Owner Details"
+      FRAME "Frame" 16,46 368x40 AL:H gap=12 pad=0,0,0,0 cross=CENTER stretch
+        FRAME "Frame" 0,0 40x40 fill=#f0f7ff r=100 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+          FRAME "user" 10,10 20x20
+            VECTOR "Vector" 0,0 9x12 stroke=#1c70d4/2
+        FRAME "Frame" 52,3 316x34 AL:V gap=2 pad=0,0,0,0 grow
+          TEXT "Sufiyan Saifi" 0,0 86x17 fill=#202020 font=Inter/Bold/14 T="Sufiyan Saifi"
+          TEXT "+91 98230 12345" 0,19 101x15 fill=#8d9eb2 font=Inter/Regular/12 T="+91 98230 12345"
+    FRAME "Frame" 16,633 400x99 fill=#ffffff stroke=#ebebf0/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+      TEXT "Service Statistics" 16,16 130x18 fill=#202020 font=Inter/Bold/15 T="Service Statistics"
+      FRAME "Frame" 16,46 368x37 AL:H gap=20 pad=0,0,0,0 stretch
+        FRAME "Frame" 0,0 174x37 AL:V gap=4 pad=0,0,0,0 grow
+          TEXT "LAST SERVICE" 0,0 86x15 fill=#8d9eb2 font=Inter/Semi Bold/12 T="LAST SERVICE"
+          TEXT "16 July 2026" 0,19 95x18 fill=#202020 font=Inter/Bold/15 T="16 July 2026"
+        FRAME "Frame" 194,0 174x37 AL:V gap=4 pad=0,0,0,0 grow
+          TEXT "TOTAL VISITS" 0,0 81x15 fill=#8d9eb2 font=Inter/Semi Bold/12 T="TOTAL VISITS"
+          TEXT "12 Times" 0,19 66x18 fill=#1c70d4 font=Inter/Bold/15 T="12 Times"
+  FRAME "Footer-Buttons" 0,843 432x72 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=12 pad=16,16,16,16 stretch
+    INST "Button-CVG" 16,16 195x40 fill=#f6f8f9 stroke=#e6e6e6/0.5 r=8 AL:H gap=8 pad=12,16,12,16 main=CENTER cross=CENTER grow of="Button-CVG / Button Type=Admin, IsActive=False"
+      FRAME "Text" 16,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+        TEXT "Button" 0,0 52x18 fill=#202020 font=SF Pro/Medium/14 lh=18P align=CENTER T="Button"
+    INST "Button-CVG" 223,16 193x40 fill=#1c70d4 r=8 AL:H gap=8 pad=12,16,12,16 main=CENTER cross=CENTER grow of="Button-CVG / Button Type=Admin, IsActive=True"
+      FRAME "Text" 16,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+        TEXT "Button" 0,0 52x18 fill=#f6f8f9 font=SF Pro/Medium/14 lh=20P align=CENTER T="Button"
+  FRAME "Home-Indicator" 0,915 432x21 fill=#ffffff AL:V gap=0 pad=8,0,8,0 cross=CENTER stretch
+    ROUNDED_RECTANGLE "Pill" 149,8 134x5 fill=#202020 r=100

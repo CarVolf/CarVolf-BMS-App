@@ -1,0 +1,101 @@
+# 23 — Audit Logs (Mobile) / 23.2 — Login History [40005412:22118]
+FRAME "23.2 — Login History" 552,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "screen-content" 0,0 432x790 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,2 16x7 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 1,2 13x7 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,2 24x8 fill=#202020
+    FRAME "Header-Section" 0,41 432x145 AL:V gap=12 pad=16,24,16,24 stretch
+      FRAME "Nav-Back" 24,16 114x32 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+        FRAME "Back-Icon" 0,0 32x32 fill=#ffffff stroke=#e6e6e6/1 r=100 AL:H gap=0 pad=6,6,6,6 main=CENTER cross=CENTER
+          FRAME "arrow-left" 8,8 16x16
+            VECTOR "Vector" 3,3 9x9 stroke=#202020/2
+        TEXT "Dashboard" 40,8 74x17 fill=#8d9eb2 font=Inter/Semi Bold/14 T="Dashboard"
+      FRAME "Title-Block" 24,60 384x69 AL:V gap=4 pad=0,0,0,0 stretch
+        TEXT "Login History" 0,0 384x29 fill=#202020 stretch font=Inter/Bold/24 T="Login History"
+        TEXT "Monitor user login sessions, suspicious activity, and failed password attempts." 0,33 384x36 fill=#8d9eb2 stretch font=Inter/Regular/13 lh=18P T="Monitor user login sessions, suspicious activity, and failed password attempts."
+    LINE "Line" 0,186 432x0 stroke=#e6e6e6/1 stretch
+    FRAME "Login-List" 0,186 432x604 AL:V gap=12 pad=0,16,0,16 stretch
+      FRAME "Login-Card" 16,0 400x142 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=10 pad=16,16,16,16 stretch
+        FRAME "Card-Header" 16,16 368x33 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "User" 0,0 125x33 AL:V gap=2 pad=0,0,0,0
+            TEXT "Rahul Sharma" 0,0 102x18 fill=#202020 font=Inter/Bold/15 T="Rahul Sharma"
+            TEXT "Manager • Mumbai Hub" 0,20 125x13 fill=#8d9eb2 font=Inter/Regular/11 T="Manager • Mumbai Hub"
+          INST "Nano Chip" 327,6 41x22 fill=#038c73*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Green"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#00c080 font=SF Pro Rounded/Semibold/12 T="Label"
+        LINE "Line" 16,59 368x0 stroke=#e6e6e6/1 stretch
+        FRAME "Session-Specs" 16,69 368x57 AL:V gap=6 pad=0,0,0,0 stretch
+          FRAME "Spec-Row-1" 0,0 368x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+            TEXT "Login Time:" 0,0 66x15 fill=#8d9eb2 font=Inter/Regular/12 T="Login Time:"
+            TEXT "09:42 AM" 311,0 57x15 fill=#202020 font=Inter/Medium/12 T="09:42 AM"
+          FRAME "Spec-Row-2" 0,21 368x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+            TEXT "Session Duration:" 0,0 100x15 fill=#8d9eb2 font=Inter/Regular/12 T="Session Duration:"
+            TEXT "Active Now" 302,0 66x15 fill=#202020 font=Inter/Medium/12 T="Active Now"
+          FRAME "Spec-Row-3" 0,42 368x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+            TEXT "Device / Browser:" 0,0 100x15 fill=#8d9eb2 font=Inter/Regular/12 T="Device / Browser:"
+            TEXT "Chrome / Windows" 259,0 109x15 fill=#202020 font=Inter/Medium/12 T="Chrome / Windows"
+      FRAME "Login-Card" 16,154 400x142 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=10 pad=16,16,16,16 stretch
+        FRAME "Card-Header" 16,16 368x33 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "User" 0,0 143x33 AL:V gap=2 pad=0,0,0,0
+            TEXT "Anjali Desai" 0,0 87x18 fill=#202020 font=Inter/Bold/15 T="Anjali Desai"
+            TEXT "Receptionist • Mumbai Hub" 0,20 143x13 fill=#8d9eb2 font=Inter/Regular/11 T="Receptionist • Mumbai Hub"
+          INST "Nano Chip" 327,6 41x22 fill=#038c73*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Green"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#00c080 font=SF Pro Rounded/Semibold/12 T="Label"
+        LINE "Line" 16,59 368x0 stroke=#e6e6e6/1 stretch
+        FRAME "Session-Specs" 16,69 368x57 AL:V gap=6 pad=0,0,0,0 stretch
+          FRAME "Spec-Row-1" 0,0 368x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+            TEXT "Login Time:" 0,0 66x15 fill=#8d9eb2 font=Inter/Regular/12 T="Login Time:"
+            TEXT "09:12 AM" 313,0 55x15 fill=#202020 font=Inter/Medium/12 T="09:12 AM"
+          FRAME "Spec-Row-2" 0,21 368x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+            TEXT "Session Duration:" 0,0 100x15 fill=#8d9eb2 font=Inter/Regular/12 T="Session Duration:"
+            TEXT "1h 12m" 328,0 40x15 fill=#202020 font=Inter/Medium/12 T="1h 12m"
+          FRAME "Spec-Row-3" 0,42 368x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+            TEXT "Device / Browser:" 0,0 100x15 fill=#8d9eb2 font=Inter/Regular/12 T="Device / Browser:"
+            TEXT "Safari / iOS" 304,0 64x15 fill=#202020 font=Inter/Medium/12 T="Safari / iOS"
+      FRAME "Login-Card" 16,308 400x142 fill=#ffffff stroke=#ff1619*0.30/1 r=12 AL:V gap=10 pad=16,16,16,16 stretch
+        FRAME "Card-Header" 16,16 368x33 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "User" 0,0 125x33 AL:V gap=2 pad=0,0,0,0
+            TEXT "Nitin Gandhi" 0,0 91x18 fill=#202020 font=Inter/Bold/15 T="Nitin Gandhi"
+            TEXT "Super Admin • Delhi Ext" 0,20 125x13 fill=#8d9eb2 font=Inter/Regular/11 T="Super Admin • Delhi Ext"
+          INST "Nano Chip" 327,6 41x22 fill=#f01616*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Red"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#f01616 font=SF Pro Rounded/Semibold/12 T="Label"
+        LINE "Line" 16,59 368x0 stroke=#e6e6e6/1 stretch
+        FRAME "Session-Specs" 16,69 368x57 AL:V gap=6 pad=0,0,0,0 stretch
+          FRAME "Spec-Row-1" 0,0 368x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+            TEXT "Login Time:" 0,0 66x15 fill=#8d9eb2 font=Inter/Regular/12 T="Login Time:"
+            TEXT "Yesterday, 06:30 PM" 248,0 120x15 fill=#202020 font=Inter/Medium/12 T="Yesterday, 06:30 PM"
+          FRAME "Spec-Row-2" 0,21 368x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+            TEXT "Session Duration:" 0,0 100x15 fill=#8d9eb2 font=Inter/Regular/12 T="Session Duration:"
+            TEXT "-" 362,0 6x15 fill=#202020 font=Inter/Medium/12 T="-"
+          FRAME "Spec-Row-3" 0,42 368x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+            TEXT "Device / Browser:" 0,0 100x15 fill=#8d9eb2 font=Inter/Regular/12 T="Device / Browser:"
+            TEXT "Unknown / Linux" 272,0 96x15 fill=#202020 font=Inter/Medium/12 T="Unknown / Linux"
+      FRAME "Login-Card" 16,462 400x142 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=10 pad=16,16,16,16 stretch
+        FRAME "Card-Header" 16,16 368x33 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "User" 0,0 125x33 AL:V gap=2 pad=0,0,0,0
+            TEXT "Amit Sharma" 0,0 95x18 fill=#202020 font=Inter/Bold/15 T="Amit Sharma"
+            TEXT "Manager • Mumbai Hub" 0,20 125x13 fill=#8d9eb2 font=Inter/Regular/11 T="Manager • Mumbai Hub"
+          INST "Nano Chip" 327,6 41x22 fill=#038c73*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Green"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#00c080 font=SF Pro Rounded/Semibold/12 T="Label"
+        LINE "Line" 16,59 368x0 stroke=#e6e6e6/1 stretch
+        FRAME "Session-Specs" 16,69 368x57 AL:V gap=6 pad=0,0,0,0 stretch
+          FRAME "Spec-Row-1" 0,0 368x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+            TEXT "Login Time:" 0,0 66x15 fill=#8d9eb2 font=Inter/Regular/12 T="Login Time:"
+            TEXT "Yesterday, 09:30 AM" 247,0 121x15 fill=#202020 font=Inter/Medium/12 T="Yesterday, 09:30 AM"
+          FRAME "Spec-Row-2" 0,21 368x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+            TEXT "Session Duration:" 0,0 100x15 fill=#8d9eb2 font=Inter/Regular/12 T="Session Duration:"
+            TEXT "8h 15m" 326,0 42x15 fill=#202020 font=Inter/Medium/12 T="8h 15m"
+          FRAME "Spec-Row-3" 0,42 368x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+            TEXT "Device / Browser:" 0,0 100x15 fill=#8d9eb2 font=Inter/Regular/12 T="Device / Browser:"
+            TEXT "Chrome / Windows" 259,0 109x15 fill=#202020 font=Inter/Medium/12 T="Chrome / Windows"
+  FRAME "Home-Indicator" 0,911 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+    ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

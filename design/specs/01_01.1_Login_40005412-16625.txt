@@ -1,0 +1,51 @@
+# 01 — Authentication (Mobile) / 01.1 — Login [40005412:16625]
+FRAME "01.1 — Login" 100,100 432x960 fill=#f6f8f9 r=36
+  INST "Status Bar Section" 0,0 432x60 AL:V gap=0 pad=0,0,0,0 of="Status Bar Section" items=["CarVolf Garage"]
+  FRAME "Hero-Backdrop" 0,60 432x220 fill=IMG AL:V gap=12 pad=24,24,24,24 main=MAX
+  FRAME "Role-Selector" 0,300 432x87 AL:V gap=12 pad=4,16,4,16
+    INST "Text-CVG" 16,4 56x19 AL:H gap=8 pad=0,0,0,0 cross=CENTER of="Text-CVG / Atom Text=Horizontal"
+      FRAME "Text - H" 0,0 57x17 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+        TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="Login as"
+    FRAME "Role-Buttons" 16,35 400x48 AL:H gap=12 pad=0,0,0,0 stretch
+      INST "Button-CVG" 0,0 193x48 fill=#1c70d4 r=8 AL:H gap=8 pad=12,16,12,16 main=CENTER cross=CENTER grow of="Button-CVG / Button Type=Admin, IsActive=True"
+        INST "JinIcon/home" 16,14 24x24 of="JinIcon/home"
+        FRAME "Text" 16,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "Button" 0,0 52x18 fill=#f6f8f9 font=SF Pro Rounded/Medium/20 lh=20P align=CENTER T="Button"
+      INST "Button-CVG" 205,0 195x48 fill=#f6f8f9 stroke=#e6e6e6/0.5 r=8 AL:H gap=8 pad=12,16,12,16 main=CENTER cross=CENTER grow of="Button-CVG / Button Type=Admin, IsActive=False"
+        INST "JinIcon/home" 16,14 20x20 of="JinIcon/home"
+        FRAME "Text" 16,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "Button" 0,0 52x18 fill=#202020 font=SF Pro Rounded/Regular/18 lh=18P align=CENTER T="Button"
+  FRAME "Form-Container" 16,407 400x418 fill=#ffffff r=36 AL:V gap=20 pad=20,20,20,20
+    INST "Text-CVG" 20,20 360x63 AL:H gap=8 pad=0,0,0,0 cross=CENTER stretch of="Text-CVG / Atom Text=Vertical"
+      FRAME "Text - V" 0,0 57x17 AL:V gap=4 pad=0,0,0,0 main=CENTER
+        TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="Sign In"
+        TEXT "Text" 0,21 34x17 fill=#8d9eb2 font=SF Pro Rounded/Medium/14 T="Access your workspace and customer bookings"
+    FRAME "Input-Fields" 20,103 360x190 AL:V gap=16 pad=0,0,0,0 stretch
+      INST "Input-CVG" 0,0 360x69 AL:V gap=4 pad=0,0,0,0 main=CENTER stretch of="Input-CVG / State=Email"
+        FRAME "Title" 0,0 32x17 AL:H gap=4 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "Email" 0,0 32x17 fill=#202020 font=SF Pro Rounded/Medium/16 lh=16P T="Email"
+        FRAME "Input Field" 0,21 300x48 fill=#ffffff stroke=#e6e6e6/0.6000000238418579 r=8 AL:H gap=8 pad=8,16,8,16 cross=CENTER stretch
+          INST "JinIcon/mail" 16,12 24x24 of="JinIcon/mail"
+          FRAME "Title" 16,15 268x19 AL:H gap=6 pad=0,0,0,0 cross=CENTER grow
+            TEXT "Body" 0,0 268x19 fill=#8d9eb2 grow font=SF Pro Rounded/Regular/16 T="Enter email address"
+      INST "Input-CVG" 0,85 360x69 AL:V gap=4 pad=0,0,0,0 main=CENTER stretch of="Input-CVG / State=Email"
+        FRAME "Title" 0,0 32x17 AL:H gap=4 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "Email" 0,0 32x17 fill=#202020 font=SF Pro Rounded/Medium/16 lh=16P T="Password"
+        FRAME "Input Field" 0,21 300x48 fill=#ffffff stroke=#e6e6e6/0.6000000238418579 r=8 AL:H gap=8 pad=8,16,8,16 cross=CENTER stretch
+          INST "JinIcon/mail" 16,12 24x24 of="JinIcon/mail"
+          FRAME "Title" 16,15 268x19 AL:H gap=6 pad=0,0,0,0 cross=CENTER grow
+            TEXT "Body" 0,0 268x19 fill=#8d9eb2 grow font=SF Pro Rounded/Regular/16 T="•••••••••••••••••"
+          INST "JinIcon/chevron-down" 260,12 24x24 of="JinIcon/chevron-down"
+      FRAME "Options" 0,170 360x20 AL:H gap=20 pad=0,0,0,0 cross=CENTER stretch
+        INST "Check/Radio" 0,0 229x20 AL:H gap=8 pad=0,0,0,0 cross=CENTER grow of="Check/Radio / Type=Check Box, IsChecked=False"
+          FRAME "Check Box" 0,0 20x20 fill=#e6e6e6 r=4 AL:H gap=4 pad=0,0,0,0 main=CENTER cross=CENTER
+          FRAME "Text" 28,2 28x16 AL:H gap=2 pad=0,0,0,0 cross=CENTER
+            TEXT "Text" 0,0 28x19 fill=#202020 font=SF Pro Rounded/Regular/16 lh=16P T="Remember me"
+        TEXT "Forgot-Link" 249,2 111x17 fill=#1c70d4 font=SJ Pro/SemiBold/14 T="Forgot Password?"
+    INST "Button-CVG" 20,313 360x48 fill=#1c70d4 r=8 AL:H gap=8 pad=12,16,12,16 main=CENTER cross=CENTER stretch of="Button-CVG / Button Type=Admin, IsActive=True"
+      FRAME "Text" 16,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+        TEXT "Button" 0,0 52x18 fill=#f6f8f9 font=SF Pro Rounded/Medium/20 lh=20P align=CENTER T="Button"
+    INST "Text-CVG" 20,381 109x17 AL:H gap=8 pad=0,0,0,0 cross=CENTER of="Text-CVG / Atom Text=Horizontal"
+      FRAME "Text - H" 0,0 57x17 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+        TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="Login with Google"
+  INST "Status Bar Atom" 0,900 432x60 AL:H gap=0 pad=6,12,6,12 main=CENTER cross=CENTER stretch of="Status Bar Atom / Change Bar=Gesture" items=[]

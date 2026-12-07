@@ -1,0 +1,80 @@
+# 12 — Quality Control & Delivery (Mobile) / 12.6 — Vehicle Handover [40005412:19374]
+FRAME "12.6 — Vehicle Handover" 2440,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Main-Scroll" 0,0 432x906 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,0 17x11 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 0,0 15x11 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,0 25x12 fill=#202020
+    FRAME "Header-Section" 0,41 432x69 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=16,24,16,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Left-Group" 24,16 247x37 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+        FRAME "Back-Icon" 0,1 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+          FRAME "arrow-left" 10,10 16x16
+            VECTOR "Vector" 0,0 16x16 stroke=#202020/2
+        FRAME "Title-Block" 48,0 199x37 AL:V gap=2 pad=0,0,0,0
+          TEXT "Vehicle Handover" 0,0 156x22 fill=#202020 font=Inter/Bold/18 T="Vehicle Handover"
+          TEXT "Gate Release and Customer Handover" 0,24 199x13 fill=#8d9eb2 font=Inter/Regular/11 T="Gate Release and Customer Handover"
+    FRAME "Content" 0,110 432x796 AL:V gap=16 pad=20,20,20,20 stretch
+      FRAME "Target-Profile" 20,20 392x60 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=4 pad=12,12,12,12 stretch
+        TEXT "Hyundai Creta • MH-12-CD-5678" 12,12 182x36 fill=#202020 grow font=Inter/Bold/15 T="Hyundai Creta • MH-12-CD-5678"
+        TEXT "Customer: Anjali Gupta • Total: ₹13,222 (Paid)" 198,12 182x30 fill=#8d9eb2 grow font=Inter/Regular/12 T="Customer: Anjali Gupta • Total: ₹13,222 (Paid)"
+      FRAME "Checklist-Block" 20,96 392x163 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        TEXT "Pre-Delivery Verification Checklist" 16,16 238x17 fill=#202020 font=Inter/Bold/14 T="Pre-Delivery Verification Checklist"
+        FRAME "Check-Rows" 16,45 360x102 AL:V gap=10 pad=0,0,0,0 stretch
+          FRAME "Check-Row-1" 0,0 360x18 AL:H gap=10 pad=0,0,0,0 cross=CENTER stretch
+            FRAME "Box-Active" 0,0 18x18 fill=#1c70d4 r=4 AL:H gap=0 pad=3,3,3,3 main=CENTER cross=CENTER
+              FRAME "check" 3,3 12x12
+                VECTOR "Vector" 0,0 12x12 stroke=#ffffff/2
+            TEXT "All personal items returned to glovebox" 28,1 332x16 fill=#202020 grow font=Inter/Regular/13 T="All personal items returned to glovebox"
+          FRAME "Check-Row-2" 0,28 360x18 AL:H gap=10 pad=0,0,0,0 cross=CENTER stretch
+            FRAME "Box-Active" 0,0 18x18 fill=#1c70d4 r=4 AL:H gap=0 pad=3,3,3,3 main=CENTER cross=CENTER
+              FRAME "check" 3,3 12x12
+                VECTOR "Vector" 0,0 12x12 stroke=#ffffff/2
+            TEXT "Premium interior vacuum clean complete" 28,1 332x16 fill=#202020 grow font=Inter/Regular/13 T="Premium interior vacuum clean complete"
+          FRAME "Check-Row-3" 0,56 360x18 AL:H gap=10 pad=0,0,0,0 cross=CENTER stretch
+            FRAME "Box-Active" 0,0 18x18 fill=#1c70d4 r=4 AL:H gap=0 pad=3,3,3,3 main=CENTER cross=CENTER
+              FRAME "check" 3,3 12x12
+                VECTOR "Vector" 0,0 12x12 stroke=#ffffff/2
+            TEXT "All diagnostic job card parameters met" 28,1 332x16 fill=#202020 grow font=Inter/Regular/13 T="All diagnostic job card parameters met"
+          FRAME "Check-Row-4" 0,84 360x18 AL:H gap=10 pad=0,0,0,0 cross=CENTER stretch
+            FRAME "Box-Active" 0,0 18x18 fill=#1c70d4 r=4 AL:H gap=0 pad=3,3,3,3 main=CENTER cross=CENTER
+              FRAME "check" 3,3 12x12
+                VECTOR "Vector" 0,0 12x12 stroke=#ffffff/2
+            TEXT "Invoice fully cleared via Google Pay UPI" 28,1 332x16 fill=#202020 grow font=Inter/Regular/13 T="Invoice fully cleared via Google Pay UPI"
+      FRAME "Documentation-Block" 20,275 392x141 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        TEXT "Handover Photographic Evidence" 16,16 229x17 fill=#202020 font=Inter/Bold/14 T="Handover Photographic Evidence"
+        FRAME "Photo-Grid" 16,45 360x80 AL:H gap=12 pad=0,0,0,0 stretch
+          FRAME "Photo-Label" 0,0 174x80 fill=#f6f8f9 r=8 AL:V gap=6 pad=0,0,0,0 main=CENTER cross=CENTER grow
+            VECTOR "Vector" 77,21 20x20 fill=#808089
+            TEXT "FRONT VIEW" 53,47 68x13 fill=#808089 font=Inter/Regular/11 T="FRONT VIEW"
+          FRAME "Photo-Label" 186,0 174x80 fill=#f6f8f9 r=8 AL:V gap=6 pad=0,0,0,0 main=CENTER cross=CENTER grow
+            VECTOR "Vector" 77,21 20x20 fill=#808089
+            TEXT "REAR VIEW" 58,47 59x13 fill=#808089 font=Inter/Regular/11 T="REAR VIEW"
+      FRAME "Signature-Block" 20,432 392x161 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        TEXT "Customer digital confirmation signature" 16,16 274x17 fill=#202020 font=Inter/Bold/14 T="Customer digital confirmation signature"
+        FRAME "Signature-Pad" 16,45 360x100 fill=#f6f8f9 stroke=#ebebf0/1 r=8 AL:H gap=0 pad=16,16,16,16 main=CENTER cross=CENTER stretch
+          TEXT "Anjali Gupta (Digitally Signed)" 96,43 168x15 fill=#8d9eb2 font=Inter/Regular/12 T="Anjali Gupta (Digitally Signed)"
+      FRAME "OTP-Block" 20,609 392x111 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        TEXT "Verify OTP for Security Gatepass" 16,16 226x17 fill=#202020 font=Inter/Bold/14 T="Verify OTP for Security Gatepass"
+        FRAME "PIN-Grid" 16,45 360x50 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          FRAME "Digit-0" 0,0 44x50 fill=#f6f8f9 stroke=#e6e6e6/1 r=12 AL:H gap=0 pad=10,10,10,10 main=CENTER cross=CENTER
+            TEXT "4" 16,14 13x22 fill=#202020 font=Inter/Bold/18 T="4"
+          FRAME "Digit-1" 63,0 44x50 fill=#f6f8f9 stroke=#e6e6e6/1 r=12 AL:H gap=0 pad=10,10,10,10 main=CENTER cross=CENTER
+            TEXT "2" 16,14 12x22 fill=#202020 font=Inter/Bold/18 T="2"
+          FRAME "Digit-2" 126,0 44x50 fill=#f6f8f9 stroke=#1c70d4/1 r=12 AL:H gap=0 pad=10,10,10,10 main=CENTER cross=CENTER
+            TEXT "0" 16,14 13x22 fill=#202020 font=Inter/Bold/18 T="0"
+          FRAME "Digit-3" 190,0 44x50 fill=#f6f8f9 stroke=#e6e6e6/1 r=12 AL:H gap=0 pad=10,10,10,10 main=CENTER cross=CENTER
+            TEXT "9" 16,14 12x22 fill=#202020 font=Inter/Bold/18 T="9"
+          FRAME "Digit-4" 253,0 44x50 fill=#f6f8f9 stroke=#e6e6e6/1 r=12 AL:H gap=0 pad=10,10,10,10 main=CENTER cross=CENTER
+            TEXT "1" 18,14 9x22 fill=#202020 font=Inter/Bold/18 T="1"
+          FRAME "Digit-5" 316,0 44x50 fill=#f6f8f9 stroke=#e6e6e6/1 r=12 AL:H gap=0 pad=10,10,10,10 main=CENTER cross=CENTER
+            TEXT "6" 16,14 12x22 fill=#202020 font=Inter/Bold/18 T="6"
+      INST "Button-CVG" 20,736 392x40 fill=#1c70d4 r=8 AL:H gap=8 pad=12,16,12,16 main=CENTER cross=CENTER stretch of="Button-CVG / Button Type=Admin, IsActive=True"
+        FRAME "Text" 16,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "Button" 0,0 52x18 fill=#f6f8f9 font=SF Pro Rounded/Medium/20 lh=20P align=CENTER T="Button"
+  FRAME "Home-Indicator" 0,911 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+    ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

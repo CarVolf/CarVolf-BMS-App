@@ -1,0 +1,77 @@
+# 10 — Work Orders (Mobile) / 10.2 — Work Order Details [40005412:18775]
+FRAME "10.2 — Work Order Details" 552,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0
+  FRAME "Header-Section" 0,0 432x121 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,2 16x7 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 1,2 13x7 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,2 24x8 fill=#202020
+    FRAME "Header" 0,41 432x80 fill=#ffffff stroke=#e6e6e6/1 AL:V gap=4 pad=8,24,16,24 stretch
+      FRAME "Frame" 24,8 384x36 AL:H gap=12 pad=0,0,0,0 cross=CENTER stretch
+        FRAME "Back-Icon" 0,0 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+          FRAME "arrow-left" 9,9 18x18
+            VECTOR "Vector" 4,4 11x11 stroke=#202020/2
+        TEXT "WO-2024-0342" 48,5 336x27 fill=#202020 grow font=Inter/Bold/22 T="WO-2024-0342"
+      TEXT "Hyundai Creta • Bay 2" 24,48 384x16 fill=#8d9eb2 stretch font=Inter/Regular/13 T="Hyundai Creta • Bay 2"
+  FRAME "Content" 0,121 432x619 AL:V gap=16 pad=16,16,16,16 stretch
+    FRAME "Frame" 16,16 400x63 AL:H gap=12 pad=0,0,0,0 stretch
+      FRAME "Frame" 0,0 194x63 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=4 pad=12,12,12,12 grow
+        TEXT "ELAPSED TIME" 12,12 79x13 fill=#8d9eb2 font=Inter/Regular/11 T="ELAPSED TIME"
+        TEXT "3h 45m" 12,29 68x22 fill=#1c70d4 font=Inter/Bold/18 T="3h 45m"
+      FRAME "Frame" 206,0 194x63 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=4 pad=12,12,12,12 grow
+        TEXT "EST. REMAINING" 12,12 88x13 fill=#8d9eb2 font=Inter/Regular/11 T="EST. REMAINING"
+        TEXT "0h 15m" 12,29 65x22 fill=#e3ab00 font=Inter/Bold/18 T="0h 15m"
+    FRAME "Frame" 16,95 400x68 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=12 pad=16,16,16,16 cross=CENTER stretch
+      FRAME "Frame" 16,16 36x36 fill=#eef2ff r=100 AL:H gap=0 pad=8,8,8,8
+        FRAME "user" 8,8 20x20
+          VECTOR "Vector" 0,0 9x12 stroke=#1c70d4/2
+      FRAME "Frame" 64,17 320x34 AL:V gap=2 pad=0,0,0,0 grow
+        TEXT "Vikram Singh" 0,0 92x17 fill=#202020 font=Inter/Bold/14 T="Vikram Singh"
+        TEXT "Assigned Technician • Bay 2" 0,19 162x15 fill=#8d9eb2 font=Inter/Regular/12 T="Assigned Technician • Bay 2"
+    FRAME "Frame" 16,179 400x189 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+      TEXT "Tasks Checklist (50%)" 16,16 154x17 fill=#202020 font=Inter/Bold/14 T="Tasks Checklist (50%)"
+      FRAME "Frame" 16,45 368x128 AL:V gap=8 pad=0,0,0,0 stretch
+        FRAME "Frame" 0,0 368x26 AL:H gap=0 pad=0,0,8,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 368x18 AL:H gap=8 pad=0,0,0,0 cross=CENTER grow
+            FRAME "checkbox" 0,0 18x18
+              VECTOR "Vector" 0,0 17x17 fill=#1c70d4 stroke=#1c70d4/2
+            TEXT "Engine Oil Flush & Change" 26,1 161x16 fill=#8d9eb2 font=Inter/Regular/13 T="Engine Oil Flush & Change"
+        FRAME "Frame" 0,34 368x26 AL:H gap=0 pad=0,0,8,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 368x18 AL:H gap=8 pad=0,0,0,0 cross=CENTER grow
+            FRAME "checkbox" 0,0 18x18
+              VECTOR "Vector" 0,0 17x17 fill=#1c70d4 stroke=#1c70d4/2
+            TEXT "Oil Filter replacement plug check" 26,1 202x16 fill=#8d9eb2 font=Inter/Regular/13 T="Oil Filter replacement plug check"
+        FRAME "Frame" 0,68 368x26 AL:H gap=0 pad=0,0,8,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 301x18 AL:H gap=8 pad=0,0,0,0 cross=CENTER grow
+            FRAME "checkbox" 0,0 18x18
+              VECTOR "Vector" 0,0 10x5 stroke=#8d9eb2/2
+            TEXT "OEM Brake Pad Assembly replacement" 26,1 239x16 fill=#202020 font=Inter/Regular/13 T="OEM Brake Pad Assembly replacement"
+          FRAME "Frame" 301,1 67x16 fill=#fffbeb r=4 AL:H gap=0 pad=2,6,2,6
+            TEXT "In Progress" 6,2 55x12 fill=#e3ab00 font=Inter/Semi Bold/10 T="In Progress"
+        FRAME "Frame" 0,102 368x26 AL:H gap=0 pad=0,0,8,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 316x18 AL:H gap=8 pad=0,0,0,0 cross=CENTER grow
+            FRAME "checkbox" 0,0 18x18
+              VECTOR "Vector" 0,0 10x5 stroke=#8d9eb2/2
+            TEXT "AC Gas R134a Flush and Refill Pack" 26,1 218x16 fill=#202020 font=Inter/Regular/13 T="AC Gas R134a Flush and Refill Pack"
+          FRAME "Frame" 316,1 52x16 fill=#f6f8f9 r=4 AL:H gap=0 pad=2,6,2,6
+            TEXT "Pending" 6,2 40x12 fill=#8d9eb2 font=Inter/Semi Bold/10 T="Pending"
+    FRAME "Frame" 16,384 400x101 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+      TEXT "Allocated Spare Parts" 16,16 149x17 fill=#202020 font=Inter/Bold/14 T="Allocated Spare Parts"
+      FRAME "Frame" 16,45 368x40 AL:V gap=8 pad=0,0,0,0 stretch
+        FRAME "Frame" 0,0 368x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          TEXT "Front Brake Pads Set (OEM)" 0,0 172x16 fill=#202020 font=Inter/Regular/13 T="Front Brake Pads Set (OEM)"
+          TEXT "Qty 1" 336,0 32x16 fill=#8d9eb2 font=Inter/Semi Bold/13 T="Qty 1"
+        FRAME "Frame" 0,24 368x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          TEXT "Fully Synth Engine Oil 4L" 0,0 152x16 fill=#202020 font=Inter/Regular/13 T="Fully Synth Engine Oil 4L"
+          TEXT "Qty 1" 336,0 32x16 fill=#8d9eb2 font=Inter/Semi Bold/13 T="Qty 1"
+    FRAME "Frame" 16,501 400x102 AL:V gap=10 pad=0,0,0,0 stretch
+      FRAME "Frame" 0,0 400x46 fill=#00c080 r=12 AL:H gap=0 pad=14,14,14,14 main=CENTER stretch
+        TEXT "Complete Work Order" 121,14 158x18 fill=#ffffff font=Inter/Semi Bold/15 T="Complete Work Order"
+      FRAME "Frame" 0,56 400x46 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=0 pad=14,14,14,14 main=CENTER stretch
+        TEXT "Log Extra Parts" 145,14 111x18 fill=#202020 font=Inter/Semi Bold/15 T="Log Extra Parts"
+  FRAME "Home-Indicator" 0,740 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+    ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

@@ -1,0 +1,119 @@
+# 05 — Vehicle Management (Mobile) / 05.1 — Vehicle List [40005412:17469]
+FRAME "05.1 — Vehicle List" 80,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0
+  FRAME "Mobile-Status-Bar" 0,0 432x43 AL:H gap=0 pad=14,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+    TEXT "Time" 24,14 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+    FRAME "Icons" 339,17 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+      FRAME "ios-signal" 0,1 17x11
+        VECTOR "Vector" 0,2 16x7 fill=#202020
+      FRAME "ios-wifi-signal" 23,1 15x11
+        VECTOR "Vector" 1,2 13x7 fill=#202020
+      FRAME "ios-battery-full" 44,0 25x12
+        VECTOR "Vector" 0,2 24x8 fill=#202020
+  FRAME "Mobile-Header" 0,43 432x58 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,20,12,20 main=SPACE_BETWEEN cross=CENTER stretch
+    FRAME "Left-Section" 20,17 84x24 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+      TEXT "Header-Title" 0,0 84x24 fill=#202020 font=Inter/Bold/20 T="Vehicles"
+    FRAME "Filter-Icon" 378,12 34x34 fill=#f6f8f9 stroke=#e6e6e6/1 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+      FRAME "sliders" 8,8 18x18
+        VECTOR "Vector" 1,2 15x14 stroke=#202020/2
+  FRAME "Frame" 0,101 432x128 fill=#ffffff stroke=#e6e6e6/1 AL:V gap=12 pad=16,16,16,16 stretch
+    INST "Search Bar" 16,16 400x48 fill=#ffffff r=8 AL:H gap=8 pad=2,8,2,8 cross=CENTER stretch of="Search Bar / Search Type=Default"
+      FRAME "Search Icon" 8,2 44x44 AL:H gap=10 pad=8,8,8,8 main=CENTER cross=CENTER stretch
+        INST "JinIcon/search" 8,8 28x28 stretch of="JinIcon/search"
+      FRAME "Content" 60,16 332x17 AL:H gap=10 pad=0,0,0,0 cross=CENTER grow
+        TEXT "supporting-text" 0,0 108x17 fill=#808080 font=SF Pro Rounded/Regular/16 lh=16P T="Search Students..."
+    FRAME "Frame" 16,76 400x36 AL:H gap=8 pad=0,0,0,0 stretch
+      INST "Tabs" 0,0 64x36 fill=#ffd600 r=999 AL:H gap=2 pad=6,12,6,12 main=CENTER cross=CENTER of="Tabs / Size=Small, IsActive=True"
+        INST "Smart Text Atom" 22,8 20x20 r=12 AL:H gap=4 pad=2,2,2,2 cross=CENTER of="Smart Text Atom"
+          FRAME "Smart Text" 2,2 72x16 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+            TEXT "Smart Text" 0,0 72x16 fill=#202020 font=SF Pro/Medium/14 lh=16P T="All"
+      INST "Tabs" 72,0 69x36 r=999 AL:H gap=4 pad=6,12,6,12 main=CENTER cross=CENTER of="Tabs / Size=Small, IsActive=False"
+        INST "Smart Text Atom" 19,8 26x20 r=12 AL:H gap=4 pad=2,2,2,2 cross=CENTER of="Smart Text Atom"
+          FRAME "Smart Text" 2,2 72x16 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+            TEXT "Smart Text" 0,0 72x16 fill=#202020 font=SF Pro/Regular/14 lh=16P T="Active"
+      INST "Tabs" 149,0 80x36 r=999 AL:H gap=4 pad=6,12,6,12 main=CENTER cross=CENTER of="Tabs / Size=Small, IsActive=False"
+        INST "Smart Text Atom" 19,8 26x20 r=12 AL:H gap=4 pad=2,2,2,2 cross=CENTER of="Smart Text Atom"
+          FRAME "Smart Text" 2,2 72x16 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+            TEXT "Smart Text" 0,0 72x16 fill=#202020 font=SF Pro/Regular/14 lh=16P T="Inactive"
+  FRAME "Scroll-Content" 0,229 432x627 AL:V gap=12 pad=16,16,16,16 grow stretch
+    FRAME "Vehicle-Card" 16,16 400x112 fill=#ffffff stroke=#ebebf0/1 r=16 AL:H gap=16 pad=16,16,16,16 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Rectangle" 16,16 80x80 r=12
+      FRAME "Frame" 112,25 272x62 AL:V gap=6 pad=0,0,0,0 grow
+        FRAME "Frame" 0,0 272x19 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Volkswagen Polo GT" 0,0 160x19 fill=#202020 font=Inter/Bold/16 T="Volkswagen Polo GT"
+          FRAME "Frame" 222,1 50x17 fill=#e6f4ea r=6 AL:H gap=0 pad=2,8,2,8
+            TEXT "Active" 8,2 34x13 fill=#137333 font=Inter/Semi Bold/11 T="Active"
+        TEXT "RJ14-UF-0666" 0,25 93x16 fill=#1c70d4 font=Inter/Medium/13 T="RJ14-UF-0666"
+        FRAME "Frame" 0,47 130x15 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+          FRAME "user-icon" 0,2 12x12
+            VECTOR "Vector" 0,0 9x12 stroke=#8d9eb2/2
+          TEXT "Owner: Sufiyan Saifi" 16,0 114x15 fill=#8d9eb2 font=Inter/Regular/12 T="Owner: Sufiyan Saifi"
+    FRAME "Vehicle-Card" 16,140 400x112 fill=#ffffff stroke=#ebebf0/1 r=16 AL:H gap=16 pad=16,16,16,16 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Rectangle" 16,16 80x80 r=12
+      FRAME "Frame" 112,25 272x62 AL:V gap=6 pad=0,0,0,0 grow
+        FRAME "Frame" 0,0 272x19 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Hyundai Creta" 0,0 112x19 fill=#202020 font=Inter/Bold/16 T="Hyundai Creta"
+          FRAME "Frame" 222,1 50x17 fill=#e6f4ea r=6 AL:H gap=0 pad=2,8,2,8
+            TEXT "Active" 8,2 34x13 fill=#137333 font=Inter/Semi Bold/11 T="Active"
+        TEXT "MH-12-CD-5678" 0,25 105x16 fill=#1c70d4 font=Inter/Medium/13 T="MH-12-CD-5678"
+        FRAME "Frame" 0,47 138x15 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+          FRAME "user-icon" 0,2 12x12
+            VECTOR "Vector" 0,0 9x12 stroke=#8d9eb2/2
+          TEXT "Owner: Rahul Sharma" 16,0 122x15 fill=#8d9eb2 font=Inter/Regular/12 T="Owner: Rahul Sharma"
+    FRAME "Vehicle-Card" 16,264 400x112 fill=#ffffff stroke=#ebebf0/1 r=16 AL:H gap=16 pad=16,16,16,16 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Rectangle" 16,16 80x80 r=12
+      FRAME "Frame" 112,25 272x62 AL:V gap=6 pad=0,0,0,0 grow
+        FRAME "Frame" 0,0 272x19 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "BMW 3 Series" 0,0 110x19 fill=#202020 font=Inter/Bold/16 T="BMW 3 Series"
+          FRAME "Frame" 213,1 59x17 fill=#f1f3f4 r=6 AL:H gap=0 pad=2,8,2,8
+            TEXT "Inactive" 8,2 43x13 fill=#5f6368 font=Inter/Semi Bold/11 T="Inactive"
+        TEXT "MH-01-GH-3456" 0,25 107x16 fill=#1c70d4 font=Inter/Medium/13 T="MH-01-GH-3456"
+        FRAME "Frame" 0,47 115x15 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+          FRAME "user-icon" 0,2 12x12
+            VECTOR "Vector" 0,0 9x12 stroke=#8d9eb2/2
+          TEXT "Owner: Priya Nair" 16,0 99x15 fill=#8d9eb2 font=Inter/Regular/12 T="Owner: Priya Nair"
+    FRAME "Vehicle-Card" 16,388 400x112 fill=#ffffff stroke=#ebebf0/1 r=16 AL:H gap=16 pad=16,16,16,16 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Rectangle" 16,16 80x80 r=12
+      FRAME "Frame" 112,25 272x62 AL:V gap=6 pad=0,0,0,0 grow
+        FRAME "Frame" 0,0 272x19 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Toyota Fortuner" 0,0 125x19 fill=#202020 font=Inter/Bold/16 T="Toyota Fortuner"
+          FRAME "Frame" 222,1 50x17 fill=#e6f4ea r=6 AL:H gap=0 pad=2,8,2,8
+            TEXT "Active" 8,2 34x13 fill=#137333 font=Inter/Semi Bold/11 T="Active"
+        TEXT "MH-14-IJ-7890" 0,25 97x16 fill=#1c70d4 font=Inter/Medium/13 T="MH-14-IJ-7890"
+        FRAME "Frame" 0,47 126x15 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+          FRAME "user-icon" 0,2 12x12
+            VECTOR "Vector" 0,0 9x12 stroke=#8d9eb2/2
+          TEXT "Owner: Anjali Desai" 16,0 110x15 fill=#8d9eb2 font=Inter/Regular/12 T="Owner: Anjali Desai"
+    FRAME "Vehicle-Card" 16,512 400x112 fill=#ffffff stroke=#ebebf0/1 r=16 AL:H gap=16 pad=16,16,16,16 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Rectangle" 16,16 80x80 r=12
+      FRAME "Frame" 112,25 272x62 AL:V gap=6 pad=0,0,0,0 grow
+        FRAME "Frame" 0,0 272x19 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Kia Seltos" 0,0 79x19 fill=#202020 font=Inter/Bold/16 T="Kia Seltos"
+          FRAME "Frame" 213,1 59x17 fill=#f1f3f4 r=6 AL:H gap=0 pad=2,8,2,8
+            TEXT "Inactive" 8,2 43x13 fill=#5f6368 font=Inter/Semi Bold/11 T="Inactive"
+        TEXT "MH-02-AB-1234" 0,25 105x16 fill=#1c70d4 font=Inter/Medium/13 T="MH-02-AB-1234"
+        FRAME "Frame" 0,47 133x15 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+          FRAME "user-icon" 0,2 12x12
+            VECTOR "Vector" 0,0 9x12 stroke=#8d9eb2/2
+          TEXT "Owner: Amit Sharma" 16,0 117x15 fill=#8d9eb2 font=Inter/Regular/12 T="Owner: Amit Sharma"
+  FRAME "Frame" 352,770 56x56 fill=#1c70d4 r=100 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER fx=DROP_SHADOW/16(0,8)#1c70d4@0.20
+    FRAME "plus" 16,16 24x24
+      VECTOR "Vector" 0,0 11x11 stroke=#ffffff/2.5
+  FRAME "Bottom-Nav-Bar" 0,856 432x59 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=10,16,10,16 main=SPACE_BETWEEN cross=CENTER stretch
+    FRAME "Dashboard" 16,10 84x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+      FRAME "Icon" 31,0 22x22
+        VECTOR "Vector" 2,2 18x18 stroke=#8d9eb2/2
+      TEXT "Label" 13,26 58x13 fill=#8d9eb2 font=Inter/Medium/11 T="Dashboard"
+    FRAME "Vehicles" 121,10 84x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+      FRAME "Icon" 31,0 22x22
+        VECTOR "Vector" 2,2 18x18 fill=#1c70d4*0.10 stroke=#1c70d4/2
+      TEXT "Label" 19,26 46x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="Vehicles"
+    FRAME "Appointments" 227,10 84x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+      FRAME "Icon" 31,0 22x22
+        VECTOR "Vector" 2,2 18x18 stroke=#8d9eb2/2
+      TEXT "Label" 5,26 74x13 fill=#8d9eb2 font=Inter/Medium/11 T="Appointments"
+    FRAME "More" 332,10 84x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+      FRAME "Icon" 31,0 22x22
+        VECTOR "Vector" 2,2 18x18 stroke=#8d9eb2/2
+      TEXT "Label" 29,26 27x13 fill=#8d9eb2 font=Inter/Medium/11 T="More"
+  FRAME "Home-Indicator" 0,915 432x21 fill=#ffffff AL:V gap=0 pad=8,0,8,0 cross=CENTER stretch
+    ROUNDED_RECTANGLE "Pill" 149,8 134x5 fill=#202020 r=100

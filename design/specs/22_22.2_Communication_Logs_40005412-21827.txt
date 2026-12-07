@@ -1,0 +1,164 @@
+# 22 — Notification Center (Mobile) / 22.2 — Communication Logs [40005412:21827]
+FRAME "22.2 — Communication Logs" 552,80 432x1157 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "screen-content" 0,0 432x1132 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,2 16x7 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 1,2 13x7 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,2 24x8 fill=#202020
+    FRAME "Header-Section" 0,41 432x127 AL:V gap=12 pad=16,24,16,24 stretch
+      FRAME "Nav-Back" 24,16 114x32 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+        FRAME "Back-Icon" 0,0 32x32 fill=#ffffff stroke=#e6e6e6/1 r=100 AL:H gap=0 pad=6,6,6,6 main=CENTER cross=CENTER
+          FRAME "arrow-left" 8,8 16x16
+            VECTOR "Vector" 3,3 9x9 stroke=#202020/2
+        TEXT "Dashboard" 40,8 74x17 fill=#8d9eb2 font=Inter/Semi Bold/14 T="Dashboard"
+      FRAME "Title-Block" 24,60 384x51 AL:V gap=4 pad=0,0,0,0 stretch
+        TEXT "Communication Logs" 0,0 384x29 fill=#202020 stretch font=Inter/Bold/24 T="Communication Logs"
+        TEXT "Audit log of all outbound notifications and client messages." 0,33 384x18 fill=#8d9eb2 stretch font=Inter/Regular/13 lh=18P T="Audit log of all outbound notifications and client messages."
+    LINE "Line" 0,168 432x0 stroke=#e6e6e6/1 stretch
+    FRAME "Filter-Row" 0,168 432x46 AL:H gap=8 pad=12,16,12,16 stretch
+      INST "Nano Chip" 16,12 41x22 fill=#2563eb*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Blue"
+        FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "Label" 0,0 29x14 fill=#2563eb font=SF Pro Rounded/Semibold/12 T="Label"
+      INST "Nano Chip" 65,12 41x22 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Default"
+        FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "Label" 0,0 29x14 fill=#202020 font=SF Pro Rounded/Semibold/12 T="Label"
+      INST "Nano Chip" 114,12 41x22 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Default"
+        FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "Label" 0,0 29x14 fill=#202020 font=SF Pro Rounded/Semibold/12 T="Label"
+      INST "Nano Chip" 163,12 41x22 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Default"
+        FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "Label" 0,0 29x14 fill=#202020 font=SF Pro Rounded/Semibold/12 T="Label"
+    FRAME "Log-List" 0,214 432x918 AL:V gap=12 pad=0,16,0,16 stretch
+      FRAME "Log-Card" 16,0 400x143 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Card-Header" 16,16 368x35 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Recipient-Block" 0,0 102x35 AL:V gap=2 pad=0,0,0,0
+            TEXT "Rahul Sharma" 0,0 102x18 fill=#202020 font=Inter/Bold/15 T="Rahul Sharma"
+            TEXT "+91 98765 43210" 0,20 100x15 fill=#8d9eb2 font=Inter/Regular/12 T="+91 98765 43210"
+          INST "Nano Chip" 327,7 41x22 fill=#038c73*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Green"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#00c080 font=SF Pro Rounded/Semibold/12 T="Label"
+        TEXT "Your vehicle MH-02-AB-1234 is ready for pickup..." 16,63 368x18 fill=#8d9eb2 stretch font=Inter/Regular/13 lh=18P T="Your vehicle MH-02-AB-1234 is ready for pickup..."
+        LINE "Line" 16,93 368x0 stroke=#e6e6e6/1 stretch
+        FRAME "Card-Footer" 16,105 368x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Direction" 0,4 72x14 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+            FRAME "icon-arrow-right" 0,0 14x14 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+              FRAME "arrow-right" 0,0 14x14
+                VECTOR "Vector" 3,3 8x8 stroke=#8d9eb2/2
+            TEXT "Outbound" 18,1 54x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="Outbound"
+          FRAME "Status-Time" 269,0 99x22 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+            TEXT "10:30 AM" 0,5 50x13 fill=#8d9eb2 font=Inter/Regular/11 T="10:30 AM"
+            INST "Nano Chip" 58,0 41x22 fill=#038c73*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Green"
+              FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Label" 0,0 29x14 fill=#00c080 font=SF Pro Rounded/Semibold/12 T="Label"
+      FRAME "Log-Card" 16,155 400x143 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Card-Header" 16,16 368x35 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Recipient-Block" 0,0 109x35 AL:V gap=2 pad=0,0,0,0
+            TEXT "Anjali Gupta" 0,0 90x18 fill=#202020 font=Inter/Bold/15 T="Anjali Gupta"
+            TEXT "anjali.g@gmail.com" 0,20 109x15 fill=#8d9eb2 font=Inter/Regular/12 T="anjali.g@gmail.com"
+          INST "Nano Chip" 327,7 41x22 fill=#2563eb*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Blue"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#2563eb font=SF Pro Rounded/Semibold/12 T="Label"
+        TEXT "Estimate details for work order WO-2024-0142..." 16,63 368x18 fill=#8d9eb2 stretch font=Inter/Regular/13 lh=18P T="Estimate details for work order WO-2024-0142..."
+        LINE "Line" 16,93 368x0 stroke=#e6e6e6/1 stretch
+        FRAME "Card-Footer" 16,105 368x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Direction" 0,4 72x14 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+            FRAME "icon-arrow-right" 0,0 14x14 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+              FRAME "arrow-right" 0,0 14x14
+                VECTOR "Vector" 3,3 8x8 stroke=#8d9eb2/2
+            TEXT "Outbound" 18,1 54x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="Outbound"
+          FRAME "Status-Time" 271,0 97x22 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+            TEXT "10:15 AM" 0,5 48x13 fill=#8d9eb2 font=Inter/Regular/11 T="10:15 AM"
+            INST "Nano Chip" 56,0 41x22 fill=#f01616*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Red"
+              FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Label" 0,0 29x14 fill=#f01616 font=SF Pro Rounded/Semibold/12 T="Label"
+      FRAME "Log-Card" 16,310 400x143 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Card-Header" 16,16 368x35 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Recipient-Block" 0,0 143x35 AL:V gap=2 pad=0,0,0,0
+            TEXT "Rahul Sharma" 0,0 102x18 fill=#202020 font=Inter/Bold/15 T="Rahul Sharma"
+            TEXT "rahul.sharma@gmail.com" 0,20 143x15 fill=#8d9eb2 font=Inter/Regular/12 T="rahul.sharma@gmail.com"
+          INST "Nano Chip" 327,7 41x22 fill=#2563eb*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Blue"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#2563eb font=SF Pro Rounded/Semibold/12 T="Label"
+        TEXT "Invoice generated successfully for recent garage visit..." 16,63 368x18 fill=#8d9eb2 stretch font=Inter/Regular/13 lh=18P T="Invoice generated successfully for recent garage visit..."
+        LINE "Line" 16,93 368x0 stroke=#e6e6e6/1 stretch
+        FRAME "Card-Footer" 16,105 368x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Direction" 0,4 72x14 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+            FRAME "icon-arrow-right" 0,0 14x14 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+              FRAME "arrow-right" 0,0 14x14
+                VECTOR "Vector" 3,3 8x8 stroke=#8d9eb2/2
+            TEXT "Outbound" 18,1 54x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="Outbound"
+          FRAME "Status-Time" 268,0 100x22 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+            TEXT "09:45 AM" 0,5 51x13 fill=#8d9eb2 font=Inter/Regular/11 T="09:45 AM"
+            INST "Nano Chip" 59,0 41x22 fill=#2563eb*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Blue"
+              FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Label" 0,0 29x14 fill=#2563eb font=SF Pro Rounded/Semibold/12 T="Label"
+      FRAME "Log-Card" 16,465 400x143 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Card-Header" 16,16 368x35 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Recipient-Block" 0,0 106x35 AL:V gap=2 pad=0,0,0,0
+            TEXT "Shubham Patil" 0,0 106x18 fill=#202020 font=Inter/Bold/15 T="Shubham Patil"
+            TEXT "+91 98123 45678" 0,20 100x15 fill=#8d9eb2 font=Inter/Regular/12 T="+91 98123 45678"
+          INST "Nano Chip" 327,7 41x22 fill=#038c73*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Green"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#00c080 font=SF Pro Rounded/Semibold/12 T="Label"
+        TEXT "Welcome to CarVolf membership club! Secure OTP..." 16,63 368x18 fill=#8d9eb2 stretch font=Inter/Regular/13 lh=18P T="Welcome to CarVolf membership club! Secure OTP..."
+        LINE "Line" 16,93 368x0 stroke=#e6e6e6/1 stretch
+        FRAME "Card-Footer" 16,105 368x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Direction" 0,4 72x14 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+            FRAME "icon-arrow-right" 0,0 14x14 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+              FRAME "arrow-right" 0,0 14x14
+                VECTOR "Vector" 3,3 8x8 stroke=#8d9eb2/2
+            TEXT "Outbound" 18,1 54x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="Outbound"
+          FRAME "Status-Time" 270,0 98x22 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+            TEXT "09:12 AM" 0,5 49x13 fill=#8d9eb2 font=Inter/Regular/11 T="09:12 AM"
+            INST "Nano Chip" 57,0 41x22 fill=#038c73*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Green"
+              FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Label" 0,0 29x14 fill=#00c080 font=SF Pro Rounded/Semibold/12 T="Label"
+      FRAME "Log-Card" 16,620 400x143 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Card-Header" 16,16 368x35 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Recipient-Block" 0,0 142x35 AL:V gap=2 pad=0,0,0,0
+            TEXT "Akram Khan (Staff)" 0,0 142x18 fill=#202020 font=Inter/Bold/15 T="Akram Khan (Staff)"
+            TEXT "Mechanic floor dispatch" 0,20 137x15 fill=#8d9eb2 font=Inter/Regular/12 T="Mechanic floor dispatch"
+          INST "Nano Chip" 327,7 41x22 fill=#9333ea*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Purple"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#9333ea font=SF Pro Rounded/Semibold/12 T="Label"
+        TEXT "Assigned Work Order WO-2024-0139 to your deck." 16,63 368x18 fill=#8d9eb2 stretch font=Inter/Regular/13 lh=18P T="Assigned Work Order WO-2024-0139 to your deck."
+        LINE "Line" 16,93 368x0 stroke=#e6e6e6/1 stretch
+        FRAME "Card-Footer" 16,105 368x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Direction" 0,4 62x14 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+            FRAME "icon-arrow-left" 0,0 14x14 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+              FRAME "arrow-left" 0,0 14x14
+                VECTOR "Vector" 3,3 8x8 stroke=#8d9eb2/2
+            TEXT "Inbound" 18,1 44x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="Inbound"
+          FRAME "Status-Time" 267,0 101x22 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+            TEXT "Yesterday" 0,5 52x13 fill=#8d9eb2 font=Inter/Regular/11 T="Yesterday"
+            INST "Nano Chip" 60,0 41x22 fill=#038c73*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Green"
+              FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Label" 0,0 29x14 fill=#00c080 font=SF Pro Rounded/Semibold/12 T="Label"
+      FRAME "Log-Card" 16,775 400x143 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Card-Header" 16,16 368x35 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Recipient-Block" 0,0 101x35 AL:V gap=2 pad=0,0,0,0
+            TEXT "Sameer Khan" 0,0 98x18 fill=#202020 font=Inter/Bold/15 T="Sameer Khan"
+            TEXT "+91 90019 88888" 0,20 101x15 fill=#8d9eb2 font=Inter/Regular/12 T="+91 90019 88888"
+          INST "Nano Chip" 327,7 41x22 fill=#e3ab00*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Yellow"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#e3ab00 font=SF Pro Rounded/Semibold/12 T="Label"
+        TEXT "Inbound phone call regarding paint touch-up pricing..." 16,63 368x18 fill=#8d9eb2 stretch font=Inter/Regular/13 lh=18P T="Inbound phone call regarding paint touch-up pricing..."
+        LINE "Line" 16,93 368x0 stroke=#e6e6e6/1 stretch
+        FRAME "Card-Footer" 16,105 368x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Direction" 0,4 62x14 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+            FRAME "icon-arrow-left" 0,0 14x14 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+              FRAME "arrow-left" 0,0 14x14
+                VECTOR "Vector" 3,3 8x8 stroke=#8d9eb2/2
+            TEXT "Inbound" 18,1 44x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="Inbound"
+          FRAME "Status-Time" 267,0 101x22 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+            TEXT "Yesterday" 0,5 52x13 fill=#8d9eb2 font=Inter/Regular/11 T="Yesterday"
+            INST "Nano Chip" 60,0 41x22 fill=#038c73*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Green"
+              FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Label" 0,0 29x14 fill=#00c080 font=SF Pro Rounded/Semibold/12 T="Label"
+  FRAME "Home-Indicator" 0,1132 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+    ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

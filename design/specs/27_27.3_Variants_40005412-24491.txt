@@ -1,0 +1,109 @@
+# 27 — Vehicle Master (Mobile) / 27.3 — Variants [40005412:24491]
+FRAME "27.3 — Variants" 1024,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Frame" 0,0 432x745 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,2 16x7 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 1,2 13x7 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,2 24x8 fill=#202020
+    FRAME "Nav-Header" 0,41 432x69 fill=#ffffff stroke=#e6e6e6/1 AL:V gap=8 pad=16,24,16,24 stretch
+      FRAME "Frame" 24,16 384x37 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        FRAME "Frame" 0,0 181x37 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+          FRAME "Back-Icon" 0,1 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+            FRAME "arrow-left" 10,10 16x16
+              VECTOR "Vector" 3,3 9x9 stroke=#202020/2
+          FRAME "Frame" 48,0 133x37 AL:V gap=2 pad=0,0,0,0
+            TEXT "Vehicle Master" 0,0 97x13 fill=#8d9eb2 font=Inter/Bold/11 ls=1R T="Vehicle Master"
+            TEXT "Model Variants" 0,15 133x22 fill=#202020 font=Inter/Bold/18 T="Model Variants"
+    FRAME "Frame" 0,110 432x51 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=8 pad=12,24,12,24 stretch
+      FRAME "Frame" 24,12 123x27 fill=#f6f8f9 r=8 AL:H gap=0 pad=6,0,6,0 main=CENTER grow
+        TEXT "Manufacturers" 18,6 86x15 fill=#8d9eb2 font=Inter/Semi Bold/12 T="Manufacturers"
+      FRAME "Frame" 155,12 123x27 fill=#f6f8f9 r=8 AL:H gap=0 pad=6,0,6,0 main=CENTER grow
+        TEXT "Models" 40,6 43x15 fill=#8d9eb2 font=Inter/Semi Bold/12 T="Models"
+      FRAME "Frame" 285,12 123x27 fill=#1c70d4 r=8 AL:H gap=0 pad=6,0,6,0 main=CENTER grow
+        TEXT "Variants" 37,6 49x15 fill=#ffffff font=Inter/Semi Bold/12 T="Variants"
+    FRAME "Body" 0,161 432x584 AL:V gap=12 pad=20,20,20,20 stretch
+      FRAME "Frame" 20,20 392x25 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "Sub-Variants Specs" 0,4 137x17 fill=#202020 font=Inter/Bold/14 T="Sub-Variants Specs"
+        FRAME "Frame" 275,0 117x25 fill=#ffffff stroke=#e6e6e6/1 r=6 AL:H gap=4 pad=6,12,6,12 cross=CENTER
+          TEXT "All Civic (Filter)" 12,6 79x13 fill=#202020 font=Inter/Regular/11 T="All Civic (Filter)"
+          FRAME "chevron-down" 95,8 10x10
+            VECTOR "Vector" 3,4 5x3 stroke=#202020/2
+      FRAME "Frame" 20,57 392x161 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=10 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 360x35 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 151x35 AL:V gap=2 pad=0,0,0,0
+            TEXT "1.5L Turbo CVT Oriel" 0,0 151x18 fill=#202020 font=Inter/Bold/15 T="1.5L Turbo CVT Oriel"
+            TEXT "Honda Civic" 0,20 69x15 fill=#8d9eb2 font=Inter/Regular/12 T="Honda Civic"
+          FRAME "Frame" 312,7 48x21 fill=#eff6ff r=6 AL:H gap=0 pad=4,8,4,8 main=CENTER cross=CENTER
+            TEXT "Petrol" 8,4 32x13 fill=#1d4ed8 font=Inter/Semi Bold/11 T="Petrol"
+        LINE "Line" 16,61 360x0 stroke=#f1f5f9/1 stretch
+        FRAME "Frame" 16,71 360x29 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          FRAME "Frame" 0,0 119x29 AL:V gap=2 pad=0,0,0,0
+            TEXT "Engine Displacement" 0,0 100x12 fill=#8d9eb2 font=Inter/Regular/10 T="Engine Displacement"
+            TEXT "1498cc, 4-Cyl Turbo" 0,14 119x15 fill=#202020 font=Inter/Semi Bold/12 T="1498cc, 4-Cyl Turbo"
+          FRAME "Frame" 275,0 85x29 AL:V gap=2 pad=0,0,0,0 cross=MAX
+            TEXT "Transmission Unit" 0,0 85x12 fill=#8d9eb2 font=Inter/Regular/10 T="Transmission Unit"
+            TEXT "CVT Auto" 28,14 57x15 fill=#1c70d4 font=Inter/Semi Bold/12 T="CVT Auto"
+        FRAME "Frame" 16,110 360x35 AL:H gap=8 pad=4,0,4,0 stretch
+          FRAME "Frame" 0,4 360x31 stroke=#e6e6e6/1 r=8 AL:H gap=0 pad=8,0,8,0 main=CENTER grow
+            TEXT "Edit Specs" 149,8 62x15 fill=#202020 font=Inter/Semi Bold/12 T="Edit Specs"
+      FRAME "Frame" 20,230 392x161 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=10 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 360x35 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 111x35 AL:V gap=2 pad=0,0,0,0
+            TEXT "1.5L i-VTEC VX" 0,0 111x18 fill=#202020 font=Inter/Bold/15 T="1.5L i-VTEC VX"
+            TEXT "Honda City" 0,20 64x15 fill=#8d9eb2 font=Inter/Regular/12 T="Honda City"
+          FRAME "Frame" 312,7 48x21 fill=#eff6ff r=6 AL:H gap=0 pad=4,8,4,8 main=CENTER cross=CENTER
+            TEXT "Petrol" 8,4 32x13 fill=#1d4ed8 font=Inter/Semi Bold/11 T="Petrol"
+        LINE "Line" 16,61 360x0 stroke=#f1f5f9/1 stretch
+        FRAME "Frame" 16,71 360x29 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          FRAME "Frame" 0,0 100x29 AL:V gap=2 pad=0,0,0,0
+            TEXT "Engine Displacement" 0,0 100x12 fill=#8d9eb2 font=Inter/Regular/10 T="Engine Displacement"
+            TEXT "1497cc, i-VTEC" 0,14 90x15 fill=#202020 font=Inter/Semi Bold/12 T="1497cc, i-VTEC"
+          FRAME "Frame" 264,0 96x29 AL:V gap=2 pad=0,0,0,0 cross=MAX
+            TEXT "Transmission Unit" 11,0 85x12 fill=#8d9eb2 font=Inter/Regular/10 T="Transmission Unit"
+            TEXT "5-Speed Manual" 0,14 96x15 fill=#1c70d4 font=Inter/Semi Bold/12 T="5-Speed Manual"
+        FRAME "Frame" 16,110 360x35 AL:H gap=8 pad=4,0,4,0 stretch
+          FRAME "Frame" 0,4 360x31 stroke=#e6e6e6/1 r=8 AL:H gap=0 pad=8,0,8,0 main=CENTER grow
+            TEXT "Edit Specs" 149,8 62x15 fill=#202020 font=Inter/Semi Bold/12 T="Edit Specs"
+      FRAME "Frame" 20,403 392x161 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=10 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 360x35 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 128x35 AL:V gap=2 pad=0,0,0,0
+            TEXT "1.5L CRDi SX Plus" 0,0 128x18 fill=#202020 font=Inter/Bold/15 T="1.5L CRDi SX Plus"
+            TEXT "Hyundai Creta" 0,20 82x15 fill=#8d9eb2 font=Inter/Regular/12 T="Hyundai Creta"
+          FRAME "Frame" 311,7 49x21 fill=#ecfdf5 r=6 AL:H gap=0 pad=4,8,4,8 main=CENTER cross=CENTER
+            TEXT "Diesel" 8,4 33x13 fill=#059669 font=Inter/Semi Bold/11 T="Diesel"
+        LINE "Line" 16,61 360x0 stroke=#f1f5f9/1 stretch
+        FRAME "Frame" 16,71 360x29 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          FRAME "Frame" 0,0 117x29 AL:V gap=2 pad=0,0,0,0
+            TEXT "Engine Displacement" 0,0 100x12 fill=#8d9eb2 font=Inter/Regular/10 T="Engine Displacement"
+            TEXT "1493cc, CRDi Diesel" 0,14 117x15 fill=#202020 font=Inter/Semi Bold/12 T="1493cc, CRDi Diesel"
+          FRAME "Frame" 246,0 114x29 AL:V gap=2 pad=0,0,0,0 cross=MAX
+            TEXT "Transmission Unit" 29,0 85x12 fill=#8d9eb2 font=Inter/Regular/10 T="Transmission Unit"
+            TEXT "6-Speed Automatic" 0,14 114x15 fill=#1c70d4 font=Inter/Semi Bold/12 T="6-Speed Automatic"
+        FRAME "Frame" 16,110 360x35 AL:H gap=8 pad=4,0,4,0 stretch
+          FRAME "Frame" 0,4 360x31 stroke=#e6e6e6/1 r=8 AL:H gap=0 pad=8,0,8,0 main=CENTER grow
+            TEXT "Edit Specs" 149,8 62x15 fill=#202020 font=Inter/Semi Bold/12 T="Edit Specs"
+  FRAME "Nav-And-Indicator" 0,848 432x88 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Bottom-Nav-Bar" 0,0 432x63 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "home" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Dashboard" 7,26 58x13 fill=#8d9eb2 font=Inter/Medium/11 T="Dashboard"
+      FRAME "Leads" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "user" 25,0 22x22
+          VECTOR "Vector" 5,3 13x17 stroke=#8d9eb2/2
+        TEXT "Leads" 20,26 32x13 fill=#8d9eb2 font=Inter/Medium/11 T="Leads"
+      FRAME "Appointments" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "calendar" 25,0 22x22
+          VECTOR "Vector" 3,2 17x18 stroke=#8d9eb2/2
+        TEXT "Appointments" -1,26 74x13 fill=#8d9eb2 font=Inter/Medium/11 T="Appointments"
+      FRAME "More" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "settings" 25,0 22x22
+          VECTOR "Vector" 3,2 16x18 stroke=#1c70d4/2
+        TEXT "More" 22,26 28x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="More"
+    FRAME "Home-Indicator" 0,63 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

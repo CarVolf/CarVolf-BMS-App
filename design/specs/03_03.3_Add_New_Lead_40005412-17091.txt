@@ -1,0 +1,54 @@
+# 03 — Leads Management (Mobile) / 03.3 — Add New Lead [40005412:17091]
+FRAME "03.3 — Add New Lead" 1024,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0
+  FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+    TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+    FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+      FRAME "ios-signal" 0,1 17x11
+        VECTOR "Vector" 0,2 16x7 fill=#202020
+      FRAME "ios-wifi-signal" 23,1 15x11
+        VECTOR "Vector" 1,2 13x7 fill=#202020
+      FRAME "ios-battery-full" 44,0 25x12
+        VECTOR "Vector" 0,2 24x8 fill=#202020
+  FRAME "Mobile-Header" 0,41 432x72 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=12 pad=16,24,16,24 cross=CENTER stretch
+    FRAME "Back-Icon" 24,16 40x40 fill=#ffffff stroke=#e6e6e6/1 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+      FRAME "arrow-left" 11,11 18x18
+        VECTOR "Vector" 4,4 11x11 stroke=#202020/2
+    TEXT "Title" 76,25 332x22 fill=#202020 grow font=Inter/Bold/18 T="Add New Lead"
+  FRAME "Form-Scroll" 0,113 432x798 AL:V gap=20 pad=24,24,24,24 grow stretch
+    FRAME "Input-Group" 24,24 384x65 AL:V gap=6 pad=0,0,0,0 stretch
+      TEXT "Customer Name *" 0,0 121x17 fill=#202020 font=Inter/Semi Bold/14 T="Customer Name *"
+      FRAME "Input-Box" 0,23 384x42 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=0 pad=12,16,12,16 stretch
+        TEXT "Enter client's full name" 16,12 160x18 fill=#202020 font=Inter/Regular/15 T="Enter client's full name"
+    FRAME "Input-Group" 24,109 384x65 AL:V gap=6 pad=0,0,0,0 stretch
+      TEXT "Phone Number *" 0,0 112x17 fill=#202020 font=Inter/Semi Bold/14 T="Phone Number *"
+      FRAME "Input-Box" 0,23 384x42 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=8 pad=12,16,12,16 cross=CENTER stretch
+        TEXT "+91" 16,12 27x18 fill=#8d9eb2 font=Inter/Regular/15 T="+91"
+        ROUNDED_RECTANGLE "Rectangle" 51,13 1x16 fill=#e6e6e6
+        TEXT "Enter 10-digit mobile number" 60,12 206x18 fill=#202020 font=Inter/Regular/15 T="Enter 10-digit mobile number"
+    FRAME "Input-Group" 24,194 384x65 AL:V gap=6 pad=0,0,0,0 stretch
+      TEXT "Email Address" 0,0 97x17 fill=#202020 font=Inter/Semi Bold/14 T="Email Address"
+      FRAME "Input-Box" 0,23 384x42 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=0 pad=12,16,12,16 stretch
+        TEXT "Enter email address" 16,12 141x18 fill=#8d9eb2 font=Inter/Regular/15 T="Enter email address"
+    FRAME "Input-Group" 24,279 384x65 AL:V gap=6 pad=0,0,0,0 stretch
+      TEXT "Lead Source" 0,0 85x17 fill=#202020 font=Inter/Semi Bold/14 T="Lead Source"
+      FRAME "Dropdown-Box" 0,23 384x42 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=0 pad=12,16,12,16 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "Website Inquiry" 16,12 110x18 fill=#202020 font=Inter/Regular/15 T="Website Inquiry"
+        FRAME "chevron-down" 352,13 16x16
+          VECTOR "Vector" 4,6 8x4 stroke=#8d9eb2/2
+    FRAME "Input-Group" 24,364 384x65 AL:V gap=6 pad=0,0,0,0 stretch
+      TEXT "Vehicle Interest" 0,0 106x17 fill=#202020 font=Inter/Semi Bold/14 T="Vehicle Interest"
+      FRAME "Dropdown-Box" 0,23 384x42 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=0 pad=12,16,12,16 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "Hyundai Creta (2024)" 16,12 154x18 fill=#202020 font=Inter/Regular/15 T="Hyundai Creta (2024)"
+        FRAME "chevron-down" 352,13 16x16
+          VECTOR "Vector" 4,6 8x4 stroke=#8d9eb2/2
+    FRAME "Input-Group" 24,449 384x123 AL:V gap=6 pad=0,0,0,0 stretch
+      TEXT "Notes / Special Instructions" 0,0 187x17 fill=#202020 font=Inter/Semi Bold/14 T="Notes / Special Instructions"
+      FRAME "Textarea-Box" 0,23 384x100 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=0 pad=16,16,16,16 stretch
+        TEXT "Type additional background details here..." 16,16 352x18 fill=#8d9eb2 grow font=Inter/Regular/15 T="Type additional background details here..."
+    FRAME "Form-Actions" 24,592 384x67 AL:H gap=12 pad=16,0,16,0 stretch
+      FRAME "Cancel-Button" 0,16 187x51 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=0 pad=16,16,16,16 main=CENTER cross=CENTER grow
+        TEXT "Cancel" 67,16 54x19 fill=#202020 font=Inter/Semi Bold/16 T="Cancel"
+      FRAME "Primary-Button" 199,16 185x51 fill=#1c70d4 r=12 AL:V gap=0 pad=16,16,16,16 main=CENTER cross=CENTER grow
+        TEXT "Btn-Label" 53,16 80x19 fill=#ffffff font=Inter/Semi Bold/16 T="Save Lead"
+  FRAME "Home-Indicator" 0,911 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+    ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

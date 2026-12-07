@@ -1,0 +1,78 @@
+# 24 — Settings (Mobile) / 24.8 — Integrations [40005412:22899]
+FRAME "24.8 — Integrations" 3384,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Main-Container" 0,0 432x774 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,2 16x7 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 1,2 13x7 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,2 24x8 fill=#202020
+    FRAME "Nav-Header" 0,41 432x72 AL:H gap=0 pad=16,24,16,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Left-Group" 24,16 160x40 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+        FRAME "Back-Icon" 0,0 40x40 fill=#ffffff stroke=#e6e6e6/1 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+          FRAME "arrow-left" 11,11 18x18
+            VECTOR "Vector" 4,4 11x11 stroke=#202020/2
+        TEXT "Title" 52,9 108x22 fill=#202020 font=Inter/Bold/18 T="Integrations"
+    FRAME "Scroll-Content" 0,113 432x661 AL:V gap=16 pad=20,20,20,20 stretch
+      TEXT "Section-Title" 20,20 392x17 fill=#1c70d4 stretch font=Inter/Bold/14 ls=1R T="Connected Systems"
+      FRAME "Integration-Card" 20,53 392x135 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 360x35 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 260x35 AL:V gap=2 pad=0,0,0,0
+            TEXT "Razorpay Gateway" 0,0 138x18 fill=#202020 font=Inter/Bold/15 T="Razorpay Gateway"
+            TEXT "Payments" 0,20 56x15 fill=#8d9eb2 font=Inter/Regular/12 T="Payments"
+          INST "Nano Chip" 319,7 41x22 fill=#038c73*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Green"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#00c080 font=SF Pro Rounded/Semibold/12 T="Label"
+        TEXT "Process digital customer invoices directly." 16,63 360x16 fill=#8d9eb2 stretch font=Inter/Regular/13 T="Process digital customer invoices directly."
+        LINE "Line" 16,91 360x0 stroke=#e6e6e6/1 stretch
+        FRAME "Frame" 16,103 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Disconnect Service" 0,1 113x15 fill=#ff1619 font=Inter/Semi Bold/12 T="Disconnect Service"
+          FRAME "settings" 344,0 16x16
+            VECTOR "Vector" 2,1 12x13 stroke=#8d9eb2/2
+      FRAME "Integration-Card" 20,204 392x135 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 360x35 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 260x35 AL:V gap=2 pad=0,0,0,0
+            TEXT "Twilio SMS" 0,0 81x18 fill=#202020 font=Inter/Bold/15 T="Twilio SMS"
+            TEXT "Utility Gateway" 0,20 87x15 fill=#8d9eb2 font=Inter/Regular/12 T="Utility Gateway"
+          INST "Nano Chip" 319,7 41x22 fill=#038c73*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Green"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#00c080 font=SF Pro Rounded/Semibold/12 T="Label"
+        TEXT "Automatic delivery logs & diagnostics." 16,63 360x16 fill=#8d9eb2 stretch font=Inter/Regular/13 T="Automatic delivery logs & diagnostics."
+        LINE "Line" 16,91 360x0 stroke=#e6e6e6/1 stretch
+        FRAME "Frame" 16,103 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Disconnect Service" 0,1 113x15 fill=#ff1619 font=Inter/Semi Bold/12 T="Disconnect Service"
+          FRAME "settings" 344,0 16x16
+            VECTOR "Vector" 2,1 12x13 stroke=#8d9eb2/2
+      FRAME "Integration-Card" 20,355 392x135 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 360x35 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 260x35 AL:V gap=2 pad=0,0,0,0
+            TEXT "WhatsApp Business API" 0,0 177x18 fill=#202020 font=Inter/Bold/15 T="WhatsApp Business API"
+            TEXT "Messaging" 0,20 62x15 fill=#8d9eb2 font=Inter/Regular/12 T="Messaging"
+          INST "Nano Chip" 319,7 41x22 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Default"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#202020 font=SF Pro Rounded/Semibold/12 T="Label"
+        TEXT "Rich media vehicle estimate updates." 16,63 360x16 fill=#8d9eb2 stretch font=Inter/Regular/13 T="Rich media vehicle estimate updates."
+        LINE "Line" 16,91 360x0 stroke=#e6e6e6/1 stretch
+        FRAME "Frame" 16,103 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Connect Platform" 0,1 102x15 fill=#1c70d4 font=Inter/Semi Bold/12 T="Connect Platform"
+          FRAME "settings" 344,0 16x16
+            VECTOR "Vector" 2,1 12x13 stroke=#8d9eb2/2
+      FRAME "Integration-Card" 20,506 392x135 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 360x35 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 260x35 AL:V gap=2 pad=0,0,0,0
+            TEXT "Tally Accounting" 0,0 124x18 fill=#202020 font=Inter/Bold/15 T="Tally Accounting"
+            TEXT "Financial ERP" 0,20 76x15 fill=#8d9eb2 font=Inter/Regular/12 T="Financial ERP"
+          INST "Nano Chip" 319,7 41x22 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Default"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#202020 font=SF Pro Rounded/Semibold/12 T="Label"
+        TEXT "Synchronize customer ledger entries." 16,63 360x16 fill=#8d9eb2 stretch font=Inter/Regular/13 T="Synchronize customer ledger entries."
+        LINE "Line" 16,91 360x0 stroke=#e6e6e6/1 stretch
+        FRAME "Frame" 16,103 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Connect Platform" 0,1 102x15 fill=#1c70d4 font=Inter/Semi Bold/12 T="Connect Platform"
+          FRAME "settings" 344,0 16x16
+            VECTOR "Vector" 2,1 12x13 stroke=#8d9eb2/2
+  FRAME "Home-Indicator" 0,911 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+    ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

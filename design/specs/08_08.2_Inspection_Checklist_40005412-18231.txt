@@ -1,0 +1,81 @@
+# 08 — Inspections (Mobile) / 08.2 — Inspection Checklist [40005412:18231]
+FRAME "08.2 — Inspection Checklist" 552,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Frame" 0,0 432x674 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        VECTOR "ios-signal" 0,1 17x11 fill=#202020
+        VECTOR "ios-wifi-signal" 23,1 15x11 fill=#202020
+        VECTOR "ios-battery-full" 44,0 25x12 fill=#202020
+    FRAME "Nav-Header" 0,41 432x71 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=12 pad=16,24,16,24 cross=CENTER stretch
+      FRAME "Frame" 24,16 384x39 AL:H gap=12 pad=0,0,0,0 cross=CENTER grow
+        FRAME "Back-Icon" 0,2 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+          VECTOR "Vector" 10,10 16x16 stroke=#202020/2
+        FRAME "Frame" 48,0 336x39 AL:V gap=2 pad=0,0,0,0 grow
+          TEXT "Checklist" 0,0 84x22 fill=#202020 font=Inter/Bold/18 T="Checklist"
+          TEXT "Hyundai Creta • MH-12-CD-5678" 0,24 190x15 fill=#8d9eb2 font=Inter/Regular/12 T="Hyundai Creta • MH-12-CD-5678"
+    FRAME "Frame" 0,112 432x64 fill=#ffffff stroke=#e6e6e6/1 AL:V gap=8 pad=16,16,16,16 stretch
+      FRAME "Frame" 16,16 400x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+        TEXT "Overall Progress" 0,0 101x16 fill=#8d9eb2 font=Inter/Regular/13 T="Overall Progress"
+        TEXT "9 of 42 completed (21%)" 245,0 155x16 fill=#1c70d4 font=Inter/Bold/13 T="9 of 42 completed (21%)"
+      FRAME "Frame" 16,40 400x8 fill=#f6f8f9 r=4 AL:H gap=0 pad=0,0,0,0 stretch
+        ROUNDED_RECTANGLE "Rectangle" 0,0 90x8 fill=#1c70d4 stretch
+    FRAME "Frame" 0,176 432x55 AL:H gap=8 pad=12,16,12,16 stretch
+      FRAME "Frame" 16,12 78x31 fill=#1c70d4 stroke=#e6e6e6/1 r=20 AL:H gap=0 pad=8,16,8,16
+        TEXT "Exterior" 16,8 46x15 fill=#ffffff font=Inter/Semi Bold/12 T="Exterior"
+      FRAME "Frame" 102,12 122x31 fill=#ffffff stroke=#e6e6e6/1 r=20 AL:H gap=0 pad=8,16,8,16
+        TEXT "Tyres & Wheels" 16,8 90x15 fill=#8d9eb2 font=Inter/Semi Bold/12 T="Tyres & Wheels"
+      FRAME "Frame" 232,12 72x31 fill=#ffffff stroke=#e6e6e6/1 r=20 AL:H gap=0 pad=8,16,8,16
+        TEXT "Brakes" 16,8 40x15 fill=#8d9eb2 font=Inter/Semi Bold/12 T="Brakes"
+      FRAME "Frame" 312,12 153x31 fill=#ffffff stroke=#e6e6e6/1 r=20 AL:H gap=0 pad=8,16,8,16
+        TEXT "Engine & Mechanical" 16,8 121x15 fill=#8d9eb2 font=Inter/Semi Bold/12 T="Engine & Mechanical"
+      FRAME "Frame" 473,12 164x31 fill=#ffffff stroke=#e6e6e6/1 r=20 AL:H gap=0 pad=8,16,8,16
+        TEXT "Suspension & Steering" 16,8 132x15 fill=#8d9eb2 font=Inter/Semi Bold/12 T="Suspension & Steering"
+    FRAME "Frame" 0,231 432x443 AL:V gap=12 pad=16,16,16,16 stretch
+      FRAME "Frame" 16,16 400x129 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 368x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Front Bumper Condition" 0,3 162x17 fill=#202020 font=Inter/Semi Bold/14 T="Front Bumper Condition"
+          INST "Nano Chip" 327,0 41x22 fill=#038c73*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Green"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#00c080 font=SF Pro Rounded/Semibold/12 T="Label"
+        FRAME "Frame" 16,50 368x35 fill=#f6f8f9 r=6 AL:H gap=0 pad=10,10,10,10 stretch
+          TEXT "No scratches or paint loss." 10,10 152x15 fill=#8d9eb2 font=Inter/Regular/12 T="No scratches or paint loss."
+        FRAME "Frame" 16,97 368x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 126x16 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+            FRAME "camera" 0,0 16x16
+              VECTOR "Vector" 1,3 13x11 stroke=#1c70d4/2
+            TEXT "Photos attached (1)" 24,2 102x13 fill=#8d9eb2 font=Inter/Regular/11 T="Photos attached (1)"
+          TEXT "Edit details" 308,2 60x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="Edit details"
+      FRAME "Frame" 16,157 400x129 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 368x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Left Body Panel Damage" 0,3 166x17 fill=#202020 font=Inter/Semi Bold/14 T="Left Body Panel Damage"
+          INST "Nano Chip" 327,0 41x22 fill=#e3ab00*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Yellow"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#e3ab00 font=SF Pro Rounded/Semibold/12 T="Label"
+        FRAME "Frame" 16,50 368x35 fill=#f6f8f9 r=6 AL:H gap=0 pad=10,10,10,10 stretch
+          TEXT "Minor scratch near wheel arch." 10,10 175x15 fill=#8d9eb2 font=Inter/Regular/12 T="Minor scratch near wheel arch."
+        FRAME "Frame" 16,97 368x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 126x16 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+            FRAME "camera" 0,0 16x16
+              VECTOR "Vector" 1,3 13x11 stroke=#1c70d4/2
+            TEXT "Photos attached (1)" 24,2 102x13 fill=#8d9eb2 font=Inter/Regular/11 T="Photos attached (1)"
+          TEXT "Edit details" 308,2 60x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="Edit details"
+      FRAME "Frame" 16,298 400x129 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 368x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Roof & Windshield" 0,3 124x17 fill=#202020 font=Inter/Semi Bold/14 T="Roof & Windshield"
+          INST "Nano Chip" 327,0 41x22 fill=#f01616*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Red"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#f01616 font=SF Pro Rounded/Semibold/12 T="Label"
+        FRAME "Frame" 16,50 368x35 fill=#f6f8f9 r=6 AL:H gap=0 pad=10,10,10,10 stretch
+          TEXT "Multiple small hail dents." 10,10 139x15 fill=#8d9eb2 font=Inter/Regular/12 T="Multiple small hail dents."
+        FRAME "Frame" 16,97 368x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 126x16 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+            FRAME "camera" 0,0 16x16
+              VECTOR "Vector" 1,3 13x11 stroke=#1c70d4/2
+            TEXT "Photos attached (1)" 24,2 102x13 fill=#8d9eb2 font=Inter/Regular/11 T="Photos attached (1)"
+          TEXT "Edit details" 308,2 60x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="Edit details"
+  FRAME "Frame" 0,816 432x120 AL:V gap=12 pad=16,16,16,16 stretch
+    FRAME "Frame" 16,16 400x51 fill=#1c70d4 r=12 AL:V gap=0 pad=16,16,16,16 cross=CENTER stretch
+      TEXT "Complete & Submit Checklist" 87,16 226x19 fill=#ffffff font=Inter/Semi Bold/16 T="Complete & Submit Checklist"
+    FRAME "Home-Indicator" 16,79 400x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 133,12 134x5 fill=#202020 r=100

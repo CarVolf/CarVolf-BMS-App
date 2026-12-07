@@ -1,0 +1,89 @@
+# 05 — Vehicle Management (Mobile) / 05.3 — Add Vehicle [40005412:17622]
+FRAME "05.3 — Add Vehicle" 1024,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0
+  FRAME "Mobile-Status-Bar" 0,0 432x43 AL:H gap=0 pad=14,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+    TEXT "Time" 24,14 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+    FRAME "Icons" 339,17 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+      FRAME "ios-signal" 0,1 17x11
+        VECTOR "Vector" 0,2 16x7 fill=#202020
+      FRAME "ios-wifi-signal" 23,1 15x11
+        VECTOR "Vector" 1,2 13x7 fill=#202020
+      FRAME "ios-battery-full" 44,0 25x12
+        VECTOR "Vector" 0,2 24x8 fill=#202020
+  FRAME "Mobile-Header" 0,43 432x60 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,20,12,20 main=SPACE_BETWEEN cross=CENTER stretch
+    FRAME "Left-Section" 20,12 166x36 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+      FRAME "Back-Icon" 0,0 36x36 fill=#f6f8f9 stroke=#e6e6e6/1 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+        FRAME "arrow-left" 10,10 16x16
+          VECTOR "Vector" 3,3 9x9 stroke=#202020/2
+      TEXT "Header-Title" 48,6 118x24 fill=#202020 font=Inter/Bold/20 T="Add Vehicle"
+  FRAME "Scroll-Content" 0,103 432x740 AL:V gap=16 pad=16,16,16,16 grow stretch
+    FRAME "Form-Card" 16,16 400x619 fill=#ffffff stroke=#ebebf0/1 r=16 AL:V gap=16 pad=20,20,20,20 stretch
+      INST "Input-CVG" 20,20 360x69 AL:V gap=4 pad=0,0,0,0 main=CENTER stretch of="Input-CVG / State=Email"
+        FRAME "Title" 0,0 32x17 AL:H gap=4 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "Email" 0,0 32x17 fill=#202020 font=SF Pro Rounded/Medium/16 lh=16P T="Email"
+          TEXT "Mandatory" 102,0 6x17 fill=#b00020 font=SF Pro Rounded/Regular/14 T="*"
+        FRAME "Input Field" 0,21 300x48 fill=#ffffff stroke=#e6e6e6/0.6000000238418579 r=8 AL:H gap=8 pad=8,16,8,16 cross=CENTER stretch
+          FRAME "Title" 16,15 268x19 AL:H gap=6 pad=0,0,0,0 cross=CENTER grow
+            TEXT "Body" 0,0 268x19 fill=#8d9eb2 grow font=SF Pro Rounded/Regular/16 T="Enter email address"
+      INST "Input-CVG" 20,105 360x69 AL:V gap=4 pad=0,0,0,0 main=CENTER stretch of="Input CarVolf/Dropdown"
+        FRAME "Title" 0,0 25x17 AL:H gap=4 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "Title" 0,0 25x17 fill=#202020 font=SF Pro/Regular/14 lh=16P T="Make"
+          TEXT "Mandatory" 34,0 6x17 fill=#b00020 font=SF Pro Rounded/Regular/14 T="*"
+        FRAME "Input Field" 0,21 300x48 fill=#ffffff stroke=#e6e6e6/0.6000000238418579 r=8 AL:H gap=8 pad=8,20,8,20 cross=CENTER stretch
+          FRAME "Title" 20,15 228x19 AL:H gap=6 pad=0,0,0,0 cross=CENTER grow
+            TEXT "Body" 0,0 61x19 fill=#8d9eb2 font=SF Pro/Regular/16 T="Select make"
+          INST "Chevron" 256,12 24x24 AL:V gap=10 pad=4,4,4,4 main=CENTER cross=CENTER of="Chevron / Chevron Type=Dropdown, Change Direction=False"
+            VECTOR "🌈 Primary" 4,8 16x8 fill=#363636 stretch
+      INST "Input-CVG" 20,190 360x69 AL:V gap=4 pad=0,0,0,0 main=CENTER stretch of="Input CarVolf/Dropdown"
+        FRAME "Title" 0,0 25x17 AL:H gap=4 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "Title" 0,0 25x17 fill=#202020 font=SF Pro/Regular/14 lh=16P T="Model"
+          TEXT "Mandatory" 34,0 6x17 fill=#b00020 font=SF Pro Rounded/Regular/14 T="*"
+        FRAME "Input Field" 0,21 300x48 fill=#ffffff stroke=#e6e6e6/0.6000000238418579 r=8 AL:H gap=8 pad=8,20,8,20 cross=CENTER stretch
+          FRAME "Title" 20,15 228x19 AL:H gap=6 pad=0,0,0,0 cross=CENTER grow
+            TEXT "Body" 0,0 61x19 fill=#8d9eb2 font=SF Pro/Regular/16 T="Select model"
+          INST "Chevron" 256,12 24x24 AL:V gap=10 pad=4,4,4,4 main=CENTER cross=CENTER of="Chevron / Chevron Type=Dropdown, Change Direction=False"
+            VECTOR "🌈 Primary" 4,8 16x8 fill=#363636 stretch
+      INST "Input-CVG" 20,275 360x69 AL:V gap=4 pad=0,0,0,0 main=CENTER stretch of="Input-CVG / State=Email"
+        FRAME "Title" 0,0 32x17 AL:H gap=4 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "Email" 0,0 32x17 fill=#202020 font=SF Pro Rounded/Medium/16 lh=16P T="Email"
+        FRAME "Input Field" 0,21 300x48 fill=#ffffff stroke=#e6e6e6/0.6000000238418579 r=8 AL:H gap=8 pad=8,16,8,16 cross=CENTER stretch
+          FRAME "Title" 16,15 268x19 AL:H gap=6 pad=0,0,0,0 cross=CENTER grow
+            TEXT "Body" 0,0 268x19 fill=#8d9eb2 grow font=SF Pro Rounded/Regular/16 T="Enter email address"
+      FRAME "Frame" 20,360 360x69 AL:H gap=12 pad=0,0,0,0 stretch
+        INST "Input-CVG" 0,0 174x69 AL:V gap=4 pad=0,0,0,0 main=CENTER grow of="Input CarVolf/Dropdown"
+          FRAME "Title" 0,0 25x17 AL:H gap=4 pad=0,0,0,0 main=CENTER cross=CENTER
+            TEXT "Title" 0,0 25x17 fill=#202020 font=SF Pro/Regular/14 lh=16P T="Fuel Type"
+          FRAME "Input Field" 0,21 300x48 fill=#ffffff stroke=#e6e6e6/0.6000000238418579 r=8 AL:H gap=8 pad=8,20,8,20 cross=CENTER stretch
+            FRAME "Title" 20,15 228x19 AL:H gap=6 pad=0,0,0,0 cross=CENTER grow
+              TEXT "Body" 0,0 61x19 fill=#8d9eb2 font=SF Pro/Regular/16 T="Select fuel type"
+            INST "Chevron" 256,12 24x24 AL:V gap=10 pad=4,4,4,4 main=CENTER cross=CENTER of="Chevron / Chevron Type=Dropdown, Change Direction=False"
+              VECTOR "🌈 Primary" 4,8 16x8 fill=#363636 stretch
+        INST "Input-CVG" 186,0 174x69 AL:V gap=4 pad=0,0,0,0 main=CENTER grow of="Input CarVolf/Dropdown"
+          FRAME "Title" 0,0 25x17 AL:H gap=4 pad=0,0,0,0 main=CENTER cross=CENTER
+            TEXT "Title" 0,0 25x17 fill=#202020 font=SF Pro/Regular/14 lh=16P T="Transmission"
+          FRAME "Input Field" 0,21 300x48 fill=#ffffff stroke=#e6e6e6/0.6000000238418579 r=8 AL:H gap=8 pad=8,20,8,20 cross=CENTER stretch
+            FRAME "Title" 20,15 228x19 AL:H gap=6 pad=0,0,0,0 cross=CENTER grow
+              TEXT "Body" 0,0 61x19 fill=#8d9eb2 font=SF Pro/Regular/16 T="Select transmission"
+            INST "Chevron" 256,12 24x24 AL:V gap=10 pad=4,4,4,4 main=CENTER cross=CENTER of="Chevron / Chevron Type=Dropdown, Change Direction=False"
+              VECTOR "🌈 Primary" 4,8 16x8 fill=#363636 stretch
+      INST "Input-CVG" 20,445 360x69 AL:V gap=4 pad=0,0,0,0 main=CENTER stretch of="Input-CVG / State=Email"
+        FRAME "Title" 0,0 32x17 AL:H gap=4 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "Email" 0,0 32x17 fill=#202020 font=SF Pro Rounded/Medium/16 lh=16P T="Email"
+          TEXT "Mandatory" 102,0 6x17 fill=#b00020 font=SF Pro Rounded/Regular/14 T="*"
+        FRAME "Input Field" 0,21 300x48 fill=#ffffff stroke=#e6e6e6/0.6000000238418579 r=8 AL:H gap=8 pad=8,16,8,16 cross=CENTER stretch
+          FRAME "Title" 16,15 268x19 AL:H gap=6 pad=0,0,0,0 cross=CENTER grow
+            TEXT "Body" 0,0 268x19 fill=#8d9eb2 grow font=SF Pro Rounded/Regular/16 T="Enter email address"
+      INST "Input-CVG" 20,530 360x69 AL:V gap=4 pad=0,0,0,0 main=CENTER stretch of="Input CarVolf/Dropdown"
+        FRAME "Title" 0,0 25x17 AL:H gap=4 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "Title" 0,0 25x17 fill=#202020 font=SF Pro/Regular/14 lh=16P T="Owner"
+          TEXT "Mandatory" 34,0 6x17 fill=#b00020 font=SF Pro Rounded/Regular/14 T="*"
+        FRAME "Input Field" 0,21 300x48 fill=#ffffff stroke=#e6e6e6/0.6000000238418579 r=8 AL:H gap=8 pad=8,20,8,20 cross=CENTER stretch
+          FRAME "Title" 20,15 228x19 AL:H gap=6 pad=0,0,0,0 cross=CENTER grow
+            TEXT "Body" 0,0 61x19 fill=#8d9eb2 font=SF Pro/Regular/16 T="Select owner"
+          INST "Chevron" 256,12 24x24 AL:V gap=10 pad=4,4,4,4 main=CENTER cross=CENTER of="Chevron / Chevron Type=Dropdown, Change Direction=False"
+            VECTOR "🌈 Primary" 4,8 16x8 fill=#363636 stretch
+  FRAME "Footer" 0,843 432x72 fill=#ffffff stroke=#e6e6e6/1 AL:V gap=0 pad=16,16,16,16 stretch
+    INST "Button-CVG" 16,16 400x40 fill=#1c70d4 r=8 AL:H gap=8 pad=12,16,12,16 main=CENTER cross=CENTER stretch of="Button-CVG / Button Type=Admin, IsActive=True"
+      FRAME "Text" 16,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+        TEXT "Button" 0,0 52x18 fill=#f6f8f9 font=SF Pro/Medium/14 lh=20P align=CENTER T="Button"
+  FRAME "Home-Indicator" 0,915 432x21 fill=#ffffff AL:V gap=0 pad=8,0,8,0 cross=CENTER stretch
+    ROUNDED_RECTANGLE "Pill" 149,8 134x5 fill=#202020 r=100

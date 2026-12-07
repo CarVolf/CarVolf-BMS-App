@@ -1,0 +1,103 @@
+# 19 — Staff & HR (Mobile) / 19.2 — Staff Performance [40005412:21013]
+FRAME "19.2 — Staff Performance" 552,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0
+  FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+    TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+    FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+      FRAME "ios-signal" 0,1 17x11
+        VECTOR "Vector" 0,2 16x7 fill=#202020
+      FRAME "ios-wifi-signal" 23,1 15x11
+        VECTOR "Vector" 1,2 13x7 fill=#202020
+      FRAME "ios-battery-full" 44,0 25x12
+        VECTOR "Vector" 0,2 24x8 fill=#202020
+  FRAME "Header" 0,41 432x96 fill=#ffffff stroke=#e6e6e6/1 AL:V gap=12 pad=16,24,16,24 stretch
+    FRAME "Top-Row" 24,16 384x36 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Left-Nav" 0,0 226x36 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+        FRAME "Back-Icon" 0,0 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+          FRAME "arrow-left" 10,10 16x16
+            VECTOR "Vector" 3,3 9x9 stroke=#202020/2
+        TEXT "Title" 44,6 182x24 fill=#202020 font=Inter/Extra Bold/20 ls=-0.5R T="Staff Performance"
+      FRAME "Right-Actions" 308,0 76x36 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+        FRAME "Notif" 0,0 36x36 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+          FRAME "Icon-Wrapper" 1,1 34x34 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8
+            FRAME "bell" 8,8 18x18
+              VECTOR "Vector" 2,1 14x15 stroke=#202020/2
+          ELLIPSE "Dot" 26,2 8x8 fill=#ff1619 stroke=#ffffff/1.5
+        FRAME "Avatar-Small" 44,2 32x32 fill=#1c70d4 r=100 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "A" 12,9 9x15 fill=#ffffff font=Inter/Bold/12 T="A"
+    TEXT "Subtitle" 24,64 384x16 fill=#8d9eb2 stretch font=Inter/Regular/13 T="Evaluate productivity & turnaround ratings"
+  FRAME "Scroll-Container" 0,137 432x506 AL:V gap=20 pad=20,20,20,20 stretch
+    FRAME "Filter-Header" 20,20 392x40 fill=#ffffff stroke=#e6e6e6/1 r=10 AL:H gap=0 pad=12,12,12,12 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time Period: July 2026" 12,12 145x16 fill=#202020 font=Inter/Semi Bold/13 T="Time Period: July 2026"
+      FRAME "Dropdown" 313,12 67x16 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+        TEXT "Change" 0,0 49x16 fill=#1c70d4 font=Inter/Semi Bold/13 T="Change"
+        FRAME "chevron" 53,1 14x14
+          VECTOR "Vector" 0,0 7x4 stroke=#1c70d4/2
+    FRAME "Top-Performers" 20,80 392x139 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+      FRAME "Section-Title-Row" 16,16 360x17 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "Podium Finishers" 0,0 134x17 fill=#202020 font=Inter/Bold/14 ls=1R T="Podium Finishers"
+      FRAME "Podium-Row" 16,45 360x78 AL:H gap=8 pad=0,0,0,0 stretch
+        FRAME "Performer-Mini" 0,0 176x78 fill=#fffdf2 stroke=#ffe3a3/1 r=8 AL:V gap=6 pad=12,12,12,12 cross=CENTER grow
+          TEXT "GOLD #1" 65,12 47x13 fill=#e3ab00 font=Inter/Bold/11 T="GOLD #1"
+          TEXT "Sufiyan Jin" 53,31 70x16 fill=#202020 font=Inter/Semi Bold/13 T="Sufiyan Jin"
+          TEXT "94% Score" 60,53 56x13 fill=#8d9eb2 font=Inter/Regular/11 T="94% Score"
+        FRAME "Performer-Mini" 184,0 176x78 fill=#f9fafc stroke=#e6ebef/1 r=8 AL:V gap=6 pad=12,12,12,12 cross=CENTER grow
+          TEXT "SILVER #2" 61,12 55x13 fill=#8d9eb2 font=Inter/Bold/11 T="SILVER #2"
+          TEXT "Sarah Khan" 52,31 72x16 fill=#202020 font=Inter/Semi Bold/13 T="Sarah Khan"
+          TEXT "91% Score" 61,53 55x13 fill=#8d9eb2 font=Inter/Regular/11 T="91% Score"
+    FRAME "Performance-List-Section" 20,239 392x247 AL:V gap=12 pad=0,0,0,0 stretch
+      FRAME "Section-Title-Row" 0,0 392x17 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "Technician Performance" 0,0 200x17 fill=#202020 font=Inter/Bold/14 ls=1R T="Technician Performance"
+      FRAME "Perf-Card" 0,29 392x103 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Row" 16,16 360x17 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Sufiyan Jin" 0,0 75x17 fill=#202020 font=Inter/Semi Bold/14 T="Sufiyan Jin"
+          TEXT "Efficiency: 95%" 261,1 99x16 fill=#1c70d4 font=Inter/Bold/13 T="Efficiency: 95%"
+        LINE "Line" 16,45 360x0 stroke=#e6e6e6/0.6000000238418579 stretch
+        FRAME "Stats-Grid" 16,57 360x30 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          FRAME "Stat" 0,0 91x30 AL:V gap=2 pad=0,0,0,0
+            TEXT "JOBS COMPLETED" 0,0 91x12 fill=#8d9eb2 font=Inter/Regular/10 T="JOBS COMPLETED"
+            TEXT "42 Jobs" 0,14 51x16 fill=#202020 font=Inter/Semi Bold/13 T="42 Jobs"
+          FRAME "Stat" 172,0 60x30 AL:V gap=2 pad=0,0,0,0 cross=CENTER
+            TEXT "AVG RATING" 0,0 60x12 fill=#8d9eb2 font=Inter/Regular/10 T="AVG RATING"
+            FRAME "Rating-Row" 12,14 37x16 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+              VECTOR "Vector" 0,2 12x12 fill=#e3ab00
+              TEXT "4.9" 16,0 21x16 fill=#202020 font=Inter/Semi Bold/13 T="4.9"
+          FRAME "Stat" 313,0 47x30 AL:V gap=2 pad=0,0,0,0 cross=MAX
+            TEXT "REVENUE" 0,0 47x12 fill=#8d9eb2 font=Inter/Regular/10 T="REVENUE"
+            TEXT "₹3.40L" 3,14 44x16 fill=#00c080 font=Inter/Semi Bold/13 T="₹3.40L"
+      FRAME "Perf-Card" 0,144 392x103 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Row" 16,16 360x17 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Vikram Singh" 0,0 90x17 fill=#202020 font=Inter/Semi Bold/14 T="Vikram Singh"
+          TEXT "Efficiency: 90%" 260,1 100x16 fill=#1c70d4 font=Inter/Bold/13 T="Efficiency: 90%"
+        LINE "Line" 16,45 360x0 stroke=#e6e6e6/0.6000000238418579 stretch
+        FRAME "Stats-Grid" 16,57 360x30 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          FRAME "Stat" 0,0 91x30 AL:V gap=2 pad=0,0,0,0
+            TEXT "JOBS COMPLETED" 0,0 91x12 fill=#8d9eb2 font=Inter/Regular/10 T="JOBS COMPLETED"
+            TEXT "38 Jobs" 0,14 51x16 fill=#202020 font=Inter/Semi Bold/13 T="38 Jobs"
+          FRAME "Stat" 172,0 60x30 AL:V gap=2 pad=0,0,0,0 cross=CENTER
+            TEXT "AVG RATING" 0,0 60x12 fill=#8d9eb2 font=Inter/Regular/10 T="AVG RATING"
+            FRAME "Rating-Row" 12,14 37x16 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+              VECTOR "Vector" 0,2 12x12 fill=#e3ab00
+              TEXT "4.8" 16,0 21x16 fill=#202020 font=Inter/Semi Bold/13 T="4.8"
+          FRAME "Stat" 313,0 47x30 AL:V gap=2 pad=0,0,0,0 cross=MAX
+            TEXT "REVENUE" 0,0 47x12 fill=#8d9eb2 font=Inter/Regular/10 T="REVENUE"
+            TEXT "₹2.90L" 3,14 44x16 fill=#00c080 font=Inter/Semi Bold/13 T="₹2.90L"
+  FRAME "Nav-And-Indicator" 0,643 432x88 fill=#ffffff AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Bottom-Nav-Bar" 0,0 432x63 stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" 7,26 58x13 fill=#8d9eb2 font=Inter/Medium/11 T="Dashboard"
+      FRAME "Leads" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" 20,26 32x13 fill=#8d9eb2 font=Inter/Medium/11 T="Leads"
+      FRAME "Campaigns" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" 6,26 60x13 fill=#8d9eb2 font=Inter/Medium/11 T="Campaigns"
+      FRAME "More" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#1c70d4/2
+        TEXT "Label" 22,26 28x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="More"
+    FRAME "Home-Indicator" 0,63 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

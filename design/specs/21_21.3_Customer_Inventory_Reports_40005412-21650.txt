@@ -1,0 +1,90 @@
+# 21 — Reports & Analytics (Mobile) / 21.3 — Customer & Inventory Reports [40005412:21650]
+FRAME "21.3 — Customer & Inventory Reports" 1024,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Frame" 0,0 432x639 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,0 17x11 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 0,0 15x11 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,0 25x12 fill=#202020
+    FRAME "Header" 0,41 432x69 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=16,24,16,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Left-Section" 24,16 159x37 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+        FRAME "Text-Block" 0,0 159x37 AL:V gap=2 pad=0,0,0,0
+          TEXT "Customer & Stock" 0,0 159x22 fill=#202020 font=Inter/Bold/18 T="Customer & Stock"
+          TEXT "Audits and retention metrics" 0,24 147x13 fill=#8d9eb2 font=Inter/Regular/11 T="Audits and retention metrics"
+    FRAME "Content" 0,110 432x529 AL:V gap=16 pad=20,20,20,20 stretch
+      FRAME "Overview-Metrics" 20,20 392x63 AL:H gap=12 pad=0,0,0,0 stretch
+        FRAME "Overview-Item" 0,0 123x63 fill=#ffffff stroke=#e6e6e6/1 r=10 AL:V gap=4 pad=12,12,12,12 grow
+          TEXT "2,840" 12,12 53x22 fill=#202020 font=Inter/Bold/18 T="2,840"
+          TEXT "Total Customers" 12,38 86x13 fill=#8d9eb2 font=Inter/Regular/11 T="Total Customers"
+        FRAME "Overview-Item" 135,0 123x63 fill=#ffffff stroke=#e6e6e6/1 r=10 AL:V gap=4 pad=12,12,12,12 grow
+          TEXT "78%" 12,12 38x22 fill=#00c080 font=Inter/Bold/18 T="78%"
+          TEXT "Retention Rate" 12,38 77x13 fill=#8d9eb2 font=Inter/Regular/11 T="Retention Rate"
+        FRAME "Overview-Item" 269,0 123x63 fill=#fff3f4 stroke=#ffd6d6/1 r=10 AL:V gap=4 pad=12,12,12,12 grow
+          TEXT "3 Items" 12,12 66x22 fill=#ff1619 font=Inter/Bold/18 T="3 Items"
+          TEXT "Low Stock Alerts" 12,38 88x13 fill=#8d9eb2 font=Inter/Regular/11 T="Low Stock Alerts"
+      FRAME "Acquisition-Card" 20,99 392x151 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+        TEXT "New Customers Trend" 16,16 153x17 fill=#202020 font=Inter/Bold/14 T="New Customers Trend"
+        FRAME "Chart-Grid" 16,45 360x90 AL:H gap=14 pad=0,10,0,10 cross=MAX stretch
+          FRAME "Frame" 10,34 57x56 AL:V gap=4 pad=0,0,0,0 cross=CENTER grow
+            ROUNDED_RECTANGLE "Rectangle" 16,0 24x40 fill=#d6d6d6 r=20
+            TEXT "Jun" 19,44 18x12 fill=#8d9eb2 font=Inter/Regular/10 T="Jun"
+          FRAME "Frame" 81,24 57x66 AL:V gap=4 pad=0,0,0,0 cross=CENTER grow
+            ROUNDED_RECTANGLE "Rectangle" 16,0 24x50 fill=#d6d6d6 r=20
+            TEXT "Jul" 21,54 14x12 fill=#8d9eb2 font=Inter/Regular/10 T="Jul"
+          FRAME "Frame" 152,26 57x64 AL:V gap=4 pad=0,0,0,0 cross=CENTER grow
+            ROUNDED_RECTANGLE "Rectangle" 16,0 24x48 fill=#d6d6d6 r=20
+            TEXT "Aug" 19,52 19x12 fill=#8d9eb2 font=Inter/Regular/10 T="Aug"
+          FRAME "Frame" 222,12 57x78 AL:V gap=4 pad=0,0,0,0 cross=CENTER grow
+            ROUNDED_RECTANGLE "Rectangle" 16,0 24x62 fill=#d6d6d6 r=20
+            TEXT "Sep" 19,66 19x12 fill=#8d9eb2 font=Inter/Regular/10 T="Sep"
+          FRAME "Frame" 293,-4 57x94 AL:V gap=4 pad=0,0,0,0 cross=CENTER grow
+            ROUNDED_RECTANGLE "Rectangle" 16,0 24x78 fill=#1c70d4 r=20
+            TEXT "Oct" 20,82 17x12 fill=#8d9eb2 font=Inter/Regular/10 T="Oct"
+      FRAME "Premium-Customers" 20,266 392x121 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+        TEXT "Top Customers (High-Value)" 16,16 197x17 fill=#202020 font=Inter/Bold/14 T="Top Customers (High-Value)"
+        FRAME "Customer-Row" 16,45 360x24 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Details" 0,0 117x24 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+            INST "Initials & Picture" 0,0 24x24 fill=#f6f8f9 r=999 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER of="Initials & Picture / Picture Type=False" items=["S"]
+            TEXT "Rahul Sharma" 32,4 85x16 fill=#202020 font=Inter/Regular/13 T="Rahul Sharma"
+          TEXT "₹42,500 spend" 262,4 98x16 fill=#202020 font=Inter/Bold/13 T="₹42,500 spend"
+        FRAME "Customer-Row" 16,81 360x24 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Details" 0,0 114x24 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+            INST "Initials & Picture" 0,0 24x24 fill=#f6f8f9 r=999 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER of="Initials & Picture / Picture Type=False" items=["S"]
+            TEXT "Aditya Verma" 32,4 82x16 fill=#202020 font=Inter/Regular/13 T="Aditya Verma"
+          TEXT "₹36,200 spend" 263,4 97x16 fill=#202020 font=Inter/Bold/13 T="₹36,200 spend"
+      FRAME "Stock-Warning" 20,403 392x106 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=10 pad=16,16,16,16 stretch
+        FRAME "Header-Section" 16,16 360x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Critical Stock Alert" 0,3 130x17 fill=#ff1619 font=Inter/Bold/14 T="Critical Stock Alert"
+          INST "Nano Chip" 319,0 41x22 fill=#f01616*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Red"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#f01616 font=SF Pro Rounded/Semibold/12 T="Label"
+        FRAME "Stock-Line" 16,48 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          TEXT "Cabin AC Filter (Hyundai)" 0,0 156x16 fill=#202020 font=Inter/Regular/13 T="Cabin AC Filter (Hyundai)"
+          TEXT "6 units left" 292,0 68x16 fill=#ff1619 font=Inter/Semi Bold/13 T="6 units left"
+        FRAME "Stock-Line" 16,74 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          TEXT "Mobil 1 Synthetic Oil (5W-30)" 0,0 180x16 fill=#202020 font=Inter/Regular/13 T="Mobil 1 Synthetic Oil (5W-30)"
+          TEXT "12 L left" 310,0 50x16 fill=#ff1619 font=Inter/Semi Bold/13 T="12 L left"
+  FRAME "Nav-And-Indicator" 0,848 432x88 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Bottom-Nav-Bar" 0,0 432x63 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon-frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" 7,26 58x13 fill=#8d9eb2 font=Inter/Medium/11 T="Dashboard"
+      FRAME "Leads" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon-frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" 20,26 32x13 fill=#8d9eb2 font=Inter/Medium/11 T="Leads"
+      FRAME "Appointments" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon-frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" -1,26 74x13 fill=#8d9eb2 font=Inter/Medium/11 T="Appointments"
+      FRAME "More" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon-frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#1c70d4/2
+        TEXT "Label" 22,26 28x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="More"
+    FRAME "Home-Indicator" 0,63 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

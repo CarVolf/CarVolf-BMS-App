@@ -1,0 +1,182 @@
+# 06 — Appointments (Mobile) / 06.1 — Appointment Calendar [40005412:17654]
+FRAME "06.1 — Appointment Calendar" 80,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0
+  FRAME "Mobile-Status-Bar" 0,0 432x43 AL:H gap=0 pad=14,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+    TEXT "Time" 24,14 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+    FRAME "Icons" 339,17 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+      FRAME "ios-signal" 0,1 17x11
+        VECTOR "Vector" 0,2 16x7 fill=#202020
+      FRAME "ios-wifi-signal" 23,1 15x11
+        VECTOR "Vector" 1,2 13x7 fill=#202020
+      FRAME "ios-battery-full" 44,0 25x12
+        VECTOR "Vector" 0,2 24x8 fill=#202020
+  FRAME "Mobile-Header" 0,43 432x48 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,20,12,20 main=SPACE_BETWEEN cross=CENTER stretch
+    FRAME "Left-Section" 20,12 140x24 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+      TEXT "Header-Title" 0,0 140x24 fill=#202020 font=Inter/Bold/20 T="Appointments"
+  FRAME "Scroll-Content" 0,91 432x765 AL:V gap=14 pad=16,16,16,16 grow stretch
+    INST "Calender-CVG" 16,16 400x381 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=8 pad=12,12,12,12 cross=CENTER stretch of="Calender-CVG / Change Calendar=True"
+      FRAME "Div" 12,12 296x40 AL:H gap=12 pad=0,0,0,0 main=SPACE_EVENLY cross=CENTER stretch
+        INST "Button" 0,0 40x40 fill=#ffffff stroke=#e6e6e6/0.5 r=8 AL:H gap=6 pad=8,16,8,16 main=CENTER cross=CENTER of="Button / Size=Small, Button Active=False"
+          INST "Add/Close" 16,8 24x24 r=1000 AL:H gap=0 pad=2,2,2,2 main=CENTER cross=CENTER stretch of="JinIcon/chevron-left"
+        FRAME "Name" 116,12 65x17 AL:H gap=4 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "Day picker" 0,0 26x17 fill=#202020 font=Inter/Medium/14 lh=20P align=CENTER T="July"
+          TEXT "Day picker" 30,0 35x17 fill=#202020 font=SF Pro Rounded/Medium/16 align=CENTER T="2026"
+        INST "Button" 256,0 40x40 fill=#ffffff stroke=#e6e6e6/0.5 r=8 AL:H gap=6 pad=8,16,8,16 main=CENTER cross=CENTER of="Button / Size=Small, Button Active=False"
+          INST "Add/Close" 16,8 24x24 r=1000 AL:H gap=0 pad=2,2,2,2 main=CENTER cross=CENTER stretch of="JinIcon/chevron-right"
+      FRAME "Table" 12,60 296x271 AL:V gap=0 pad=0,0,0,0 cross=CENTER stretch
+        FRAME "Thead" 0,0 296x31 AL:H gap=0 pad=6,0,6,0 main=CENTER cross=CENTER stretch
+          FRAME "Td" 0,6 42x19 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER grow
+            TEXT "Day picker" 16,0 10x19 fill=#8d9eb2 font=Inter/Regular/12 lh=20P align=CENTER T="S"
+          FRAME "Td" 42,6 42x19 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER grow
+            TEXT "Day picker" 14,0 14x19 fill=#8d9eb2 font=Inter/Regular/12 lh=20P align=CENTER T="M"
+          FRAME "Td" 85,6 42x19 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER grow
+            TEXT "Day picker" 16,0 10x19 fill=#8d9eb2 font=Inter/Regular/12 lh=20P align=CENTER T="T"
+          FRAME "Td" 127,6 42x19 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER grow
+            TEXT "Day picker" 13,0 16x19 fill=#8d9eb2 font=Inter/Regular/12 lh=20P align=CENTER T="W"
+          FRAME "Td" 169,6 42x19 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER grow
+            TEXT "Day picker" 16,0 10x19 fill=#8d9eb2 font=Inter/Regular/12 lh=20P align=CENTER T="T"
+          FRAME "Td" 211,6 42x19 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER grow
+            TEXT "Day picker" 17,0 9x19 fill=#8d9eb2 font=Inter/Regular/12 lh=20P align=CENTER T="F"
+          FRAME "Td" 254,6 42x19 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER grow
+            TEXT "Day picker" 16,0 10x19 fill=#8d9eb2 font=Inter/Regular/12 lh=20P align=CENTER T="S"
+        FRAME "Tbody" 0,31 296x240 AL:V gap=0 pad=0,0,0,0 cross=CENTER stretch
+          FRAME "Row" 0,0 296x40 AL:H gap=0 pad=2,0,2,0 cross=CENTER stretch
+            INST "Calendar Button" 0,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow op=0.60 of="Calendar Button / State=Default"
+              TEXT "Day picker" 15,10 7x17 fill=#202020 font=Inter/Regular/14 lh=20P align=CENTER T="25"
+            INST "Calendar Button" 42,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow op=0.60 of="Calendar Button / State=Default"
+              TEXT "Day picker" 15,10 7x17 fill=#202020 font=Inter/Regular/14 lh=20P align=CENTER T="26"
+            INST "Calendar Button" 85,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow op=0.60 of="Calendar Button / State=Default"
+              TEXT "Day picker" 15,10 7x17 fill=#202020 font=Inter/Regular/14 lh=20P align=CENTER T="27"
+            INST "Calendar Button" 127,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow op=0.60 of="Calendar Button / State=Default"
+              TEXT "Day picker" 15,10 7x17 fill=#202020 font=Inter/Regular/14 lh=20P align=CENTER T="28"
+            INST "Calendar Button" 169,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow op=0.60 of="Calendar Button / State=Default"
+              TEXT "Day picker" 15,10 7x17 fill=#202020 font=Inter/Regular/14 lh=20P align=CENTER T="29"
+            INST "Calendar Button" 211,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow op=0.60 of="Calendar Button / State=Default"
+              TEXT "Day picker" 15,10 7x17 fill=#202020 font=Inter/Regular/14 lh=20P align=CENTER T="30"
+            INST "Calendar Button" 254,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow of="Calendar Button / State=Default"
+              TEXT "Day picker" 15,10 7x17 fill=#202020 font=Inter/Regular/14 lh=20P align=CENTER T="1"
+          FRAME "Row" 0,40 296x40 AL:H gap=0 pad=2,0,2,0 cross=CENTER stretch
+            INST "Calendar Button" 0,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow of="Calendar Button / State=Default"
+              TEXT "Day picker" 15,10 7x17 fill=#202020 font=Inter/Regular/14 lh=20P align=CENTER T="2"
+            INST "Calendar Button" 42,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow of="Calendar Button / State=Default"
+              TEXT "Day picker" 15,10 7x17 fill=#202020 font=Inter/Regular/14 lh=20P align=CENTER T="3"
+            INST "Calendar Button" 85,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow of="Calendar Button / State=Default"
+              TEXT "Day picker" 15,10 7x17 fill=#202020 font=Inter/Regular/14 lh=20P align=CENTER T="4"
+            INST "Calendar Button" 127,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow of="Calendar Button / State=Default"
+              TEXT "Day picker" 15,10 7x17 fill=#202020 font=Inter/Regular/14 lh=20P align=CENTER T="5"
+            INST "Calendar Button" 169,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow of="Calendar Button / State=Default"
+              TEXT "Day picker" 15,10 7x17 fill=#202020 font=Inter/Regular/14 lh=20P align=CENTER T="6"
+            INST "Calendar Button" 211,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow of="Calendar Button / State=Default"
+              TEXT "Day picker" 15,10 7x17 fill=#202020 font=Inter/Regular/14 lh=20P align=CENTER T="7"
+            INST "Calendar Button" 254,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow of="Calendar Button / State=Default"
+              TEXT "Day picker" 15,10 7x17 fill=#202020 font=Inter/Regular/14 lh=20P align=CENTER T="8"
+          FRAME "Row" 0,80 296x40 AL:H gap=0 pad=2,0,2,0 cross=CENTER stretch
+            INST "Calendar Button" 0,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow of="Calendar Button / State=Default"
+              TEXT "Day picker" 15,10 7x17 fill=#202020 font=Inter/Regular/14 lh=20P align=CENTER T="9"
+            INST "Calendar Button" 42,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow of="Calendar Button / State=Default"
+              TEXT "Day picker" 15,10 7x17 fill=#202020 font=Inter/Regular/14 lh=20P align=CENTER T="10"
+            INST "Calendar Button" 85,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow of="Calendar Button / State=Default"
+              TEXT "Day picker" 15,10 7x17 fill=#202020 font=Inter/Regular/14 lh=20P align=CENTER T="11"
+            INST "Calendar Button" 127,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow of="Calendar Button / State=Default"
+              TEXT "Day picker" 15,10 7x17 fill=#202020 font=Inter/Regular/14 lh=20P align=CENTER T="12"
+            INST "Calendar Button" 169,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow of="Calendar Button / State=Default"
+              TEXT "Day picker" 15,10 7x17 fill=#202020 font=Inter/Regular/14 lh=20P align=CENTER T="13"
+            INST "Calendar Button" 211,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow of="Calendar Button / State=Default"
+              TEXT "Day picker" 15,10 7x17 fill=#202020 font=Inter/Regular/14 lh=20P align=CENTER T="14"
+            INST "Calendar Button" 254,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow of="Calendar Button / State=Default"
+              TEXT "Day picker" 15,10 7x17 fill=#202020 font=Inter/Regular/14 lh=20P align=CENTER T="15"
+          FRAME "Row" 0,120 296x40 AL:H gap=0 pad=2,0,2,0 cross=CENTER stretch
+            INST "Calendar Button" 0,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow of="Calendar Button / State=Default"
+              TEXT "Day picker" 15,10 7x17 fill=#202020 font=Inter/Regular/14 lh=20P align=CENTER T="16"
+            INST "Calendar Button" 42,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow of="Calendar Button / State=Default"
+              TEXT "Day picker" 15,10 7x17 fill=#202020 font=Inter/Regular/14 lh=20P align=CENTER T="17"
+            INST "Calendar Button" 85,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow of="Calendar Button / State=Default"
+              TEXT "Day picker" 15,10 7x17 fill=#202020 font=Inter/Regular/14 lh=20P align=CENTER T="18"
+            INST "Calendar Button" 127,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow of="Calendar Button / State=Default"
+              TEXT "Day picker" 15,10 7x17 fill=#202020 font=Inter/Regular/14 lh=20P align=CENTER T="19"
+            INST "Calendar Button" 169,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow of="Calendar Button / State=Default"
+              TEXT "Day picker" 15,10 7x17 fill=#202020 font=Inter/Regular/14 lh=20P align=CENTER T="20"
+            INST "Calendar Button" 211,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow of="Calendar Button / State=Default"
+              TEXT "Day picker" 15,10 7x17 fill=#202020 font=Inter/Regular/14 lh=20P align=CENTER T="21"
+            INST "Calendar Button" 254,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow of="Calendar Button / State=Default"
+              TEXT "Day picker" 15,10 7x17 fill=#202020 font=Inter/Regular/14 lh=20P align=CENTER T="22"
+          FRAME "Row" 0,160 296x40 AL:H gap=0 pad=2,0,2,0 cross=CENTER stretch
+            INST "Calendar Button" 0,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow of="Calendar Button / State=Default"
+              TEXT "Day picker" 15,10 7x17 fill=#202020 font=Inter/Regular/14 lh=20P align=CENTER T="23"
+            INST "Calendar Button" 42,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow of="Calendar Button / State=Default"
+              TEXT "Day picker" 15,10 7x17 fill=#202020 font=Inter/Regular/14 lh=20P align=CENTER T="24"
+            INST "Calendar Button" 85,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow of="Calendar Button / State=Default"
+              TEXT "Day picker" 15,10 7x17 fill=#202020 font=Inter/Regular/14 lh=20P align=CENTER T="25"
+            INST "Calendar Button" 127,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow of="Calendar Button / State=Default"
+              TEXT "Day picker" 15,10 7x17 fill=#202020 font=Inter/Regular/14 lh=20P align=CENTER T="26"
+            INST "Calendar Button" 169,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow of="Calendar Button / State=Default"
+              TEXT "Day picker" 15,10 7x17 fill=#202020 font=Inter/Regular/14 lh=20P align=CENTER T="27"
+            INST "Calendar Button" 211,2 42x36 fill=#18181b r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow of="Calendar Button / State=Active"
+              TEXT "Day picker" 14,10 9x17 fill=#ffffff font=Inter/Regular/14 lh=20P align=CENTER T="28"
+            INST "Calendar Button" 254,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow of="Calendar Button / State=Default"
+              TEXT "Day picker" 15,10 7x17 fill=#202020 font=Inter/Regular/14 lh=20P align=CENTER T="29"
+          FRAME "Row" 0,200 296x40 AL:H gap=0 pad=2,0,2,0 cross=CENTER stretch
+            INST "Calendar Button" 0,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow of="Calendar Button / State=Default"
+              TEXT "Day picker" 15,10 7x17 fill=#202020 font=Inter/Regular/14 lh=20P align=CENTER T="30"
+            INST "Calendar Button" 42,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow of="Calendar Button / State=Default"
+              TEXT "Day picker" 15,10 7x17 fill=#202020 font=Inter/Regular/14 lh=20P align=CENTER T="31"
+            INST "Calendar Button" 85,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow op=0.60 of="Calendar Button / State=Disabled"
+              TEXT "Day picker" 15,10 7x17 fill=#8d9eb2 font=Inter/Regular/14 lh=20P align=CENTER T="1"
+            INST "Calendar Button" 127,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow op=0.60 of="Calendar Button / State=Disabled"
+              TEXT "Day picker" 15,10 7x17 fill=#8d9eb2 font=Inter/Regular/14 lh=20P align=CENTER T="2"
+            INST "Calendar Button" 169,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow op=0.60 of="Calendar Button / State=Disabled"
+              TEXT "Day picker" 15,10 7x17 fill=#8d9eb2 font=Inter/Regular/14 lh=20P align=CENTER T="3"
+            INST "Calendar Button" 211,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow op=0.60 of="Calendar Button / State=Disabled"
+              TEXT "Day picker" 15,10 7x17 fill=#8d9eb2 font=Inter/Regular/14 lh=20P align=CENTER T="4"
+            INST "Calendar Button" 254,2 42x36 r=6 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER grow op=0.60 of="Calendar Button / State=Disabled"
+              TEXT "Day picker" 15,10 7x17 fill=#8d9eb2 font=Inter/Regular/14 lh=20P align=CENTER T="5"
+    FRAME "Frame" 16,411 400x239 AL:V gap=10 pad=0,0,0,0 stretch
+      TEXT "Today's Schedule" 0,0 140x17 fill=#8d9eb2 font=Inter/Bold/14 ls=0.5R T="Today's Schedule"
+      FRAME "Slot-Card" 0,27 400x64 fill=#ffffff stroke=#ebebf0/1 r=12 AL:H gap=16 pad=14,14,14,14 stretch
+        FRAME "Frame" 14,14 80x35 AL:V gap=4 pad=0,0,0,0
+          TEXT "9:00 AM" 0,0 64x18 fill=#1c70d4 font=Inter/Bold/15 T="9:00 AM"
+          TEXT "Bay 2" 0,22 30x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="Bay 2"
+        FRAME "Frame" 110,14 276x36 AL:V gap=4 pad=0,0,0,0 grow
+          FRAME "Frame" 0,0 276x17 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "Vikram Malhotra" 0,0 114x17 fill=#202020 font=Inter/Bold/14 T="Vikram Malhotra"
+            FRAME "Frame" 208,1 68x16 fill=#e3ab00*0.10 r=4 AL:H gap=0 pad=2,6,2,6
+              TEXT "In Progress" 6,2 56x12 fill=#e3ab00 font=Inter/Bold/10 T="In Progress"
+          TEXT "Brake Service - Honda City" 0,21 154x15 fill=#8d9eb2 font=Inter/Regular/12 T="Brake Service - Honda City"
+      FRAME "Slot-Card" 0,101 400x64 fill=#ffffff stroke=#ebebf0/1 r=12 AL:H gap=16 pad=14,14,14,14 stretch
+        FRAME "Frame" 14,14 80x35 AL:V gap=4 pad=0,0,0,0
+          TEXT "10:30 AM" 0,0 71x18 fill=#1c70d4 font=Inter/Bold/15 T="10:30 AM"
+          TEXT "Bay 3" 0,22 30x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="Bay 3"
+        FRAME "Frame" 110,14 276x36 AL:V gap=4 pad=0,0,0,0 grow
+          FRAME "Frame" 0,0 276x17 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "Anjali Gupta" 0,0 84x17 fill=#202020 font=Inter/Bold/14 T="Anjali Gupta"
+            FRAME "Frame" 211,1 65x16 fill=#00c080*0.10 r=4 AL:H gap=0 pad=2,6,2,6
+              TEXT "Confirmed" 6,2 53x12 fill=#00c080 font=Inter/Bold/10 T="Confirmed"
+          TEXT "General Service - Creta" 0,21 134x15 fill=#8d9eb2 font=Inter/Regular/12 T="General Service - Creta"
+      FRAME "Slot-Card" 0,175 400x64 fill=#ffffff stroke=#ebebf0/1 r=12 AL:H gap=16 pad=14,14,14,14 stretch
+        FRAME "Frame" 14,14 80x35 AL:V gap=4 pad=0,0,0,0
+          TEXT "2:00 PM" 0,0 62x18 fill=#1c70d4 font=Inter/Bold/15 T="2:00 PM"
+          TEXT "Bay 3" 0,22 30x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="Bay 3"
+        FRAME "Frame" 110,14 276x36 AL:V gap=4 pad=0,0,0,0 grow
+          FRAME "Frame" 0,0 276x17 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "Rahul Sharma" 0,0 95x17 fill=#202020 font=Inter/Bold/14 T="Rahul Sharma"
+            FRAME "Frame" 211,1 65x16 fill=#1c70d4*0.10 r=4 AL:H gap=0 pad=2,6,2,6
+              TEXT "Scheduled" 6,2 53x12 fill=#1c70d4 font=Inter/Bold/10 T="Scheduled"
+          TEXT "A/C Repair - Maruti Swift" 0,21 142x15 fill=#8d9eb2 font=Inter/Regular/12 T="A/C Repair - Maruti Swift"
+  FRAME "Bottom-Nav-Bar" 0,856 432x59 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=10,16,10,16 main=SPACE_BETWEEN cross=CENTER stretch
+    FRAME "Dashboard" 16,10 84x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+      FRAME "Icon" 31,0 22x22
+        VECTOR "Vector" 2,2 18x18 stroke=#8d9eb2/2
+      TEXT "Label" 13,26 58x13 fill=#8d9eb2 font=Inter/Medium/11 T="Dashboard"
+    FRAME "Vehicles" 121,10 84x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+      FRAME "Icon" 31,0 22x22
+        VECTOR "Vector" 2,2 18x18 stroke=#8d9eb2/2
+      TEXT "Label" 20,26 45x13 fill=#8d9eb2 font=Inter/Medium/11 T="Vehicles"
+    FRAME "Appointments" 227,10 84x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+      FRAME "Icon" 31,0 22x22
+        VECTOR "Vector" 2,2 18x18 fill=#1c70d4*0.10 stroke=#1c70d4/2
+      TEXT "Label" 4,26 76x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="Appointments"
+    FRAME "More" 332,10 84x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+      FRAME "Icon" 31,0 22x22
+        VECTOR "Vector" 2,2 18x18 stroke=#8d9eb2/2
+      TEXT "Label" 29,26 27x13 fill=#8d9eb2 font=Inter/Medium/11 T="More"
+  FRAME "Home-Indicator" 0,915 432x21 fill=#ffffff AL:V gap=0 pad=8,0,8,0 cross=CENTER stretch
+    ROUNDED_RECTANGLE "Pill" 149,8 134x5 fill=#202020 r=100

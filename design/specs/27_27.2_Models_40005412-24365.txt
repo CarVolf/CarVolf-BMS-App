@@ -1,0 +1,127 @@
+# 27 — Vehicle Master (Mobile) / 27.2 — Models [40005412:24365]
+FRAME "27.2 — Models" 552,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Frame" 0,0 432x730 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,2 16x7 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 1,2 13x7 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,2 24x8 fill=#202020
+    FRAME "Nav-Header" 0,41 432x69 fill=#ffffff stroke=#e6e6e6/1 AL:V gap=8 pad=16,24,16,24 stretch
+      FRAME "Frame" 24,16 384x37 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        FRAME "Frame" 0,0 159x37 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+          FRAME "Back-Icon" 0,1 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+            FRAME "arrow-left" 10,10 16x16
+              VECTOR "Vector" 3,3 9x9 stroke=#202020/2
+          FRAME "Frame" 48,0 111x37 AL:V gap=2 pad=0,0,0,0
+            TEXT "Vehicle Master" 0,0 97x13 fill=#8d9eb2 font=Inter/Bold/11 ls=1R T="Vehicle Master"
+            TEXT "OEM Models" 0,15 111x22 fill=#202020 font=Inter/Bold/18 T="OEM Models"
+    FRAME "Frame" 0,110 432x51 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=8 pad=12,24,12,24 stretch
+      FRAME "Frame" 24,12 123x27 fill=#f6f8f9 r=8 AL:H gap=0 pad=6,0,6,0 main=CENTER grow
+        TEXT "Manufacturers" 18,6 86x15 fill=#8d9eb2 font=Inter/Semi Bold/12 T="Manufacturers"
+      FRAME "Frame" 155,12 123x27 fill=#1c70d4 r=8 AL:H gap=0 pad=6,0,6,0 main=CENTER grow
+        TEXT "Models" 40,6 43x15 fill=#ffffff font=Inter/Semi Bold/12 T="Models"
+      FRAME "Frame" 285,12 123x27 fill=#f6f8f9 r=8 AL:H gap=0 pad=6,0,6,0 main=CENTER grow
+        TEXT "Variants" 37,6 49x15 fill=#8d9eb2 font=Inter/Semi Bold/12 T="Variants"
+    FRAME "Body" 0,161 432x569 AL:V gap=12 pad=20,20,20,20 stretch
+      FRAME "Frame" 20,20 392x25 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "Linked Models List" 0,4 128x17 fill=#202020 font=Inter/Bold/14 T="Linked Models List"
+        FRAME "Frame" 282,0 110x25 fill=#ffffff stroke=#e6e6e6/1 r=6 AL:H gap=4 pad=6,12,6,12 cross=CENTER
+          TEXT "Honda (Filter)" 12,6 72x13 fill=#202020 font=Inter/Regular/11 T="Honda (Filter)"
+          FRAME "chevron-down" 88,8 10x10
+            VECTOR "Vector" 3,4 5x3 stroke=#202020/2
+      FRAME "Frame" 20,57 392x114 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=10 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 360x33 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 111x33 AL:V gap=2 pad=0,0,0,0
+            TEXT "Civic" 0,0 38x18 fill=#202020 font=Inter/Bold/15 T="Civic"
+            TEXT "Manufacturer: Honda" 0,20 111x13 fill=#8d9eb2 font=Inter/Regular/11 T="Manufacturer: Honda"
+          FRAME "Frame" 310,6 50x21 fill=#eff6ff r=6 AL:H gap=0 pad=4,8,4,8 main=CENTER cross=CENTER
+            TEXT "Sedan" 8,4 34x13 fill=#1d4ed8 font=Inter/Semi Bold/11 T="Sedan"
+        LINE "Line" 16,59 360x0 stroke=#f1f5f9/1 stretch
+        FRAME "Frame" 16,69 360x29 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          FRAME "Frame" 0,0 85x29 AL:V gap=2 pad=0,0,0,0
+            TEXT "Generation Range" 0,0 85x12 fill=#8d9eb2 font=Inter/Regular/10 T="Generation Range"
+            TEXT "2018 - 2026" 0,14 72x15 fill=#202020 font=Inter/Semi Bold/12 T="2018 - 2026"
+          FRAME "Frame" 146,0 73x29 AL:V gap=2 pad=0,0,0,0
+            TEXT "Variants Linked" 0,0 73x12 fill=#8d9eb2 font=Inter/Regular/10 T="Variants Linked"
+            TEXT "6 active" 0,14 47x15 fill=#202020 font=Inter/Semi Bold/12 T="6 active"
+          FRAME "Frame" 280,0 80x29 AL:V gap=2 pad=0,0,0,0 cross=MAX
+            TEXT "Available Fuels" 10,0 70x12 fill=#8d9eb2 font=Inter/Regular/10 T="Available Fuels"
+            TEXT "Petrol, Hybrid" 0,14 80x15 fill=#1c70d4 font=Inter/Semi Bold/12 T="Petrol, Hybrid"
+      FRAME "Frame" 20,183 392x114 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=10 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 360x33 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 111x33 AL:V gap=2 pad=0,0,0,0
+            TEXT "City" 0,0 30x18 fill=#202020 font=Inter/Bold/15 T="City"
+            TEXT "Manufacturer: Honda" 0,20 111x13 fill=#8d9eb2 font=Inter/Regular/11 T="Manufacturer: Honda"
+          FRAME "Frame" 310,6 50x21 fill=#eff6ff r=6 AL:H gap=0 pad=4,8,4,8 main=CENTER cross=CENTER
+            TEXT "Sedan" 8,4 34x13 fill=#1d4ed8 font=Inter/Semi Bold/11 T="Sedan"
+        LINE "Line" 16,59 360x0 stroke=#f1f5f9/1 stretch
+        FRAME "Frame" 16,69 360x29 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          FRAME "Frame" 0,0 85x29 AL:V gap=2 pad=0,0,0,0
+            TEXT "Generation Range" 0,0 85x12 fill=#8d9eb2 font=Inter/Regular/10 T="Generation Range"
+            TEXT "2016 - 2026" 0,14 72x15 fill=#202020 font=Inter/Semi Bold/12 T="2016 - 2026"
+          FRAME "Frame" 148,0 73x29 AL:V gap=2 pad=0,0,0,0
+            TEXT "Variants Linked" 0,0 73x12 fill=#8d9eb2 font=Inter/Regular/10 T="Variants Linked"
+            TEXT "4 active" 0,14 47x15 fill=#202020 font=Inter/Semi Bold/12 T="4 active"
+          FRAME "Frame" 283,0 77x29 AL:V gap=2 pad=0,0,0,0 cross=MAX
+            TEXT "Available Fuels" 7,0 70x12 fill=#8d9eb2 font=Inter/Regular/10 T="Available Fuels"
+            TEXT "Petrol, Diesel" 0,14 77x15 fill=#1c70d4 font=Inter/Semi Bold/12 T="Petrol, Diesel"
+      FRAME "Frame" 20,309 392x114 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=10 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 360x33 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 119x33 AL:V gap=2 pad=0,0,0,0
+            TEXT "Creta" 0,0 41x18 fill=#202020 font=Inter/Bold/15 T="Creta"
+            TEXT "Manufacturer: Hyundai" 0,20 119x13 fill=#8d9eb2 font=Inter/Regular/11 T="Manufacturer: Hyundai"
+          FRAME "Frame" 320,6 40x21 fill=#eff6ff r=6 AL:H gap=0 pad=4,8,4,8 main=CENTER cross=CENTER
+            TEXT "SUV" 8,4 24x13 fill=#1d4ed8 font=Inter/Semi Bold/11 T="SUV"
+        LINE "Line" 16,59 360x0 stroke=#f1f5f9/1 stretch
+        FRAME "Frame" 16,69 360x29 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          FRAME "Frame" 0,0 85x29 AL:V gap=2 pad=0,0,0,0
+            TEXT "Generation Range" 0,0 85x12 fill=#8d9eb2 font=Inter/Regular/10 T="Generation Range"
+            TEXT "2019 - 2026" 0,14 72x15 fill=#202020 font=Inter/Semi Bold/12 T="2019 - 2026"
+          FRAME "Frame" 148,0 73x29 AL:V gap=2 pad=0,0,0,0
+            TEXT "Variants Linked" 0,0 73x12 fill=#8d9eb2 font=Inter/Regular/10 T="Variants Linked"
+            TEXT "12 active" 0,14 52x15 fill=#202020 font=Inter/Semi Bold/12 T="12 active"
+          FRAME "Frame" 283,0 77x29 AL:V gap=2 pad=0,0,0,0 cross=MAX
+            TEXT "Available Fuels" 7,0 70x12 fill=#8d9eb2 font=Inter/Regular/10 T="Available Fuels"
+            TEXT "Petrol, Diesel" 0,14 77x15 fill=#1c70d4 font=Inter/Semi Bold/12 T="Petrol, Diesel"
+      FRAME "Frame" 20,435 392x114 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=10 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 360x33 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 139x33 AL:V gap=2 pad=0,0,0,0
+            TEXT "Nexon" 0,0 47x18 fill=#202020 font=Inter/Bold/15 T="Nexon"
+            TEXT "Manufacturer: Tata Motors" 0,20 139x13 fill=#8d9eb2 font=Inter/Regular/11 T="Manufacturer: Tata Motors"
+          FRAME "Frame" 269,6 91x21 fill=#eff6ff r=6 AL:H gap=0 pad=4,8,4,8 main=CENTER cross=CENTER
+            TEXT "Compact SUV" 8,4 75x13 fill=#1d4ed8 font=Inter/Semi Bold/11 T="Compact SUV"
+        LINE "Line" 16,59 360x0 stroke=#f1f5f9/1 stretch
+        FRAME "Frame" 16,69 360x29 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          FRAME "Frame" 0,0 85x29 AL:V gap=2 pad=0,0,0,0
+            TEXT "Generation Range" 0,0 85x12 fill=#8d9eb2 font=Inter/Regular/10 T="Generation Range"
+            TEXT "2020 - 2026" 0,14 74x15 fill=#202020 font=Inter/Semi Bold/12 T="2020 - 2026"
+          FRAME "Frame" 137,0 73x29 AL:V gap=2 pad=0,0,0,0
+            TEXT "Variants Linked" 0,0 73x12 fill=#8d9eb2 font=Inter/Regular/10 T="Variants Linked"
+            TEXT "16 active" 0,14 52x15 fill=#202020 font=Inter/Semi Bold/12 T="16 active"
+          FRAME "Frame" 262,0 98x29 AL:V gap=2 pad=0,0,0,0 cross=MAX
+            TEXT "Available Fuels" 28,0 70x12 fill=#8d9eb2 font=Inter/Regular/10 T="Available Fuels"
+            TEXT "Petrol, EV, Diesel" 0,14 98x15 fill=#1c70d4 font=Inter/Semi Bold/12 T="Petrol, EV, Diesel"
+  FRAME "Nav-And-Indicator" 0,848 432x88 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Bottom-Nav-Bar" 0,0 432x63 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "home" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Dashboard" 7,26 58x13 fill=#8d9eb2 font=Inter/Medium/11 T="Dashboard"
+      FRAME "Leads" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "user" 25,0 22x22
+          VECTOR "Vector" 5,3 13x17 stroke=#8d9eb2/2
+        TEXT "Leads" 20,26 32x13 fill=#8d9eb2 font=Inter/Medium/11 T="Leads"
+      FRAME "Appointments" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "calendar" 25,0 22x22
+          VECTOR "Vector" 3,2 17x18 stroke=#8d9eb2/2
+        TEXT "Appointments" -1,26 74x13 fill=#8d9eb2 font=Inter/Medium/11 T="Appointments"
+      FRAME "More" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "settings" 25,0 22x22
+          VECTOR "Vector" 3,2 16x18 stroke=#1c70d4/2
+        TEXT "More" 22,26 28x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="More"
+    FRAME "Home-Indicator" 0,63 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

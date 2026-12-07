@@ -1,0 +1,82 @@
+# 21 — Reports & Analytics (Mobile) / 21.1 — Revenue Reports [40005412:21487]
+FRAME "21.1 — Revenue Reports" 80,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Frame" 0,0 432x682 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,0 17x11 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 0,0 15x11 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,0 25x12 fill=#202020
+    FRAME "Header" 0,41 432x69 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=16,24,16,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Left-Section" 24,16 153x37 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+        FRAME "Text-Block" 0,0 153x37 AL:V gap=2 pad=0,0,0,0
+          TEXT "Revenue Reports" 0,0 151x22 fill=#202020 font=Inter/Bold/18 T="Revenue Reports"
+          TEXT "Comprehensive financial logs" 0,24 153x13 fill=#8d9eb2 font=Inter/Regular/11 T="Comprehensive financial logs"
+    FRAME "Content" 0,110 432x572 AL:V gap=16 pad=20,20,20,20 stretch
+      FRAME "Selector-Card" 20,20 392x40 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=0 pad=12,16,12,16 main=SPACE_BETWEEN cross=CENTER stretch
+        FRAME "Date-Info" 16,12 191x16 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+          FRAME "Frame" 0,0 16x16
+            VECTOR "Vector" 0,0 15x17 stroke=#1c70d4/2
+          TEXT "01 Oct 2024 - 31 Oct 2024" 24,0 167x16 fill=#202020 font=Inter/Semi Bold/13 T="01 Oct 2024 - 31 Oct 2024"
+        FRAME "Frame" 362,13 14x14
+          VECTOR "Vector" 0,0 7x4 stroke=#8d9eb2/2
+      FRAME "Total-Revenue" 20,76 392x121 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=10 pad=16,16,16,16 stretch
+        TEXT "Total Garage Revenue" 16,16 125x15 fill=#8d9eb2 font=Inter/Regular/12 T="Total Garage Revenue"
+        TEXT "₹52,40,000" 16,41 191x39 fill=#1c70d4 font=Inter/Extra Bold/32 T="₹52,40,000"
+        FRAME "Trend-Alert" 16,90 186x15 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+          FRAME "Frame" 0,1 14x14
+            VECTOR "Vector" 0,0 17x8 stroke=#00c080/2
+          TEXT "+14.8% growth vs last period" 18,0 168x15 fill=#00c080 font=Inter/Semi Bold/12 T="+14.8% growth vs last period"
+      FRAME "Revenue-Split" 20,213 392x129 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+        TEXT "Revenue Split" 16,16 94x17 fill=#202020 font=Inter/Bold/14 T="Revenue Split"
+        FRAME "Segment" 16,45 360x28 AL:V gap=6 pad=0,0,0,0 stretch
+          FRAME "Segment-Header" 0,0 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+            TEXT "Parts Revenue" 0,0 89x16 fill=#202020 font=Inter/Regular/13 T="Parts Revenue"
+            TEXT "₹26,45,000" 284,0 76x16 fill=#202020 font=Inter/Bold/13 T="₹26,45,000"
+          FRAME "Progress-Track" 0,22 360x6 fill=#f0f0f0 r=100 AL:H gap=0 pad=0,0,0,0 stretch
+            ROUNDED_RECTANGLE "Rectangle" 0,0 180x6 fill=#9333ea r=100 stretch
+        FRAME "Segment" 16,85 360x28 AL:V gap=6 pad=0,0,0,0 stretch
+          FRAME "Segment-Header" 0,0 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+            TEXT "Labor & Service Charge" 0,0 146x16 fill=#202020 font=Inter/Regular/13 T="Labor & Service Charge"
+            TEXT "₹25,95,000" 285,0 75x16 fill=#202020 font=Inter/Bold/13 T="₹25,95,000"
+          FRAME "Progress-Track" 0,22 360x6 fill=#f0f0f0 r=100 AL:H gap=0 pad=0,0,0,0 stretch
+            ROUNDED_RECTANGLE "Rectangle" 0,0 175x6 fill=#1c70d4 r=100 stretch
+      FRAME "Top-Services" 20,358 392x133 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+        TEXT "Top Services by Revenue" 16,16 172x17 fill=#202020 font=Inter/Bold/14 T="Top Services by Revenue"
+        FRAME "Service-Row" 16,45 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "1. Full Synthetic Oil Change" 0,0 167x16 fill=#202020 font=Inter/Regular/13 T="1. Full Synthetic Oil Change"
+          TEXT "₹14,20,000" 286,0 74x16 fill=#202020 font=Inter/Bold/13 T="₹14,20,000"
+        FRAME "Service-Row" 16,73 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "2. Brake Pads Replacement" 0,0 168x16 fill=#202020 font=Inter/Regular/13 T="2. Brake Pads Replacement"
+          TEXT "₹11,50,000" 289,0 71x16 fill=#202020 font=Inter/Bold/13 T="₹11,50,000"
+        FRAME "Service-Row" 16,101 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "3. AC Gas Recharge" 0,0 123x16 fill=#202020 font=Inter/Regular/13 T="3. AC Gas Recharge"
+          TEXT "₹9,00,000" 292,0 68x16 fill=#202020 font=Inter/Bold/13 T="₹9,00,000"
+      FRAME "Export-Button" 20,507 392x45 fill=#1c70d4 r=12 AL:V gap=0 pad=14,14,14,14 main=CENTER cross=CENTER stretch
+        FRAME "Btn-Inner" 105,14 183x17 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+          FRAME "Frame" 0,1 16x16
+            VECTOR "Vector" 0,0 15x15 fill=#ffffff
+          TEXT "Export Financial Report" 24,0 159x17 fill=#ffffff font=Inter/Semi Bold/14 T="Export Financial Report"
+  FRAME "Nav-And-Indicator" 0,848 432x88 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Bottom-Nav-Bar" 0,0 432x63 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon-frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" 7,26 58x13 fill=#8d9eb2 font=Inter/Medium/11 T="Dashboard"
+      FRAME "Leads" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon-frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" 20,26 32x13 fill=#8d9eb2 font=Inter/Medium/11 T="Leads"
+      FRAME "Appointments" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon-frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" -1,26 74x13 fill=#8d9eb2 font=Inter/Medium/11 T="Appointments"
+      FRAME "More" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon-frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#1c70d4/2
+        TEXT "Label" 22,26 28x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="More"
+    FRAME "Home-Indicator" 0,63 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

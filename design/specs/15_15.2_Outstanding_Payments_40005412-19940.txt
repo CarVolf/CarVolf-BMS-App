@@ -1,0 +1,89 @@
+# 15 — Payments (Mobile) / 15.2 — Outstanding Payments [40005412:19940]
+FRAME "15.2 — Outstanding Payments" 552,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Top-Section" 0,0 432x109 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,2 16x7 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 1,2 13x7 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,2 24x8 fill=#202020
+    FRAME "Mobile-Header" 0,41 432x68 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=16,24,16,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Header-Left" 24,16 158x36 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+        FRAME "Back-Icon" 0,0 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+          FRAME "arrow-left" 10,10 16x16
+            VECTOR "Vector" 3,3 9x9 stroke=#202020/2
+        TEXT "Outstanding" 48,7 110x22 fill=#202020 font=Inter/Bold/18 T="Outstanding"
+      FRAME "Header-Right" 372,16 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8
+        FRAME "Frame" 8,8 20x20
+          FRAME "sliders-horizontal" 0,0 20x20
+            VECTOR "Vector" 3,3 15x15 stroke=#202020/2
+  FRAME "Scroll-Content" 0,271 432x415 AL:V gap=20 pad=16,24,16,24 stretch
+    FRAME "Sort-Filters" 24,16 384x24 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Sorted by: Days Overdue" 0,4 156x16 fill=#8d9eb2 font=Inter/Regular/13 T="Sorted by: Days Overdue"
+      FRAME "Sort-Action" 331,0 53x24 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+        TEXT "Filter" 0,4 33x16 fill=#1c70d4 font=Inter/Semi Bold/13 T="Filter"
+        INST "Chevron" 37,0 16x24 AL:V gap=10 pad=4,4,4,4 main=CENTER cross=CENTER of="Chevron / Chevron Type=Dropdown, Change Direction=False"
+          VECTOR "🌈 Primary" 4,8 16x8 fill=#1c70d4 stretch
+    FRAME "Outstanding-List" 24,60 384x339 AL:V gap=12 pad=0,0,0,0 stretch
+      FRAME "Outstanding-Item" 0,0 384x105 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 352x34 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 162x34 AL:V gap=4 pad=0,0,0,0
+            TEXT "Rahul Sharma" 0,0 94x17 fill=#202020 font=Inter/Semi Bold/14 T="Rahul Sharma"
+            TEXT "INV-2024-0756 • Due: ₹12,450" 0,21 162x13 fill=#8d9eb2 font=Inter/Regular/11 T="INV-2024-0756 • Due: ₹12,450"
+          TEXT "61 Days Overdue" 244,9 108x16 fill=#ff1619 font=Inter/Bold/13 T="61 Days Overdue"
+        FRAME "Frame" 16,62 352x27 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Last Reminder: 2 days ago" 0,7 138x13 fill=#8d9eb2 font=Inter/Regular/11 T="Last Reminder: 2 days ago"
+          FRAME "Frame" 229,0 123x27 AL:H gap=8 pad=0,0,0,0
+            FRAME "Frame" 0,0 47x27 fill=#f6f8f9 stroke=#e6e6e6/1 r=8 AL:H gap=0 pad=6,12,6,12
+              TEXT "Call" 12,6 23x15 fill=#202020 font=Inter/Semi Bold/12 T="Call"
+            FRAME "Frame" 55,0 68x27 fill=#1c70d4 r=8 AL:H gap=0 pad=6,12,6,12
+              TEXT "Remind" 12,6 44x15 fill=#ffffff font=Inter/Semi Bold/12 T="Remind"
+      FRAME "Outstanding-Item" 0,117 384x105 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 352x34 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 162x34 AL:V gap=4 pad=0,0,0,0
+            TEXT "Amit Verma" 0,0 79x17 fill=#202020 font=Inter/Semi Bold/14 T="Amit Verma"
+            TEXT "INV-2024-0755 • Due: ₹18,500" 0,21 162x13 fill=#8d9eb2 font=Inter/Regular/11 T="INV-2024-0755 • Due: ₹18,500"
+          TEXT "22 Days Overdue" 243,9 109x16 fill=#f47531 font=Inter/Bold/13 T="22 Days Overdue"
+        FRAME "Frame" 16,62 352x27 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Last Reminder: Today" 0,7 113x13 fill=#8d9eb2 font=Inter/Regular/11 T="Last Reminder: Today"
+          FRAME "Frame" 229,0 123x27 AL:H gap=8 pad=0,0,0,0
+            FRAME "Frame" 0,0 47x27 fill=#f6f8f9 stroke=#e6e6e6/1 r=8 AL:H gap=0 pad=6,12,6,12
+              TEXT "Call" 12,6 23x15 fill=#202020 font=Inter/Semi Bold/12 T="Call"
+            FRAME "Frame" 55,0 68x27 fill=#1c70d4 r=8 AL:H gap=0 pad=6,12,6,12
+              TEXT "Remind" 12,6 44x15 fill=#ffffff font=Inter/Semi Bold/12 T="Remind"
+      FRAME "Outstanding-Item" 0,234 384x105 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 352x34 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 164x34 AL:V gap=4 pad=0,0,0,0
+            TEXT "Priya Nair" 0,0 66x17 fill=#202020 font=Inter/Semi Bold/14 T="Priya Nair"
+            TEXT "INV-2024-0754 • Due: ₹24,200" 0,21 164x13 fill=#8d9eb2 font=Inter/Regular/11 T="INV-2024-0754 • Due: ₹24,200"
+          TEXT "60 Days Overdue" 242,9 110x16 fill=#ff1619 font=Inter/Bold/13 T="60 Days Overdue"
+        FRAME "Frame" 16,62 352x27 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Last Reminder: 5 days ago" 0,7 138x13 fill=#8d9eb2 font=Inter/Regular/11 T="Last Reminder: 5 days ago"
+          FRAME "Frame" 229,0 123x27 AL:H gap=8 pad=0,0,0,0
+            FRAME "Frame" 0,0 47x27 fill=#f6f8f9 stroke=#e6e6e6/1 r=8 AL:H gap=0 pad=6,12,6,12
+              TEXT "Call" 12,6 23x15 fill=#202020 font=Inter/Semi Bold/12 T="Call"
+            FRAME "Frame" 55,0 68x27 fill=#1c70d4 r=8 AL:H gap=0 pad=6,12,6,12
+              TEXT "Remind" 12,6 44x15 fill=#ffffff font=Inter/Semi Bold/12 T="Remind"
+  FRAME "Bottom-Section" 0,848 432x88 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Bottom-Nav-Bar" 0,0 432x63 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "home" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Home" 21,26 31x13 fill=#8d9eb2 font=Inter/Medium/11 T="Home"
+      FRAME "Inventory" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "inventory" 25,0 22x22
+          VECTOR "Vector" 3,2 17x18 stroke=#8d9eb2/2
+        TEXT "Inventory" 11,26 50x13 fill=#8d9eb2 font=Inter/Medium/11 T="Inventory"
+      FRAME "Invoices" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "invoices" 25,0 22x22
+          VECTOR "Vector" 4,2 15x18 stroke=#8d9eb2/2
+        TEXT "Invoices" 14,26 44x13 fill=#8d9eb2 font=Inter/Medium/11 T="Invoices"
+      FRAME "Payments" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "payments" 25,0 22x22
+          VECTOR "Vector" 2,5 18x13 stroke=#1c70d4/2
+        TEXT "Payments" 10,26 53x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="Payments"
+    FRAME "Home-Indicator" 0,63 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

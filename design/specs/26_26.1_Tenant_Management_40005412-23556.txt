@@ -1,0 +1,146 @@
+# 26 — Super Admin (Mobile) / 26.1 — Tenant Management [40005412:23556]
+FRAME "26.1 — Tenant Management" 80,80 432x967 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Frame" 0,0 432x879 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,2 16x7 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 1,2 13x7 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,2 24x8 fill=#202020
+    FRAME "Nav-Header" 0,41 432x69 fill=#ffffff stroke=#e6e6e6/1 AL:V gap=8 pad=16,24,16,24 stretch
+      FRAME "Frame" 24,16 384x37 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        FRAME "Frame" 0,0 230x37 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+          FRAME "Back-Icon" 0,1 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+            FRAME "arrow-left" 10,10 16x16
+              VECTOR "Vector" 3,3 9x9 stroke=#202020/2
+          FRAME "Frame" 48,0 182x37 AL:V gap=2 pad=0,0,0,0
+            TEXT "Super Admin" 0,0 77x13 fill=#8d9eb2 font=Inter/Bold/11 ls=1R T="Super Admin"
+            TEXT "Tenant Management" 0,15 182x22 fill=#202020 font=Inter/Bold/18 T="Tenant Management"
+        FRAME "Frame" 350,2 34x34 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8
+          FRAME "sliders" 8,8 18x18
+            VECTOR "Vector" 2,2 14x14 stroke=#202020/2
+    FRAME "Body" 0,110 432x769 AL:V gap=16 pad=20,20,20,20 stretch
+      TEXT "All Registered Tenants (4)" 20,20 392x17 fill=#202020 stretch font=Inter/Bold/14 T="All Registered Tenants (4)"
+      FRAME "Frame" 20,53 392x162 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 360x32 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 183x32 AL:H gap=10 pad=0,0,0,0 cross=CENTER
+            FRAME "Frame" 0,0 32x32 fill=#eff6ff r=8 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+              FRAME "building" 8,8 16x16
+                VECTOR "Vector" 3,1 11x13 stroke=#1c70d4/2
+            TEXT "Apex Autocare Ltd." 42,7 141x18 fill=#202020 font=Inter/Bold/15 T="Apex Autocare Ltd."
+          FRAME "Frame" 310,6 50x21 fill=#ecfdf5 r=6 AL:H gap=0 pad=4,8,4,8 main=CENTER cross=CENTER
+            TEXT "Active" 8,4 34x13 fill=#059669 font=Inter/Semi Bold/11 T="Active"
+        LINE "Line" 16,60 360x0 stroke=#f1f5f9/1 stretch
+        FRAME "Frame" 16,72 360x31 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          FRAME "Frame" 0,0 66x31 AL:V gap=2 pad=0,0,0,0
+            TEXT "Plan Level" 0,0 53x13 fill=#8d9eb2 font=Inter/Regular/11 T="Plan Level"
+            TEXT "Enterprise" 0,15 66x16 fill=#202020 font=Inter/Semi Bold/13 T="Enterprise"
+          FRAME "Frame" 129,0 59x31 AL:V gap=2 pad=0,0,0,0
+            TEXT "Users" 0,0 31x13 fill=#8d9eb2 font=Inter/Regular/11 T="Users"
+            TEXT "42 active" 0,15 59x16 fill=#202020 font=Inter/Semi Bold/13 T="42 active"
+          FRAME "Frame" 250,0 110x31 AL:V gap=2 pad=0,0,0,0 cross=MAX
+            TEXT "Monthly Contribution" 0,0 110x13 fill=#8d9eb2 font=Inter/Regular/11 T="Monthly Contribution"
+            TEXT "$1,850/mo" 41,15 69x16 fill=#1c70d4 font=Inter/Bold/13 T="$1,850/mo"
+        FRAME "Frame" 16,115 360x31 AL:H gap=8 pad=0,0,0,0 stretch
+          FRAME "Frame" 0,0 176x31 fill=#f6f8f9 r=8 AL:H gap=0 pad=8,0,8,0 main=CENTER grow
+            TEXT "Edit Tenant" 55,8 66x15 fill=#202020 font=Inter/Semi Bold/12 T="Edit Tenant"
+          FRAME "Frame" 184,0 176x31 fill=#1c70d4 r=8 AL:H gap=0 pad=8,0,8,0 main=CENTER grow
+            TEXT "View Workspaces" 36,8 104x15 fill=#ffffff font=Inter/Semi Bold/12 T="View Workspaces"
+      FRAME "Frame" 20,231 392x162 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 360x32 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 202x32 AL:H gap=10 pad=0,0,0,0 cross=CENTER
+            FRAME "Frame" 0,0 32x32 fill=#eff6ff r=8 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+              FRAME "building" 8,8 16x16
+                VECTOR "Vector" 3,1 11x13 stroke=#1c70d4/2
+            TEXT "Volf Services Mumbai" 42,7 160x18 fill=#202020 font=Inter/Bold/15 T="Volf Services Mumbai"
+          FRAME "Frame" 310,6 50x21 fill=#ecfdf5 r=6 AL:H gap=0 pad=4,8,4,8 main=CENTER cross=CENTER
+            TEXT "Active" 8,4 34x13 fill=#059669 font=Inter/Semi Bold/11 T="Active"
+        LINE "Line" 16,60 360x0 stroke=#f1f5f9/1 stretch
+        FRAME "Frame" 16,72 360x31 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          FRAME "Frame" 0,0 59x31 AL:V gap=2 pad=0,0,0,0
+            TEXT "Plan Level" 0,0 53x13 fill=#8d9eb2 font=Inter/Regular/11 T="Plan Level"
+            TEXT "Scale Pro" 0,15 59x16 fill=#202020 font=Inter/Semi Bold/13 T="Scale Pro"
+          FRAME "Frame" 126,0 57x31 AL:V gap=2 pad=0,0,0,0
+            TEXT "Users" 0,0 31x13 fill=#8d9eb2 font=Inter/Regular/11 T="Users"
+            TEXT "18 active" 0,15 57x16 fill=#202020 font=Inter/Semi Bold/13 T="18 active"
+          FRAME "Frame" 250,0 110x31 AL:V gap=2 pad=0,0,0,0 cross=MAX
+            TEXT "Monthly Contribution" 0,0 110x13 fill=#8d9eb2 font=Inter/Regular/11 T="Monthly Contribution"
+            TEXT "$890/mo" 50,15 60x16 fill=#1c70d4 font=Inter/Bold/13 T="$890/mo"
+        FRAME "Frame" 16,115 360x31 AL:H gap=8 pad=0,0,0,0 stretch
+          FRAME "Frame" 0,0 176x31 fill=#f6f8f9 r=8 AL:H gap=0 pad=8,0,8,0 main=CENTER grow
+            TEXT "Edit Tenant" 55,8 66x15 fill=#202020 font=Inter/Semi Bold/12 T="Edit Tenant"
+          FRAME "Frame" 184,0 176x31 fill=#1c70d4 r=8 AL:H gap=0 pad=8,0,8,0 main=CENTER grow
+            TEXT "View Workspaces" 36,8 104x15 fill=#ffffff font=Inter/Semi Bold/12 T="View Workspaces"
+      FRAME "Frame" 20,409 392x162 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 360x32 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 186x32 AL:H gap=10 pad=0,0,0,0 cross=CENTER
+            FRAME "Frame" 0,0 32x32 fill=#eff6ff r=8 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+              FRAME "building" 8,8 16x16
+                VECTOR "Vector" 3,1 11x13 stroke=#1c70d4/2
+            TEXT "Zenith Motors Tech" 42,7 144x18 fill=#202020 font=Inter/Bold/15 T="Zenith Motors Tech"
+          FRAME "Frame" 320,6 40x21 fill=#fffbeb r=6 AL:H gap=0 pad=4,8,4,8 main=CENTER cross=CENTER
+            TEXT "Trial" 8,4 24x13 fill=#d97706 font=Inter/Semi Bold/11 T="Trial"
+        LINE "Line" 16,60 360x0 stroke=#f1f5f9/1 stretch
+        FRAME "Frame" 16,72 360x31 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          FRAME "Frame" 0,0 65x31 AL:V gap=2 pad=0,0,0,0
+            TEXT "Plan Level" 0,0 53x13 fill=#8d9eb2 font=Inter/Regular/11 T="Plan Level"
+            TEXT "Basic Trial" 0,15 65x16 fill=#202020 font=Inter/Semi Bold/13 T="Basic Trial"
+          FRAME "Frame" 132,0 51x31 AL:V gap=2 pad=0,0,0,0
+            TEXT "Users" 0,0 31x13 fill=#8d9eb2 font=Inter/Regular/11 T="Users"
+            TEXT "4 active" 0,15 51x16 fill=#202020 font=Inter/Semi Bold/13 T="4 active"
+          FRAME "Frame" 250,0 110x31 AL:V gap=2 pad=0,0,0,0 cross=MAX
+            TEXT "Monthly Contribution" 0,0 110x13 fill=#8d9eb2 font=Inter/Regular/11 T="Monthly Contribution"
+            TEXT "$0/mo" 67,15 43x16 fill=#1c70d4 font=Inter/Bold/13 T="$0/mo"
+        FRAME "Frame" 16,115 360x31 AL:H gap=8 pad=0,0,0,0 stretch
+          FRAME "Frame" 0,0 176x31 fill=#f6f8f9 r=8 AL:H gap=0 pad=8,0,8,0 main=CENTER grow
+            TEXT "Edit Tenant" 55,8 66x15 fill=#202020 font=Inter/Semi Bold/12 T="Edit Tenant"
+          FRAME "Frame" 184,0 176x31 fill=#1c70d4 r=8 AL:H gap=0 pad=8,0,8,0 main=CENTER grow
+            TEXT "View Workspaces" 36,8 104x15 fill=#ffffff font=Inter/Semi Bold/12 T="View Workspaces"
+      FRAME "Frame" 20,587 392x162 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 360x32 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 198x32 AL:H gap=10 pad=0,0,0,0 cross=CENTER
+            FRAME "Frame" 0,0 32x32 fill=#eff6ff r=8 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+              FRAME "building" 8,8 16x16
+                VECTOR "Vector" 3,1 11x13 stroke=#1c70d4/2
+            TEXT "Speedy Repairs Pune" 42,7 156x18 fill=#202020 font=Inter/Bold/15 T="Speedy Repairs Pune"
+          FRAME "Frame" 283,6 77x21 fill=#fef2f2 r=6 AL:H gap=0 pad=4,8,4,8 main=CENTER cross=CENTER
+            TEXT "Suspended" 8,4 61x13 fill=#dc2626 font=Inter/Semi Bold/11 T="Suspended"
+        LINE "Line" 16,60 360x0 stroke=#f1f5f9/1 stretch
+        FRAME "Frame" 16,72 360x31 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          FRAME "Frame" 0,0 59x31 AL:V gap=2 pad=0,0,0,0
+            TEXT "Plan Level" 0,0 53x13 fill=#8d9eb2 font=Inter/Regular/11 T="Plan Level"
+            TEXT "Scale Pro" 0,15 59x16 fill=#202020 font=Inter/Semi Bold/13 T="Scale Pro"
+          FRAME "Frame" 127,0 56x31 AL:V gap=2 pad=0,0,0,0
+            TEXT "Users" 0,0 31x13 fill=#8d9eb2 font=Inter/Regular/11 T="Users"
+            TEXT "12 active" 0,15 56x16 fill=#202020 font=Inter/Semi Bold/13 T="12 active"
+          FRAME "Frame" 250,0 110x31 AL:V gap=2 pad=0,0,0,0 cross=MAX
+            TEXT "Monthly Contribution" 0,0 110x13 fill=#8d9eb2 font=Inter/Regular/11 T="Monthly Contribution"
+            TEXT "$890/mo" 50,15 60x16 fill=#1c70d4 font=Inter/Bold/13 T="$890/mo"
+        FRAME "Frame" 16,115 360x31 AL:H gap=8 pad=0,0,0,0 stretch
+          FRAME "Frame" 0,0 176x31 fill=#f6f8f9 r=8 AL:H gap=0 pad=8,0,8,0 main=CENTER grow
+            TEXT "Edit Tenant" 55,8 66x15 fill=#202020 font=Inter/Semi Bold/12 T="Edit Tenant"
+          FRAME "Frame" 184,0 176x31 fill=#1c70d4 r=8 AL:H gap=0 pad=8,0,8,0 main=CENTER grow
+            TEXT "View Workspaces" 36,8 104x15 fill=#ffffff font=Inter/Semi Bold/12 T="View Workspaces"
+  FRAME "Nav-And-Indicator" 0,879 432x88 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Bottom-Nav-Bar" 0,0 432x63 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "home" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Dashboard" 7,26 58x13 fill=#8d9eb2 font=Inter/Medium/11 T="Dashboard"
+      FRAME "Leads" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "user" 25,0 22x22
+          VECTOR "Vector" 5,3 13x17 stroke=#8d9eb2/2
+        TEXT "Leads" 20,26 32x13 fill=#8d9eb2 font=Inter/Medium/11 T="Leads"
+      FRAME "Appointments" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "calendar" 25,0 22x22
+          VECTOR "Vector" 3,2 17x18 stroke=#8d9eb2/2
+        TEXT "Appointments" -1,26 74x13 fill=#8d9eb2 font=Inter/Medium/11 T="Appointments"
+      FRAME "More" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "settings" 25,0 22x22
+          VECTOR "Vector" 3,2 16x18 stroke=#1c70d4/2
+        TEXT "More" 22,26 28x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="More"
+    FRAME "Home-Indicator" 0,63 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

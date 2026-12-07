@@ -1,0 +1,103 @@
+# 26 — Super Admin (Mobile) / 26.4 — Platform Analytics [40005412:23946]
+FRAME "26.4 — Platform Analytics" 1496,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Frame" 0,0 432x702 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,2 16x7 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 1,2 13x7 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,2 24x8 fill=#202020
+    FRAME "Nav-Header" 0,41 432x69 fill=#ffffff stroke=#e6e6e6/1 AL:V gap=8 pad=16,24,16,24 stretch
+      FRAME "Frame" 24,16 384x37 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        FRAME "Frame" 0,0 211x37 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+          FRAME "Back-Icon" 0,1 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+            FRAME "arrow-left" 10,10 16x16
+              VECTOR "Vector" 3,3 9x9 stroke=#202020/2
+          FRAME "Frame" 48,0 163x37 AL:V gap=2 pad=0,0,0,0
+            TEXT "CarVolf Core" 0,0 86x13 fill=#8d9eb2 font=Inter/Bold/11 ls=1R T="CarVolf Core"
+            TEXT "Platform Analytics" 0,15 163x22 fill=#202020 font=Inter/Bold/18 T="Platform Analytics"
+    FRAME "Body" 0,110 432x592 AL:V gap=16 pad=20,20,20,20 stretch
+      FRAME "Frame" 20,20 392x81 AL:H gap=8 pad=0,0,0,0 stretch
+        FRAME "Frame" 0,0 125x81 fill=#ffffff stroke=#e6e6e6/1 r=10 AL:V gap=4 pad=12,12,12,12 grow
+          TEXT "Tenants" 12,12 42x13 fill=#8d9eb2 font=Inter/Regular/11 T="Tenants"
+          TEXT "156" 12,29 36x24 fill=#202020 font=Inter/Bold/20 T="156"
+          TEXT "+8%" 12,57 22x12 fill=#00c080 font=Inter/Semi Bold/10 T="+8%"
+        FRAME "Frame" 133,0 125x81 fill=#ffffff stroke=#e6e6e6/1 r=10 AL:V gap=4 pad=12,12,12,12 grow
+          TEXT "Total Users" 12,12 59x13 fill=#8d9eb2 font=Inter/Regular/11 T="Total Users"
+          TEXT "2.4K" 12,29 46x24 fill=#202020 font=Inter/Bold/20 T="2.4K"
+          TEXT "+14%" 12,57 27x12 fill=#00c080 font=Inter/Semi Bold/10 T="+14%"
+        FRAME "Frame" 267,0 125x81 fill=#ffffff stroke=#e6e6e6/1 r=10 AL:V gap=4 pad=12,12,12,12 grow
+          TEXT "API Calls/d" 12,12 57x13 fill=#8d9eb2 font=Inter/Regular/11 T="API Calls/d"
+          TEXT "1.2M" 12,29 46x24 fill=#202020 font=Inter/Bold/20 T="1.2M"
+          TEXT "99.98% Uptime" 12,57 75x12 fill=#00c080 font=Inter/Semi Bold/10 T="99.98% Uptime"
+      FRAME "Frame" 20,117 392x120 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          TEXT "Platform Traffic Trend" 0,0 140x16 fill=#202020 font=Inter/Bold/13 T="Platform Traffic Trend"
+          TEXT "Last 24 Hours" 287,0 73x13 fill=#8d9eb2 font=Inter/Regular/11 T="Last 24 Hours"
+        FRAME "Frame" 16,44 360x60 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+          FRAME "Sparkline-Container" 5,10 350x40 AL:V gap=0 pad=0,0,0,0
+            LINE "Line" 0,39 32x0 stroke=#1c70d4/2
+            LINE "Line" 32,35 32x0 stroke=#1c70d4/2
+            LINE "Line" 64,40 32x0 stroke=#1c70d4/2
+            LINE "Line" 95,32 33x0 stroke=#1c70d4/2
+            LINE "Line" 127,25 33x0 stroke=#1c70d4/2
+            LINE "Line" 159,19 33x0 stroke=#1c70d4/2
+            LINE "Line" 191,28 34x0 stroke=#1c70d4/2
+            LINE "Line" 223,16 33x0 stroke=#1c70d4/2
+            LINE "Line" 255,22 36x0 stroke=#1c70d4/2
+            LINE "Line" 286,4 32x0 stroke=#1c70d4/2
+            LINE "Line" 318,7 33x0 stroke=#1c70d4/2
+      FRAME "Frame" 20,253 392x171 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        TEXT "Distribution by Plan Type" 16,16 360x16 fill=#202020 stretch font=Inter/Bold/13 T="Distribution by Plan Type"
+        FRAME "Frame" 16,44 360x29 AL:V gap=6 pad=0,0,0,0 stretch
+          FRAME "Frame" 0,0 360x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+            TEXT "Enterprise Premium" 0,0 111x15 fill=#202020 font=Inter/Regular/12 T="Enterprise Premium"
+            TEXT "42 (35%)" 306,0 54x15 fill=#202020 font=Inter/Semi Bold/12 T="42 (35%)"
+          FRAME "Frame" 0,21 360x8 fill=#f6f8f9 r=4 AL:H gap=0 pad=0,0,0,0 stretch
+            ROUNDED_RECTANGLE "Rectangle" 0,0 122x8 fill=#1c70d4 stretch
+        FRAME "Frame" 16,85 360x29 AL:V gap=6 pad=0,0,0,0 stretch
+          FRAME "Frame" 0,0 360x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+            TEXT "Scale Pro Plus" 0,0 81x15 fill=#202020 font=Inter/Regular/12 T="Scale Pro Plus"
+            TEXT "78 (50%)" 307,0 53x15 fill=#202020 font=Inter/Semi Bold/12 T="78 (50%)"
+          FRAME "Frame" 0,21 360x8 fill=#f6f8f9 r=4 AL:H gap=0 pad=0,0,0,0 stretch
+            ROUNDED_RECTANGLE "Rectangle" 0,0 175x8 fill=#1c70d4 stretch
+        FRAME "Frame" 16,126 360x29 AL:V gap=6 pad=0,0,0,0 stretch
+          FRAME "Frame" 0,0 360x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+            TEXT "Basic Starter" 0,0 74x15 fill=#202020 font=Inter/Regular/12 T="Basic Starter"
+            TEXT "36 (15%)" 308,0 52x15 fill=#202020 font=Inter/Semi Bold/12 T="36 (15%)"
+          FRAME "Frame" 0,21 360x8 fill=#f6f8f9 r=4 AL:H gap=0 pad=0,0,0,0 stretch
+            ROUNDED_RECTANGLE "Rectangle" 0,0 53x8 fill=#1c70d4 stretch
+      FRAME "Frame" 20,440 392x132 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        TEXT "Feature Adoption Metrics" 16,16 360x16 fill=#202020 stretch font=Inter/Bold/13 T="Feature Adoption Metrics"
+        FRAME "Frame" 16,44 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          TEXT "Digital Job Cards" 0,0 106x16 fill=#202020 font=Inter/Regular/13 T="Digital Job Cards"
+          TEXT "94% Adoption" 271,0 89x16 fill=#00c080 font=Inter/Semi Bold/13 T="94% Adoption"
+        FRAME "Frame" 16,72 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          TEXT "WhatsApp Notifications" 0,0 145x16 fill=#202020 font=Inter/Regular/13 T="WhatsApp Notifications"
+          TEXT "82% Adoption" 271,0 89x16 fill=#00c080 font=Inter/Semi Bold/13 T="82% Adoption"
+        FRAME "Frame" 16,100 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          TEXT "Automated Estimates" 0,0 132x16 fill=#202020 font=Inter/Regular/13 T="Automated Estimates"
+          TEXT "67% Adoption" 272,0 88x16 fill=#00c080 font=Inter/Semi Bold/13 T="67% Adoption"
+  FRAME "Nav-And-Indicator" 0,848 432x88 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Bottom-Nav-Bar" 0,0 432x63 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "home" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Dashboard" 7,26 58x13 fill=#8d9eb2 font=Inter/Medium/11 T="Dashboard"
+      FRAME "Leads" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "user" 25,0 22x22
+          VECTOR "Vector" 5,3 13x17 stroke=#8d9eb2/2
+        TEXT "Leads" 20,26 32x13 fill=#8d9eb2 font=Inter/Medium/11 T="Leads"
+      FRAME "Appointments" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "calendar" 25,0 22x22
+          VECTOR "Vector" 3,2 17x18 stroke=#8d9eb2/2
+        TEXT "Appointments" -1,26 74x13 fill=#8d9eb2 font=Inter/Medium/11 T="Appointments"
+      FRAME "More" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "settings" 25,0 22x22
+          VECTOR "Vector" 3,2 16x18 stroke=#1c70d4/2
+        TEXT "More" 22,26 28x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="More"
+    FRAME "Home-Indicator" 0,63 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

@@ -1,0 +1,94 @@
+01 — Authentication (Mobile)	01.1 — Login	40005412:16625	432x960	50 lines	01_01.1_Login_40005412-16625.txt
+01 — Authentication (Mobile)	01.1 — Login	40005412:16644	432x960	50 lines	01_01.1_Login_40005412-16644.txt
+01 — Authentication (Mobile)	01.2 — Forgot Password	40005412:16662	432x960	20 lines	01_01.2_Forgot_Password_40005412-16662.txt
+01 — Authentication (Mobile)	01.3 — Reset Password	40005412:16671	432x960	52 lines	01_01.3_Reset_Password_40005412-16671.txt
+01 — Authentication (Mobile)	01.4 — Two-Factor Auth	40005412:16704	432x960	27 lines	01_01.4_Two_Factor_Auth_40005412-16704.txt
+02 — Dashboard (Mobile)	02.1 — Dashboard Overview	40005412:16715	432x936	181 lines	02_02.1_Dashboard_Overview_40005412-16715.txt
+02 — Dashboard (Mobile)	02.2 — Staff Analytics	40005412:16741	432x936	159 lines	02_02.2_Staff_Analytics_40005412-16741.txt
+02 — Dashboard (Mobile)	02.3 — Branch Analytics	40005412:16810	432x946	135 lines	02_02.3_Branch_Analytics_40005412-16810.txt
+03 — Leads Management (Mobile)	03.1 — Lead List	40005412:16870	432x936	138 lines	03_03.1_Lead_List_40005412-16870.txt
+03 — Leads Management (Mobile)	03.2 — Lead Details	40005412:16998	432x936	102 lines	03_03.2_Lead_Details_40005412-16998.txt
+03 — Leads Management (Mobile)	03.3 — Add New Lead	40005412:17091	432x936	53 lines	03_03.3_Add_New_Lead_40005412-17091.txt
+04 — Customer Management (Mobile)	04.1 — Customer Directory	40005412:17145	432x936	126 lines	04_04.1_Customer_Directory_40005412-17145.txt
+04 — Customer Management (Mobile)	04.2 — Customer Profile	40005412:17261	432x936	97 lines	04_04.2_Customer_Profile_40005412-17261.txt
+04 — Customer Management (Mobile)	04.3 — Service History	40005412:17356	432x936	120 lines	04_04.3_Service_History_40005412-17356.txt
+05 — Vehicle Management (Mobile)	05.1 — Vehicle List	40005412:17469	432x936	118 lines	05_05.1_Vehicle_List_40005412-17469.txt
+05 — Vehicle Management (Mobile)	05.2 — Vehicle Details	40005412:17574	432x936	87 lines	05_05.2_Vehicle_Details_40005412-17574.txt
+05 — Vehicle Management (Mobile)	05.3 — Add Vehicle	40005412:17622	432x936	88 lines	05_05.3_Add_Vehicle_40005412-17622.txt
+06 — Appointments (Mobile)	06.1 — Appointment Calendar	40005412:17654	432x936	181 lines	06_06.1_Appointment_Calendar_40005412-17654.txt
+06 — Appointments (Mobile)	06.2 — Booking List	40005412:17720	432x936	110 lines	06_06.2_Booking_List_40005412-17720.txt
+06 — Appointments (Mobile)	06.3 — Booking Details	40005412:17821	432x936	71 lines	06_06.3_Booking_Details_40005412-17821.txt
+07 — Check-In & Pickup (Mobile)	07.1 — Driver Dashboard	40005412:17887	432x936	93 lines	07_07.1_Driver_Dashboard_40005412-17887.txt
+07 — Check-In & Pickup (Mobile)	07.2 — Pickup Details & OTP	40005412:17972	432x936	63 lines	07_07.2_Pickup_Details_OTP_40005412-17972.txt
+07 — Check-In & Pickup (Mobile)	07.3 — Check-In Dashboard	40005412:18035	432x936	115 lines	07_07.3_Check_In_Dashboard_40005412-18035.txt
+08 — Inspections (Mobile)	08.1 — Inspection Dashboard	40005412:18145	432x936	90 lines	08_08.1_Inspection_Dashboard_40005412-18145.txt
+08 — Inspections (Mobile)	08.2 — Inspection Checklist	40005412:18231	432x936	80 lines	08_08.2_Inspection_Checklist_40005412-18231.txt
+08 — Inspections (Mobile)	08.3 — Inspection Report	40005412:18305	432x936	63 lines	08_08.3_Inspection_Report_40005412-18305.txt
+08 — Inspections (Mobile)	08.4 — Inspection Create Form	40005412:18362	432x936	62 lines	08_08.4_Inspection_Create_Form_40005412-18362.txt
+09 — Estimates (Mobile)	09.1 — Estimate Dashboard	40005412:18425	432x936	101 lines	09_09.1_Estimate_Dashboard_40005412-18425.txt
+09 — Estimates (Mobile)	09.2 — Estimate Details	40005412:18526	432x936	84 lines	09_09.2_Estimate_Details_40005412-18526.txt
+09 — Estimates (Mobile)	09.3 — Estimate Create Form	40005412:18610	432x936	69 lines	09_09.3_Estimate_Create_Form_40005412-18610.txt
+10 — Work Orders (Mobile)	10.1 — Work Order Dashboard	40005412:18680	432x936	95 lines	10_10.1_Work_Order_Dashboard_40005412-18680.txt
+10 — Work Orders (Mobile)	10.2 — Work Order Details	40005412:18775	432x936	76 lines	10_10.2_Work_Order_Details_40005412-18775.txt
+11 — Workshop Monitor (Mobile)	11.1 — Workshop Monitor	40005412:18852	432x1008	138 lines	11_11.1_Workshop_Monitor_40005412-18852.txt
+11 — Workshop Monitor (Mobile)	11.2 — Vehicle Bay Status	40005412:18977	432x936	77 lines	11_11.2_Vehicle_Bay_Status_40005412-18977.txt
+12 — Quality Control & Delivery (Mobile)	12.1 — Repair Approval	40005412:19045	432x936	69 lines	12_12.1_Repair_Approval_40005412-19045.txt
+12 — Quality Control & Delivery (Mobile)	12.2 — QC Dashboard	40005412:19102	432x936	84 lines	12_12.2_QC_Dashboard_40005412-19102.txt
+12 — Quality Control & Delivery (Mobile)	12.3 — QC Checklist	40005412:19174	432x1021	96 lines	12_12.3_QC_Checklist_40005412-19174.txt
+12 — Quality Control & Delivery (Mobile)	12.4 — Rework Queue	40005412:19258	432x936	63 lines	12_12.4_Rework_Queue_40005412-19258.txt
+12 — Quality Control & Delivery (Mobile)	12.5 — Delivery Queue	40005412:19313	432x936	69 lines	12_12.5_Delivery_Queue_40005412-19313.txt
+12 — Quality Control & Delivery (Mobile)	12.6 — Vehicle Handover	40005412:19374	432x936	79 lines	12_12.6_Vehicle_Handover_40005412-19374.txt
+13 — Inventory Management (Mobile)	13.1 — Inventory Dashboard	40005412:19452	432x936	105 lines	13_13.1_Inventory_Dashboard_40005412-19452.txt
+13 — Inventory Management (Mobile)	13.2 — Spare Parts Catalog	40005412:19557	432x936	95 lines	13_13.2_Spare_Parts_Catalog_40005412-19557.txt
+14 — Billing & Invoicing (Mobile)	14.1 — Invoice Dashboard	40005412:19653	432x936	101 lines	14_14.1_Invoice_Dashboard_40005412-19653.txt
+14 — Billing & Invoicing (Mobile)	14.2 — Invoice Details	40005412:19754	432x936	98 lines	14_14.2_Invoice_Details_40005412-19754.txt
+15 — Payments (Mobile)	15.1 — Payment Dashboard	40005412:19853	432x936	87 lines	15_15.1_Payment_Dashboard_40005412-19853.txt
+15 — Payments (Mobile)	15.2 — Outstanding Payments	40005412:19940	432x936	88 lines	15_15.2_Outstanding_Payments_40005412-19940.txt
+16 — Customer Feedback (Mobile)	16.1 — Feedback Dashboard	40005412:20028	432x936	123 lines	16_16.1_Feedback_Dashboard_40005412-20028.txt
+16 — Customer Feedback (Mobile)	16.2 — Ratings & Reviews	40005412:20151	432x936	129 lines	16_16.2_Ratings_Reviews_40005412-20151.txt
+16 — Customer Feedback (Mobile)	16.3 — Complaints Management	40005412:20280	432x936	77 lines	16_16.3_Complaints_Management_40005412-20280.txt
+17 — Membership & Loyalty (Mobile)	17.1 — Membership Dashboard	40005412:20358	432x936	68 lines	17_17.1_Membership_Dashboard_40005412-20358.txt
+17 — Membership & Loyalty (Mobile)	17.2 — Membership Plans	40005412:20426	432x936	94 lines	17_17.2_Membership_Plans_40005412-20426.txt
+17 — Membership & Loyalty (Mobile)	17.3 — Member Details	40005412:20520	432x936	88 lines	17_17.3_Member_Details_40005412-20520.txt
+18 — CRM & Engagement (Mobile)	18.1 — Service Reminders	40005412:20609	432x936	115 lines	18_18.1_Service_Reminders_40005412-20609.txt
+18 — CRM & Engagement (Mobile)	18.2 — Loyalty & Referral	40005412:20718	432x936	88 lines	18_18.2_Loyalty_Referral_40005412-20718.txt
+18 — CRM & Engagement (Mobile)	18.3 — Campaign Management	40005412:20804	432x936	116 lines	18_18.3_Campaign_Management_40005412-20804.txt
+19 — Staff & HR (Mobile)	19.1 — Staff Directory	40005412:20909	432x936	116 lines	19_19.1_Staff_Directory_40005412-20909.txt
+19 — Staff & HR (Mobile)	19.2 — Staff Performance	40005412:21013	432x936	102 lines	19_19.2_Staff_Performance_40005412-21013.txt
+19 — Staff & HR (Mobile)	19.3 — Roles & Permissions	40005412:21115	432x936	90 lines	19_19.3_Roles_Permissions_40005412-21115.txt
+20 — Branch Operations (Mobile)	20.1 — Branch List	40005412:21200	432x936	115 lines	20_20.1_Branch_List_40005412-21200.txt
+20 — Branch Operations (Mobile)	20.2 — Branch Details	40005412:21309	432x936	86 lines	20_20.2_Branch_Details_40005412-21309.txt
+20 — Branch Operations (Mobile)	20.3 — Branch Performance	40005412:21391	432x936	95 lines	20_20.3_Branch_Performance_40005412-21391.txt
+21 — Reports & Analytics (Mobile)	21.1 — Revenue Reports	40005412:21487	432x936	81 lines	21_21.1_Revenue_Reports_40005412-21487.txt
+21 — Reports & Analytics (Mobile)	21.2 — Workshop Reports	40005412:21568	432x936	89 lines	21_21.2_Workshop_Reports_40005412-21568.txt
+21 — Reports & Analytics (Mobile)	21.3 — Customer & Inventory Reports	40005412:21650	432x936	89 lines	21_21.3_Customer_Inventory_Reports_40005412-21650.txt
+22 — Notification Center (Mobile)	22.1 — Notification Center	40005412:21738	432x936	98 lines	22_22.1_Notification_Center_40005412-21738.txt
+22 — Notification Center (Mobile)	22.2 — Communication Logs	40005412:21827	432x1157	163 lines	22_22.2_Communication_Logs_40005412-21827.txt
+22 — Notification Center (Mobile)	22.3 — System Alerts	40005412:21958	432x1009	94 lines	22_22.3_System_Alerts_40005412-21958.txt
+23 — Audit Logs (Mobile)	23.1 — User Activity Log	40005412:22031	432x936	97 lines	23_23.1_User_Activity_Log_40005412-22031.txt
+23 — Audit Logs (Mobile)	23.2 — Login History	40005412:22118	432x936	100 lines	23_23.2_Login_History_40005412-22118.txt
+23 — Audit Logs (Mobile)	23.3 — Change History	40005412:22210	432x1031	120 lines	23_23.3_Change_History_40005412-22210.txt
+24 — Settings (Mobile)	24.1 — Company Profile	40005412:22315	432x938	70 lines	24_24.1_Company_Profile_40005412-22315.txt
+24 — Settings (Mobile)	24.2 — Branch Management	40005412:22383	432x936	103 lines	24_24.2_Branch_Management_40005412-22383.txt
+24 — Settings (Mobile)	24.3 — User Management	40005412:22476	432x936	99 lines	24_24.3_User_Management_40005412-22476.txt
+24 — Settings (Mobile)	24.4 — RBAC Permissions	40005412:22557	432x1105	126 lines	24_24.4_RBAC_Permissions_40005412-22557.txt
+24 — Settings (Mobile)	24.5 — Tax Configuration	40005412:22649	432x936	103 lines	24_24.5_Tax_Configuration_40005412-22649.txt
+24 — Settings (Mobile)	24.6 — Membership Plans Config	40005412:22732	432x936	93 lines	24_24.6_Membership_Plans_Config_40005412-22732.txt
+24 — Settings (Mobile)	24.7 — Notification Settings	40005412:22805	432x1087	128 lines	24_24.7_Notification_Settings_40005412-22805.txt
+24 — Settings (Mobile)	24.8 — Integrations	40005412:22899	432x936	77 lines	24_24.8_Integrations_40005412-22899.txt
+24 — Settings (Mobile)	24.9 — System Preferences	40005412:22968	432x945	70 lines	24_24.9_System_Preferences_40005412-22968.txt
+25 — AI & Automation (Mobile)	25.1 — AI Dashboard	40005412:23035	432x966	101 lines	25_25.1_AI_Dashboard_40005412-23035.txt
+25 — AI & Automation (Mobile)	25.2 — Predictive Maintenance	40005412:23127	432x1152	120 lines	25_25.2_Predictive_Maintenance_40005412-23127.txt
+25 — AI & Automation (Mobile)	25.3 — AI Cost Estimation	40005412:23223	432x936	83 lines	25_25.3_AI_Cost_Estimation_40005412-23223.txt
+25 — AI & Automation (Mobile)	25.4 — Parts Recommendation	40005412:23301	432x957	101 lines	25_25.4_Parts_Recommendation_40005412-23301.txt
+25 — AI & Automation (Mobile)	25.5 — Smart Alerts	40005412:23387	432x936	114 lines	25_25.5_Smart_Alerts_40005412-23387.txt
+25 — AI & Automation (Mobile)	25.6 — Business Insights	40005412:23476	432x936	90 lines	25_25.6_Business_Insights_40005412-23476.txt
+26 — Super Admin (Mobile)	26.1 — Tenant Management	40005412:23556	432x967	145 lines	26_26.1_Tenant_Management_40005412-23556.txt
+26 — Super Admin (Mobile)	26.2 — Workspace Management	40005412:23701	432x1091	133 lines	26_26.2_Workspace_Management_40005412-23701.txt
+26 — Super Admin (Mobile)	26.3 — Subscription & License	40005412:23834	432x936	112 lines	26_26.3_Subscription_License_40005412-23834.txt
+26 — Super Admin (Mobile)	26.4 — Platform Analytics	40005412:23946	432x936	102 lines	26_26.4_Platform_Analytics_40005412-23946.txt
+26 — Super Admin (Mobile)	26.5 — Feature Flags	40005412:24048	432x936	106 lines	26_26.5_Feature_Flags_40005412-24048.txt
+26 — Super Admin (Mobile)	26.6 — System Health	40005412:24154	432x936	105 lines	26_26.6_System_Health_40005412-24154.txt
+27 — Vehicle Master (Mobile)	27.1 — Manufacturers	40005412:24260	432x936	105 lines	27_27.1_Manufacturers_40005412-24260.txt
+27 — Vehicle Master (Mobile)	27.2 — Models	40005412:24365	432x936	126 lines	27_27.2_Models_40005412-24365.txt
+27 — Vehicle Master (Mobile)	27.3 — Variants	40005412:24491	432x936	108 lines	27_27.3_Variants_40005412-24491.txt
