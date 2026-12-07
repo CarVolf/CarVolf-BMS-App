@@ -1,0 +1,85 @@
+# 12 — Quality Control & Delivery (Mobile) / 12.2 — QC Dashboard [40005412:19102]
+FRAME "12.2 — QC Dashboard" 552,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Main-Scroll" 0,0 432x833 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,0 17x11 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 0,0 15x11 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,0 25x12 fill=#202020
+    FRAME "Header-Section" 0,41 432x69 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=16,24,16,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Left-Group" 24,16 166x37 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+        FRAME "Title-Block" 0,0 166x37 AL:V gap=2 pad=0,0,0,0
+          TEXT "Quality Control" 0,0 133x22 fill=#202020 font=Inter/Bold/18 T="Quality Control"
+          TEXT "Inspection and Checklist Center" 0,24 166x13 fill=#8d9eb2 font=Inter/Regular/11 T="Inspection and Checklist Center"
+    FRAME "Content" 0,110 432x723 AL:V gap=16 pad=20,20,20,20 stretch
+      FRAME "Summary-Grid" 20,20 392x148 AL:V gap=12 pad=0,0,0,0 stretch
+        FRAME "Row" 0,0 392x68 AL:H gap=12 pad=0,0,0,0 stretch
+          FRAME "Card" 0,0 190x68 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=4 pad=12,12,12,12 grow
+            TEXT "PENDING QC" 12,12 69x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="PENDING QC"
+            TEXT "12" 12,29 25x27 fill=#202020 font=Inter/Bold/22 T="12"
+          FRAME "Card" 202,0 190x68 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=4 pad=12,12,12,12 grow
+            TEXT "PASSED TODAY" 12,12 84x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="PASSED TODAY"
+            TEXT "5" 12,29 15x27 fill=#00c080 font=Inter/Bold/22 T="5"
+        FRAME "Row" 0,80 392x68 AL:H gap=12 pad=0,0,0,0 stretch
+          FRAME "Card" 0,0 190x68 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=4 pad=12,12,12,12 grow
+            TEXT "FAILED / REWORK" 12,12 95x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="FAILED / REWORK"
+            TEXT "3" 12,29 15x27 fill=#ff1619 font=Inter/Bold/22 T="3"
+          FRAME "Card" 202,0 190x68 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=4 pad=12,12,12,12 grow
+            TEXT "AVG ACCURACY" 12,12 89x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="AVG ACCURACY"
+            TEXT "94%" 12,29 49x27 fill=#1c70d4 font=Inter/Bold/22 T="94%"
+      TEXT "INSPECTION WAITING QUEUE" 20,184 392x17 fill=#202020 stretch font=Inter/Bold/14 T="INSPECTION WAITING QUEUE"
+      FRAME "Queue-List" 20,217 392x486 AL:V gap=12 pad=0,0,0,0 stretch
+        FRAME "QC-Item-1" 0,0 392x154 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+          FRAME "Item-Header" 16,16 360x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "Honda City (MH-12-CD-5678)" 0,2 221x18 fill=#202020 font=Inter/Bold/15 T="Honda City (MH-12-CD-5678)"
+            INST "Nano Chip" 319,0 41x22 fill=#f01616*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Red"
+              FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Label" 0,0 29x14 fill=#f01616 font=SF Pro Rounded/Semibold/12 T="Label"
+          FRAME "Item-Body" 16,50 360x36 AL:V gap=4 pad=0,0,0,0 stretch
+            FRAME "Row" 0,0 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+              TEXT "Job Completed:" 0,0 98x16 fill=#8d9eb2 font=Inter/Regular/13 T="Job Completed:"
+              TEXT "Brake Pad Replacement" 213,0 147x16 fill=#202020 font=Inter/Regular/13 T="Brake Pad Replacement"
+            FRAME "Row" 0,20 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+              TEXT "QC Inspector:" 0,0 85x16 fill=#8d9eb2 font=Inter/Regular/13 T="QC Inspector:"
+              TEXT "Sarah Khan" 289,0 71x16 fill=#202020 font=Inter/Regular/13 T="Sarah Khan"
+          INST "Button-CVG" 16,98 360x40 fill=#1c70d4 r=8 AL:H gap=8 pad=12,16,12,16 main=CENTER cross=CENTER stretch of="Button-CVG / Button Type=Admin, IsActive=True"
+            FRAME "Text" 16,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Button" 0,0 52x18 fill=#f6f8f9 font=SF Pro Rounded/Medium/20 lh=20P align=CENTER T="Button"
+        FRAME "QC-Item-2" 0,166 392x154 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+          FRAME "Item-Header" 16,16 360x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "Maruti Swift (MH-02-AB-1234)" 0,2 230x18 fill=#202020 font=Inter/Bold/15 T="Maruti Swift (MH-02-AB-1234)"
+            INST "Nano Chip" 319,0 41x22 fill=#2563eb*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Blue"
+              FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Label" 0,0 29x14 fill=#2563eb font=SF Pro Rounded/Semibold/12 T="Label"
+          FRAME "Item-Body" 16,50 360x36 AL:V gap=4 pad=0,0,0,0 stretch
+            FRAME "Row" 0,0 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+              TEXT "Job Completed:" 0,0 98x16 fill=#8d9eb2 font=Inter/Regular/13 T="Job Completed:"
+              TEXT "Oil Filter Check" 266,0 94x16 fill=#202020 font=Inter/Regular/13 T="Oil Filter Check"
+            FRAME "Row" 0,20 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+              TEXT "QC Inspector:" 0,0 85x16 fill=#8d9eb2 font=Inter/Regular/13 T="QC Inspector:"
+              TEXT "Rajesh Singh" 280,0 80x16 fill=#202020 font=Inter/Regular/13 T="Rajesh Singh"
+          INST "Button-CVG" 16,98 360x40 fill=#1c70d4 r=8 AL:H gap=8 pad=12,16,12,16 main=CENTER cross=CENTER stretch of="Button-CVG / Button Type=Admin, IsActive=True"
+            FRAME "Text" 16,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Button" 0,0 52x18 fill=#f6f8f9 font=SF Pro Rounded/Medium/20 lh=20P align=CENTER T="Button"
+        FRAME "QC-Item-3" 0,332 392x154 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+          FRAME "Item-Header" 16,16 360x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "BMW 3 Series (MH-02-AB-9012)" 0,2 243x18 fill=#202020 font=Inter/Bold/15 T="BMW 3 Series (MH-02-AB-9012)"
+            INST "Nano Chip" 319,0 41x22 fill=#2563eb*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Blue"
+              FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Label" 0,0 29x14 fill=#2563eb font=SF Pro Rounded/Semibold/12 T="Label"
+          FRAME "Item-Body" 16,50 360x36 AL:V gap=4 pad=0,0,0,0 stretch
+            FRAME "Row" 0,0 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+              TEXT "Job Completed:" 0,0 98x16 fill=#8d9eb2 font=Inter/Regular/13 T="Job Completed:"
+              TEXT "Engine Diagnostics" 243,0 117x16 fill=#202020 font=Inter/Regular/13 T="Engine Diagnostics"
+            FRAME "Row" 0,20 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+              TEXT "QC Inspector:" 0,0 85x16 fill=#8d9eb2 font=Inter/Regular/13 T="QC Inspector:"
+              TEXT "Rahul Sharma" 275,0 85x16 fill=#202020 font=Inter/Regular/13 T="Rahul Sharma"
+          INST "Button-CVG" 16,98 360x40 fill=#1c70d4 r=8 AL:H gap=8 pad=12,16,12,16 main=CENTER cross=CENTER stretch of="Button-CVG / Button Type=Admin, IsActive=True"
+            FRAME "Text" 16,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Button" 0,0 52x18 fill=#f6f8f9 font=SF Pro Rounded/Medium/20 lh=20P align=CENTER T="Button"
+  FRAME "Home-Indicator" 0,911 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+    ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

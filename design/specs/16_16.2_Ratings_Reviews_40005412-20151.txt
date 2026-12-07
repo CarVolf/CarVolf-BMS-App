@@ -1,0 +1,130 @@
+# 16 — Customer Feedback (Mobile) / 16.2 — Ratings & Reviews [40005412:20151]
+FRAME "16.2 — Ratings & Reviews" 552,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Content-Stack" 0,0 432x640 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,2 16x7 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 1,2 13x7 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,2 24x8 fill=#202020
+    FRAME "Header" 0,41 432x81 fill=#ffffff stroke=#e6e6e6/1 AL:V gap=8 pad=16,24,12,24 stretch
+      FRAME "Title-Row" 24,16 384x29 AL:H gap=12 pad=0,0,0,0 cross=CENTER stretch
+        TEXT "Title" 0,0 215x29 fill=#202020 font=Inter/Bold/24 T="Ratings & Reviews"
+      TEXT "Subtitle" 24,53 198x16 fill=#8d9eb2 font=Inter/Regular/13 T="1,240 verified client testimonials"
+    FRAME "Scrollable-Area" 0,122 432x518 AL:V gap=16 pad=20,20,20,20 stretch
+      FRAME "Distribution-Card" 20,20 392x121 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 360x89 AL:H gap=16 pad=0,0,0,0 cross=CENTER stretch
+          FRAME "Frame" 0,6 100x77 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+            TEXT "4.6" 21,0 58x44 fill=#202020 font=Inter/Bold/36 T="4.6"
+            FRAME "Stars" 16,48 68x12 AL:H gap=2 pad=0,0,0,0 cross=CENTER
+              VECTOR "Vector" 0,0 12x12 fill=#e3ab00
+              VECTOR "Vector" 14,0 12x12 fill=#e3ab00
+              VECTOR "Vector" 28,0 12x12 fill=#e3ab00
+              VECTOR "Vector" 42,0 12x12 fill=#e3ab00
+              VECTOR "Vector" 56,0 12x12 fill=#d6d6d6
+            TEXT "out of 5 stars" 15,64 70x13 fill=#8d9eb2 font=Inter/Regular/11 T="out of 5 stars"
+          FRAME "Frame" 116,0 244x89 AL:V gap=6 pad=0,0,0,0 grow
+            FRAME "Frame" 0,0 244x13 AL:H gap=8 pad=0,0,0,0 cross=CENTER stretch
+              TEXT "5" 0,0 10x13 fill=#202020 font=Inter/Regular/11 T="5"
+              FRAME "Frame" 18,4 194x6 fill=#f0f0f0 r=3 AL:H gap=0 pad=0,0,0,0 grow
+                ROUNDED_RECTANGLE "Rectangle" 0,0 113x6 fill=#e3ab00 stretch
+              TEXT "75%" 220,0 24x13 fill=#8d9eb2 font=Inter/Regular/11 T="75%"
+            FRAME "Frame" 0,19 244x13 AL:H gap=8 pad=0,0,0,0 cross=CENTER stretch
+              TEXT "4" 0,0 10x13 fill=#202020 font=Inter/Regular/11 T="4"
+              FRAME "Frame" 18,4 194x6 fill=#f0f0f0 r=3 AL:H gap=0 pad=0,0,0,0 grow
+                ROUNDED_RECTANGLE "Rectangle" 0,0 23x6 fill=#e3ab00 stretch
+              TEXT "15%" 220,0 24x13 fill=#8d9eb2 font=Inter/Regular/11 T="15%"
+            FRAME "Frame" 0,38 244x13 AL:H gap=8 pad=0,0,0,0 cross=CENTER stretch
+              TEXT "3" 0,0 10x13 fill=#202020 font=Inter/Regular/11 T="3"
+              FRAME "Frame" 18,4 194x6 fill=#f0f0f0 r=3 AL:H gap=0 pad=0,0,0,0 grow
+                ROUNDED_RECTANGLE "Rectangle" 0,0 9x6 fill=#e3ab00 stretch
+              TEXT "6%" 220,0 24x13 fill=#8d9eb2 font=Inter/Regular/11 T="6%"
+            FRAME "Frame" 0,57 244x13 AL:H gap=8 pad=0,0,0,0 cross=CENTER stretch
+              TEXT "2" 0,0 10x13 fill=#202020 font=Inter/Regular/11 T="2"
+              FRAME "Frame" 18,4 194x6 fill=#f0f0f0 r=3 AL:H gap=0 pad=0,0,0,0 grow
+                ROUNDED_RECTANGLE "Rectangle" 0,0 5x6 fill=#e3ab00 stretch
+              TEXT "3%" 220,0 24x13 fill=#8d9eb2 font=Inter/Regular/11 T="3%"
+            FRAME "Frame" 0,76 244x13 AL:H gap=8 pad=0,0,0,0 cross=CENTER stretch
+              TEXT "1" 0,0 10x13 fill=#202020 font=Inter/Regular/11 T="1"
+              FRAME "Frame" 18,4 194x6 fill=#f0f0f0 r=3 AL:H gap=0 pad=0,0,0,0 grow
+                ROUNDED_RECTANGLE "Rectangle" 0,0 2x6 fill=#e3ab00 stretch
+              TEXT "1%" 220,0 24x13 fill=#8d9eb2 font=Inter/Regular/11 T="1%"
+      FRAME "Filters" 20,157 392x31 AL:H gap=8 pad=0,0,0,0 stretch
+        FRAME "Frame" 0,0 39x31 fill=#1c70d4 stroke=#1c70d4/1 r=100 AL:H gap=0 pad=8,12,8,12
+          TEXT "All" 12,8 15x15 fill=#ffffff font=Inter/Semi Bold/12 T="All"
+        FRAME "Frame" 47,0 48x31 fill=#ffffff stroke=#e6e6e6/1 r=100 AL:H gap=0 pad=8,12,8,12
+          TEXT "5 ★" 12,8 24x15 fill=#202020 font=Inter/Semi Bold/12 T="5 ★"
+        FRAME "Frame" 103,0 48x31 fill=#ffffff stroke=#e6e6e6/1 r=100 AL:H gap=0 pad=8,12,8,12
+          TEXT "4 ★" 12,8 24x15 fill=#202020 font=Inter/Semi Bold/12 T="4 ★"
+        FRAME "Frame" 159,0 48x31 fill=#ffffff stroke=#e6e6e6/1 r=100 AL:H gap=0 pad=8,12,8,12
+          TEXT "3 ★" 12,8 24x15 fill=#202020 font=Inter/Semi Bold/12 T="3 ★"
+        FRAME "Frame" 215,0 47x31 fill=#ffffff stroke=#e6e6e6/1 r=100 AL:H gap=0 pad=8,12,8,12
+          TEXT "2 ★" 12,8 23x15 fill=#202020 font=Inter/Semi Bold/12 T="2 ★"
+      FRAME "Reviews-Feed" 20,204 392x294 AL:V gap=12 pad=0,0,0,0 stretch
+        FRAME "Review-Card" 0,0 392x141 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+          FRAME "Frame" 16,16 360x32 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            FRAME "Frame" 0,0 180x32 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+              FRAME "Frame" 0,0 32x32 fill=#f0f7ff r=100 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "R" 11,8 10x17 fill=#1c70d4 font=Inter/Semi Bold/14 T="R"
+              FRAME "Frame" 40,2 140x29 AL:V gap=0 pad=0,0,0,0
+                TEXT "Rohit Verma" 0,0 77x16 fill=#202020 font=Inter/Semi Bold/13 T="Rohit Verma"
+                TEXT "Hyundai Creta • Delhi NCR" 0,16 140x13 fill=#8d9eb2 font=Inter/Regular/11 T="Hyundai Creta • Delhi NCR"
+            FRAME "Frame" 292,3 68x26 AL:V gap=2 pad=0,0,0,0 cross=MAX
+              FRAME "Stars" 0,0 68x12 AL:H gap=2 pad=0,0,0,0 cross=CENTER
+                VECTOR "Vector" 0,0 12x12 fill=#e3ab00
+                VECTOR "Vector" 14,0 12x12 fill=#e3ab00
+                VECTOR "Vector" 28,0 12x12 fill=#e3ab00
+                VECTOR "Vector" 42,0 12x12 fill=#e3ab00
+                VECTOR "Vector" 56,0 12x12 fill=#e3ab00
+              TEXT "Today" 39,14 29x12 fill=#8d9eb2 font=Inter/Regular/10 T="Today"
+          TEXT "\"Outstanding support. Vikram inspected brake pads thoroughly and changed them on priority.\"" 16,60 360x32 fill=#8d9eb2 stretch font=Inter/Regular/13 T="\"Outstanding support. Vikram inspected brake pads thoroughly and changed them on priority.\""
+          FRAME "Frame" 16,104 360x21 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            FRAME "Frame" 0,0 90x21 fill=#1c70d4*0.12 r=6 AL:H gap=0 pad=4,8,4,8
+              TEXT "Brake Service" 8,4 74x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="Brake Service"
+            FRAME "Frame" 283,0 77x21 fill=#00c080*0.12 r=6 AL:H gap=0 pad=4,8,4,8
+              TEXT "Responded" 8,4 61x13 fill=#00c080 font=Inter/Semi Bold/11 T="Responded"
+        FRAME "Review-Card" 0,153 392x141 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+          FRAME "Frame" 16,16 360x32 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            FRAME "Frame" 0,0 167x32 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+              FRAME "Frame" 0,0 32x32 fill=#f0f7ff r=100 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "M" 10,8 13x17 fill=#1c70d4 font=Inter/Semi Bold/14 T="M"
+              FRAME "Frame" 40,2 127x29 AL:V gap=0 pad=0,0,0,0
+                TEXT "Meena Gupta" 0,0 85x16 fill=#202020 font=Inter/Semi Bold/13 T="Meena Gupta"
+                TEXT "Maruti Swift • Pune East" 0,16 127x13 fill=#8d9eb2 font=Inter/Regular/11 T="Maruti Swift • Pune East"
+            FRAME "Frame" 292,3 68x26 AL:V gap=2 pad=0,0,0,0 cross=MAX
+              FRAME "Stars" 0,0 68x12 AL:H gap=2 pad=0,0,0,0 cross=CENTER
+                VECTOR "Vector" 0,0 12x12 fill=#e3ab00
+                VECTOR "Vector" 14,0 12x12 fill=#e3ab00
+                VECTOR "Vector" 28,0 12x12 fill=#e3ab00
+                VECTOR "Vector" 42,0 12x12 fill=#e3ab00
+                VECTOR "Vector" 56,0 12x12 fill=#d6d6d6
+              TEXT "Yesterday" 20,14 48x12 fill=#8d9eb2 font=Inter/Regular/10 T="Yesterday"
+          TEXT "\"AC stopped cooling 2 days after periodic service. They cleaned all vents again on priority. Professional crew.\"" 16,60 360x32 fill=#8d9eb2 stretch font=Inter/Regular/13 T="\"AC stopped cooling 2 days after periodic service. They cleaned all vents again on priority. Professional crew.\""
+          FRAME "Frame" 16,104 360x21 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            FRAME "Frame" 0,0 93x21 fill=#1c70d4*0.12 r=6 AL:H gap=0 pad=4,8,4,8
+              TEXT "AC Evaporator" 8,4 77x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="AC Evaporator"
+            FRAME "Frame" 300,0 60x21 fill=#ff1619*0.12 r=6 AL:H gap=0 pad=4,8,4,8
+              TEXT "Pending" 8,4 44x13 fill=#ff1619 font=Inter/Semi Bold/11 T="Pending"
+  FRAME "Nav-And-Indicator" 0,848 432x88 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Bottom-Nav-Bar" 0,0 432x63 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "dashboard" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" 7,26 58x13 fill=#8d9eb2 font=Inter/Medium/11 T="Dashboard"
+      FRAME "Leads" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "leads" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" 20,26 32x13 fill=#8d9eb2 font=Inter/Medium/11 T="Leads"
+      FRAME "Appointments" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "appointments" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" -1,26 74x13 fill=#8d9eb2 font=Inter/Medium/11 T="Appointments"
+      FRAME "More" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "more" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#1c70d4/2
+        TEXT "Label" 22,26 28x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="More"
+    FRAME "Home-Indicator" 0,63 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

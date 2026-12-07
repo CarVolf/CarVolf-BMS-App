@@ -1,0 +1,94 @@
+# 07 — Check-In & Pickup (Mobile) / 07.1 — Driver Dashboard [40005412:17887]
+FRAME "07.1 — Driver Dashboard" 80,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Frame" 0,0 432x586 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        VECTOR "ios-signal" 0,1 17x11 fill=#202020
+        VECTOR "ios-wifi-signal" 23,1 15x11 fill=#202020
+        VECTOR "ios-battery-full" 44,0 25x12 fill=#202020
+    FRAME "Nav-Header" 0,41 432x71 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=12 pad=16,24,16,24 cross=CENTER stretch
+      FRAME "Frame" 24,16 336x39 AL:H gap=12 pad=0,0,0,0 cross=CENTER grow
+        FRAME "Frame" 0,0 336x39 AL:V gap=2 pad=0,0,0,0 grow
+          TEXT "Driver Dashboard" 0,0 155x22 fill=#202020 font=Inter/Bold/18 T="Driver Dashboard"
+          TEXT "Welcome back, Rajesh (Driver)" 0,24 173x15 fill=#8d9eb2 font=Inter/Regular/12 T="Welcome back, Rajesh (Driver)"
+      FRAME "Frame" 372,18 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8
+        FRAME "bell" 8,8 20x20
+          VECTOR "Vector" 3,2 15x17 stroke=#202020/2
+    FRAME "Frame" 0,112 432x125 AL:H gap=12 pad=16,16,16,16 stretch
+      FRAME "Frame" 16,16 125x93 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=6 pad=14,14,14,14 grow
+        TEXT "Pickups" 14,14 49x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="Pickups"
+        TEXT "02" 14,33 30x27 fill=#202020 font=Inter/Bold/22 T="02"
+        TEXT "1 In Transit" 14,66 57x13 fill=#e3ab00 font=Inter/Medium/11 T="1 In Transit"
+      FRAME "Frame" 153,16 125x93 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=6 pad=14,14,14,14 grow
+        TEXT "Drop-offs" 14,14 65x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="Drop-offs"
+        TEXT "01" 14,33 26x27 fill=#202020 font=Inter/Bold/22 T="01"
+        TEXT "0 Completed" 14,66 68x13 fill=#8d9eb2 font=Inter/Medium/11 T="0 Completed"
+      FRAME "Frame" 291,16 125x93 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=6 pad=14,14,14,14 grow
+        TEXT "Total Done" 14,14 70x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="Total Done"
+        TEXT "04" 14,33 31x27 fill=#202020 font=Inter/Bold/22 T="04"
+        TEXT "+1 today" 14,66 46x13 fill=#00c080 font=Inter/Medium/11 T="+1 today"
+    FRAME "Frame" 0,237 432x349 AL:V gap=12 pad=0,16,0,16 stretch
+      TEXT "Active Assignments" 16,0 138x17 fill=#202020 font=Inter/Bold/14 T="Active Assignments"
+      FRAME "Frame" 16,29 400x154 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 368x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 143x22 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+            INST "Nano Chip" 0,0 41x22 fill=#2563eb*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Blue"
+              FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Label" 0,0 29x14 fill=#2563eb font=SF Pro Rounded/Semibold/12 T="Label"
+            TEXT "Amit Sharma" 49,2 94x18 fill=#202020 font=Inter/Semi Bold/15 T="Amit Sharma"
+          INST "Nano Chip" 327,0 41x22 fill=#e3ab00*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Yellow"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#e3ab00 font=SF Pro Rounded/Semibold/12 T="Label"
+        FRAME "Frame" 16,50 368x37 AL:V gap=6 pad=0,0,0,0 stretch
+          TEXT "Hyundai Creta • MH-12-CD-5678" 0,0 207x16 fill=#202020 font=Inter/Medium/13 T="Hyundai Creta • MH-12-CD-5678"
+          FRAME "Frame" 0,22 201x15 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+            FRAME "map-pin" 0,1 14x14
+              VECTOR "Vector" 2,1 9x12 stroke=#8d9eb2/2
+            TEXT "Andheri West to Worli workshop" 20,0 181x15 fill=#8d9eb2 grow font=Inter/Regular/12 T="Andheri West to Worli workshop"
+        LINE "Line" 16,99 368x0 stroke=#e6e6e6/1 stretch
+        FRAME "Frame" 16,111 368x27 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Scheduled: 10:30 AM" 0,6 124x15 fill=#1c70d4 font=Inter/Semi Bold/12 T="Scheduled: 10:30 AM"
+          FRAME "Frame" 284,0 84x27 fill=#1c70d4 r=6 AL:H gap=0 pad=6,12,6,12
+            TEXT "Directions" 12,6 60x15 fill=#ffffff font=Inter/Semi Bold/12 T="Directions"
+      FRAME "Frame" 16,195 400x154 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 368x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 119x22 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+            INST "Nano Chip" 0,0 41x22 fill=#9333ea*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Purple"
+              FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Label" 0,0 29x14 fill=#9333ea font=SF Pro Rounded/Semibold/12 T="Label"
+            TEXT "Priya Nair" 49,2 70x18 fill=#202020 font=Inter/Semi Bold/15 T="Priya Nair"
+          INST "Nano Chip" 327,0 41x22 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Default"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#202020 font=SF Pro Rounded/Semibold/12 T="Label"
+        FRAME "Frame" 16,50 368x37 AL:V gap=6 pad=0,0,0,0 stretch
+          TEXT "Kia Seltos • MH-02-AB-1234" 0,0 181x16 fill=#202020 font=Inter/Medium/13 T="Kia Seltos • MH-02-AB-1234"
+          FRAME "Frame" 0,22 166x15 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+            FRAME "map-pin" 0,1 14x14
+              VECTOR "Vector" 2,1 9x12 stroke=#8d9eb2/2
+            TEXT "Worli workshop to Bandra" 20,0 146x15 fill=#8d9eb2 grow font=Inter/Regular/12 T="Worli workshop to Bandra"
+        LINE "Line" 16,99 368x0 stroke=#e6e6e6/1 stretch
+        FRAME "Frame" 16,111 368x27 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Scheduled: 02:00 PM" 0,6 125x15 fill=#1c70d4 font=Inter/Semi Bold/12 T="Scheduled: 02:00 PM"
+          FRAME "Frame" 284,0 84x27 fill=#1c70d4 r=6 AL:H gap=0 pad=6,12,6,12
+            TEXT "Directions" 12,6 60x15 fill=#ffffff font=Inter/Semi Bold/12 T="Directions"
+  FRAME "Frame" 0,848 432x88 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Bottom-Nav-Bar" 0,0 432x63 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "Frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Dashboard" 7,26 58x13 fill=#8d9eb2 font=Inter/Medium/11 T="Dashboard"
+      FRAME "Pickups" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "Frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#1c70d4/2
+        TEXT "Pickups" 15,26 43x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="Pickups"
+      FRAME "Inspections" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "Frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Inspections" 6,26 61x13 fill=#8d9eb2 font=Inter/Medium/11 T="Inspections"
+      FRAME "More" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "Frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "More" 23,26 27x13 fill=#8d9eb2 font=Inter/Medium/11 T="More"
+    FRAME "Home-Indicator" 0,63 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

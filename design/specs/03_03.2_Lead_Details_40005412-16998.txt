@@ -1,0 +1,103 @@
+# 03 — Leads Management (Mobile) / 03.2 — Lead Details [40005412:16998]
+FRAME "03.2 — Lead Details" 552,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0
+  FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+    TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+    FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+      FRAME "ios-signal" 0,1 17x11
+        VECTOR "Vector" 0,2 16x7 fill=#202020
+      FRAME "ios-wifi-signal" 23,1 15x11
+        VECTOR "Vector" 1,2 13x7 fill=#202020
+      FRAME "ios-battery-full" 44,0 25x12
+        VECTOR "Vector" 0,2 24x8 fill=#202020
+  FRAME "Mobile-Header" 0,41 432x72 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=12 pad=16,24,16,24 cross=CENTER stretch
+    FRAME "Back-Icon" 24,16 40x40 fill=#ffffff stroke=#e6e6e6/1 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+      FRAME "arrow-left" 11,11 18x18
+        VECTOR "Vector" 4,4 11x11 stroke=#202020/2
+    TEXT "Title" 76,25 332x22 fill=#202020 grow font=Inter/Bold/18 T="Lead Details"
+  FRAME "Details-Scrollable-Content" 0,113 432x735 AL:V gap=20 pad=24,24,24,24 grow stretch
+    FRAME "Profile-Card" 24,24 384x180 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=16 pad=20,20,20,20 stretch
+      FRAME "Primary-Info" 20,20 344x60 AL:H gap=16 pad=0,0,0,0 cross=CENTER stretch
+        INST "Initials & Picture" 0,0 56x60 fill=#f6f8f9 r=999 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER of="Initials & Picture / Picture Type=False" items=["SJ"]
+        FRAME "Text-Block" 72,5 272x50 AL:V gap=4 pad=0,0,0,0 grow
+          TEXT "Lead-Name" 0,0 127x24 fill=#202020 font=Inter/Bold/20 T="Sushant Jain"
+          FRAME "Status-And-Source" 0,28 144x22 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+            INST "Nano Chip" 0,0 41x22 fill=#9333ea*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Purple"
+              FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Label" 0,0 29x14 fill=#9333ea font=SF Pro Rounded/Semibold/12 T="Label"
+            TEXT "via Web Inquiry" 49,3 95x16 fill=#8d9eb2 font=Inter/Regular/13 T="via Web Inquiry"
+      LINE "Line" 20,96 344x0 stroke=#e6e6e6/1 stretch
+      FRAME "Contact-Details" 20,112 344x48 AL:V gap=12 pad=0,0,0,0 stretch
+        FRAME "Detail-Row" 0,0 344x18 AL:H gap=12 pad=0,0,0,0 cross=CENTER stretch
+          FRAME "phone" 0,0 18x18
+            VECTOR "Vector" 2,1 15x15 stroke=#8d9eb2/2
+          TEXT "+91 97856 69999" 30,1 119x17 fill=#202020 font=Inter/Regular/14 T="+91 97856 69999"
+        FRAME "Detail-Row" 0,30 344x18 AL:H gap=12 pad=0,0,0,0 cross=CENTER stretch
+          FRAME "mail" 0,0 18x18
+            VECTOR "Vector" 1,3 15x12 stroke=#8d9eb2/2
+          TEXT "sushant.jain@gmail.com" 30,1 160x17 fill=#202020 font=Inter/Regular/14 T="sushant.jain@gmail.com"
+    FRAME "Vehicle-Interest-Card" 24,224 384x201 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+      TEXT "Vehicle Interest" 16,16 116x18 fill=#202020 font=Inter/Bold/15 T="Vehicle Interest"
+      FRAME "Vehicle-Details" 16,46 352x35 AL:H gap=12 pad=0,0,0,0 cross=CENTER stretch
+        FRAME "car" 0,7 22x22
+          VECTOR "Vector" 2,6 18x11 stroke=#1c70d4/2
+        FRAME "Text" 34,0 104x35 AL:V gap=2 pad=0,0,0,0
+          TEXT "Hyundai Creta" 0,0 104x18 fill=#202020 font=Inter/Semi Bold/15 T="Hyundai Creta"
+          TEXT "Model Year: 2024" 0,20 100x15 fill=#8d9eb2 font=Inter/Regular/12 T="Model Year: 2024"
+      LINE "Line" 16,93 352x0 stroke=#e6e6e6/1 stretch
+      FRAME "Probability-Row" 16,105 352x80 AL:H gap=16 pad=0,0,0,0 cross=CENTER stretch
+        INST "Pie Chart" 0,0 80x80 AL:H gap=10 pad=4,4,4,4 main=CENTER cross=CENTER of="Pie Chart"
+          FRAME "Graph" 4,4 72x72 grow
+            ELLIPSE "Base Bar" 0,0 72x72 fill=#1c70d4 r=2 op=0.16
+            ELLIPSE "Bar" 0,0 72x72 fill=#1c70d4 r=2 op=0.80
+            FRAME "Text" 13,28 46x16 AL:V gap=0 pad=0,2,0,2 main=CENTER cross=CENTER
+              FRAME "Text 1" 2,0 42x16 AL:H gap=0 pad=0,0,0,0 main=CENTER
+                TEXT "Title" 0,0 34x16 fill=#1c70d4 font=SF Pro Rounded/Medium/16 lh=16P T="66.9"
+                TEXT "Title" 34,0 8x12 fill=#1c70d4 font=Geist/Regular/8 T="%"
+        TEXT "Based on website engagement and advisor interactions." 96,24 256x32 fill=#8d9eb2 grow font=Inter/Regular/13 T="Based on website engagement and advisor interactions."
+    FRAME "Timeline-Card" 24,445 384x160 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=16 pad=16,16,16,16 stretch
+      TEXT "Timeline Activity" 16,16 124x18 fill=#202020 font=Inter/Bold/15 T="Timeline Activity"
+      FRAME "Timeline-List" 16,50 352x94 AL:V gap=16 pad=0,0,0,0 stretch
+        FRAME "Timeline-Item" 0,0 352x44 AL:H gap=12 pad=0,0,0,0 stretch
+          FRAME "Icon-Indicator" 0,0 12x44 AL:V gap=0 pad=0,0,0,0 cross=CENTER
+            FRAME "Circle" 0,0 12x12 fill=#00c080 r=100 AL:H gap=0 pad=0,0,0,0
+            ROUNDED_RECTANGLE "Line" 5,12 2x32 fill=#e6e6e6
+          FRAME "Text-Details" 24,0 328x34 AL:V gap=2 pad=0,0,0,0 grow
+            TEXT "First call log (Qualified)" 0,0 157x17 fill=#202020 font=Inter/Semi Bold/14 T="First call log (Qualified)"
+            TEXT "Today, 11:15 AM • by Priya Patel" 0,19 182x15 fill=#8d9eb2 font=Inter/Regular/12 T="Today, 11:15 AM • by Priya Patel"
+        FRAME "Timeline-Item" 0,60 352x34 AL:H gap=12 pad=0,0,0,0 stretch
+          FRAME "Icon-Indicator" 0,0 12x12 AL:V gap=0 pad=0,0,0,0 cross=CENTER
+            FRAME "Circle" 0,0 12x12 fill=#1c70d4 r=100 AL:H gap=0 pad=0,0,0,0
+          FRAME "Text-Details" 24,0 328x34 AL:V gap=2 pad=0,0,0,0 grow
+            TEXT "Lead created from website" 0,0 181x17 fill=#202020 font=Inter/Semi Bold/14 T="Lead created from website"
+            TEXT "10 July 2026, 02:30 PM" 0,19 134x15 fill=#8d9eb2 font=Inter/Regular/12 T="10 July 2026, 02:30 PM"
+    FRAME "Actions-Box" 24,625 384x104 AL:V gap=12 pad=0,0,0,0 stretch
+      FRAME "Row" 0,0 384x41 AL:H gap=12 pad=0,0,0,0 stretch
+        FRAME "Action" 0,0 186x41 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=8 pad=12,12,12,12 main=CENTER cross=CENTER grow
+          FRAME "phone" 46,13 16x16
+            VECTOR "Vector" 1,1 13x13 stroke=#1c70d4/2
+          TEXT "Call Client" 70,12 70x17 fill=#1c70d4 font=Inter/Semi Bold/14 T="Call Client"
+        FRAME "Action" 198,0 186x41 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=8 pad=12,12,12,12 main=CENTER cross=CENTER grow
+          FRAME "mail" 41,13 16x16
+            VECTOR "Vector" 1,3 13x11 stroke=#1c70d4/2
+          TEXT "Email Client" 65,12 80x17 fill=#1c70d4 font=Inter/Semi Bold/14 T="Email Client"
+      FRAME "Primary-Button" 0,53 384x51 fill=#1c70d4 r=12 AL:V gap=0 pad=16,16,16,16 main=CENTER cross=CENTER stretch
+        TEXT "Btn-Label" 111,16 163x19 fill=#ffffff font=Inter/Semi Bold/16 T="Convert to Customer"
+  FRAME "Bottom-Nav-Bar" 0,848 432x63 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+    FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+      FRAME "icon" 25,0 22x22
+        VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+      TEXT "Label" 7,26 58x13 fill=#8d9eb2 font=Inter/Medium/11 T="Dashboard"
+    FRAME "Leads" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+      FRAME "icon" 25,0 22x22
+        VECTOR "Vector" 3,2 17x17 stroke=#1c70d4/2
+      TEXT "Label" 20,26 33x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="Leads"
+    FRAME "Appointments" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+      FRAME "icon" 25,0 22x22
+        VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+      TEXT "Label" -1,26 74x13 fill=#8d9eb2 font=Inter/Medium/11 T="Appointments"
+    FRAME "Customers" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+      FRAME "icon" 25,0 22x22
+        VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+      TEXT "Label" 7,26 58x13 fill=#8d9eb2 font=Inter/Medium/11 T="Customers"
+  FRAME "Home-Indicator" 0,911 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+    ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

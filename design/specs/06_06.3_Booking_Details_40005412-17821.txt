@@ -1,0 +1,72 @@
+# 06 — Appointments (Mobile) / 06.3 — Booking Details [40005412:17821]
+FRAME "06.3 — Booking Details" 1024,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0
+  FRAME "Mobile-Status-Bar" 0,0 432x43 AL:H gap=0 pad=14,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+    TEXT "Time" 24,14 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+    FRAME "Icons" 339,17 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+      FRAME "ios-signal" 0,1 17x11
+        VECTOR "Vector" 0,2 16x7 fill=#202020
+      FRAME "ios-wifi-signal" 23,1 15x11
+        VECTOR "Vector" 1,2 13x7 fill=#202020
+      FRAME "ios-battery-full" 44,0 25x12
+        VECTOR "Vector" 0,2 24x8 fill=#202020
+  FRAME "Mobile-Header" 0,43 432x60 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,20,12,20 main=SPACE_BETWEEN cross=CENTER stretch
+    FRAME "Left-Section" 20,12 201x36 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+      FRAME "Back-Icon" 0,0 36x36 fill=#f6f8f9 stroke=#e6e6e6/1 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+        FRAME "arrow-left" 10,10 16x16
+          VECTOR "Vector" 3,3 9x9 stroke=#202020/2
+      TEXT "Header-Title" 48,6 153x24 fill=#202020 font=Inter/Bold/20 T="Booking Details"
+  FRAME "Scroll-Content" 0,103 432x740 AL:V gap=16 pad=16,16,16,16 grow stretch
+    FRAME "Frame" 16,16 400x94 fill=#ffffff stroke=#ebebf0/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+      FRAME "Frame" 16,16 368x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "BK-2024-0892" 0,0 138x22 fill=#202020 font=Inter/Extra Bold/18 T="BK-2024-0892"
+        FRAME "Frame" 285,3 83x17 fill=#e6f4ea r=6 AL:H gap=0 pad=2,8,2,8
+          TEXT "CONFIRMED" 8,2 67x13 fill=#137333 font=Inter/Bold/11 T="CONFIRMED"
+      LINE "Line" 16,50 368x0 stroke=#f0f0f2/1 stretch
+      FRAME "Frame" 16,62 368x16 AL:H gap=16 pad=0,0,0,0 stretch
+        FRAME "Frame" 0,0 99x16 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+          FRAME "calendar" 0,0 16x16
+            VECTOR "Vector" 0,0 17x18 stroke=#1c70d4/2
+          TEXT "18 Oct 2024" 22,0 77x16 fill=#202020 font=Inter/Semi Bold/13 T="18 Oct 2024"
+        FRAME "Frame" 115,0 83x16 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+          FRAME "clock" 0,0 16x16
+            VECTOR "Vector" 0,0 17x17 stroke=#1c70d4/2
+          TEXT "10:30 AM" 22,0 61x16 fill=#202020 font=Inter/Semi Bold/13 T="10:30 AM"
+    FRAME "Frame" 16,126 400x127 fill=#ffffff stroke=#ebebf0/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+      TEXT "Customer Info" 16,16 117x17 fill=#8d9eb2 font=Inter/Bold/14 T="Customer Info"
+      FRAME "Frame" 16,45 368x66 AL:V gap=8 pad=0,0,0,0 stretch
+        TEXT "Anjali Gupta" 0,0 90x18 fill=#202020 font=Inter/Bold/15 T="Anjali Gupta"
+        TEXT "Phone: +91 98765 43210" 0,26 155x16 fill=#8d9eb2 font=Inter/Regular/13 T="Phone: +91 98765 43210"
+        TEXT "Email: anjali@gmail.com" 0,50 147x16 fill=#8d9eb2 font=Inter/Regular/13 T="Email: anjali@gmail.com"
+    FRAME "Frame" 16,269 400x127 fill=#ffffff stroke=#ebebf0/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+      TEXT "Vehicle Details" 16,16 123x17 fill=#8d9eb2 font=Inter/Bold/14 T="Vehicle Details"
+      FRAME "Frame" 16,45 368x66 AL:V gap=8 pad=0,0,0,0 stretch
+        TEXT "Hyundai Creta" 0,0 105x18 fill=#202020 font=Inter/Bold/15 T="Hyundai Creta"
+        TEXT "Reg No: MH-12-CD-5678" 0,26 156x16 fill=#8d9eb2 font=Inter/Regular/13 T="Reg No: MH-12-CD-5678"
+        TEXT "Fuel / Color: Diesel • Phantom Black" 0,50 221x16 fill=#8d9eb2 font=Inter/Regular/13 T="Fuel / Color: Diesel • Phantom Black"
+    FRAME "Frame" 16,412 400x129 fill=#ffffff stroke=#ebebf0/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+      TEXT "Service Checklist" 16,16 144x17 fill=#8d9eb2 font=Inter/Bold/14 T="Service Checklist"
+      FRAME "Frame" 16,45 368x68 AL:V gap=10 pad=0,0,0,0 stretch
+        FRAME "Frame" 0,0 368x16 AL:H gap=8 pad=0,0,0,0 cross=CENTER stretch
+          FRAME "check" 0,1 14x14
+            VECTOR "Vector" 2,4 9x6 stroke=#00c080/2
+          TEXT "Engine Oil & Filter Change (1 hr)" 22,0 195x16 fill=#202020 font=Inter/Regular/13 T="Engine Oil & Filter Change (1 hr)"
+        FRAME "Frame" 0,26 368x16 AL:H gap=8 pad=0,0,0,0 cross=CENTER stretch
+          FRAME "check" 0,1 14x14
+            VECTOR "Vector" 2,4 9x6 stroke=#00c080/2
+          TEXT "Brake Discs Inspection (1 hr)" 22,0 175x16 fill=#202020 font=Inter/Regular/13 T="Brake Discs Inspection (1 hr)"
+        FRAME "Frame" 0,52 368x16 AL:H gap=8 pad=0,0,0,0 cross=CENTER stretch
+          FRAME "check" 0,1 14x14
+            VECTOR "Vector" 2,4 9x6 stroke=#00c080/2
+          TEXT "A/C Gas Refill (1 hr)" 22,0 120x16 fill=#202020 font=Inter/Regular/13 T="A/C Gas Refill (1 hr)"
+  FRAME "Footer-Buttons" 0,843 432x72 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=8 pad=16,16,16,16 stretch
+    INST "Button-CVG" 16,16 128x40 fill=#f6f8f9 stroke=#e6e6e6/0.5 r=8 AL:H gap=8 pad=12,16,12,16 main=CENTER cross=CENTER grow of="Button-CVG / Button Type=Admin, IsActive=False"
+      FRAME "Text" 16,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+        TEXT "Button" 0,0 52x18 fill=#ff1619 font=SF Pro/Medium/14 lh=18P align=CENTER T="Button"
+    INST "Button-CVG" 152,16 128x40 fill=#f6f8f9 stroke=#e6e6e6/0.5 r=8 AL:H gap=8 pad=12,16,12,16 main=CENTER cross=CENTER grow of="Button-CVG / Button Type=Admin, IsActive=False"
+      FRAME "Text" 16,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+        TEXT "Button" 0,0 52x18 fill=#202020 font=SF Pro/Medium/14 lh=18P align=CENTER T="Button"
+    INST "Button-CVG" 289,16 127x40 fill=#1c70d4 r=8 AL:H gap=8 pad=12,16,12,16 main=CENTER cross=CENTER grow of="Button-CVG / Button Type=Admin, IsActive=True"
+      FRAME "Text" 16,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+        TEXT "Button" 0,0 52x18 fill=#f6f8f9 font=SF Pro/Medium/14 lh=20P align=CENTER T="Button"
+  FRAME "Home-Indicator" 0,915 432x21 fill=#ffffff AL:V gap=0 pad=8,0,8,0 cross=CENTER stretch
+    ROUNDED_RECTANGLE "Pill" 149,8 134x5 fill=#202020 r=100

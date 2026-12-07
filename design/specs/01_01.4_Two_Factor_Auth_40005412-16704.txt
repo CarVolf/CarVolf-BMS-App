@@ -1,0 +1,28 @@
+# 01 — Authentication (Mobile) / 01.4 — Two-Factor Auth [40005412:16704]
+FRAME "01.4 — Two-Factor Auth" 2068,100 432x960 fill=#f6f8f9 r=36
+  FRAME "Form-Container" 16,312 400x350 fill=#ffffff stroke=#e6e6e6/1 r=32/32// AL:V gap=28 pad=32,32,32,32
+    INST "Text-CVG" 32,32 336x80 AL:H gap=8 pad=0,0,0,0 cross=CENTER stretch of="Text-CVG / Atom Text=Vertical"
+      FRAME "Text - V" 0,0 57x17 AL:V gap=4 pad=0,0,0,0 main=CENTER
+        TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="2FA Verification"
+        TEXT "Text" 0,21 34x17 fill=#8d9eb2 font=SF Pro Rounded/Medium/14 T="A secure verification code has been sent to your device ending in **•492**. Enter the 6-digit code below."
+    INST "Input-CVG" 32,140 336x48 AL:V gap=4 pad=0,0,0,0 main=CENTER stretch of="Input-CVG / State=OTP"
+      FRAME "OTP Field" 0,21 300x48 fill=#ffffff stroke=#e6e6e6/1 r=8 AL:H gap=8 pad=8,32,8,32 main=SPACE_EVENLY cross=CENTER stretch
+        FRAME "Text" 32,16 8x17 AL:H gap=10 pad=0,0,0,0 main=CENTER
+          TEXT "2" 0,0 8x17 fill=#808080 font=SF Pro Rounded/Regular/16 lh=16P align=CENTER T="4"
+        FRAME "Text" 109,16 7x17 AL:H gap=10 pad=0,0,0,0 main=CENTER
+          TEXT "-" 0,0 7x17 fill=#808080 font=SF Pro Rounded/Regular/16 lh=16P align=CENTER T="2"
+        FRAME "Text" 185,16 7x17 AL:H gap=10 pad=0,0,0,0 main=CENTER
+          TEXT "-" 0,0 7x17 fill=#808080 font=SF Pro Rounded/Regular/16 lh=16P align=CENTER T="-"
+        FRAME "Text" 261,16 7x17 AL:H gap=10 pad=0,0,0,0 main=CENTER
+          TEXT "-" 0,0 7x17 fill=#808080 font=SF Pro Rounded/Regular/16 lh=16P align=CENTER T="-"
+    FRAME "Actions-Box" 32,216 336x102 AL:V gap=16 pad=0,0,0,0 stretch
+      INST "Button-CVG" 0,0 336x48 fill=#1c70d4 r=8 AL:H gap=8 pad=12,16,12,16 main=CENTER cross=CENTER stretch of="Button-CVG / Button Type=Admin, IsActive=True"
+        FRAME "Text" 16,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "Button" 0,0 52x18 fill=#f6f8f9 font=SF Pro Rounded/Medium/20 lh=20P align=CENTER T="Button"
+      INST "Text-CVG" 0,64 336x38 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER stretch of="Text-CVG / Atom Text=Vertical"
+        FRAME "Text - V" 0,0 57x17 AL:V gap=4 pad=0,0,0,0 main=CENTER
+          TEXT "Text" 0,0 33x17 fill=#8d9eb2 font=SF Pro Rounded/Medium/14 T="Didn't receive the code?"
+          TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="Resend Code in 0:45s"
+  INST "Status Bar Atom" 0,900 432x60 AL:H gap=0 pad=6,12,6,12 main=CENTER cross=CENTER stretch of="Status Bar Atom / Change Bar=Gesture" items=[]
+  FRAME "Hero-Backdrop" 0,60 432x220 fill=IMG AL:V gap=12 pad=24,24,24,24 main=MAX
+  INST "Status Bar Section" 0,0 432x124 AL:V gap=0 pad=0,0,0,0 of="Status Bar Section" items=["CarVolf Garage"]

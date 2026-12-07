@@ -1,0 +1,127 @@
+# 04 — Customer Management (Mobile) / 04.1 — Customer Directory [40005412:17145]
+FRAME "04.1 — Customer Directory" 80,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0
+  FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+    TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+    FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+      FRAME "ios-signal" 0,1 17x11
+        VECTOR "Vector" 0,2 16x7 fill=#202020
+      FRAME "ios-wifi-signal" 23,1 15x11
+        VECTOR "Vector" 1,2 13x7 fill=#202020
+      FRAME "ios-battery-full" 44,0 25x12
+        VECTOR "Vector" 0,2 24x8 fill=#202020
+  FRAME "Mobile-Header" 0,41 432x72 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=12 pad=16,24,16,24 cross=CENTER stretch
+    TEXT "Title" 24,25 332x22 fill=#202020 grow font=Inter/Bold/18 T="Customers"
+    FRAME "Trailing-Icon" 368,16 40x40 fill=#ffffff stroke=#e6e6e6/1 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+      FRAME "sliders-horizontal" 11,11 18x18
+        VECTOR "Vector" 1,2 15x14 stroke=#202020/2
+  FRAME "Directory-Header" 0,113 432x119 AL:V gap=12 pad=16,24,16,24 stretch
+    FRAME "Input-Wrapper" 24,16 384x42 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=12 pad=12,16,12,16 cross=CENTER stretch
+      FRAME "search" 16,12 18x18
+        VECTOR "Vector" 2,2 14x14 stroke=#8d9eb2/2
+      TEXT "Placeholder" 46,12 273x18 fill=#8d9eb2 font=Inter/Regular/15 T="Search customers by name or phone..."
+    FRAME "Tabs" 24,70 384x33 AL:H gap=8 pad=0,0,0,0 stretch
+      FRAME "Tab-Chip" 0,0 50x33 fill=#1c70d4 r=100 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER
+        TEXT "All" 16,8 18x17 fill=#ffffff font=Inter/Semi Bold/14 T="All"
+      FRAME "Tab-Chip" 58,0 75x33 fill=#ffffff stroke=#e6e6e6/1 r=100 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER
+        TEXT "Active" 16,8 43x17 fill=#202020 font=Inter/Medium/14 T="Active"
+      FRAME "Tab-Chip" 141,0 85x33 fill=#ffffff stroke=#e6e6e6/1 r=100 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER
+        TEXT "Inactive" 16,8 53x17 fill=#202020 font=Inter/Medium/14 T="Inactive"
+  FRAME "Customers-Scroll" 0,232 432x616 AL:V gap=12 pad=0,24,0,24 grow stretch
+    FRAME "Customer-Row" 24,0 384x95 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:H gap=16 pad=16,16,16,16 cross=CENTER stretch
+      INST "Initials & Picture" 16,18 48x60 fill=#f6f8f9 r=999 AL:V gap=0 pad=0,0,0,0 main=MAX cross=CENTER of="Initials & Picture / Picture Type=True" items=[]
+      FRAME "Meta-Text" 80,16 258x63 AL:V gap=4 pad=0,0,0,0 grow
+        FRAME "Name-Row" 0,0 145x22 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+          TEXT "Anjali Gupta" 0,2 96x19 fill=#202020 font=Inter/Bold/16 T="Anjali Gupta"
+          INST "Nano Chip" 104,0 41x22 fill=#f01616*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Red"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#f01616 font=SF Pro Rounded/Semibold/12 T="Label"
+        TEXT "+91 98334 11223" 0,26 108x16 fill=#8d9eb2 font=Inter/Regular/13 T="+91 98334 11223"
+        FRAME "Info-Badges" 0,46 209x17 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+          FRAME "Vehicle-Badge" 0,0 67x17 fill=#eef2ff r=4 AL:H gap=0 pad=2,6,2,6
+            TEXT "2 Vehicles" 6,2 55x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="2 Vehicles"
+          TEXT "Last visit: 15 July 2026" 79,1 130x15 fill=#8d9eb2 font=Inter/Regular/12 T="Last visit: 15 July 2026"
+      FRAME "chevron-right" 354,41 14x14
+        VECTOR "Vector" 5,4 4x7 stroke=#8d9eb2/2
+    FRAME "Customer-Row" 24,107 384x95 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:H gap=16 pad=16,16,16,16 cross=CENTER stretch
+      INST "Initials & Picture" 16,18 48x60 fill=#f6f8f9 r=999 AL:V gap=0 pad=0,0,0,0 main=MAX cross=CENTER of="Initials & Picture / Picture Type=True" items=[]
+      FRAME "Meta-Text" 80,16 258x63 AL:V gap=4 pad=0,0,0,0 grow
+        FRAME "Name-Row" 0,0 151x22 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+          TEXT "Amit Sharma" 0,2 102x19 fill=#202020 font=Inter/Bold/16 T="Amit Sharma"
+          INST "Nano Chip" 110,0 41x22 fill=#e3ab00*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Yellow"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#e3ab00 font=SF Pro Rounded/Semibold/12 T="Label"
+        TEXT "+91 97110 56789" 0,26 105x16 fill=#8d9eb2 font=Inter/Regular/13 T="+91 97110 56789"
+        FRAME "Info-Badges" 0,46 202x17 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+          FRAME "Vehicle-Badge" 0,0 60x17 fill=#eef2ff r=4 AL:H gap=0 pad=2,6,2,6
+            TEXT "1 Vehicle" 6,2 48x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="1 Vehicle"
+          TEXT "Last visit: 10 July 2026" 72,1 130x15 fill=#8d9eb2 font=Inter/Regular/12 T="Last visit: 10 July 2026"
+      FRAME "chevron-right" 354,41 14x14
+        VECTOR "Vector" 5,4 4x7 stroke=#8d9eb2/2
+    FRAME "Customer-Row" 24,214 384x95 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:H gap=16 pad=16,16,16,16 cross=CENTER stretch
+      INST "Initials & Picture" 16,18 48x60 fill=#f6f8f9 r=999 AL:V gap=0 pad=0,0,0,0 main=MAX cross=CENTER of="Initials & Picture / Picture Type=True" items=[]
+      FRAME "Meta-Text" 80,16 258x63 AL:V gap=4 pad=0,0,0,0 grow
+        FRAME "Name-Row" 0,0 148x22 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+          TEXT "Rahul Verma" 0,2 99x19 fill=#202020 font=Inter/Bold/16 T="Rahul Verma"
+          INST "Nano Chip" 107,0 41x22 fill=#f01616*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Red"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#f01616 font=SF Pro Rounded/Semibold/12 T="Label"
+        TEXT "+91 98230 12345" 0,26 109x16 fill=#8d9eb2 font=Inter/Regular/13 T="+91 98230 12345"
+        FRAME "Info-Badges" 0,46 204x17 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+          FRAME "Vehicle-Badge" 0,0 60x17 fill=#eef2ff r=4 AL:H gap=0 pad=2,6,2,6
+            TEXT "1 Vehicle" 6,2 48x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="1 Vehicle"
+          TEXT "Last visit: 08 July 2026" 72,1 132x15 fill=#8d9eb2 font=Inter/Regular/12 T="Last visit: 08 July 2026"
+      FRAME "chevron-right" 354,41 14x14
+        VECTOR "Vector" 5,4 4x7 stroke=#8d9eb2/2
+    FRAME "Customer-Row" 24,321 384x95 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:H gap=16 pad=16,16,16,16 cross=CENTER stretch
+      INST "Initials & Picture" 16,18 48x60 fill=#f6f8f9 r=999 AL:V gap=0 pad=0,0,0,0 main=MAX cross=CENTER of="Initials & Picture / Picture Type=True" items=[]
+      FRAME "Meta-Text" 80,16 258x63 AL:V gap=4 pad=0,0,0,0 grow
+        FRAME "Name-Row" 0,0 145x22 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+          TEXT "Rajesh Patel" 0,2 96x19 fill=#202020 font=Inter/Bold/16 T="Rajesh Patel"
+          INST "Nano Chip" 104,0 41x22 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Default"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#202020 font=SF Pro Rounded/Semibold/12 T="Label"
+        TEXT "+91 99980 43210" 0,26 110x16 fill=#8d9eb2 font=Inter/Regular/13 T="+91 99980 43210"
+        FRAME "Info-Badges" 0,46 212x17 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+          FRAME "Vehicle-Badge" 0,0 68x17 fill=#eef2ff r=4 AL:H gap=0 pad=2,6,2,6
+            TEXT "3 Vehicles" 6,2 56x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="3 Vehicles"
+          TEXT "Last visit: 02 July 2026" 80,1 132x15 fill=#8d9eb2 font=Inter/Regular/12 T="Last visit: 02 July 2026"
+      FRAME "chevron-right" 354,41 14x14
+        VECTOR "Vector" 5,4 4x7 stroke=#8d9eb2/2
+    FRAME "Customer-Row" 24,428 384x95 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:H gap=16 pad=16,16,16,16 cross=CENTER stretch
+      INST "Initials & Picture" 16,18 48x60 fill=#f6f8f9 r=999 AL:V gap=0 pad=0,0,0,0 main=MAX cross=CENTER of="Initials & Picture / Picture Type=True" items=[]
+      FRAME "Meta-Text" 80,16 258x63 AL:V gap=4 pad=0,0,0,0 grow
+        FRAME "Name-Row" 0,0 125x22 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+          TEXT "Priya Nair" 0,2 76x19 fill=#202020 font=Inter/Bold/16 T="Priya Nair"
+          INST "Nano Chip" 84,0 41x22 fill=#e3ab00*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Yellow"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#e3ab00 font=SF Pro Rounded/Semibold/12 T="Label"
+        TEXT "+91 95400 98765" 0,26 111x16 fill=#8d9eb2 font=Inter/Regular/13 T="+91 95400 98765"
+        FRAME "Info-Badges" 0,46 215x17 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+          FRAME "Vehicle-Badge" 0,0 67x17 fill=#eef2ff r=4 AL:H gap=0 pad=2,6,2,6
+            TEXT "2 Vehicles" 6,2 55x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="2 Vehicles"
+          TEXT "Last visit: 28 June 2026" 79,1 136x15 fill=#8d9eb2 font=Inter/Regular/12 T="Last visit: 28 June 2026"
+      FRAME "chevron-right" 354,41 14x14
+        VECTOR "Vector" 5,4 4x7 stroke=#8d9eb2/2
+  FRAME "FAB-Wrapper" 352,780 56x56 AL:H gap=0 pad=0,0,0,0
+    FRAME "FAB" 0,0 56x56 fill=#1c70d4 r=100 AL:H gap=0 pad=16,16,16,16 main=CENTER cross=CENTER fx=DROP_SHADOW/12(0,4)#1c70d4@0.25
+      FRAME "plus" 16,16 24x24
+        VECTOR "Vector" 5,5 14x14 stroke=#ffffff/2.5
+  FRAME "Bottom-Nav-Bar" 0,848 432x63 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+    FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+      FRAME "icon" 25,0 22x22
+        VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+      TEXT "Label" 7,26 58x13 fill=#8d9eb2 font=Inter/Medium/11 T="Dashboard"
+    FRAME "Leads" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+      FRAME "icon" 25,0 22x22
+        VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+      TEXT "Label" 20,26 32x13 fill=#8d9eb2 font=Inter/Medium/11 T="Leads"
+    FRAME "Appointments" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+      FRAME "icon" 25,0 22x22
+        VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+      TEXT "Label" -1,26 74x13 fill=#8d9eb2 font=Inter/Medium/11 T="Appointments"
+    FRAME "Customers" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+      FRAME "icon" 25,0 22x22
+        VECTOR "Vector" 3,2 17x17 stroke=#1c70d4/2
+      TEXT "Label" 7,26 59x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="Customers"
+  FRAME "Home-Indicator" 0,911 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+    ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

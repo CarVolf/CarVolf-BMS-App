@@ -1,0 +1,134 @@
+# 26 — Super Admin (Mobile) / 26.2 — Workspace Management [40005412:23701]
+FRAME "26.2 — Workspace Management" 552,80 432x1091 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Frame" 0,0 432x1003 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,2 16x7 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 1,2 13x7 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,2 24x8 fill=#202020
+    FRAME "Nav-Header" 0,41 432x69 fill=#ffffff stroke=#e6e6e6/1 AL:V gap=8 pad=16,24,16,24 stretch
+      FRAME "Frame" 24,16 384x37 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        FRAME "Frame" 0,0 227x37 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+          FRAME "Back-Icon" 0,1 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+            FRAME "arrow-left" 10,10 16x16
+              VECTOR "Vector" 3,3 9x9 stroke=#202020/2
+          FRAME "Frame" 48,0 179x37 AL:V gap=2 pad=0,0,0,0
+            TEXT "Tenant Assets" 0,0 93x13 fill=#8d9eb2 font=Inter/Bold/11 ls=1R T="Tenant Assets"
+            TEXT "Workspace Clusters" 0,15 179x22 fill=#202020 font=Inter/Bold/18 T="Workspace Clusters"
+        FRAME "Frame" 350,2 34x34 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8
+          FRAME "sliders" 8,8 18x18
+            VECTOR "Vector" 2,2 14x14 stroke=#202020/2
+    FRAME "Body" 0,110 432x893 AL:V gap=16 pad=20,20,20,20 stretch
+      TEXT "Assigned Workspaces (4)" 20,20 392x17 fill=#202020 stretch font=Inter/Bold/14 T="Assigned Workspaces (4)"
+      FRAME "Frame" 20,53 392x193 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 360x35 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 151x35 AL:V gap=2 pad=0,0,0,0
+            TEXT "Mumbai Central Hub" 0,0 151x18 fill=#202020 font=Inter/Bold/15 T="Mumbai Central Hub"
+            TEXT "Apex Autocare Ltd." 0,20 109x15 fill=#8d9eb2 font=Inter/Regular/12 T="Apex Autocare Ltd."
+          FRAME "Frame" 310,7 50x21 fill=#ecfdf5 r=6 AL:H gap=0 pad=4,8,4,8 main=CENTER cross=CENTER
+            TEXT "Active" 8,4 34x13 fill=#059669 font=Inter/Semi Bold/11 T="Active"
+        LINE "Line" 16,63 360x0 stroke=#f1f5f9/1 stretch
+        FRAME "Frame" 16,75 360x31 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          FRAME "Frame" 0,0 140x31 AL:V gap=2 pad=0,0,0,0
+            TEXT "Database Endpoint" 0,0 99x13 fill=#8d9eb2 font=Inter/Regular/11 T="Database Endpoint"
+            TEXT "cl-mum-01.carvolf.net" 0,15 140x16 fill=#202020 font=Inter/Semi Bold/13 T="cl-mum-01.carvolf.net"
+          FRAME "Frame" 265,0 95x31 AL:V gap=2 pad=0,0,0,0 cross=MAX
+            TEXT "Storage Used" 23,0 72x13 fill=#8d9eb2 font=Inter/Regular/11 T="Storage Used"
+            TEXT "4.8 GB of 10GB" 0,15 95x16 fill=#202020 font=Inter/Semi Bold/13 T="4.8 GB of 10GB"
+        FRAME "Frame" 16,118 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          TEXT "Staff Seat Allocation: 14 / 20 active" 0,0 218x16 fill=#8d9eb2 font=Inter/Regular/13 T="Staff Seat Allocation: 14 / 20 active"
+        FRAME "Frame" 16,146 360x31 AL:H gap=8 pad=0,0,0,0 stretch
+          FRAME "Frame" 0,0 175x31 fill=#f6f8f9 r=8 AL:H gap=0 pad=8,0,8,0 main=CENTER grow
+            TEXT "Edit Cluster" 54,8 68x15 fill=#202020 font=Inter/Semi Bold/12 T="Edit Cluster"
+          FRAME "Frame" 183,0 177x31 stroke=#e6e6e6/1 r=8 AL:H gap=0 pad=8,0,8,0 main=CENTER grow
+            TEXT "Archive" 66,8 45x15 fill=#ff1619 font=Inter/Semi Bold/12 T="Archive"
+      FRAME "Frame" 20,262 392x193 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 360x35 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 141x35 AL:V gap=2 pad=0,0,0,0
+            TEXT "Bangalore East Bay" 0,0 141x18 fill=#202020 font=Inter/Bold/15 T="Bangalore East Bay"
+            TEXT "Apex Autocare Ltd." 0,20 109x15 fill=#8d9eb2 font=Inter/Regular/12 T="Apex Autocare Ltd."
+          FRAME "Frame" 310,7 50x21 fill=#ecfdf5 r=6 AL:H gap=0 pad=4,8,4,8 main=CENTER cross=CENTER
+            TEXT "Active" 8,4 34x13 fill=#059669 font=Inter/Semi Bold/11 T="Active"
+        LINE "Line" 16,63 360x0 stroke=#f1f5f9/1 stretch
+        FRAME "Frame" 16,75 360x31 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          FRAME "Frame" 0,0 128x31 AL:V gap=2 pad=0,0,0,0
+            TEXT "Database Endpoint" 0,0 99x13 fill=#8d9eb2 font=Inter/Regular/11 T="Database Endpoint"
+            TEXT "cl-blr-03.carvolf.net" 0,15 128x16 fill=#202020 font=Inter/Semi Bold/13 T="cl-blr-03.carvolf.net"
+          FRAME "Frame" 268,0 92x31 AL:V gap=2 pad=0,0,0,0 cross=MAX
+            TEXT "Storage Used" 20,0 72x13 fill=#8d9eb2 font=Inter/Regular/11 T="Storage Used"
+            TEXT "2.1 GB of 10GB" 0,15 92x16 fill=#202020 font=Inter/Semi Bold/13 T="2.1 GB of 10GB"
+        FRAME "Frame" 16,118 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          TEXT "Staff Seat Allocation: 8 / 15 active" 0,0 209x16 fill=#8d9eb2 font=Inter/Regular/13 T="Staff Seat Allocation: 8 / 15 active"
+        FRAME "Frame" 16,146 360x31 AL:H gap=8 pad=0,0,0,0 stretch
+          FRAME "Frame" 0,0 175x31 fill=#f6f8f9 r=8 AL:H gap=0 pad=8,0,8,0 main=CENTER grow
+            TEXT "Edit Cluster" 54,8 68x15 fill=#202020 font=Inter/Semi Bold/12 T="Edit Cluster"
+          FRAME "Frame" 183,0 177x31 stroke=#e6e6e6/1 r=8 AL:H gap=0 pad=8,0,8,0 main=CENTER grow
+            TEXT "Archive" 66,8 45x15 fill=#ff1619 font=Inter/Semi Bold/12 T="Archive"
+      FRAME "Frame" 20,471 392x193 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 360x35 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 155x35 AL:V gap=2 pad=0,0,0,0
+            TEXT "Pune Highway Outlet" 0,0 155x18 fill=#202020 font=Inter/Bold/15 T="Pune Highway Outlet"
+            TEXT "Speedy Repairs Pune" 0,20 121x15 fill=#8d9eb2 font=Inter/Regular/12 T="Speedy Repairs Pune"
+          FRAME "Frame" 310,7 50x21 fill=#ecfdf5 r=6 AL:H gap=0 pad=4,8,4,8 main=CENTER cross=CENTER
+            TEXT "Active" 8,4 34x13 fill=#059669 font=Inter/Semi Bold/11 T="Active"
+        LINE "Line" 16,63 360x0 stroke=#f1f5f9/1 stretch
+        FRAME "Frame" 16,75 360x31 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          FRAME "Frame" 0,0 135x31 AL:V gap=2 pad=0,0,0,0
+            TEXT "Database Endpoint" 0,0 99x13 fill=#8d9eb2 font=Inter/Regular/11 T="Database Endpoint"
+            TEXT "cl-pne-02.carvolf.net" 0,15 135x16 fill=#202020 font=Inter/Semi Bold/13 T="cl-pne-02.carvolf.net"
+          FRAME "Frame" 268,0 92x31 AL:V gap=2 pad=0,0,0,0 cross=MAX
+            TEXT "Storage Used" 20,0 72x13 fill=#8d9eb2 font=Inter/Regular/11 T="Storage Used"
+            TEXT "1.2 GB of 10GB" 0,15 92x16 fill=#202020 font=Inter/Semi Bold/13 T="1.2 GB of 10GB"
+        FRAME "Frame" 16,118 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          TEXT "Staff Seat Allocation: 6 / 10 active" 0,0 209x16 fill=#8d9eb2 font=Inter/Regular/13 T="Staff Seat Allocation: 6 / 10 active"
+        FRAME "Frame" 16,146 360x31 AL:H gap=8 pad=0,0,0,0 stretch
+          FRAME "Frame" 0,0 175x31 fill=#f6f8f9 r=8 AL:H gap=0 pad=8,0,8,0 main=CENTER grow
+            TEXT "Edit Cluster" 54,8 68x15 fill=#202020 font=Inter/Semi Bold/12 T="Edit Cluster"
+          FRAME "Frame" 183,0 177x31 stroke=#e6e6e6/1 r=8 AL:H gap=0 pad=8,0,8,0 main=CENTER grow
+            TEXT "Archive" 66,8 45x15 fill=#ff1619 font=Inter/Semi Bold/12 T="Archive"
+      FRAME "Frame" 20,680 392x193 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 360x35 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 131x35 AL:V gap=2 pad=0,0,0,0
+            TEXT "Test Lab Sandbox" 0,0 131x18 fill=#202020 font=Inter/Bold/15 T="Test Lab Sandbox"
+            TEXT "Zenith Motors Tech" 0,20 111x15 fill=#8d9eb2 font=Inter/Regular/12 T="Zenith Motors Tech"
+          FRAME "Frame" 296,7 64x21 fill=#fef2f2 r=6 AL:H gap=0 pad=4,8,4,8 main=CENTER cross=CENTER
+            TEXT "Archived" 8,4 48x13 fill=#dc2626 font=Inter/Semi Bold/11 T="Archived"
+        LINE "Line" 16,63 360x0 stroke=#f1f5f9/1 stretch
+        FRAME "Frame" 16,75 360x31 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          FRAME "Frame" 0,0 128x31 AL:V gap=2 pad=0,0,0,0
+            TEXT "Database Endpoint" 0,0 99x13 fill=#8d9eb2 font=Inter/Regular/11 T="Database Endpoint"
+            TEXT "cl-tst-09.carvolf.net" 0,15 128x16 fill=#202020 font=Inter/Semi Bold/13 T="cl-tst-09.carvolf.net"
+          FRAME "Frame" 265,0 95x31 AL:V gap=2 pad=0,0,0,0 cross=MAX
+            TEXT "Storage Used" 23,0 72x13 fill=#8d9eb2 font=Inter/Regular/11 T="Storage Used"
+            TEXT "0.4 GB of 10GB" 0,15 95x16 fill=#202020 font=Inter/Semi Bold/13 T="0.4 GB of 10GB"
+        FRAME "Frame" 16,118 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          TEXT "Staff Seat Allocation: 2 / 5 active" 0,0 202x16 fill=#8d9eb2 font=Inter/Regular/13 T="Staff Seat Allocation: 2 / 5 active"
+        FRAME "Frame" 16,146 360x31 AL:H gap=8 pad=0,0,0,0 stretch
+          FRAME "Frame" 0,0 175x31 fill=#f6f8f9 r=8 AL:H gap=0 pad=8,0,8,0 main=CENTER grow
+            TEXT "Edit Cluster" 54,8 68x15 fill=#202020 font=Inter/Semi Bold/12 T="Edit Cluster"
+          FRAME "Frame" 183,0 177x31 stroke=#e6e6e6/1 r=8 AL:H gap=0 pad=8,0,8,0 main=CENTER grow
+            TEXT "Archive" 66,8 45x15 fill=#ff1619 font=Inter/Semi Bold/12 T="Archive"
+  FRAME "Nav-And-Indicator" 0,1003 432x88 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Bottom-Nav-Bar" 0,0 432x63 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "home" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Dashboard" 7,26 58x13 fill=#8d9eb2 font=Inter/Medium/11 T="Dashboard"
+      FRAME "Leads" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "user" 25,0 22x22
+          VECTOR "Vector" 5,3 13x17 stroke=#8d9eb2/2
+        TEXT "Leads" 20,26 32x13 fill=#8d9eb2 font=Inter/Medium/11 T="Leads"
+      FRAME "Appointments" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "calendar" 25,0 22x22
+          VECTOR "Vector" 3,2 17x18 stroke=#8d9eb2/2
+        TEXT "Appointments" -1,26 74x13 fill=#8d9eb2 font=Inter/Medium/11 T="Appointments"
+      FRAME "More" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "settings" 25,0 22x22
+          VECTOR "Vector" 3,2 16x18 stroke=#1c70d4/2
+        TEXT "More" 22,26 28x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="More"
+    FRAME "Home-Indicator" 0,63 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

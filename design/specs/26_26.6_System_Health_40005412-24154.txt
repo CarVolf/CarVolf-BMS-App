@@ -1,0 +1,106 @@
+# 26 — Super Admin (Mobile) / 26.6 — System Health [40005412:24154]
+FRAME "26.6 — System Health" 2440,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Frame" 0,0 432x633 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,2 16x7 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 1,2 13x7 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,2 24x8 fill=#202020
+    FRAME "Nav-Header" 0,41 432x69 fill=#ffffff stroke=#e6e6e6/1 AL:V gap=8 pad=16,24,16,24 stretch
+      FRAME "Frame" 24,16 384x37 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        FRAME "Frame" 0,0 177x37 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+          FRAME "Back-Icon" 0,1 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+            FRAME "arrow-left" 10,10 16x16
+              VECTOR "Vector" 3,3 9x9 stroke=#202020/2
+          FRAME "Frame" 48,0 129x37 AL:V gap=2 pad=0,0,0,0
+            TEXT "Core Monitoring" 0,0 106x13 fill=#8d9eb2 font=Inter/Bold/11 ls=1R T="Core Monitoring"
+            TEXT "System Health" 0,15 129x22 fill=#202020 font=Inter/Bold/18 T="System Health"
+    FRAME "Body" 0,110 432x523 AL:V gap=16 pad=20,20,20,20 stretch
+      FRAME "Frame" 20,20 392x40 fill=#ecfdf5 stroke=#00c080/1 r=8 AL:H gap=8 pad=12,12,12,12 cross=CENTER stretch
+        ELLIPSE "Ellipse" 12,16 8x8 fill=#00c080
+        TEXT "All primary servers operational • 99.98% overall uptime" 28,12 352x16 fill=#059669 grow font=Inter/Semi Bold/13 T="All primary servers operational • 99.98% overall uptime"
+      TEXT "Service Clusters Load State" 20,76 392x17 fill=#202020 stretch font=Inter/Bold/14 T="Service Clusters Load State"
+      FRAME "Frame" 20,109 392x140 AL:G gap=0 pad=0,0,0,0 stretch
+        FRAME "Frame" 0,0 192x66 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=8 pad=12,12,12,12 grow
+          FRAME "Frame" 12,12 168x21 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "API Engine" 0,3 69x16 fill=#202020 font=Inter/Bold/13 T="API Engine"
+            FRAME "Frame" 110,0 58x21 fill=#ecfdf5 r=6 AL:H gap=0 pad=4,8,4,8 main=CENTER cross=CENTER
+              TEXT "Healthy" 8,4 42x13 fill=#059669 font=Inter/Semi Bold/11 T="Healthy"
+          FRAME "Frame" 12,41 168x13 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+            TEXT "Response Delay" 0,0 84x13 fill=#8d9eb2 font=Inter/Regular/11 T="Response Delay"
+            TEXT "45ms" 137,0 31x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="45ms"
+        FRAME "Frame" 200,0 192x66 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=8 pad=12,12,12,12 grow
+          FRAME "Frame" 12,12 168x21 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "Relational DB" 0,3 85x16 fill=#202020 font=Inter/Bold/13 T="Relational DB"
+            FRAME "Frame" 110,0 58x21 fill=#ecfdf5 r=6 AL:H gap=0 pad=4,8,4,8 main=CENTER cross=CENTER
+              TEXT "Healthy" 8,4 42x13 fill=#059669 font=Inter/Semi Bold/11 T="Healthy"
+          FRAME "Frame" 12,41 168x13 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+            TEXT "Response Delay" 0,0 84x13 fill=#8d9eb2 font=Inter/Regular/11 T="Response Delay"
+            TEXT "12ms" 139,0 29x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="12ms"
+        FRAME "Frame" 0,74 192x66 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=8 pad=12,12,12,12 grow
+          FRAME "Frame" 12,12 168x21 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "Redis Cache Queue" 0,3 125x16 fill=#202020 font=Inter/Bold/13 T="Redis Cache Queue"
+            FRAME "Frame" 125,0 78x21 fill=#fffbeb r=6 AL:H gap=0 pad=4,8,4,8 main=CENTER cross=CENTER
+              TEXT "Overloaded" 8,4 62x13 fill=#d97706 font=Inter/Semi Bold/11 T="Overloaded"
+          FRAME "Frame" 12,41 168x13 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+            TEXT "Response Delay" 0,0 84x13 fill=#8d9eb2 font=Inter/Regular/11 T="Response Delay"
+            TEXT "280ms" 130,0 38x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="280ms"
+        FRAME "Frame" 200,74 192x66 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=8 pad=12,12,12,12 grow
+          FRAME "Frame" 12,12 168x21 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "S3 Assets Bucket" 0,3 112x16 fill=#202020 font=Inter/Bold/13 T="S3 Assets Bucket"
+            FRAME "Frame" 112,0 58x21 fill=#ecfdf5 r=6 AL:H gap=0 pad=4,8,4,8 main=CENTER cross=CENTER
+              TEXT "Healthy" 8,4 42x13 fill=#059669 font=Inter/Semi Bold/11 T="Healthy"
+          FRAME "Frame" 12,41 168x13 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+            TEXT "Response Delay" 0,0 84x13 fill=#8d9eb2 font=Inter/Regular/11 T="Response Delay"
+            TEXT "98ms" 137,0 31x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="98ms"
+      FRAME "Frame" 20,265 392x120 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        TEXT "CPU Load History (24h)" 16,16 360x16 fill=#202020 stretch font=Inter/Bold/13 T="CPU Load History (24h)"
+        FRAME "Frame" 16,44 360x60 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+          FRAME "Sparkline-Container" 5,10 350x40 AL:V gap=0 pad=0,0,0,0
+            LINE "Line" 0,40 32x0 stroke=#ff1619/2
+            LINE "Line" 32,38 32x0 stroke=#ff1619/2
+            LINE "Line" 64,36 32x0 stroke=#ff1619/2
+            LINE "Line" 95,28 43x0 stroke=#ff1619/2
+            LINE "Line" 127,0 32x0 stroke=#ff1619/2
+            LINE "Line" 159,4 44x0 stroke=#ff1619/2
+            LINE "Line" 191,34 32x0 stroke=#ff1619/2
+            LINE "Line" 223,31 33x0 stroke=#ff1619/2
+            LINE "Line" 255,37 31x0 stroke=#ff1619/2
+            LINE "Line" 286,35 32x0 stroke=#ff1619/2
+            LINE "Line" 318,31 32x0 stroke=#ff1619/2
+      FRAME "Frame" 20,401 392x102 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        TEXT "Recent Incidents" 16,16 360x16 fill=#202020 stretch font=Inter/Bold/13 T="Recent Incidents"
+        FRAME "Frame" 16,44 360x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          FRAME "Frame" 0,0 129x15 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+            ELLIPSE "Ellipse" 0,5 6x6 fill=#d97706
+            TEXT "Redis payload surge" 14,0 115x15 fill=#202020 font=Inter/Regular/12 T="Redis payload surge"
+          TEXT "10m ago" 311,0 49x15 fill=#8d9eb2 font=Inter/Regular/12 T="10m ago"
+        FRAME "Frame" 16,71 360x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          FRAME "Frame" 0,0 152x15 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+            ELLIPSE "Ellipse" 0,5 6x6 fill=#059669
+            TEXT "Auto Backup Successful" 14,0 138x15 fill=#202020 font=Inter/Regular/12 T="Auto Backup Successful"
+          TEXT "2h ago" 321,0 39x15 fill=#8d9eb2 font=Inter/Regular/12 T="2h ago"
+  FRAME "Nav-And-Indicator" 0,848 432x88 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Bottom-Nav-Bar" 0,0 432x63 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "home" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Dashboard" 7,26 58x13 fill=#8d9eb2 font=Inter/Medium/11 T="Dashboard"
+      FRAME "Leads" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "user" 25,0 22x22
+          VECTOR "Vector" 5,3 13x17 stroke=#8d9eb2/2
+        TEXT "Leads" 20,26 32x13 fill=#8d9eb2 font=Inter/Medium/11 T="Leads"
+      FRAME "Appointments" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "calendar" 25,0 22x22
+          VECTOR "Vector" 3,2 17x18 stroke=#8d9eb2/2
+        TEXT "Appointments" -1,26 74x13 fill=#8d9eb2 font=Inter/Medium/11 T="Appointments"
+      FRAME "More" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "settings" 25,0 22x22
+          VECTOR "Vector" 3,2 16x18 stroke=#1c70d4/2
+        TEXT "More" 22,26 28x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="More"
+    FRAME "Home-Indicator" 0,63 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

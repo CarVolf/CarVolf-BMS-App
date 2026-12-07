@@ -1,0 +1,116 @@
+# 20 — Branch Operations (Mobile) / 20.1 — Branch List [40005412:21200]
+FRAME "20.1 — Branch List" 80,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Frame" 0,0 432x727 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,0 17x11 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 0,0 15x11 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,0 25x12 fill=#202020
+    FRAME "Header" 0,41 432x69 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=16,24,16,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Left-Section" 24,16 142x37 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+        FRAME "Text-Block" 0,0 142x37 AL:V gap=2 pad=0,0,0,0
+          TEXT "Branches" 0,0 84x22 fill=#202020 font=Inter/Bold/18 T="Branches"
+          TEXT "Garage network operations" 0,24 142x13 fill=#8d9eb2 font=Inter/Regular/11 T="Garage network operations"
+    FRAME "Content" 0,110 432x617 AL:V gap=16 pad=20,20,20,20 stretch
+      FRAME "Search-Row" 20,20 392x44 AL:H gap=12 pad=0,0,0,0 cross=CENTER stretch
+        FRAME "Search-Wrapper" 0,4 336x37 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=10 pad=10,16,10,16 cross=CENTER grow
+          FRAME "Frame" 16,11 16x16
+            VECTOR "Vector" 0,0 15x15 stroke=#8d9eb2/2
+          TEXT "Search branch name..." 42,10 148x17 fill=#8d9eb2 font=Inter/Regular/14 T="Search branch name..."
+        FRAME "Filter" 348,0 44x44 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=0 pad=12,12,12,12 main=CENTER cross=CENTER
+          FRAME "Frame" 13,13 18x18
+            VECTOR "Vector" 0,0 17x15 stroke=#202020/2
+      FRAME "Cards-Stack" 20,80 392x517 AL:V gap=14 pad=0,0,0,0 stretch
+        FRAME "Branch-Card" 0,0 392x163 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+          FRAME "Card-Header" 16,16 360x36 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            FRAME "Title-Group" 0,0 134x36 AL:V gap=2 pad=0,0,0,0
+              TEXT "Jaipur Workshop" 0,0 134x19 fill=#202020 font=Inter/Bold/16 T="Jaipur Workshop"
+              TEXT "Adarsh Nagar, Jaipur" 0,21 119x15 fill=#8d9eb2 font=Inter/Regular/12 T="Adarsh Nagar, Jaipur"
+            INST "Nano Chip" 319,7 41x22 fill=#038c73*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Green"
+              FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Label" 0,0 29x14 fill=#00c080 font=SF Pro Rounded/Semibold/12 T="Label"
+          LINE "Line" 16,64 360x0 stroke=#f1f3f5/1 stretch
+          FRAME "Card-Body" 16,76 360x32 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            FRAME "Manager" 0,0 118x32 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+              INST "Initials & Picture" 0,0 32x32 fill=#f6f8f9 r=999 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER of="Initials & Picture / Picture Type=False" items=["S"]
+              FRAME "Manager-Info" 40,2 78x29 AL:V gap=2 pad=0,0,0,0
+                TEXT "Sufiyan Jin" 0,0 64x15 fill=#202020 font=Inter/Semi Bold/12 T="Sufiyan Jin"
+                TEXT "Branch Manager" 0,17 78x12 fill=#8d9eb2 font=Inter/Regular/10 T="Branch Manager"
+            FRAME "Revenue" 306,1 54x31 AL:V gap=2 pad=0,0,0,0 cross=MAX
+              TEXT "₹22.8L" 7,0 47x17 fill=#00c080 font=Inter/Bold/14 T="₹22.8L"
+              TEXT "This Month" 0,19 54x12 fill=#8d9eb2 font=Inter/Regular/10 T="This Month"
+          FRAME "Card-Footer" 16,120 360x27 AL:H gap=8 pad=0,0,0,0 stretch
+            FRAME "Stat-Chip" 0,0 176x27 fill=#f6f8f9 r=8 AL:H gap=0 pad=6,10,6,10 main=CENTER grow
+              TEXT "32 Staff" 65,6 47x15 fill=#202020 font=Inter/Medium/12 T="32 Staff"
+            FRAME "Stat-Chip" 184,0 176x27 fill=#eef2ff r=8 AL:H gap=0 pad=6,10,6,10 main=CENTER grow
+              TEXT "24 Active Jobs" 45,6 86x15 fill=#1c70d4 font=Inter/Medium/12 T="24 Active Jobs"
+        FRAME "Branch-Card" 0,177 392x163 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+          FRAME "Card-Header" 16,16 360x36 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            FRAME "Title-Group" 0,0 128x36 AL:V gap=2 pad=0,0,0,0
+              TEXT "Mumbai Hub" 0,0 99x19 fill=#202020 font=Inter/Bold/16 T="Mumbai Hub"
+              TEXT "Andheri West, Mumbai" 0,21 128x15 fill=#8d9eb2 font=Inter/Regular/12 T="Andheri West, Mumbai"
+            INST "Nano Chip" 319,7 41x22 fill=#038c73*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Green"
+              FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Label" 0,0 29x14 fill=#00c080 font=SF Pro Rounded/Semibold/12 T="Label"
+          LINE "Line" 16,64 360x0 stroke=#f1f3f5/1 stretch
+          FRAME "Card-Body" 16,76 360x32 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            FRAME "Manager" 0,0 128x32 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+              INST "Initials & Picture" 0,0 32x32 fill=#f6f8f9 r=999 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER of="Initials & Picture / Picture Type=False" items=["S"]
+              FRAME "Manager-Info" 40,2 88x29 AL:V gap=2 pad=0,0,0,0
+                TEXT "Rajesh Koothra" 0,0 88x15 fill=#202020 font=Inter/Semi Bold/12 T="Rajesh Koothra"
+                TEXT "Branch Manager" 0,17 78x12 fill=#8d9eb2 font=Inter/Regular/10 T="Branch Manager"
+            FRAME "Revenue" 306,1 54x31 AL:V gap=2 pad=0,0,0,0 cross=MAX
+              TEXT "₹18.4L" 8,0 46x17 fill=#00c080 font=Inter/Bold/14 T="₹18.4L"
+              TEXT "This Month" 0,19 54x12 fill=#8d9eb2 font=Inter/Regular/10 T="This Month"
+          FRAME "Card-Footer" 16,120 360x27 AL:H gap=8 pad=0,0,0,0 stretch
+            FRAME "Stat-Chip" 0,0 176x27 fill=#f6f8f9 r=8 AL:H gap=0 pad=6,10,6,10 main=CENTER grow
+              TEXT "28 Staff" 65,6 46x15 fill=#202020 font=Inter/Medium/12 T="28 Staff"
+            FRAME "Stat-Chip" 184,0 176x27 fill=#eef2ff r=8 AL:H gap=0 pad=6,10,6,10 main=CENTER grow
+              TEXT "14 Active Jobs" 46,6 84x15 fill=#1c70d4 font=Inter/Medium/12 T="14 Active Jobs"
+        FRAME "Branch-Card" 0,354 392x163 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+          FRAME "Card-Header" 16,16 360x36 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            FRAME "Title-Group" 0,0 109x36 AL:V gap=2 pad=0,0,0,0
+              TEXT "Pune East" 0,0 78x19 fill=#202020 font=Inter/Bold/16 T="Pune East"
+              TEXT "Shivaji Nagar, Pune" 0,21 109x15 fill=#8d9eb2 font=Inter/Regular/12 T="Shivaji Nagar, Pune"
+            INST "Nano Chip" 319,7 41x22 fill=#038c73*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Green"
+              FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Label" 0,0 29x14 fill=#00c080 font=SF Pro Rounded/Semibold/12 T="Label"
+          LINE "Line" 16,64 360x0 stroke=#f1f3f5/1 stretch
+          FRAME "Card-Body" 16,76 360x32 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            FRAME "Manager" 0,0 118x32 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+              INST "Initials & Picture" 0,0 32x32 fill=#f6f8f9 r=999 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER of="Initials & Picture / Picture Type=False" items=["S"]
+              FRAME "Manager-Info" 40,2 78x29 AL:V gap=2 pad=0,0,0,0
+                TEXT "Anjali Gupta" 0,0 71x15 fill=#202020 font=Inter/Semi Bold/12 T="Anjali Gupta"
+                TEXT "Branch Manager" 0,17 78x12 fill=#8d9eb2 font=Inter/Regular/10 T="Branch Manager"
+            FRAME "Revenue" 306,1 54x31 AL:V gap=2 pad=0,0,0,0 cross=MAX
+              TEXT "₹15.8L" 9,0 45x17 fill=#00c080 font=Inter/Bold/14 T="₹15.8L"
+              TEXT "This Month" 0,19 54x12 fill=#8d9eb2 font=Inter/Regular/10 T="This Month"
+          FRAME "Card-Footer" 16,120 360x27 AL:H gap=8 pad=0,0,0,0 stretch
+            FRAME "Stat-Chip" 0,0 176x27 fill=#f6f8f9 r=8 AL:H gap=0 pad=6,10,6,10 main=CENTER grow
+              TEXT "20 Staff" 65,6 47x15 fill=#202020 font=Inter/Medium/12 T="20 Staff"
+            FRAME "Stat-Chip" 184,0 176x27 fill=#eef2ff r=8 AL:H gap=0 pad=6,10,6,10 main=CENTER grow
+              TEXT "16 Active Jobs" 46,6 84x15 fill=#1c70d4 font=Inter/Medium/12 T="16 Active Jobs"
+  FRAME "Nav-And-Indicator" 0,848 432x88 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Bottom-Nav-Bar" 0,0 432x63 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon-frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" 7,26 58x13 fill=#8d9eb2 font=Inter/Medium/11 T="Dashboard"
+      FRAME "Leads" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon-frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" 20,26 32x13 fill=#8d9eb2 font=Inter/Medium/11 T="Leads"
+      FRAME "Appointments" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon-frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" -1,26 74x13 fill=#8d9eb2 font=Inter/Medium/11 T="Appointments"
+      FRAME "More" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon-frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#1c70d4/2
+        TEXT "Label" 22,26 28x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="More"
+    FRAME "Home-Indicator" 0,63 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

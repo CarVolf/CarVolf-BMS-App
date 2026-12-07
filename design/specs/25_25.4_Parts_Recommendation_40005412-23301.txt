@@ -1,0 +1,102 @@
+# 25 — AI & Automation (Mobile) / 25.4 — Parts Recommendation [40005412:23301]
+FRAME "25.4 — Parts Recommendation" 1496,80 432x957 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Frame" 0,0 432x869 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x43 AL:H gap=0 pad=14,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,14 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,17 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,2 16x7 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 1,2 13x7 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,2 24x8 fill=#202020
+    FRAME "Header" 0,43 432x100 fill=#ffffff stroke=#e6e6e6/1 AL:V gap=8 pad=8,24,16,24 stretch
+      FRAME "Frame" 24,8 384x36 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        FRAME "Frame" 0,0 245x36 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+          FRAME "Back-Icon" 0,0 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+            FRAME "Frame" 10,10 16x16
+              VECTOR "Vector" 3,3 9x9 stroke=#202020/2
+          TEXT "AI Parts Suggestion" 48,6 197x24 fill=#202020 font=Inter/Extra Bold/20 T="AI Parts Suggestion"
+        FRAME "Badge-Icon" 352,2 32x32 fill=#ebf3fc r=8 AL:H gap=0 pad=6,6,6,6
+          FRAME "cpu" 6,6 20x20
+            VECTOR "Vector" 2,2 17x17 stroke=#1c70d4/2
+      TEXT "Machine learning optimization of spare parts compatibility & stock" 24,52 384x32 fill=#8d9eb2 stretch font=Inter/Regular/13 T="Machine learning optimization of spare parts compatibility & stock"
+    FRAME "Frame" 0,143 432x726 AL:V gap=16 pad=20,20,20,20 stretch
+      FRAME "Frame" 20,20 392x46 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=0 pad=12,12,12,12 main=SPACE_BETWEEN cross=CENTER stretch
+        FRAME "Frame" 12,14 201x18 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+          FRAME "truck" 0,0 18x18
+            VECTOR "Vector" 1,3 15x12 stroke=#1c70d4/2
+          TEXT "Honda City Diagnostics Job" 26,1 175x16 fill=#202020 font=Inter/Semi Bold/13 T="Honda City Diagnostics Job"
+        INST "Nano Chip" 339,12 41x22 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Default"
+          FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+            TEXT "Label" 0,0 29x14 fill=#202020 font=SF Pro Rounded/Semibold/12 T="Label"
+      TEXT "AI-Recommended Spare Parts Queue" 20,82 255x17 fill=#202020 font=Inter/Bold/14 T="AI-Recommended Spare Parts Queue"
+      FRAME "Frame" 20,115 392x591 AL:V gap=12 pad=0,0,0,0 stretch
+        FRAME "Frame" 0,0 392x189 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+          FRAME "Frame" 16,16 360x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "Semi-Met Front Brake Pads" 0,3 220x17 fill=#202020 font=Inter/Bold/14 T="Semi-Met Front Brake Pads"
+            INST "Nano Chip" 319,0 41x22 fill=#038c73*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Green"
+              FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Label" 0,0 29x14 fill=#00c080 font=SF Pro Rounded/Semibold/12 T="Label"
+          TEXT "OEM Compatible - Honda" 16,50 145x15 fill=#8d9eb2 font=Inter/Regular/12 T="OEM Compatible - Honda"
+          FRAME "Frame" 16,77 360x18 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "In Stock" 0,2 47x15 fill=#00c080 font=Inter/Semi Bold/12 T="In Stock"
+            TEXT "₹2,400" 306,0 54x18 fill=#202020 font=Inter/Bold/15 T="₹2,400"
+          LINE "Line" 16,107 360x0 stroke=#e6e6e6/0.6000000238418579 stretch
+          FRAME "Frame" 16,119 360x54 AL:H gap=12 pad=0,0,0,0 stretch
+            INST "Button-CVG" 0,0 360x54 fill=#1c70d4 r=8 AL:H gap=8 pad=12,16,12,16 main=CENTER cross=CENTER grow of="Button-CVG / Button Type=Admin, IsActive=True"
+              FRAME "Text" 16,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Button" 0,0 52x18 fill=#f6f8f9 font=SF Pro Rounded/Medium/20 lh=20P align=CENTER T="Button"
+        FRAME "Frame" 0,201 392x189 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+          FRAME "Frame" 16,16 360x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "Premium Ceramic Pads" 0,3 220x17 fill=#202020 font=Inter/Bold/14 T="Premium Ceramic Pads"
+            INST "Nano Chip" 319,0 41x22 fill=#038c73*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Green"
+              FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Label" 0,0 29x14 fill=#00c080 font=SF Pro Rounded/Semibold/12 T="Label"
+          TEXT "Carbon Fiber upgrade" 16,50 125x15 fill=#8d9eb2 font=Inter/Regular/12 T="Carbon Fiber upgrade"
+          FRAME "Frame" 16,77 360x18 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "2 Left" 0,2 34x15 fill=#00c080 font=Inter/Semi Bold/12 T="2 Left"
+            TEXT "₹4,100" 310,0 50x18 fill=#202020 font=Inter/Bold/15 T="₹4,100"
+          LINE "Line" 16,107 360x0 stroke=#e6e6e6/0.6000000238418579 stretch
+          FRAME "Frame" 16,119 360x54 AL:H gap=12 pad=0,0,0,0 stretch
+            INST "Button-CVG" 0,0 360x54 fill=#1c70d4 r=8 AL:H gap=8 pad=12,16,12,16 main=CENTER cross=CENTER grow of="Button-CVG / Button Type=Admin, IsActive=True"
+              FRAME "Text" 16,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Button" 0,0 52x18 fill=#f6f8f9 font=SF Pro Rounded/Medium/20 lh=20P align=CENTER T="Button"
+        FRAME "Frame" 0,402 392x189 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+          FRAME "Frame" 16,16 360x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "Standard Organic Rotor Disc" 0,3 220x17 fill=#202020 font=Inter/Bold/14 T="Standard Organic Rotor Disc"
+            INST "Nano Chip" 319,0 41x22 fill=#f01616*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Red"
+              FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Label" 0,0 29x14 fill=#f01616 font=SF Pro Rounded/Semibold/12 T="Label"
+          TEXT "Slight wear risk detected" 16,50 142x15 fill=#8d9eb2 font=Inter/Regular/12 T="Slight wear risk detected"
+          FRAME "Frame" 16,77 360x18 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "Out of Stock" 0,2 73x15 fill=#ff1619 font=Inter/Semi Bold/12 T="Out of Stock"
+            TEXT "₹3,800" 307,0 53x18 fill=#202020 font=Inter/Bold/15 T="₹3,800"
+          LINE "Line" 16,107 360x0 stroke=#e6e6e6/0.6000000238418579 stretch
+          FRAME "Frame" 16,119 360x54 AL:H gap=12 pad=0,0,0,0 stretch
+            INST "Button-CVG" 0,0 360x54 fill=#f6f8f9 stroke=#e6e6e6/0.5 r=8 AL:H gap=8 pad=12,16,12,16 main=CENTER cross=CENTER grow of="Button-CVG / Button Type=Admin, IsActive=False"
+              FRAME "Text" 16,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Button" 0,0 52x18 fill=#202020 font=SF Pro Rounded/Regular/18 lh=18P align=CENTER T="Button"
+  FRAME "Nav-And-Indicator" 0,869 432x88 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Bottom-Nav-Bar" 0,0 432x63 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Home" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "Frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Home" 21,26 31x13 fill=#8d9eb2 font=Inter/Medium/11 T="Home"
+      FRAME "Diagnostics" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "Frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#1c70d4/2
+        TEXT "Diagnostics" 5,26 63x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="Diagnostics"
+      FRAME "Alerts" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "Frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+          FRAME "Frame" 9,-2 15x16 AL:H gap=0 pad=0,0,0,0
+            INST "Badge" 0,0 15x16 fill=#ff424f stroke=#ffffff/1 r=8 AL:H gap=0 pad=0.5,4,0.5,4 main=CENTER cross=CENTER of="Badge / Type=Text"
+              TEXT "Text" 4,1 12x15 fill=#ffffff font=Inter/Bold/10 lh=1.5R align=CENTER T="10"
+        TEXT "Alerts" 20,26 32x13 fill=#8d9eb2 font=Inter/Medium/11 T="Alerts"
+      FRAME "Insights" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "Frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Insights" 15,26 42x13 fill=#8d9eb2 font=Inter/Medium/11 T="Insights"
+    FRAME "Home-Indicator" 0,63 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

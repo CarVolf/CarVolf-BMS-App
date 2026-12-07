@@ -1,0 +1,117 @@
+# 18 — CRM & Engagement (Mobile) / 18.3 — Campaign Management [40005412:20804]
+FRAME "18.3 — Campaign Management" 1024,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0
+  FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+    TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+    FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+      FRAME "ios-signal" 0,1 17x11
+        VECTOR "Vector" 0,2 16x7 fill=#202020
+      FRAME "ios-wifi-signal" 23,1 15x11
+        VECTOR "Vector" 1,2 13x7 fill=#202020
+      FRAME "ios-battery-full" 44,0 25x12
+        VECTOR "Vector" 0,2 24x8 fill=#202020
+  FRAME "Header" 0,41 432x96 fill=#ffffff stroke=#e6e6e6/1 AL:V gap=12 pad=16,24,16,24 stretch
+    FRAME "Top-Row" 24,16 384x36 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Left-Nav" 0,0 263x36 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+        FRAME "Back-Icon" 0,0 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+          FRAME "arrow-left" 10,10 16x16
+            VECTOR "Vector" 3,3 9x9 stroke=#202020/2
+        TEXT "Title" 44,6 219x24 fill=#202020 font=Inter/Extra Bold/20 ls=-0.5R T="Marketing Campaigns"
+      FRAME "Right-Actions" 308,0 76x36 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+        FRAME "Notif" 0,0 36x36 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+          FRAME "Icon-Wrapper" 1,1 34x34 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8
+            FRAME "bell" 8,8 18x18
+              VECTOR "Vector" 2,1 14x15 stroke=#202020/2
+          ELLIPSE "Dot" 26,2 8x8 fill=#ff1619 stroke=#ffffff/1.5
+        FRAME "Avatar-Small" 44,2 32x32 fill=#1c70d4 r=100 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "A" 12,9 9x15 fill=#ffffff font=Inter/Bold/12 T="A"
+    TEXT "Subtitle" 24,64 384x16 fill=#8d9eb2 stretch font=Inter/Regular/13 T="Launch and track multi-channel outreach"
+  FRAME "Scroll-Container" 0,137 432x507 AL:V gap=16 pad=20,20,20,20 stretch
+    FRAME "Metrics-Row" 20,20 392x62 AL:H gap=12 pad=0,0,0,0 stretch
+      FRAME "Metric-Card" 0,0 190x62 fill=#ffffff stroke=#e6e6e6/1 r=10 AL:V gap=4 pad=12,12,12,12 grow
+        TEXT "TOTAL REACH" 12,12 70x12 fill=#8d9eb2 font=Inter/Semi Bold/10 T="TOTAL REACH"
+        TEXT "62,500 Users" 12,28 121x22 fill=#202020 font=Inter/Bold/18 T="62,500 Users"
+      FRAME "Metric-Card" 202,0 190x62 fill=#ffffff stroke=#e6e6e6/1 r=10 AL:V gap=4 pad=12,12,12,12 grow
+        TEXT "AVG CONV. RATE" 12,12 83x12 fill=#8d9eb2 font=Inter/Semi Bold/10 T="AVG CONV. RATE"
+        TEXT "8.5%" 12,28 44x22 fill=#00c080 font=Inter/Bold/18 T="8.5%"
+    FRAME "Section-Title-Row" 20,98 392x17 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Campaign Performance" 0,0 188x17 fill=#202020 font=Inter/Bold/14 ls=1R T="Campaign Performance"
+      FRAME "Badge-Count" 368,0 24x17 fill=#f6f8f9 r=100 AL:H gap=0 pad=2,8,2,8
+        TEXT "3" 8,2 8x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="3"
+    FRAME "Campaign-Card" 20,131 392x108 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+      FRAME "Card-Header" 16,16 360x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        FRAME "Title-Group" 0,0 161x22 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+          INST "Nano Chip" 0,0 41x22 fill=#2563eb*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Blue"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#2563eb font=SF Pro Rounded/Semibold/12 T="Label"
+          TEXT "Diwali Fest Offer" 49,3 112x17 fill=#202020 font=Inter/Semi Bold/14 T="Diwali Fest Offer"
+        INST "Nano Chip" 319,0 41x22 fill=#038c73*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Green"
+          FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+            TEXT "Label" 0,0 29x14 fill=#00c080 font=SF Pro Rounded/Semibold/12 T="Label"
+      LINE "Line" 16,50 360x0 stroke=#e6e6e6/0.6000000238418579 stretch
+      FRAME "Card-Body" 16,62 360x30 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+        FRAME "Stat" 0,0 93x30 AL:V gap=2 pad=0,0,0,0
+          TEXT "TARGET AUDIENCE" 0,0 93x12 fill=#8d9eb2 font=Inter/Regular/10 T="TARGET AUDIENCE"
+          TEXT "1,200 clients" 0,14 81x16 fill=#202020 font=Inter/Semi Bold/13 T="1,200 clients"
+        FRAME "Stat" 266,0 94x30 AL:V gap=2 pad=0,0,0,0 cross=MAX
+          TEXT "OPEN / CLICK RATE" 0,0 94x12 fill=#8d9eb2 font=Inter/Regular/10 T="OPEN / CLICK RATE"
+          TEXT "94% / 18.2%" 17,14 77x16 fill=#1c70d4 font=Inter/Semi Bold/13 T="94% / 18.2%"
+    FRAME "Campaign-Card" 20,255 392x108 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+      FRAME "Card-Header" 16,16 360x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        FRAME "Title-Group" 0,0 165x22 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+          INST "Nano Chip" 0,0 41x22 fill=#9333ea*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Purple"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#9333ea font=SF Pro Rounded/Semibold/12 T="Label"
+          TEXT "Winter AC Check" 49,3 116x17 fill=#202020 font=Inter/Semi Bold/14 T="Winter AC Check"
+        INST "Nano Chip" 319,0 41x22 fill=#038c73*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Green"
+          FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+            TEXT "Label" 0,0 29x14 fill=#00c080 font=SF Pro Rounded/Semibold/12 T="Label"
+      LINE "Line" 16,50 360x0 stroke=#e6e6e6/0.6000000238418579 stretch
+      FRAME "Card-Body" 16,62 360x30 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+        FRAME "Stat" 0,0 93x30 AL:V gap=2 pad=0,0,0,0
+          TEXT "TARGET AUDIENCE" 0,0 93x12 fill=#8d9eb2 font=Inter/Regular/10 T="TARGET AUDIENCE"
+          TEXT "850 clients" 0,14 71x16 fill=#202020 font=Inter/Semi Bold/13 T="850 clients"
+        FRAME "Stat" 306,0 54x30 AL:V gap=2 pad=0,0,0,0 cross=MAX
+          TEXT "DELIVERED" 0,0 54x12 fill=#8d9eb2 font=Inter/Regular/10 T="DELIVERED"
+          TEXT "99.1%" 17,14 37x16 fill=#202020 font=Inter/Semi Bold/13 T="99.1%"
+    FRAME "Campaign-Card" 20,379 392x108 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+      FRAME "Card-Header" 16,16 360x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        FRAME "Title-Group" 0,0 202x22 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+          INST "Nano Chip" 0,0 41x22 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Default"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#202020 font=SF Pro Rounded/Semibold/12 T="Label"
+          TEXT "Monsoon Brake Promo" 49,3 153x17 fill=#202020 font=Inter/Semi Bold/14 T="Monsoon Brake Promo"
+        INST "Nano Chip" 319,0 41x22 fill=#e3ab00*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Yellow"
+          FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+            TEXT "Label" 0,0 29x14 fill=#e3ab00 font=SF Pro Rounded/Semibold/12 T="Label"
+      LINE "Line" 16,50 360x0 stroke=#e6e6e6/0.6000000238418579 stretch
+      FRAME "Card-Body" 16,62 360x30 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+        FRAME "Stat" 0,0 93x30 AL:V gap=2 pad=0,0,0,0
+          TEXT "TARGET AUDIENCE" 0,0 93x12 fill=#8d9eb2 font=Inter/Regular/10 T="TARGET AUDIENCE"
+          TEXT "3,400 clients" 0,14 84x16 fill=#202020 font=Inter/Semi Bold/13 T="3,400 clients"
+        FRAME "Stat" 238,0 122x30 AL:V gap=2 pad=0,0,0,0 cross=MAX
+          TEXT "SEND DATE" 66,0 56x12 fill=#8d9eb2 font=Inter/Regular/10 T="SEND DATE"
+          TEXT "Scheduled (Jun 12)" 0,14 122x16 fill=#202020 font=Inter/Semi Bold/13 T="Scheduled (Jun 12)"
+  FRAME "FAB" 242,786 166x40 fill=#1c70d4 r=24 AL:H gap=8 pad=12,16,12,16 cross=CENTER fx=DROP_SHADOW/16(0,8)#1c70d4@0.25
+    FRAME "icon" 16,12 16x16
+      VECTOR "Vector" 0,0 14x14 stroke=#ffffff/2.5
+    TEXT "Create Campaign" 40,12 110x16 fill=#ffffff font=Inter/Semi Bold/13 T="Create Campaign"
+  FRAME "Nav-And-Indicator" 0,644 432x88 fill=#ffffff AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Bottom-Nav-Bar" 0,0 432x63 stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" 7,26 58x13 fill=#8d9eb2 font=Inter/Medium/11 T="Dashboard"
+      FRAME "Leads" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" 20,26 32x13 fill=#8d9eb2 font=Inter/Medium/11 T="Leads"
+      FRAME "Campaigns" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#1c70d4/2
+        TEXT "Label" 6,26 61x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="Campaigns"
+      FRAME "More" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" 23,26 27x13 fill=#8d9eb2 font=Inter/Medium/11 T="More"
+    FRAME "Home-Indicator" 0,63 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

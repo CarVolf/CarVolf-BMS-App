@@ -1,0 +1,95 @@
+# 22 — Notification Center (Mobile) / 22.3 — System Alerts [40005412:21958]
+FRAME "22.3 — System Alerts" 1024,80 432x1009 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "screen-content" 0,0 432x984 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,2 16x7 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 1,2 13x7 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,2 24x8 fill=#202020
+    FRAME "Header-Section" 0,41 432x145 AL:V gap=12 pad=16,24,16,24 stretch
+      FRAME "Nav-Back" 24,16 114x32 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+        FRAME "Back-Icon" 0,0 32x32 fill=#ffffff stroke=#e6e6e6/1 r=100 AL:H gap=0 pad=6,6,6,6 main=CENTER cross=CENTER
+          FRAME "arrow-left" 8,8 16x16
+            VECTOR "Vector" 3,3 9x9 stroke=#202020/2
+        TEXT "Dashboard" 40,8 74x17 fill=#8d9eb2 font=Inter/Semi Bold/14 T="Dashboard"
+      FRAME "Title-Block" 24,60 384x69 AL:V gap=4 pad=0,0,0,0 stretch
+        TEXT "System Alerts" 0,0 384x29 fill=#202020 stretch font=Inter/Bold/24 T="System Alerts"
+        TEXT "Monitor active gateway anomalies and database storage health." 0,33 384x36 fill=#8d9eb2 stretch font=Inter/Regular/13 lh=18P T="Monitor active gateway anomalies and database storage health."
+    LINE "Line" 0,186 432x0 stroke=#e6e6e6/1 stretch
+    FRAME "Dashboard-Switch" 0,186 432x46 AL:H gap=8 pad=12,16,12,16 stretch
+      INST "Nano Chip" 16,12 41x22 fill=#f01616*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Red"
+        FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "Label" 0,0 29x14 fill=#f01616 font=SF Pro Rounded/Semibold/12 T="Label"
+      INST "Nano Chip" 65,12 41x22 fill=#e3ab00*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Yellow"
+        FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "Label" 0,0 29x14 fill=#e3ab00 font=SF Pro Rounded/Semibold/12 T="Label"
+      INST "Nano Chip" 114,12 41x22 fill=#2563eb*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Blue"
+        FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "Label" 0,0 29x14 fill=#2563eb font=SF Pro Rounded/Semibold/12 T="Label"
+    FRAME "Alerts-List" 0,232 432x752 AL:V gap=12 pad=0,16,0,16 stretch
+      FRAME "Alert-Card" 16,0 400x179 fill=#ffffff stroke=#ff1619*0.30/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Alert-Title-Row" 16,16 368x35 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          FRAME "Title-System" 0,0 327x35 AL:V gap=2 pad=0,0,0,0 grow
+            TEXT "Server backup failed" 0,0 327x18 fill=#202020 stretch font=Inter/Bold/15 T="Server backup failed"
+            TEXT "Database Core" 0,20 85x15 fill=#8d9eb2 font=Inter/Regular/12 T="Database Core"
+          INST "Nano Chip" 327,0 41x22 fill=#f01616*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Red"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#f01616 font=SF Pro Rounded/Semibold/12 T="Label"
+        TEXT "Automated nightly database snapshot failed. Critical retention error." 16,63 368x36 fill=#8d9eb2 stretch font=Inter/Regular/13 lh=18P T="Automated nightly database snapshot failed. Critical retention error."
+        LINE "Line" 16,111 368x0 stroke=#e6e6e6/1 stretch
+        FRAME "Card-Bottom" 16,123 368x40 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "10m ago" 0,14 45x13 fill=#8d9eb2 font=Inter/Regular/11 T="10m ago"
+          INST "Button-CVG" 292,0 76x40 fill=#1c70d4 r=6 AL:H gap=8 pad=6,12,6,12 main=CENTER cross=CENTER of="Button-CVG / Button Type=Admin, IsActive=True"
+            FRAME "Text" 16,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Button" 0,0 52x18 fill=#f6f8f9 font=SF Pro Rounded/Medium/20 lh=20P align=CENTER T="Button"
+      FRAME "Alert-Card" 16,191 400x179 fill=#ffffff stroke=#e3ab00*0.30/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Alert-Title-Row" 16,16 368x35 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          FRAME "Title-System" 0,0 327x35 AL:V gap=2 pad=0,0,0,0 grow
+            TEXT "SMS gateway balance low" 0,0 327x18 fill=#202020 stretch font=Inter/Bold/15 T="SMS gateway balance low"
+            TEXT "Sms Gateway" 0,20 78x15 fill=#8d9eb2 font=Inter/Regular/12 T="Sms Gateway"
+          INST "Nano Chip" 327,0 41x22 fill=#e3ab00*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Yellow"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#e3ab00 font=SF Pro Rounded/Semibold/12 T="Label"
+        TEXT "Wallet balance dropped below ₹250. ~125 SMS left before block." 16,63 368x36 fill=#8d9eb2 stretch font=Inter/Regular/13 lh=18P T="Wallet balance dropped below ₹250. ~125 SMS left before block."
+        LINE "Line" 16,111 368x0 stroke=#e6e6e6/1 stretch
+        FRAME "Card-Bottom" 16,123 368x40 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "1h ago" 0,14 35x13 fill=#8d9eb2 font=Inter/Regular/11 T="1h ago"
+          INST "Button-CVG" 292,0 76x40 fill=#1c70d4 r=6 AL:H gap=8 pad=6,12,6,12 main=CENTER cross=CENTER of="Button-CVG / Button Type=Admin, IsActive=True"
+            FRAME "Text" 16,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Button" 0,0 52x18 fill=#f6f8f9 font=SF Pro Rounded/Medium/20 lh=20P align=CENTER T="Button"
+      FRAME "Alert-Card" 16,382 400x179 fill=#ffffff stroke=#e3ab00*0.30/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Alert-Title-Row" 16,16 368x35 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          FRAME "Title-System" 0,0 327x35 AL:V gap=2 pad=0,0,0,0 grow
+            TEXT "Webhook response timeout" 0,0 327x18 fill=#202020 stretch font=Inter/Bold/15 T="Webhook response timeout"
+            TEXT "API Gateway" 0,20 73x15 fill=#8d9eb2 font=Inter/Regular/12 T="API Gateway"
+          INST "Nano Chip" 327,0 41x22 fill=#e3ab00*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Yellow"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#e3ab00 font=SF Pro Rounded/Semibold/12 T="Label"
+        TEXT "WhatsApp API hooks taking >2.4s to acknowledge delivery events." 16,63 368x36 fill=#8d9eb2 stretch font=Inter/Regular/13 lh=18P T="WhatsApp API hooks taking >2.4s to acknowledge delivery events."
+        LINE "Line" 16,111 368x0 stroke=#e6e6e6/1 stretch
+        FRAME "Card-Bottom" 16,123 368x40 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "3h ago" 0,14 37x13 fill=#8d9eb2 font=Inter/Regular/11 T="3h ago"
+          INST "Button-CVG" 292,0 76x40 fill=#1c70d4 r=6 AL:H gap=8 pad=6,12,6,12 main=CENTER cross=CENTER of="Button-CVG / Button Type=Admin, IsActive=True"
+            FRAME "Text" 16,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Button" 0,0 52x18 fill=#f6f8f9 font=SF Pro Rounded/Medium/20 lh=20P align=CENTER T="Button"
+      FRAME "Alert-Card" 16,573 400x179 fill=#ffffff stroke=#1c70d4*0.30/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Alert-Title-Row" 16,16 368x35 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          FRAME "Title-System" 0,0 327x35 AL:V gap=2 pad=0,0,0,0 grow
+            TEXT "Core System Update available" 0,0 327x18 fill=#202020 stretch font=Inter/Bold/15 T="Core System Update available"
+            TEXT "Engine Update" 0,20 84x15 fill=#8d9eb2 font=Inter/Regular/12 T="Engine Update"
+          INST "Nano Chip" 327,0 41x22 fill=#2563eb*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Blue"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#2563eb font=SF Pro Rounded/Semibold/12 T="Label"
+        TEXT "Version v2.4.1 patch is prepared. Features performance tuning." 16,63 368x36 fill=#8d9eb2 stretch font=Inter/Regular/13 lh=18P T="Version v2.4.1 patch is prepared. Features performance tuning."
+        LINE "Line" 16,111 368x0 stroke=#e6e6e6/1 stretch
+        FRAME "Card-Bottom" 16,123 368x40 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Yesterday" 0,14 52x13 fill=#8d9eb2 font=Inter/Regular/11 T="Yesterday"
+          INST "Button-CVG" 292,0 76x40 fill=#1c70d4 r=6 AL:H gap=8 pad=6,12,6,12 main=CENTER cross=CENTER of="Button-CVG / Button Type=Admin, IsActive=True"
+            FRAME "Text" 16,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Button" 0,0 52x18 fill=#f6f8f9 font=SF Pro Rounded/Medium/20 lh=20P align=CENTER T="Button"
+  FRAME "Home-Indicator" 0,984 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+    ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

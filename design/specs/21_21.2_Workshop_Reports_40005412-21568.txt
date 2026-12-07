@@ -1,0 +1,90 @@
+# 21 — Reports & Analytics (Mobile) / 21.2 — Workshop Reports [40005412:21568]
+FRAME "21.2 — Workshop Reports" 552,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Frame" 0,0 432x660 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,0 17x11 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 0,0 15x11 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,0 25x12 fill=#202020
+    FRAME "Header" 0,41 432x69 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=16,24,16,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Left-Section" 24,16 165x37 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+        FRAME "Text-Block" 0,0 165x37 AL:V gap=2 pad=0,0,0,0
+          TEXT "Workshop Reports" 0,0 165x22 fill=#202020 font=Inter/Bold/18 T="Workshop Reports"
+          TEXT "Service quality & bay efficiency" 0,24 163x13 fill=#8d9eb2 font=Inter/Regular/11 T="Service quality & bay efficiency"
+    FRAME "Content" 0,110 432x550 AL:V gap=16 pad=20,20,20,20 stretch
+      FRAME "KPI-Grid" 20,20 392x91 AL:V gap=12 pad=0,0,0,0 stretch
+        FRAME "KPI-Row" 0,0 392x91 AL:H gap=12 pad=0,0,0,0 stretch
+          FRAME "KPI-Card" 0,0 190x91 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=6 pad=14,14,14,14 grow
+            TEXT "First-Time Fix Rate" 14,14 107x15 fill=#8d9eb2 font=Inter/Regular/12 T="First-Time Fix Rate"
+            TEXT "95.4%" 14,35 59x24 fill=#202020 font=Inter/Regular/20 T="95.4%"
+            TEXT "Target: 92%" 14,65 57x12 fill=#00c080 font=Inter/Regular/10 T="Target: 92%"
+          FRAME "KPI-Card" 202,0 190x91 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=6 pad=14,14,14,14 grow
+            TEXT "Bay Utilization" 14,14 81x15 fill=#8d9eb2 font=Inter/Regular/12 T="Bay Utilization"
+            TEXT "78%" 14,35 40x24 fill=#202020 font=Inter/Regular/20 T="78%"
+            TEXT "Optimal capacity" 14,65 80x12 fill=#1c70d4 font=Inter/Regular/10 T="Optimal capacity"
+      FRAME "Gauge-Card" 20,127 392x141 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+        TEXT "Jobs Status Overview" 16,16 151x17 fill=#202020 font=Inter/Bold/14 T="Jobs Status Overview"
+        FRAME "Gauge-Wrapper" 16,45 360x80 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          INST "Pie Chart" 0,0 80x80 AL:H gap=10 pad=4,4,4,4 main=CENTER cross=CENTER of="Pie Chart"
+            FRAME "Graph" 4,4 72x72 grow
+              ELLIPSE "Base Bar" 0,0 72x72 fill=#f01616 r=2 op=0.16
+              ELLIPSE "Bar" 0,0 72x72 fill=#f01616 r=2 op=0.80
+              FRAME "Text" 13,28 46x16 AL:V gap=0 pad=0,2,0,2 main=CENTER cross=CENTER
+                FRAME "Text 1" 2,0 42x16 AL:H gap=0 pad=0,0,0,0 main=CENTER
+                  TEXT "Title" 0,0 34x16 fill=#f01616 font=SF Pro Rounded/Medium/16 lh=16P T="66.9"
+                  TEXT "Title" 34,0 8x12 fill=#f01616 font=Geist/Regular/8 T="%"
+          FRAME "Legend" 80,22 280x36 AL:V gap=6 pad=0,16,0,16 grow
+            FRAME "Frame" 16,0 144x15 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+              ELLIPSE "Ellipse" 0,4 8x8 fill=#ff1619
+              TEXT "Active Servicing (78%)" 16,0 128x15 fill=#202020 font=Inter/Regular/12 T="Active Servicing (78%)"
+            FRAME "Frame" 16,21 144x15 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+              ELLIPSE "Ellipse" 0,4 8x8 fill=#d6d6d6
+              TEXT "Idle/Empty Bays (22%)" 16,0 128x15 fill=#8d9eb2 font=Inter/Regular/12 T="Idle/Empty Bays (22%)"
+      FRAME "Productivity-Card" 20,284 392x129 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+        TEXT "Top Technicians (October)" 16,16 183x17 fill=#202020 font=Inter/Bold/14 T="Top Technicians (October)"
+        FRAME "Tech-Row" 16,45 360x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "User-Group" 0,0 120x28 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+            INST "Initials & Picture" 0,0 28x28 fill=#f6f8f9 r=999 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER of="Initials & Picture / Picture Type=False" items=["S"]
+            TEXT "Vikram Singh" 36,6 84x16 fill=#202020 font=Inter/Semi Bold/13 T="Vikram Singh"
+          FRAME "Meta" 267,7 93x15 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+            TEXT "42 Jobs" 0,0 46x15 fill=#8d9eb2 font=Inter/Regular/12 T="42 Jobs"
+            TEXT "4.9 ★" 58,0 35x15 fill=#00c080 font=Inter/Bold/12 T="4.9 ★"
+        FRAME "Tech-Row" 16,85 360x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "User-Group" 0,0 128x28 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+            INST "Initials & Picture" 0,0 28x28 fill=#f6f8f9 r=999 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER of="Initials & Picture / Picture Type=False" items=["S"]
+            TEXT "Deepak Kumar" 36,6 92x16 fill=#202020 font=Inter/Semi Bold/13 T="Deepak Kumar"
+          FRAME "Meta" 267,7 93x15 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+            TEXT "38 Jobs" 0,0 46x15 fill=#8d9eb2 font=Inter/Regular/12 T="38 Jobs"
+            TEXT "4.8 ★" 58,0 35x15 fill=#00c080 font=Inter/Bold/12 T="4.8 ★"
+      FRAME "Parts-Summary" 20,429 392x101 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=10 pad=16,16,16,16 stretch
+        TEXT "Consumable Parts Dispatched" 16,16 208x17 fill=#202020 font=Inter/Bold/14 T="Consumable Parts Dispatched"
+        FRAME "Part-Line" 16,43 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          TEXT "Engine Oil (5W-30 Synthetic)" 0,0 179x16 fill=#8d9eb2 font=Inter/Regular/13 T="Engine Oil (5W-30 Synthetic)"
+          TEXT "142 Litres" 298,0 62x16 fill=#202020 font=Inter/Semi Bold/13 T="142 Litres"
+        FRAME "Part-Line" 16,69 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          TEXT "Front Brake Pads (Hyundai)" 0,0 169x16 fill=#8d9eb2 font=Inter/Regular/13 T="Front Brake Pads (Hyundai)"
+          TEXT "48 Units" 306,0 54x16 fill=#202020 font=Inter/Semi Bold/13 T="48 Units"
+  FRAME "Nav-And-Indicator" 0,848 432x88 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Bottom-Nav-Bar" 0,0 432x63 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon-frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" 7,26 58x13 fill=#8d9eb2 font=Inter/Medium/11 T="Dashboard"
+      FRAME "Leads" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon-frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" 20,26 32x13 fill=#8d9eb2 font=Inter/Medium/11 T="Leads"
+      FRAME "Appointments" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon-frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" -1,26 74x13 fill=#8d9eb2 font=Inter/Medium/11 T="Appointments"
+      FRAME "More" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon-frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#1c70d4/2
+        TEXT "Label" 22,26 28x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="More"
+    FRAME "Home-Indicator" 0,63 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

@@ -1,0 +1,111 @@
+# 06 — Appointments (Mobile) / 06.2 — Booking List [40005412:17720]
+FRAME "06.2 — Booking List" 552,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0
+  FRAME "Mobile-Status-Bar" 0,0 432x43 AL:H gap=0 pad=14,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+    TEXT "Time" 24,14 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+    FRAME "Icons" 339,17 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+      FRAME "ios-signal" 0,1 17x11
+        VECTOR "Vector" 0,2 16x7 fill=#202020
+      FRAME "ios-wifi-signal" 23,1 15x11
+        VECTOR "Vector" 1,2 13x7 fill=#202020
+      FRAME "ios-battery-full" 44,0 25x12
+        VECTOR "Vector" 0,2 24x8 fill=#202020
+  FRAME "Mobile-Header" 0,43 432x58 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,20,12,20 main=SPACE_BETWEEN cross=CENTER stretch
+    FRAME "Left-Section" 20,17 214x24 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+      TEXT "Header-Title" 0,0 214x24 fill=#202020 font=Inter/Bold/20 T="Booking Management"
+    FRAME "Filter-Icon" 378,12 34x34 fill=#f6f8f9 stroke=#e6e6e6/1 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+      FRAME "sliders" 8,8 18x18
+        VECTOR "Vector" 1,2 15x14 stroke=#202020/2
+  FRAME "Frame" 0,101 432x68 fill=#ffffff stroke=#e6e6e6/1 AL:V gap=12 pad=16,16,16,16 stretch
+    FRAME "Frame" 16,16 400x36 AL:H gap=8 pad=0,0,0,0 stretch
+      INST "Tabs" 0,0 97x36 fill=#ffd600 r=999 AL:H gap=2 pad=6,12,6,12 main=CENTER cross=CENTER of="Tabs / Size=Small, IsActive=True"
+        INST "Smart Text Atom" 22,8 20x20 r=12 AL:H gap=4 pad=2,2,2,2 cross=CENTER of="Smart Text Atom"
+          FRAME "Smart Text" 2,2 72x16 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+            TEXT "Smart Text" 0,0 72x16 fill=#202020 font=SF Pro/Medium/14 lh=16P T="Upcoming"
+      INST "Tabs" 105,0 101x36 r=999 AL:H gap=4 pad=6,12,6,12 main=CENTER cross=CENTER of="Tabs / Size=Small, IsActive=False"
+        INST "Smart Text Atom" 19,8 26x20 r=12 AL:H gap=4 pad=2,2,2,2 cross=CENTER of="Smart Text Atom"
+          FRAME "Smart Text" 2,2 72x16 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+            TEXT "Smart Text" 0,0 72x16 fill=#202020 font=SF Pro/Regular/14 lh=16P T="Completed"
+      INST "Tabs" 214,0 94x36 r=999 AL:H gap=4 pad=6,12,6,12 main=CENTER cross=CENTER of="Tabs / Size=Small, IsActive=False"
+        INST "Smart Text Atom" 19,8 26x20 r=12 AL:H gap=4 pad=2,2,2,2 cross=CENTER of="Smart Text Atom"
+          FRAME "Smart Text" 2,2 72x16 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+            TEXT "Smart Text" 0,0 72x16 fill=#202020 font=SF Pro/Regular/14 lh=16P T="Cancelled"
+  FRAME "Scroll-Content" 0,169 432x687 AL:V gap=12 pad=16,16,16,16 grow stretch
+    FRAME "Booking-Card" 16,16 400x140 fill=#ffffff stroke=#ebebf0/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+      FRAME "Frame" 16,16 368x17 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "BK-2024-0892" 0,1 90x15 fill=#8d9eb2 font=Inter/Bold/12 T="BK-2024-0892"
+        FRAME "Frame" 294,0 74x17 fill=#00c080*0.10 r=6 AL:H gap=0 pad=2,8,2,8
+          TEXT "Confirmed" 8,2 58x13 fill=#00c080 font=Inter/Bold/11 T="Confirmed"
+      LINE "Line" 16,45 368x0 stroke=#f0f0f2/1 stretch
+      FRAME "Frame" 16,57 368x40 AL:V gap=6 pad=0,0,0,0 stretch
+        TEXT "Anjali Gupta" 0,0 90x18 fill=#202020 font=Inter/Bold/15 T="Anjali Gupta"
+        TEXT "Hyundai Creta • Periodic Service Major" 0,24 241x16 fill=#8d9eb2 font=Inter/Regular/13 T="Hyundai Creta • Periodic Service Major"
+      FRAME "Frame" 16,109 368x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        FRAME "Frame" 0,0 115x15 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+          FRAME "calendar" 0,1 14x14
+            VECTOR "Vector" 0,0 17x18 stroke=#8d9eb2/2
+          TEXT "18 Oct, 10:30 AM" 18,0 97x15 fill=#8d9eb2 font=Inter/Regular/12 T="18 Oct, 10:30 AM"
+        TEXT "Tech: Vikram Singh" 256,0 112x15 fill=#202020 font=Inter/Semi Bold/12 T="Tech: Vikram Singh"
+    FRAME "Booking-Card" 16,168 400x140 fill=#ffffff stroke=#ebebf0/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+      FRAME "Frame" 16,16 368x17 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "BK-2024-0893" 0,1 91x15 fill=#8d9eb2 font=Inter/Bold/12 T="BK-2024-0893"
+        FRAME "Frame" 291,0 77x17 fill=#e3ab00*0.10 r=6 AL:H gap=0 pad=2,8,2,8
+          TEXT "In Progress" 8,2 61x13 fill=#e3ab00 font=Inter/Bold/11 T="In Progress"
+      LINE "Line" 16,45 368x0 stroke=#f0f0f2/1 stretch
+      FRAME "Frame" 16,57 368x40 AL:V gap=6 pad=0,0,0,0 stretch
+        TEXT "Rahul Sen" 0,0 73x18 fill=#202020 font=Inter/Bold/15 T="Rahul Sen"
+        TEXT "Maruti Swift • Brake Fluid Flush" 0,24 194x16 fill=#8d9eb2 font=Inter/Regular/13 T="Maruti Swift • Brake Fluid Flush"
+      FRAME "Frame" 16,109 368x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        FRAME "Frame" 0,0 117x15 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+          FRAME "calendar" 0,1 14x14
+            VECTOR "Vector" 0,0 17x18 stroke=#8d9eb2/2
+          TEXT "18 Oct, 09:00 AM" 18,0 99x15 fill=#8d9eb2 font=Inter/Regular/12 T="18 Oct, 09:00 AM"
+        TEXT "Tech: Priya Patel" 271,0 97x15 fill=#202020 font=Inter/Semi Bold/12 T="Tech: Priya Patel"
+    FRAME "Booking-Card" 16,320 400x140 fill=#ffffff stroke=#ebebf0/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+      FRAME "Frame" 16,16 368x17 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "BK-2024-0894" 0,1 91x15 fill=#8d9eb2 font=Inter/Bold/12 T="BK-2024-0894"
+        FRAME "Frame" 307,0 61x17 fill=#1c70d4*0.10 r=6 AL:H gap=0 pad=2,8,2,8
+          TEXT "Pending" 8,2 45x13 fill=#1c70d4 font=Inter/Bold/11 T="Pending"
+      LINE "Line" 16,45 368x0 stroke=#f0f0f2/1 stretch
+      FRAME "Frame" 16,57 368x40 AL:V gap=6 pad=0,0,0,0 stretch
+        TEXT "Sufiyan Jin" 0,0 82x18 fill=#202020 font=Inter/Bold/15 T="Sufiyan Jin"
+        TEXT "BMW 3 Series • Engine Tuning" 0,24 188x16 fill=#8d9eb2 font=Inter/Regular/13 T="BMW 3 Series • Engine Tuning"
+      FRAME "Frame" 16,109 368x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        FRAME "Frame" 0,0 114x15 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+          FRAME "calendar" 0,1 14x14
+            VECTOR "Vector" 0,0 17x18 stroke=#8d9eb2/2
+          TEXT "19 Oct, 11:30 AM" 18,0 96x15 fill=#8d9eb2 font=Inter/Regular/12 T="19 Oct, 11:30 AM"
+        TEXT "Tech: Unassigned" 264,0 104x15 fill=#202020 font=Inter/Semi Bold/12 T="Tech: Unassigned"
+    FRAME "Booking-Card" 16,472 400x140 fill=#ffffff stroke=#ebebf0/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+      FRAME "Frame" 16,16 368x17 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "BK-2024-0895" 0,1 90x15 fill=#8d9eb2 font=Inter/Bold/12 T="BK-2024-0895"
+        FRAME "Frame" 297,0 71x17 fill=#ff1619*0.10 r=6 AL:H gap=0 pad=2,8,2,8
+          TEXT "Cancelled" 8,2 55x13 fill=#ff1619 font=Inter/Bold/11 T="Cancelled"
+      LINE "Line" 16,45 368x0 stroke=#f0f0f2/1 stretch
+      FRAME "Frame" 16,57 368x40 AL:V gap=6 pad=0,0,0,0 stretch
+        TEXT "Harshit Singh" 0,0 100x18 fill=#202020 font=Inter/Bold/15 T="Harshit Singh"
+        TEXT "Tata Nexon • Wiper Repair" 0,24 163x16 fill=#8d9eb2 font=Inter/Regular/13 T="Tata Nexon • Wiper Repair"
+      FRAME "Frame" 16,109 368x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        FRAME "Frame" 0,0 119x15 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+          FRAME "calendar" 0,1 14x14
+            VECTOR "Vector" 0,0 17x18 stroke=#8d9eb2/2
+          TEXT "20 Oct, 04:00 PM" 18,0 101x15 fill=#8d9eb2 font=Inter/Regular/12 T="20 Oct, 04:00 PM"
+        TEXT "Tech: Unassigned" 264,0 104x15 fill=#202020 font=Inter/Semi Bold/12 T="Tech: Unassigned"
+  FRAME "Bottom-Nav-Bar" 0,856 432x59 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=10,16,10,16 main=SPACE_BETWEEN cross=CENTER stretch
+    FRAME "Dashboard" 16,10 84x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+      FRAME "Icon" 31,0 22x22
+        VECTOR "Vector" 2,2 18x18 stroke=#8d9eb2/2
+      TEXT "Label" 13,26 58x13 fill=#8d9eb2 font=Inter/Medium/11 T="Dashboard"
+    FRAME "Vehicles" 121,10 84x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+      FRAME "Icon" 31,0 22x22
+        VECTOR "Vector" 2,2 18x18 stroke=#8d9eb2/2
+      TEXT "Label" 20,26 45x13 fill=#8d9eb2 font=Inter/Medium/11 T="Vehicles"
+    FRAME "Appointments" 227,10 84x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+      FRAME "Icon" 31,0 22x22
+        VECTOR "Vector" 2,2 18x18 fill=#1c70d4*0.10 stroke=#1c70d4/2
+      TEXT "Label" 4,26 76x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="Appointments"
+    FRAME "More" 332,10 84x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+      FRAME "Icon" 31,0 22x22
+        VECTOR "Vector" 2,2 18x18 stroke=#8d9eb2/2
+      TEXT "Label" 29,26 27x13 fill=#8d9eb2 font=Inter/Medium/11 T="More"
+  FRAME "Home-Indicator" 0,915 432x21 fill=#ffffff AL:V gap=0 pad=8,0,8,0 cross=CENTER stretch
+    ROUNDED_RECTANGLE "Pill" 149,8 134x5 fill=#202020 r=100

@@ -1,0 +1,99 @@
+# 22 — Notification Center (Mobile) / 22.1 — Notification Center [40005412:21738]
+FRAME "22.1 — Notification Center" 80,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "screen-content" 0,0 432x736 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,2 16x7 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 1,2 13x7 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,2 24x8 fill=#202020
+    FRAME "Header-Container" 0,41 432x159 AL:V gap=0 pad=0,0,0,0 stretch
+      FRAME "Header-Section" 0,0 432x127 AL:V gap=12 pad=16,24,16,24 stretch
+        FRAME "Nav-Back" 24,16 114x32 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+          FRAME "Back-Icon" 0,0 32x32 fill=#ffffff stroke=#e6e6e6/1 r=100 AL:H gap=0 pad=6,6,6,6 main=CENTER cross=CENTER
+            FRAME "arrow-left" 8,8 16x16
+              VECTOR "Vector" 3,3 9x9 stroke=#202020/2
+          TEXT "Dashboard" 40,8 74x17 fill=#8d9eb2 font=Inter/Semi Bold/14 T="Dashboard"
+        FRAME "Title-Block" 24,60 384x51 AL:V gap=4 pad=0,0,0,0 stretch
+          TEXT "Notifications" 0,0 384x29 fill=#202020 stretch font=Inter/Bold/24 T="Notifications"
+          TEXT "Track real-time workshop activities and critical system alerts." 0,33 384x18 fill=#8d9eb2 stretch font=Inter/Regular/13 lh=18P T="Track real-time workshop activities and critical system alerts."
+      FRAME "Header-Actions" 0,127 432x32 AL:H gap=0 pad=0,24,16,24 main=SPACE_BETWEEN cross=CENTER stretch
+        FRAME "Read-All" 24,0 121x16 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+          FRAME "icon-check" 0,0 16x16 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+            FRAME "check" 0,0 16x16
+              VECTOR "Vector" 3,4 11x7 stroke=#1c70d4/2
+          TEXT "Mark all as read" 22,0 99x16 fill=#1c70d4 font=Inter/Semi Bold/13 T="Mark all as read"
+        INST "Badge" 349,0 59x16 fill=#ff424f stroke=#ffffff/1 r=8 AL:H gap=0 pad=0.5,4,0.5,4 main=CENTER cross=CENTER of="Badge / Type=Text"
+          TEXT "Text" 4,1 12x15 fill=#ffffff font=Inter/Bold/10 lh=1.5R align=CENTER T="10"
+    LINE "Line" 0,200 432x0 stroke=#e6e6e6/1 stretch
+    FRAME "Tabs-Bar" 0,200 432x46 AL:H gap=8 pad=12,16,12,16 stretch
+      INST "Nano Chip" 16,12 41x22 fill=#2563eb*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Blue"
+        FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "Label" 0,0 29x14 fill=#2563eb font=SF Pro Rounded/Semibold/12 T="Label"
+      INST "Nano Chip" 65,12 41x22 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Default"
+        FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "Label" 0,0 29x14 fill=#202020 font=SF Pro Rounded/Semibold/12 T="Label"
+      INST "Nano Chip" 114,12 41x22 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Default"
+        FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "Label" 0,0 29x14 fill=#202020 font=SF Pro Rounded/Semibold/12 T="Label"
+      INST "Nano Chip" 163,12 41x22 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Default"
+        FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "Label" 0,0 29x14 fill=#202020 font=SF Pro Rounded/Semibold/12 T="Label"
+    FRAME "Notifications-List" 0,246 432x490 AL:V gap=10 pad=0,16,0,16 stretch
+      FRAME "Notification-Card" 16,0 400x90 fill=#f0f7ff stroke=#e6e6e6/1 r=12 AL:H gap=12 pad=16,16,16,16 stretch
+        FRAME "Category-Badge" 16,16 34x34 fill=#1c70d4*0.10 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+          FRAME "icon-chef-hat" 8,8 18x18 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+            FRAME "chef-hat" 0,0 18x18
+              VECTOR "Vector" 2,2 14x14 stroke=#1c70d4/2
+        FRAME "Content-Block" 62,16 302x58 AL:V gap=4 pad=0,0,0,0 grow
+          FRAME "Title-Row" 0,0 302x18 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "Bay 3: Diagnostics Done" 0,0 257x18 fill=#202020 grow font=Inter/Bold/15 T="Bay 3: Diagnostics Done"
+            TEXT "10m ago" 257,3 45x13 fill=#8d9eb2 font=Inter/Regular/11 T="10m ago"
+          TEXT "Honda City MH-02-AB-1234 is ready for customer approval." 0,22 302x36 fill=#8d9eb2 stretch font=Inter/Regular/13 lh=18P T="Honda City MH-02-AB-1234 is ready for customer approval."
+        ELLIPSE "Unread-Dot" 376,16 8x8 fill=#ff1619
+      FRAME "Notification-Card" 16,100 400x90 fill=#f0f7ff stroke=#e6e6e6/1 r=12 AL:H gap=12 pad=16,16,16,16 stretch
+        FRAME "Category-Badge" 16,16 34x34 fill=#00c080*0.10 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+          FRAME "icon-check" 8,8 18x18 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+            FRAME "check" 0,0 18x18
+              VECTOR "Vector" 3,5 12x8 stroke=#00c080/2
+        FRAME "Content-Block" 62,16 302x58 AL:V gap=4 pad=0,0,0,0 grow
+          FRAME "Title-Row" 0,0 302x18 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "Payment Received" 0,0 256x18 fill=#202020 grow font=Inter/Bold/15 T="Payment Received"
+            TEXT "45m ago" 256,3 46x13 fill=#8d9eb2 font=Inter/Regular/11 T="45m ago"
+          TEXT "Rahul Sharma approved and paid ₹12,450 for Invoice #8921." 0,22 302x36 fill=#8d9eb2 stretch font=Inter/Regular/13 lh=18P T="Rahul Sharma approved and paid ₹12,450 for Invoice #8921."
+        ELLIPSE "Unread-Dot" 376,16 8x8 fill=#ff1619
+      FRAME "Notification-Card" 16,200 400x90 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=12 pad=16,16,16,16 stretch
+        FRAME "Category-Badge" 16,16 34x34 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+          FRAME "icon-clock" 8,8 18x18 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+            FRAME "clock" 0,0 18x18
+              VECTOR "Vector" 1,1 15x15 stroke=#8d9eb2/2
+        FRAME "Content-Block" 62,16 322x58 AL:V gap=4 pad=0,0,0,0 grow
+          FRAME "Title-Row" 0,0 322x18 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "API Outage Warning" 0,0 286x18 fill=#202020 grow font=Inter/Bold/15 T="API Outage Warning"
+            TEXT "2h ago" 286,3 36x13 fill=#8d9eb2 font=Inter/Regular/11 T="2h ago"
+          TEXT "WhatsApp gateway latency spiked over 2.4s momentarily." 0,22 322x36 fill=#8d9eb2 stretch font=Inter/Regular/13 lh=18P T="WhatsApp gateway latency spiked over 2.4s momentarily."
+      FRAME "Notification-Card" 16,300 400x90 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=12 pad=16,16,16,16 stretch
+        FRAME "Category-Badge" 16,16 34x34 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+          FRAME "icon-calendar" 8,8 18x18 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+            FRAME "calendar" 0,0 18x18
+              VECTOR "Vector" 2,1 14x15 stroke=#8d9eb2/2
+        FRAME "Content-Block" 62,16 322x58 AL:V gap=4 pad=0,0,0,0 grow
+          FRAME "Title-Row" 0,0 322x18 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "New Appointment Booked" 0,0 285x18 fill=#202020 grow font=Inter/Bold/15 T="New Appointment Booked"
+            TEXT "4h ago" 285,3 37x13 fill=#8d9eb2 font=Inter/Regular/11 T="4h ago"
+          TEXT "Maruti Swift scheduled for general servicing tomorrow 10am." 0,22 322x36 fill=#8d9eb2 stretch font=Inter/Regular/13 lh=18P T="Maruti Swift scheduled for general servicing tomorrow 10am."
+      FRAME "Notification-Card" 16,400 400x90 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=12 pad=16,16,16,16 stretch
+        FRAME "Category-Badge" 16,16 34x34 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+          FRAME "icon-check" 8,8 18x18 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+            FRAME "check" 0,0 18x18
+              VECTOR "Vector" 3,5 12x8 stroke=#8d9eb2/2
+        FRAME "Content-Block" 62,16 322x58 AL:V gap=4 pad=0,0,0,0 grow
+          FRAME "Title-Row" 0,0 322x18 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "Database Backup Success" 0,0 281x18 fill=#202020 grow font=Inter/Bold/15 T="Database Backup Success"
+            TEXT "12h ago" 281,3 41x13 fill=#8d9eb2 font=Inter/Regular/11 T="12h ago"
+          TEXT "Automated nightly DB snapshot successfully saved to S3." 0,22 322x36 fill=#8d9eb2 stretch font=Inter/Regular/13 lh=18P T="Automated nightly DB snapshot successfully saved to S3."
+  FRAME "Home-Indicator" 0,911 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+    ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

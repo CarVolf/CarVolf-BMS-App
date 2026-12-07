@@ -1,0 +1,182 @@
+# 02 — Dashboard (Mobile) / 02.1 — Dashboard Overview [40005412:16715]
+FRAME "02.1 — Dashboard Overview" 80,80 432x936 fill=#f6f8f9 r=36
+  INST "Status Bar Section" 0,0 432x124 AL:V gap=0 pad=0,0,0,0 of="Status Bar Section" items=["CarVolf Garage"]
+  FRAME "Scroll-Content" 0,124 432x1043 AL:V gap=16 pad=16,16,16,16
+    INST "Text-CVG" 16,16 400x52 AL:H gap=8 pad=0,0,0,0 cross=CENTER stretch of="Text-CVG / Atom Text=Vertical"
+      FRAME "Text - V" 0,0 57x17 AL:V gap=4 pad=0,0,0,0 main=CENTER
+        TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="Hello, Sufiyan"
+        TEXT "Text" 0,21 34x17 fill=#8d9eb2 font=SF Pro Rounded/Medium/14 T="Mumbai Workshop • Admin Panel"
+    FRAME "Quick Actions" 16,84 400x121 AL:V gap=16 pad=0,0,0,0 stretch
+      INST "Smart Heading" 0,0 400x25 AL:H gap=8 pad=2,2,2,2 cross=CENTER stretch of="Smart Heading / Property 1=Smart"
+        FRAME "Texts" 2,2 396x21 AL:V gap=2 pad=0,0,0,0 main=CENTER grow
+          TEXT "Title here" 0,0 396x21 fill=#202020 stretch font=SF Pro Rounded/Bold/18 T="Quick Actions"
+      FRAME "KPI" 0,41 400x80 AL:H gap=12 pad=0,0,0,0
+        INST "KPI Card" 0,0 125x80 fill=#1c70d4 r=12 AL:V gap=4 pad=8,8,8,8 main=CENTER cross=CENTER grow of="KPI Card"
+          INST "JinIcon/plus" 40,8 41x41 grow of="JinIcon/plus"
+          INST "Text-CVG" 14,53 92x19 AL:H gap=8 pad=0,0,0,0 cross=CENTER of="Text-CVG / Atom Text=Vertical"
+            FRAME "Text - V" 0,0 57x17 AL:V gap=4 pad=0,0,0,0 main=CENTER
+              TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="New Booking"
+        INST "KPI Card" 137,0 125x80 fill=#00c080 r=12 AL:V gap=4 pad=8,8,8,8 main=CENTER cross=CENTER grow of="KPI Card"
+          INST "JinIcon/plus" 40,8 41x41 grow of="JinIcon/plus"
+          INST "Text-CVG" 14,53 92x19 AL:H gap=8 pad=0,0,0,0 cross=CENTER of="Text-CVG / Atom Text=Vertical"
+            FRAME "Text - V" 0,0 57x17 AL:V gap=4 pad=0,0,0,0 main=CENTER
+              TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="Add Customer"
+        INST "KPI Card" 275,0 125x80 fill=#f47531 r=12 AL:V gap=4 pad=8,8,8,8 main=CENTER cross=CENTER grow of="KPI Card"
+          INST "JinIcon/plus" 40,8 41x41 grow of="JinIcon/plus"
+          INST "Text-CVG" 14,53 92x19 AL:H gap=8 pad=0,0,0,0 cross=CENTER of="Text-CVG / Atom Text=Vertical"
+            FRAME "Text - V" 0,0 57x17 AL:V gap=4 pad=0,0,0,0 main=CENTER
+              TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="Create Estimate"
+    FRAME "Metrics-List" 16,221 400x257 AL:V gap=12 pad=0,0,0,0 stretch
+      INST "Smart Heading" 0,0 400x25 AL:H gap=8 pad=2,2,2,2 cross=CENTER stretch of="Smart Heading / Property 1=Smart"
+        FRAME "Texts" 2,2 396x21 AL:V gap=2 pad=0,0,0,0 main=CENTER grow
+          TEXT "Title here" 0,0 396x21 fill=#202020 stretch font=SF Pro Rounded/Bold/18 T="Today's Hub Performance"
+      FRAME "Stats" 0,37 400x220 AL:G gap=12 pad=0,0,0,0 stretch
+        INST "Stat Card" 0,0 192x102 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=2 pad=16,16,16,16 grow of="Stat Card / Card Style=Default"
+          INST "Text-CVG" 16,16 83x17 AL:H gap=8 pad=0,0,0,0 cross=CENTER of="Text-CVG / Atom Text=Vertical"
+            FRAME "Text - V" 0,0 57x17 AL:V gap=4 pad=0,0,0,0 main=CENTER
+              TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="Total Vehicles"
+          FRAME "Heading" 16,35 83x31 AL:V gap=2 pad=0,0,0,0 stretch
+            FRAME "Texts" 0,0 27x29 AL:H gap=2 pad=0,0,0,0 cross=CENTER
+              TEXT "16" 0,0 27x29 fill=#202020 font=SJ Pro/SemiBold/24 T="16"
+            VECTOR "Line" 0,31 60x0 stroke=#ffd600/2
+          INST "Text-CVG" 16,68 80x18 AL:H gap=8 pad=4,0,4,0 cross=CENTER of="Text-CVG / Atom Text=Horizontal"
+            FRAME "Text - H" 0,0 57x17 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+              TEXT "Text" 0,0 57x17 fill=#00c080 font=SF Pro Rounded/Medium/14 T="-2 vs yesterday"
+        INST "Stat Card" 208,0 192x102 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=2 pad=16,16,16,16 grow of="Stat Card / Card Style=Default"
+          INST "Text-CVG" 16,16 83x17 AL:H gap=8 pad=0,0,0,0 cross=CENTER of="Text-CVG / Atom Text=Vertical"
+            FRAME "Text - V" 0,0 57x17 AL:V gap=4 pad=0,0,0,0 main=CENTER
+              TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="Active Jobs"
+          FRAME "Heading" 16,35 83x31 AL:V gap=2 pad=0,0,0,0 stretch
+            FRAME "Texts" 0,0 27x29 AL:H gap=2 pad=0,0,0,0 cross=CENTER
+              TEXT "16" 0,0 27x29 fill=#202020 font=SJ Pro/SemiBold/24 T="24"
+            VECTOR "Line" 0,31 60x0 stroke=#ffd600/2
+          INST "Text-CVG" 16,68 80x18 AL:H gap=8 pad=4,0,4,0 cross=CENTER of="Text-CVG / Atom Text=Horizontal"
+            FRAME "Text - H" 0,0 57x17 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+              TEXT "Text" 0,0 57x17 fill=#2563eb font=SF Pro Rounded/Medium/14 T="4 in progress"
+        INST "Stat Card" 0,118 192x102 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=2 pad=16,16,16,16 grow of="Stat Card / Card Style=Default"
+          INST "Text-CVG" 16,16 83x17 AL:H gap=8 pad=0,0,0,0 cross=CENTER of="Text-CVG / Atom Text=Vertical"
+            FRAME "Text - V" 0,0 57x17 AL:V gap=4 pad=0,0,0,0 main=CENTER
+              TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="Pending Approvals"
+          FRAME "Heading" 16,35 83x31 AL:V gap=2 pad=0,0,0,0 stretch
+            FRAME "Texts" 0,0 27x29 AL:H gap=2 pad=0,0,0,0 cross=CENTER
+              TEXT "16" 0,0 27x29 fill=#202020 font=SJ Pro/SemiBold/24 T="7 Estimates"
+            VECTOR "Line" 0,31 60x0 stroke=#ffd600/2
+          INST "Text-CVG" 16,68 80x18 AL:H gap=8 pad=4,0,4,0 cross=CENTER of="Text-CVG / Atom Text=Horizontal"
+            FRAME "Text - H" 0,0 57x17 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+              TEXT "Text" 0,0 57x17 fill=#00c080 font=SF Pro Rounded/Medium/14 T="Action required"
+        INST "Stat Card" 208,118 192x102 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=2 pad=16,16,16,16 grow of="Stat Card / Card Style=Default"
+          INST "Text-CVG" 16,16 83x17 AL:H gap=8 pad=0,0,0,0 cross=CENTER of="Text-CVG / Atom Text=Vertical"
+            FRAME "Text - V" 0,0 57x17 AL:V gap=4 pad=0,0,0,0 main=CENTER
+              TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="Revenue"
+          FRAME "Heading" 16,35 83x31 AL:V gap=2 pad=0,0,0,0 stretch
+            FRAME "Texts" 0,0 27x29 AL:H gap=2 pad=0,0,0,0 cross=CENTER
+              TEXT "16" 0,0 27x29 fill=#202020 font=SJ Pro/SemiBold/24 T="₹12.45L"
+            VECTOR "Line" 0,31 60x0 stroke=#ffd600/2
+          INST "Text-CVG" 16,68 80x18 AL:H gap=8 pad=4,0,4,0 cross=CENTER of="Text-CVG / Atom Text=Horizontal"
+            FRAME "Text - H" 0,0 57x17 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+              TEXT "Text" 0,0 57x17 fill=#f01616 font=SF Pro Rounded/Medium/14 T="+12.5% vs last week"
+    FRAME "Input Card" 16,494 400x533 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=8,8,8,8 main=CENTER stretch
+      INST "Smart Heading" 8,8 384x25 AL:H gap=6 pad=2,2,2,2 main=SPACE_EVENLY cross=CENTER stretch of="Smart Heading / Property 1=Smart"
+        FRAME "Texts" 2,2 396x21 AL:V gap=2 pad=0,0,0,0 main=CENTER grow
+          TEXT "Title here" 0,0 396x21 fill=#202020 stretch font=SF Pro Rounded/Bold/18 T="Upcoming Vehicle"
+      FRAME "Vehicle List" 8,45 384x480 AL:V gap=12 pad=0,0,0,0 stretch
+        INST "Car Card" 0,0 384x152 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=8 pad=12,16,12,16 stretch of="Car Card / Change Card=Small"
+          FRAME "Card Details" 16,12 368x98 AL:H gap=8 pad=0,0,0,0 stretch
+            FRAME "Picture" 0,0 98x98 fill=#ffffff r=8 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+              FRAME "Picture" 0,0 98x98 fill=IMG r=8 grow
+            FRAME "Details" 106,0 262x98 AL:V gap=6 pad=4,4,4,4 grow
+              FRAME "Car Name" 4,4 254x21 AL:H gap=4 pad=0,0,0,0 cross=CENTER stretch
+                INST "Text-CVG" 0,0 254x21 AL:H gap=8 pad=0,0,0,0 cross=CENTER grow of="Text-CVG / Atom Text=Vertical"
+                  FRAME "Text - V" 0,0 57x17 AL:V gap=4 pad=0,0,0,0 main=CENTER
+                    TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="Volkswagen Polo GT"
+              INST "Text-CVG" 4,31 98x17 AL:H gap=8 pad=0,0,0,0 cross=CENTER of="Text-CVG / Atom Text=Horizontal"
+                FRAME "Text - H" 0,0 57x17 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+                  TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="RJ14-UF-0666"
+              INST "Text-CVG" 4,54 114x17 AL:H gap=8 pad=0,0,0,0 cross=CENTER of="Text-CVG / Atom Text=Horizontal"
+                FRAME "Text - H" 0,0 57x17 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+                  TEXT "Text" 0,0 33x17 fill=#8d9eb2 font=SF Pro Rounded/Medium/14 T="Owner:"
+                  TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="Sufiyan Jin"
+              FRAME "Car Details" 4,77 254x17 AL:H gap=8 pad=0,0,0,0 stretch
+                INST "Text-CVG" 0,0 123x17 AL:H gap=8 pad=0,0,0,0 cross=CENTER grow of="Text-CVG / Atom Text=Horizontal"
+                  FRAME "Text - H" 0,0 57x17 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+                    TEXT "Text" 0,0 33x17 fill=#8d9eb2 font=SF Pro Rounded/Medium/14 T="Model:"
+                    TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="2020"
+                INST "Text-CVG" 131,0 123x17 AL:H gap=8 pad=0,0,0,0 cross=CENTER grow of="Text-CVG / Atom Text=Horizontal"
+                  FRAME "Text - H" 0,0 57x17 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+                    TEXT "Text" 0,0 33x17 fill=#8d9eb2 font=SF Pro Rounded/Medium/14 T="Fuel:"
+                    TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="Diesel"
+          FRAME "Service Details" 16,88 368x22 AL:H gap=8 pad=0,0,0,0 cross=CENTER stretch
+            INST "Text-CVG" 0,4 294x14 AL:H gap=8 pad=0,0,0,0 cross=CENTER grow of="Text-CVG / Atom Text=Horizontal"
+              FRAME "Text - H" 0,0 57x17 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+                TEXT "Text" 0,0 33x17 fill=#8d9eb2 font=SF Pro Rounded/Medium/14 T="Work Type:"
+                TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="General Service"
+            INST "Nano Chip" 302,0 66x22 fill=#e3ab00*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Yellow"
+              FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Label" 0,0 29x14 fill=#e3ab00 font=SF Pro Rounded/Semibold/12 T="Label"
+        INST "Car Card" 0,164 384x152 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=8 pad=12,16,12,16 stretch of="Car Card / Change Card=Small"
+          FRAME "Card Details" 16,12 368x98 AL:H gap=8 pad=0,0,0,0 stretch
+            FRAME "Picture" 0,0 98x98 fill=#ffffff r=8 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+              FRAME "Picture" 0,0 98x98 fill=IMG r=8 grow
+            FRAME "Details" 106,0 262x98 AL:V gap=6 pad=4,4,4,4 grow
+              FRAME "Car Name" 4,4 254x21 AL:H gap=4 pad=0,0,0,0 cross=CENTER stretch
+                INST "Text-CVG" 0,0 254x21 AL:H gap=8 pad=0,0,0,0 cross=CENTER grow of="Text-CVG / Atom Text=Vertical"
+                  FRAME "Text - V" 0,0 57x17 AL:V gap=4 pad=0,0,0,0 main=CENTER
+                    TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="Volkswagen Polo GT"
+              INST "Text-CVG" 4,31 98x17 AL:H gap=8 pad=0,0,0,0 cross=CENTER of="Text-CVG / Atom Text=Horizontal"
+                FRAME "Text - H" 0,0 57x17 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+                  TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="RJ14-UF-0666"
+              INST "Text-CVG" 4,54 114x17 AL:H gap=8 pad=0,0,0,0 cross=CENTER of="Text-CVG / Atom Text=Horizontal"
+                FRAME "Text - H" 0,0 57x17 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+                  TEXT "Text" 0,0 33x17 fill=#8d9eb2 font=SF Pro Rounded/Medium/14 T="Owner:"
+                  TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="Sufiyan Jin"
+              FRAME "Car Details" 4,77 254x17 AL:H gap=8 pad=0,0,0,0 stretch
+                INST "Text-CVG" 0,0 123x17 AL:H gap=8 pad=0,0,0,0 cross=CENTER grow of="Text-CVG / Atom Text=Horizontal"
+                  FRAME "Text - H" 0,0 57x17 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+                    TEXT "Text" 0,0 33x17 fill=#8d9eb2 font=SF Pro Rounded/Medium/14 T="Model:"
+                    TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="2020"
+                INST "Text-CVG" 131,0 123x17 AL:H gap=8 pad=0,0,0,0 cross=CENTER grow of="Text-CVG / Atom Text=Horizontal"
+                  FRAME "Text - H" 0,0 57x17 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+                    TEXT "Text" 0,0 33x17 fill=#8d9eb2 font=SF Pro Rounded/Medium/14 T="Fuel:"
+                    TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="Diesel"
+          FRAME "Service Details" 16,88 368x22 AL:H gap=8 pad=0,0,0,0 cross=CENTER stretch
+            INST "Text-CVG" 0,4 294x14 AL:H gap=8 pad=0,0,0,0 cross=CENTER grow of="Text-CVG / Atom Text=Horizontal"
+              FRAME "Text - H" 0,0 57x17 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+                TEXT "Text" 0,0 33x17 fill=#8d9eb2 font=SF Pro Rounded/Medium/14 T="Work Type:"
+                TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="General Service"
+            INST "Nano Chip" 302,0 66x22 fill=#e3ab00*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Yellow"
+              FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Label" 0,0 29x14 fill=#e3ab00 font=SF Pro Rounded/Semibold/12 T="Label"
+        INST "Car Card" 0,328 384x152 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=8 pad=12,16,12,16 stretch of="Car Card / Change Card=Small"
+          FRAME "Card Details" 16,12 368x98 AL:H gap=8 pad=0,0,0,0 stretch
+            FRAME "Picture" 0,0 98x98 fill=#ffffff r=8 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+              FRAME "Picture" 0,0 98x98 fill=IMG r=8 grow
+            FRAME "Details" 106,0 262x98 AL:V gap=6 pad=4,4,4,4 grow
+              FRAME "Car Name" 4,4 254x21 AL:H gap=4 pad=0,0,0,0 cross=CENTER stretch
+                INST "Text-CVG" 0,0 254x21 AL:H gap=8 pad=0,0,0,0 cross=CENTER grow of="Text-CVG / Atom Text=Vertical"
+                  FRAME "Text - V" 0,0 57x17 AL:V gap=4 pad=0,0,0,0 main=CENTER
+                    TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="Volkswagen Polo GT"
+              INST "Text-CVG" 4,31 98x17 AL:H gap=8 pad=0,0,0,0 cross=CENTER of="Text-CVG / Atom Text=Horizontal"
+                FRAME "Text - H" 0,0 57x17 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+                  TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="RJ14-UF-0666"
+              INST "Text-CVG" 4,54 114x17 AL:H gap=8 pad=0,0,0,0 cross=CENTER of="Text-CVG / Atom Text=Horizontal"
+                FRAME "Text - H" 0,0 57x17 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+                  TEXT "Text" 0,0 33x17 fill=#8d9eb2 font=SF Pro Rounded/Medium/14 T="Owner:"
+                  TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="Sufiyan Jin"
+              FRAME "Car Details" 4,77 254x17 AL:H gap=8 pad=0,0,0,0 stretch
+                INST "Text-CVG" 0,0 123x17 AL:H gap=8 pad=0,0,0,0 cross=CENTER grow of="Text-CVG / Atom Text=Horizontal"
+                  FRAME "Text - H" 0,0 57x17 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+                    TEXT "Text" 0,0 33x17 fill=#8d9eb2 font=SF Pro Rounded/Medium/14 T="Model:"
+                    TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="2020"
+                INST "Text-CVG" 131,0 123x17 AL:H gap=8 pad=0,0,0,0 cross=CENTER grow of="Text-CVG / Atom Text=Horizontal"
+                  FRAME "Text - H" 0,0 57x17 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+                    TEXT "Text" 0,0 33x17 fill=#8d9eb2 font=SF Pro Rounded/Medium/14 T="Fuel:"
+                    TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="Diesel"
+          FRAME "Service Details" 16,88 368x22 AL:H gap=8 pad=0,0,0,0 cross=CENTER stretch
+            INST "Text-CVG" 0,4 294x14 AL:H gap=8 pad=0,0,0,0 cross=CENTER grow of="Text-CVG / Atom Text=Horizontal"
+              FRAME "Text - H" 0,0 57x17 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+                TEXT "Text" 0,0 33x17 fill=#8d9eb2 font=SF Pro Rounded/Medium/14 T="Work Type:"
+                TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="General Service"
+            INST "Nano Chip" 302,0 66x22 fill=#e3ab00*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Yellow"
+              FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Label" 0,0 29x14 fill=#e3ab00 font=SF Pro Rounded/Semibold/12 T="Label"
+  INST "Bottom Nav" 0,808 432x128 fill=#ffffff AL:V gap=6 pad=0,0,0,0 cross=CENTER of="Bottom Nav / Menu Type=App" items=["[JinIcon/home]","Home","[JinIcon/calendar]","Bookings","[JinIcon/car]","My Cars","[JinIcon/clock]","History","[JinIcon/user]","Profile"]

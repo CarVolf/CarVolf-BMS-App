@@ -1,0 +1,121 @@
+# 23 — Audit Logs (Mobile) / 23.3 — Change History [40005412:22210]
+FRAME "23.3 — Change History" 1024,80 432x1031 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "screen-content" 0,0 432x1006 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,2 16x7 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 1,2 13x7 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,2 24x8 fill=#202020
+    FRAME "Header-Section" 0,41 432x145 AL:V gap=12 pad=16,24,16,24 stretch
+      FRAME "Nav-Back" 24,16 114x32 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+        FRAME "Back-Icon" 0,0 32x32 fill=#ffffff stroke=#e6e6e6/1 r=100 AL:H gap=0 pad=6,6,6,6 main=CENTER cross=CENTER
+          FRAME "arrow-left" 8,8 16x16
+            VECTOR "Vector" 3,3 9x9 stroke=#202020/2
+        TEXT "Dashboard" 40,8 74x17 fill=#8d9eb2 font=Inter/Semi Bold/14 T="Dashboard"
+      FRAME "Title-Block" 24,60 384x69 AL:V gap=4 pad=0,0,0,0 stretch
+        TEXT "Change History" 0,0 384x29 fill=#202020 stretch font=Inter/Bold/24 T="Change History"
+        TEXT "Compare original values against database modifications and perform reverts." 0,33 384x36 fill=#8d9eb2 stretch font=Inter/Regular/13 lh=18P T="Compare original values against database modifications and perform reverts."
+    LINE "Line" 0,186 432x0 stroke=#e6e6e6/1 stretch
+    FRAME "Changes-List" 0,186 432x820 AL:V gap=12 pad=0,16,0,16 stretch
+      FRAME "Change-Card" 16,0 400x196 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Change-Header" 16,16 368x33 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Entity-Block" 0,0 142x33 AL:V gap=2 pad=0,0,0,0
+            TEXT "Work Order #1402" 0,0 135x18 fill=#202020 font=Inter/Bold/15 T="Work Order #1402"
+            TEXT "By Vikram Singh • 10m ago" 0,20 142x13 fill=#8d9eb2 font=Inter/Regular/11 T="By Vikram Singh • 10m ago"
+          INST "Nano Chip" 327,6 41x22 fill=#2563eb*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Blue"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#2563eb font=SF Pro Rounded/Semibold/12 T="Label"
+        FRAME "Diff-Block" 16,61 368x55 fill=#f6f8f9 r=8 AL:H gap=0 pad=12,12,12,12 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Old-Value" 12,12 164x31 AL:V gap=2 pad=0,0,0,0 grow
+            TEXT "ORIGINAL" 0,0 53x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="ORIGINAL"
+            TEXT "In Progress" 0,15 70x16 fill=#ff1619 font=Inter/Medium/13 T="In Progress"
+          FRAME "icon-arrow-right" 176,20 16x16 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+            FRAME "arrow-right" 0,0 16x16
+              VECTOR "Vector" 3,3 9x9 stroke=#8d9eb2/2
+          FRAME "New-Value" 192,12 164x31 AL:V gap=2 pad=0,0,0,0 cross=MAX grow
+            TEXT "MODIFIED" 110,0 54x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="MODIFIED"
+            TEXT "Ready for Pickup" 56,15 108x16 fill=#00c080 font=Inter/Bold/13 T="Ready for Pickup"
+        LINE "Line" 16,128 368x0 stroke=#e6e6e6/1 stretch
+        FRAME "Action-Row" 16,140 368x40 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "State backup secure" 0,14 107x13 fill=#8d9eb2 font=Inter/Regular/11 T="State backup secure"
+          INST "Button-CVG" 292,0 76x40 fill=#ff1619 r=6 AL:H gap=8 pad=6,12,6,12 main=CENTER cross=CENTER of="Button-CVG / Button Type=Admin, IsActive=True"
+            FRAME "Text" 16,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Button" 0,0 52x18 fill=#f6f8f9 font=SF Pro Rounded/Medium/20 lh=20P align=CENTER T="Button"
+      FRAME "Change-Card" 16,208 400x196 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Change-Header" 16,16 368x33 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Entity-Block" 0,0 161x33 AL:V gap=2 pad=0,0,0,0
+            TEXT "Rahul Sharma (Client)" 0,0 161x18 fill=#202020 font=Inter/Bold/15 T="Rahul Sharma (Client)"
+            TEXT "By Anjali Gupta • 45m ago" 0,20 138x13 fill=#8d9eb2 font=Inter/Regular/11 T="By Anjali Gupta • 45m ago"
+          INST "Nano Chip" 327,6 41x22 fill=#2563eb*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Blue"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#2563eb font=SF Pro Rounded/Semibold/12 T="Label"
+        FRAME "Diff-Block" 16,61 368x55 fill=#f6f8f9 r=8 AL:H gap=0 pad=12,12,12,12 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Old-Value" 12,12 164x31 AL:V gap=2 pad=0,0,0,0 grow
+            TEXT "ORIGINAL" 0,0 53x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="ORIGINAL"
+            TEXT "+91 99999 11111" 0,15 102x16 fill=#ff1619 font=Inter/Medium/13 T="+91 99999 11111"
+          FRAME "icon-arrow-right" 176,20 16x16 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+            FRAME "arrow-right" 0,0 16x16
+              VECTOR "Vector" 3,3 9x9 stroke=#8d9eb2/2
+          FRAME "New-Value" 192,12 164x31 AL:V gap=2 pad=0,0,0,0 cross=MAX grow
+            TEXT "MODIFIED" 110,0 54x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="MODIFIED"
+            TEXT "+91 98765 43210" 51,15 113x16 fill=#00c080 font=Inter/Bold/13 T="+91 98765 43210"
+        LINE "Line" 16,128 368x0 stroke=#e6e6e6/1 stretch
+        FRAME "Action-Row" 16,140 368x40 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "State backup secure" 0,14 107x13 fill=#8d9eb2 font=Inter/Regular/11 T="State backup secure"
+          INST "Button-CVG" 292,0 76x40 fill=#ff1619 r=6 AL:H gap=8 pad=6,12,6,12 main=CENTER cross=CENTER of="Button-CVG / Button Type=Admin, IsActive=True"
+            FRAME "Text" 16,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Button" 0,0 52x18 fill=#f6f8f9 font=SF Pro Rounded/Medium/20 lh=20P align=CENTER T="Button"
+      FRAME "Change-Card" 16,416 400x196 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Change-Header" 16,16 368x33 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Entity-Block" 0,0 122x33 AL:V gap=2 pad=0,0,0,0
+            TEXT "Invoice #3094" 0,0 107x18 fill=#202020 font=Inter/Bold/15 T="Invoice #3094"
+            TEXT "By Sufiyan Jin • 2h ago" 0,20 122x13 fill=#8d9eb2 font=Inter/Regular/11 T="By Sufiyan Jin • 2h ago"
+          INST "Nano Chip" 327,6 41x22 fill=#2563eb*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Blue"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#2563eb font=SF Pro Rounded/Semibold/12 T="Label"
+        FRAME "Diff-Block" 16,61 368x55 fill=#f6f8f9 r=8 AL:H gap=0 pad=12,12,12,12 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Old-Value" 12,12 164x31 AL:V gap=2 pad=0,0,0,0 grow
+            TEXT "ORIGINAL" 0,0 53x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="ORIGINAL"
+            TEXT "₹14,200" 0,15 50x16 fill=#ff1619 font=Inter/Medium/13 T="₹14,200"
+          FRAME "icon-arrow-right" 176,20 16x16 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+            FRAME "arrow-right" 0,0 16x16
+              VECTOR "Vector" 3,3 9x9 stroke=#8d9eb2/2
+          FRAME "New-Value" 192,12 164x31 AL:V gap=2 pad=0,0,0,0 cross=MAX grow
+            TEXT "MODIFIED" 110,0 54x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="MODIFIED"
+            TEXT "₹12,450" 111,15 53x16 fill=#00c080 font=Inter/Bold/13 T="₹12,450"
+        LINE "Line" 16,128 368x0 stroke=#e6e6e6/1 stretch
+        FRAME "Action-Row" 16,140 368x40 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "State backup secure" 0,14 107x13 fill=#8d9eb2 font=Inter/Regular/11 T="State backup secure"
+          INST "Button-CVG" 292,0 76x40 fill=#ff1619 r=6 AL:H gap=8 pad=6,12,6,12 main=CENTER cross=CENTER of="Button-CVG / Button Type=Admin, IsActive=True"
+            FRAME "Text" 16,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Button" 0,0 52x18 fill=#f6f8f9 font=SF Pro Rounded/Medium/20 lh=20P align=CENTER T="Button"
+      FRAME "Change-Card" 16,624 400x196 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Change-Header" 16,16 368x33 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Entity-Block" 0,0 182x33 AL:V gap=2 pad=0,0,0,0
+            TEXT "Vehicle MH-02-AB-1234" 0,0 182x18 fill=#202020 font=Inter/Bold/15 T="Vehicle MH-02-AB-1234"
+            TEXT "By Rohan Patil • 4h ago" 0,20 124x13 fill=#8d9eb2 font=Inter/Regular/11 T="By Rohan Patil • 4h ago"
+          INST "Nano Chip" 327,6 41x22 fill=#2563eb*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Blue"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#2563eb font=SF Pro Rounded/Semibold/12 T="Label"
+        FRAME "Diff-Block" 16,61 368x55 fill=#f6f8f9 r=8 AL:H gap=0 pad=12,12,12,12 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Old-Value" 12,12 164x31 AL:V gap=2 pad=0,0,0,0 grow
+            TEXT "ORIGINAL" 0,0 53x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="ORIGINAL"
+            TEXT "None" 0,15 33x16 fill=#ff1619 font=Inter/Medium/13 T="None"
+          FRAME "icon-arrow-right" 176,20 16x16 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+            FRAME "arrow-right" 0,0 16x16
+              VECTOR "Vector" 3,3 9x9 stroke=#8d9eb2/2
+          FRAME "New-Value" 192,12 164x31 AL:V gap=2 pad=0,0,0,0 cross=MAX grow
+            TEXT "MODIFIED" 110,0 54x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="MODIFIED"
+            TEXT "Akram Khan" 86,15 78x16 fill=#00c080 font=Inter/Bold/13 T="Akram Khan"
+        LINE "Line" 16,128 368x0 stroke=#e6e6e6/1 stretch
+        FRAME "Action-Row" 16,140 368x40 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "State backup secure" 0,14 107x13 fill=#8d9eb2 font=Inter/Regular/11 T="State backup secure"
+          INST "Button-CVG" 292,0 76x40 fill=#ff1619 r=6 AL:H gap=8 pad=6,12,6,12 main=CENTER cross=CENTER of="Button-CVG / Button Type=Admin, IsActive=True"
+            FRAME "Text" 16,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Button" 0,0 52x18 fill=#f6f8f9 font=SF Pro Rounded/Medium/20 lh=20P align=CENTER T="Button"
+  FRAME "Home-Indicator" 0,1006 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+    ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

@@ -1,0 +1,102 @@
+# 09 — Estimates (Mobile) / 09.1 — Estimate Dashboard [40005412:18425]
+FRAME "09.1 — Estimate Dashboard" 80,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0
+  FRAME "Header-Section" 0,0 432x112 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,2 16x7 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 1,2 13x7 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,2 24x8 fill=#202020
+    FRAME "Header" 0,41 432x71 fill=#ffffff stroke=#e6e6e6/1 AL:V gap=4 pad=8,24,16,24 stretch
+      FRAME "Frame" 24,8 384x27 AL:H gap=12 pad=0,0,0,0 cross=CENTER stretch
+        TEXT "Estimates" 0,0 384x27 fill=#202020 grow font=Inter/Bold/22 T="Estimates"
+      TEXT "Manage and track customer quotes" 24,39 384x16 fill=#8d9eb2 stretch font=Inter/Regular/13 T="Manage and track customer quotes"
+  FRAME "Content" 0,112 432x736 AL:V gap=16 pad=16,16,16,16 grow stretch
+    FRAME "Frame" 16,16 400x36 AL:H gap=12 pad=0,0,0,0 cross=CENTER stretch
+      FRAME "Frame" 0,1 352x34 fill=#ffffff stroke=#e6e6e6/1 r=8 AL:H gap=8 pad=8,12,8,12 cross=CENTER grow
+        FRAME "search" 12,8 18x18
+          VECTOR "Vector" 0,0 15x15 stroke=#8d9eb2/2
+        TEXT "Search estimates..." 38,9 126x17 fill=#8d9eb2 font=Inter/Regular/14 T="Search estimates..."
+      FRAME "Frame" 364,0 36x36 fill=#ffffff stroke=#e6e6e6/1 r=8 AL:H gap=0 pad=8,8,8,8
+        FRAME "sliders" 8,8 20x20
+          VECTOR "Vector" 0,0 17x15 stroke=#1c70d4/2
+    FRAME "Frame" 16,68 400x82 AL:H gap=8 pad=0,0,0,0 stretch
+      FRAME "Frame" 0,0 128x82 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=4 pad=12,12,12,12 grow
+        TEXT "Pending" 12,12 45x12 fill=#8d9eb2 font=Inter/Semi Bold/10 T="Pending"
+        TEXT "12" 12,28 21x22 fill=#202020 font=Inter/Bold/18 T="12"
+        FRAME "Frame" 12,54 71x16 fill=#fffbeb r=4 AL:H gap=0 pad=2,6,2,6
+          TEXT "Active State" 6,2 59x12 fill=#e3ab00 font=Inter/Semi Bold/10 T="Active State"
+      FRAME "Frame" 136,0 128x82 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=4 pad=12,12,12,12 grow
+        TEXT "Approved" 12,12 55x12 fill=#8d9eb2 font=Inter/Semi Bold/10 T="Approved"
+        TEXT "38" 12,28 24x22 fill=#202020 font=Inter/Bold/18 T="38"
+        FRAME "Frame" 12,54 71x16 fill=#ecfdf5 r=4 AL:H gap=0 pad=2,6,2,6
+          TEXT "Active State" 6,2 59x12 fill=#00c080 font=Inter/Semi Bold/10 T="Active State"
+      FRAME "Frame" 272,0 128x82 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=4 pad=12,12,12,12 grow
+        TEXT "Total Val" 12,12 55x12 fill=#8d9eb2 font=Inter/Semi Bold/10 T="Total Val"
+        TEXT "₹14.2L" 12,28 59x22 fill=#202020 font=Inter/Bold/18 T="₹14.2L"
+        FRAME "Frame" 12,54 71x16 fill=#eef2ff r=4 AL:H gap=0 pad=2,6,2,6
+          TEXT "Active State" 6,2 59x12 fill=#1c70d4 font=Inter/Semi Bold/10 T="Active State"
+    FRAME "Frame" 16,166 400x479 AL:V gap=10 pad=0,0,0,0 stretch
+      TEXT "All Estimates" 0,0 90x17 fill=#202020 font=Inter/Bold/14 T="All Estimates"
+      FRAME "Frame" 0,27 400x144 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 368x21 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "EST-2024-0189" 0,2 119x18 fill=#1c70d4 font=Inter/Bold/15 T="EST-2024-0189"
+          FRAME "Frame" 327,0 41x21 fill=#eef2ff r=6 AL:H gap=0 pad=4,8,4,8
+            TEXT "Sent" 8,4 25x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="Sent"
+        FRAME "Frame" 16,49 368x36 AL:V gap=4 pad=0,0,0,0 stretch
+          TEXT "Anjali Gupta" 0,0 83x17 fill=#202020 font=Inter/Semi Bold/14 T="Anjali Gupta"
+          TEXT "Hyundai Creta • 15 Oct 2024" 0,21 164x15 fill=#8d9eb2 font=Inter/Regular/12 T="Hyundai Creta • 15 Oct 2024"
+        LINE "Line" 16,97 368x0 stroke=#e6e6e6/1 stretch
+        FRAME "Frame" 16,109 368x19 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Estimated Total" 0,2 88x15 fill=#8d9eb2 font=Inter/Regular/12 T="Estimated Total"
+          TEXT "₹13,222" 305,0 63x19 fill=#202020 font=Inter/Bold/16 T="₹13,222"
+      FRAME "Frame" 0,181 400x144 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 368x21 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "EST-2024-0190" 0,2 120x18 fill=#1c70d4 font=Inter/Bold/15 T="EST-2024-0190"
+          FRAME "Frame" 300,0 68x21 fill=#ecfdf5 r=6 AL:H gap=0 pad=4,8,4,8
+            TEXT "Approved" 8,4 52x13 fill=#00c080 font=Inter/Semi Bold/11 T="Approved"
+        FRAME "Frame" 16,49 368x36 AL:V gap=4 pad=0,0,0,0 stretch
+          TEXT "Vikram Singh" 0,0 90x17 fill=#202020 font=Inter/Semi Bold/14 T="Vikram Singh"
+          TEXT "BMW M5 • 10 Oct 2024" 0,21 135x15 fill=#8d9eb2 font=Inter/Regular/12 T="BMW M5 • 10 Oct 2024"
+        LINE "Line" 16,97 368x0 stroke=#e6e6e6/1 stretch
+        FRAME "Frame" 16,109 368x19 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Estimated Total" 0,2 88x15 fill=#8d9eb2 font=Inter/Regular/12 T="Estimated Total"
+          TEXT "₹24,047" 302,0 66x19 fill=#202020 font=Inter/Bold/16 T="₹24,047"
+      FRAME "Frame" 0,335 400x144 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 368x21 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "EST-2024-0191" 0,2 117x18 fill=#1c70d4 font=Inter/Bold/15 T="EST-2024-0191"
+          FRAME "Frame" 305,0 63x21 fill=#fff1f2 r=6 AL:H gap=0 pad=4,8,4,8
+            TEXT "Declined" 8,4 47x13 fill=#ff1619 font=Inter/Semi Bold/11 T="Declined"
+        FRAME "Frame" 16,49 368x36 AL:V gap=4 pad=0,0,0,0 stretch
+          TEXT "Rajesh Singh" 0,0 88x17 fill=#202020 font=Inter/Semi Bold/14 T="Rajesh Singh"
+          TEXT "Maruti Swift • 09 Oct 2024" 0,21 154x15 fill=#8d9eb2 font=Inter/Regular/12 T="Maruti Swift • 09 Oct 2024"
+        LINE "Line" 16,97 368x0 stroke=#e6e6e6/1 stretch
+        FRAME "Frame" 16,109 368x19 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Estimated Total" 0,2 88x15 fill=#8d9eb2 font=Inter/Regular/12 T="Estimated Total"
+          TEXT "₹6,500" 311,0 57x19 fill=#202020 font=Inter/Bold/16 T="₹6,500"
+  FRAME "FAB" 352,770 56x56 fill=#1c70d4 r=100 AL:H gap=0 pad=16,16,16,16 main=CENTER cross=CENTER fx=DROP_SHADOW/16(0,8)#1c70d4@0.25
+    FRAME "plus" 16,16 24x24
+      VECTOR "Vector" 5,5 14x14 stroke=#ffffff/2
+  FRAME "Footer-Section" 0,848 432x88 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Bottom-Nav-Bar" 0,0 432x63 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "home" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Dashboard" 7,26 58x13 fill=#8d9eb2 font=Inter/Medium/11 T="Dashboard"
+      FRAME "Estimates" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "file" 25,0 22x22
+          VECTOR "Vector" 4,2 15x18 stroke=#1c70d4/2
+        TEXT "Estimates" 10,26 53x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="Estimates"
+      FRAME "WorkOrders" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "settings" 25,0 22x22
+          VECTOR "Vector" 3,2 16x18 stroke=#8d9eb2/2
+        TEXT "Work Orders" 3,26 66x13 fill=#8d9eb2 font=Inter/Medium/11 T="Work Orders"
+      FRAME "More" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "settings" 25,0 22x22
+          VECTOR "Vector" 3,2 16x18 stroke=#8d9eb2/2
+        TEXT "More" 23,26 27x13 fill=#8d9eb2 font=Inter/Medium/11 T="More"
+    FRAME "Home-Indicator" 0,63 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

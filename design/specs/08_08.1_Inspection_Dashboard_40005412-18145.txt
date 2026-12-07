@@ -1,0 +1,91 @@
+# 08 — Inspections (Mobile) / 08.1 — Inspection Dashboard [40005412:18145]
+FRAME "08.1 — Inspection Dashboard" 80,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Frame" 0,0 432x627 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        VECTOR "ios-signal" 0,1 17x11 fill=#202020
+        VECTOR "ios-wifi-signal" 23,1 15x11 fill=#202020
+        VECTOR "ios-battery-full" 44,0 25x12 fill=#202020
+    FRAME "Nav-Header" 0,41 432x71 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=12 pad=16,24,16,24 cross=CENTER stretch
+      FRAME "Frame" 24,16 336x39 AL:H gap=12 pad=0,0,0,0 cross=CENTER grow
+        FRAME "Frame" 0,0 336x39 AL:V gap=2 pad=0,0,0,0 grow
+          TEXT "Inspections" 0,0 104x22 fill=#202020 font=Inter/Bold/18 T="Inspections"
+          TEXT "Auto-evaluation & vehicle health records" 0,24 230x15 fill=#8d9eb2 font=Inter/Regular/12 T="Auto-evaluation & vehicle health records"
+      FRAME "Frame" 372,18 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8
+        FRAME "plus" 8,8 20x20
+          VECTOR "Vector" 4,4 12x12 stroke=#202020/2
+    FRAME "Frame" 0,112 432x125 AL:H gap=12 pad=16,16,16,16 stretch
+      FRAME "Frame" 16,16 125x93 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=6 pad=14,14,14,14 grow
+        TEXT "Pending" 14,14 50x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="Pending"
+        TEXT "08" 14,33 30x27 fill=#202020 font=Inter/Bold/22 T="08"
+        TEXT "Need Allocation" 14,66 84x13 fill=#f47531 font=Inter/Medium/11 T="Need Allocation"
+      FRAME "Frame" 153,16 125x93 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=6 pad=14,14,14,14 grow
+        TEXT "In Progress" 14,14 74x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="In Progress"
+        TEXT "03" 14,33 30x27 fill=#202020 font=Inter/Bold/22 T="03"
+        TEXT "Active on floor" 14,66 77x13 fill=#1c70d4 font=Inter/Medium/11 T="Active on floor"
+      FRAME "Frame" 291,16 125x93 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=6 pad=14,14,14,14 grow
+        TEXT "Completed" 14,14 69x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="Completed"
+        TEXT "12" 14,33 25x27 fill=#202020 font=Inter/Bold/22 T="12"
+        TEXT "Submit today" 14,66 70x13 fill=#00c080 font=Inter/Medium/11 T="Submit today"
+    FRAME "Frame" 0,237 432x49 AL:H gap=0 pad=0,16,12,16 stretch
+      FRAME "Frame" 16,0 400x37 fill=#ffffff stroke=#e6e6e6/1 r=10 AL:H gap=10 pad=10,14,10,14 cross=CENTER grow
+        FRAME "search" 14,11 16x16
+          VECTOR "Vector" 2,2 12x12 stroke=#8d9eb2/2
+        TEXT "Search by CVID, customer or vehicle..." 40,10 253x17 fill=#8d9eb2 font=Inter/Regular/14 T="Search by CVID, customer or vehicle..."
+    FRAME "Frame" 0,286 432x341 AL:V gap=12 pad=0,16,0,16 stretch
+      TEXT "Active Evaluations" 16,0 127x17 fill=#202020 font=Inter/Bold/14 T="Active Evaluations"
+      FRAME "Frame" 16,29 400x150 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 368x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "CVID-I8219" 0,4 69x15 fill=#1c70d4 font=Inter/Bold/12 T="CVID-I8219"
+          INST "Nano Chip" 327,0 41x22 fill=#e3ab00*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Yellow"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#e3ab00 font=SF Pro Rounded/Semibold/12 T="Label"
+        FRAME "Frame" 16,50 368x37 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          FRAME "Frame" 0,0 236x37 AL:V gap=4 pad=0,0,0,0
+            TEXT "Hyundai Creta" 0,0 104x18 fill=#202020 font=Inter/Semi Bold/15 T="Hyundai Creta"
+            TEXT "MH-12-CD-5678 • Customer: Sarah Khan" 0,22 236x15 fill=#8d9eb2 font=Inter/Regular/12 T="MH-12-CD-5678 • Customer: Sarah Khan"
+        LINE "Line" 16,99 368x0 stroke=#e6e6e6/1 stretch
+        FRAME "Frame" 16,111 368x23 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Type: Pre-Service" 0,5 94x13 fill=#8d9eb2 font=Inter/Regular/11 T="Type: Pre-Service"
+          FRAME "Frame" 273,0 95x23 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+            TEXT "Urgent" 0,4 40x15 fill=#ff1619 font=Inter/Semi Bold/12 T="Urgent"
+            FRAME "Frame" 46,0 49x23 fill=#f6f8f9 stroke=#e6e6e6/1 r=6 AL:H gap=0 pad=4,10,4,10
+              TEXT "View" 10,4 29x15 fill=#202020 font=Inter/Semi Bold/12 T="View"
+      FRAME "Frame" 16,191 400x150 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 368x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "CVID-I8220" 0,4 71x15 fill=#1c70d4 font=Inter/Bold/12 T="CVID-I8220"
+          INST "Nano Chip" 327,0 41x22 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Default"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#202020 font=SF Pro Rounded/Semibold/12 T="Label"
+        FRAME "Frame" 16,50 368x37 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          FRAME "Frame" 0,0 244x37 AL:V gap=4 pad=0,0,0,0
+            TEXT "Maruti Swift" 0,0 89x18 fill=#202020 font=Inter/Semi Bold/15 T="Maruti Swift"
+            TEXT "MH-02-AB-1234 • Customer: Rajesh Singh" 0,22 244x15 fill=#8d9eb2 font=Inter/Regular/12 T="MH-02-AB-1234 • Customer: Rajesh Singh"
+        LINE "Line" 16,99 368x0 stroke=#e6e6e6/1 stretch
+        FRAME "Frame" 16,111 368x23 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Type: Quality Check" 0,5 105x13 fill=#8d9eb2 font=Inter/Regular/11 T="Type: Quality Check"
+          FRAME "Frame" 271,0 97x23 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+            TEXT "Normal" 0,4 42x15 fill=#202020 font=Inter/Semi Bold/12 T="Normal"
+            FRAME "Frame" 48,0 49x23 fill=#f6f8f9 stroke=#e6e6e6/1 r=6 AL:H gap=0 pad=4,10,4,10
+              TEXT "View" 10,4 29x15 fill=#202020 font=Inter/Semi Bold/12 T="View"
+  FRAME "Frame" 0,848 432x88 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Bottom-Nav-Bar" 0,0 432x63 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "Frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Dashboard" 7,26 58x13 fill=#8d9eb2 font=Inter/Medium/11 T="Dashboard"
+      FRAME "Pickups" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "Frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Pickups" 15,26 42x13 fill=#8d9eb2 font=Inter/Medium/11 T="Pickups"
+      FRAME "Inspections" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "Frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#1c70d4/2
+        TEXT "Inspections" 5,26 62x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="Inspections"
+      FRAME "More" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "Frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "More" 23,26 27x13 fill=#8d9eb2 font=Inter/Medium/11 T="More"
+    FRAME "Home-Indicator" 0,63 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

@@ -81,4 +81,34 @@ class ApiClientTest {
         assertEquals(ApiException.UNEXPECTED, e.code)
         assertTrue(session.signedIn.value)
     }
+
+    @Test
+    fun wrongPasswordShowsTheServerMessageAndKeepsNoSession() = runTest {
+        val engine = MockEngine {
+            respond("""{"error":{"code":"invalid_credentials","message":"Email or password is wrong."}}""", HttpStatusCode.Unauthorized, jsonHeaders)
+        }
+        val session = InMemorySessionStore()
+        val e = assertFailsWith<ApiException> { ApiClient(ApiConfig("https://garage.example"), session, engine).signIn("a@b.in", "bad") }
+        assertEquals("invalid_credentials", e.code)
+        assertEquals("Email or password is wrong.", e.message)
+        assertFalse(session.signedIn.value)
+    }
+
+    @Test
+    fun apiSwitchedOffIsNotReportedAsAWrongPassword() = runTest {
+        // MOBILE_API_ENABLED off: every /api/v1 route answers 404.
+        val engine = MockEngine { respond("""{"error":{"code":"not_found","message":"Not found."}}""", HttpStatusCode.NotFound, jsonHeaders) }
+        val e = assertFailsWith<ApiException> { ApiClient(ApiConfig("https://garage.example"), InMemorySessionStore(), engine).signIn("a@b.in", "pw") }
+        assertEquals(404, e.status)
+        assertEquals("not_found", e.code)
+    }
+
+    @Test
+    fun noConnectionBecomesANetworkError() = runTest {
+        val engine = MockEngine { throw IllegalStateException("offline") }
+        val session = InMemorySessionStore().apply { saveToken("t.s") }
+        val e = assertFailsWith<ApiException> { ApiClient(ApiConfig("https://garage.example"), session, engine).me() }
+        assertEquals(ApiException.NETWORK, e.code)
+        assertTrue(session.signedIn.value)
+    }
 }

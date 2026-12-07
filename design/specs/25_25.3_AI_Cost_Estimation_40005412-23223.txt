@@ -1,0 +1,84 @@
+# 25 — AI & Automation (Mobile) / 25.3 — AI Cost Estimation [40005412:23223]
+FRAME "25.3 — AI Cost Estimation" 1024,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Frame" 0,0 432x638 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x43 AL:H gap=0 pad=14,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,14 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,17 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,2 16x7 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 1,2 13x7 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,2 24x8 fill=#202020
+    FRAME "Header" 0,43 432x84 fill=#ffffff stroke=#e6e6e6/1 AL:V gap=8 pad=8,24,16,24 stretch
+      FRAME "Frame" 24,8 384x36 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        FRAME "Frame" 0,0 232x36 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+          FRAME "Back-Icon" 0,0 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+            FRAME "Frame" 10,10 16x16
+              VECTOR "Vector" 3,3 9x9 stroke=#202020/2
+          TEXT "AI Cost Estimation" 48,6 184x24 fill=#202020 font=Inter/Extra Bold/20 T="AI Cost Estimation"
+        FRAME "Badge-Icon" 352,2 32x32 fill=#ebf3fc r=8 AL:H gap=0 pad=6,6,6,6
+          FRAME "cpu" 6,6 20x20
+            VECTOR "Vector" 2,2 17x17 stroke=#1c70d4/2
+      TEXT "Generative cost suite based on garage feedback loops" 24,52 384x16 fill=#8d9eb2 stretch font=Inter/Regular/13 T="Generative cost suite based on garage feedback loops"
+    FRAME "Frame" 0,127 432x511 AL:V gap=16 pad=20,20,20,20 stretch
+      FRAME "Frame" 20,20 392x201 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        TEXT "Configure Estimate" 16,16 132x17 fill=#202020 font=Inter/Bold/14 T="Configure Estimate"
+        FRAME "Frame" 16,45 360x88 AL:V gap=8 pad=0,0,0,0 stretch
+          FRAME "Frame" 0,0 360x40 fill=#f6f8f9 stroke=#e6e6e6/1 r=8 AL:H gap=0 pad=12,12,12,12 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "Select Vehicle: Honda City (MH-02-AB-1234)" 12,12 279x16 fill=#202020 font=Inter/Regular/13 T="Select Vehicle: Honda City (MH-02-AB-1234)"
+            FRAME "chevron-down" 334,13 14x14
+              VECTOR "Vector" 4,5 7x4 stroke=#202020/2
+          FRAME "Frame" 0,48 360x40 fill=#f6f8f9 stroke=#e6e6e6/1 r=8 AL:H gap=0 pad=12,12,12,12 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "Service: Front Brake Pad Replacement" 12,12 236x16 fill=#202020 font=Inter/Regular/13 T="Service: Front Brake Pad Replacement"
+            FRAME "chevron-down" 334,13 14x14
+              VECTOR "Vector" 4,5 7x4 stroke=#202020/2
+        INST "Button-CVG" 16,145 360x40 fill=#1c70d4 r=8 AL:H gap=8 pad=12,16,12,16 main=CENTER cross=CENTER stretch of="Button-CVG / Button Type=Admin, IsActive=True"
+          FRAME "Text" 16,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+            TEXT "Button" 0,0 52x18 fill=#f6f8f9 font=SF Pro Rounded/Medium/20 lh=20P align=CENTER T="Button"
+      FRAME "Frame" 20,237 392x254 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=16 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 360x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "AI Generated Estimate Breakdown" 0,3 234x17 fill=#202020 font=Inter/Bold/14 T="AI Generated Estimate Breakdown"
+          INST "Nano Chip" 319,0 41x22 fill=#038c73*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Green"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#00c080 font=SF Pro Rounded/Semibold/12 T="Label"
+        FRAME "Frame" 16,54 360x44 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=BASELINE stretch
+          TEXT "₹4,500 Estimated Total" 0,0 244x44 fill=#1c70d4 font=Inter/Extra Bold/36 T="₹4,500 Estimated Total"
+        FRAME "Frame" 16,114 360x72 AL:V gap=8 pad=0,0,0,0 stretch
+          FRAME "Frame" 0,0 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+            TEXT "Spare Parts Cost" 0,0 105x16 fill=#808080 font=Inter/Regular/13 T="Spare Parts Cost"
+            TEXT "₹3,200" 315,0 45x16 fill=#202020 font=Inter/Semi Bold/13 T="₹3,200"
+          FRAME "Frame" 0,24 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+            TEXT "Estimated Labor (1.8 Hrs)" 0,0 156x16 fill=#808080 font=Inter/Regular/13 T="Estimated Labor (1.8 Hrs)"
+            TEXT "₹1,300" 317,0 43x16 fill=#202020 font=Inter/Semi Bold/13 T="₹1,300"
+          LINE "Line" 0,48 360x0 stroke=#e6e6e6/0.6000000238418579 stretch
+          FRAME "Frame" 0,56 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+            TEXT "Historical Manual Price" 0,0 141x16 fill=#808080 font=Inter/Regular/13 T="Historical Manual Price"
+            TEXT "₹5,100 (Avg)" 281,0 79x16 fill=#f47531 font=Inter/Semi Bold/13 T="₹5,100 (Avg)"
+        FRAME "Frame" 16,202 360x36 fill=#ecfdf5 r=8 AL:H gap=8 pad=10,10,10,10 cross=CENTER stretch
+          FRAME "sparkle" 10,10 16x16
+            VECTOR "Vector" 1,1 13x13 stroke=#00c080/2
+          TEXT "AI saves ₹600 by optimizing active bay scheduling" 34,11 293x15 fill=#00c080 font=Inter/Semi Bold/12 T="AI saves ₹600 by optimizing active bay scheduling"
+  FRAME "Nav-And-Indicator" 0,848 432x88 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Bottom-Nav-Bar" 0,0 432x63 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Home" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "Frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Home" 21,26 31x13 fill=#8d9eb2 font=Inter/Medium/11 T="Home"
+      FRAME "Diagnostics" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "Frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#1c70d4/2
+        TEXT "Diagnostics" 5,26 63x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="Diagnostics"
+      FRAME "Alerts" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "Frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+          FRAME "Frame" 9,-2 15x16 AL:H gap=0 pad=0,0,0,0
+            INST "Badge" 0,0 15x16 fill=#ff424f stroke=#ffffff/1 r=8 AL:H gap=0 pad=0.5,4,0.5,4 main=CENTER cross=CENTER of="Badge / Type=Text"
+              TEXT "Text" 4,1 12x15 fill=#ffffff font=Inter/Bold/10 lh=1.5R align=CENTER T="10"
+        TEXT "Alerts" 20,26 32x13 fill=#8d9eb2 font=Inter/Medium/11 T="Alerts"
+      FRAME "Insights" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "Frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Insights" 15,26 42x13 fill=#8d9eb2 font=Inter/Medium/11 T="Insights"
+    FRAME "Home-Indicator" 0,63 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

@@ -1,0 +1,116 @@
+# 18 — CRM & Engagement (Mobile) / 18.1 — Service Reminders [40005412:20609]
+FRAME "18.1 — Service Reminders" 80,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0
+  FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+    TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+    FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+      FRAME "ios-signal" 0,1 17x11
+        VECTOR "Vector" 0,2 16x7 fill=#202020
+      FRAME "ios-wifi-signal" 23,1 15x11
+        VECTOR "Vector" 1,2 13x7 fill=#202020
+      FRAME "ios-battery-full" 44,0 25x12
+        VECTOR "Vector" 0,2 24x8 fill=#202020
+  FRAME "Header" 0,41 432x96 fill=#ffffff stroke=#e6e6e6/1 AL:V gap=12 pad=16,24,16,24 stretch
+    FRAME "Top-Row" 24,16 384x36 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Left-Nav" 0,0 266x36 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+        FRAME "Back-Icon" 0,0 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+          FRAME "arrow-left" 10,10 16x16
+            VECTOR "Vector" 3,3 9x9 stroke=#202020/2
+        TEXT "Title" 44,6 222x24 fill=#202020 font=Inter/Extra Bold/20 ls=-0.5R T="Reminders & Warranty"
+      FRAME "Right-Actions" 308,0 76x36 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+        FRAME "Notif" 0,0 36x36 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+          FRAME "Icon-Wrapper" 1,1 34x34 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8
+            FRAME "bell" 8,8 18x18
+              VECTOR "Vector" 2,1 14x15 stroke=#202020/2
+          ELLIPSE "Dot" 26,2 8x8 fill=#ff1619 stroke=#ffffff/1.5
+        FRAME "Avatar-Small" 44,2 32x32 fill=#1c70d4 r=100 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "A" 12,9 9x15 fill=#ffffff font=Inter/Bold/12 T="A"
+    TEXT "Subtitle" 24,64 384x16 fill=#8d9eb2 stretch font=Inter/Regular/13 T="Service milestones & warranty policies"
+  FRAME "Scroll-Container" 0,137 432x605 AL:V gap=20 pad=20,20,20,20 stretch
+    FRAME "Tab-Switcher" 20,20 392x45 fill=#ffffff stroke=#e6e6e6/1 r=10 AL:H gap=0 pad=4,4,4,4 stretch
+      FRAME "Tab-Active" 4,4 192x37 fill=#1c70d4 r=8 AL:H gap=0 pad=10,0,10,0 main=CENTER cross=CENTER grow
+        TEXT "Reminders" 60,10 73x17 fill=#ffffff font=Inter/Semi Bold/14 T="Reminders"
+      FRAME "Tab-Inactive" 196,4 192x37 r=8 AL:H gap=0 pad=10,0,10,0 main=CENTER cross=CENTER grow
+        TEXT "Warranty Tracker" 38,10 116x17 fill=#8d9eb2 font=Inter/Medium/14 T="Warranty Tracker"
+    FRAME "Reminders-Section" 20,85 392x335 AL:V gap=12 pad=0,0,0,0 stretch
+      FRAME "Section-Title-Row" 0,0 392x17 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "Upcoming Reminders" 0,0 164x17 fill=#202020 font=Inter/Bold/14 ls=1R T="Upcoming Reminders"
+        FRAME "Badge-Count" 368,0 24x17 fill=#f6f8f9 r=100 AL:H gap=0 pad=2,8,2,8
+          TEXT "3" 8,2 8x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="3"
+      FRAME "Reminder-Card" 0,29 392x147 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Card-Header" 16,16 360x60 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "User-Info" 0,0 214x60 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+            INST "Initials & Picture" 0,0 32x60 fill=#f6f8f9 r=999 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER of="Initials & Picture / Picture Type=False" items=["R"]
+            FRAME "Text-Details" 40,14 174x32 AL:V gap=2 pad=0,0,0,0
+              TEXT "Rahul Sharma" 0,0 94x17 fill=#202020 font=Inter/Semi Bold/14 T="Rahul Sharma"
+              TEXT "Hyundai Creta • MH-12-CD-5678" 0,19 174x13 fill=#8d9eb2 font=Inter/Regular/11 T="Hyundai Creta • MH-12-CD-5678"
+          INST "Nano Chip" 319,19 41x22 fill=#f01616*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Red"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#f01616 font=SF Pro Rounded/Semibold/12 T="Label"
+        LINE "Line" 16,88 360x0 stroke=#e6e6e6/0.6000000238418579 stretch
+        FRAME "Card-Body" 16,100 360x31 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Service-Due" 0,0 149x31 AL:V gap=2 pad=0,0,0,0
+            TEXT "SERVICE DUE" 0,0 72x13 fill=#8d9eb2 font=Inter/Regular/11 T="SERVICE DUE"
+            TEXT "Brake Pad Replacement" 0,15 149x16 fill=#202020 font=Inter/Semi Bold/13 T="Brake Pad Replacement"
+          FRAME "Date-Info" 283,0 77x31 AL:V gap=2 pad=0,0,0,0 cross=MAX
+            TEXT "DUE DATE" 23,0 54x13 fill=#8d9eb2 font=Inter/Regular/11 T="DUE DATE"
+            TEXT "15 Apr 2024" 0,15 77x16 fill=#ff1619 font=Inter/Semi Bold/13 T="15 Apr 2024"
+      FRAME "Reminder-Card" 0,188 392x147 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Card-Header" 16,16 360x60 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "User-Info" 0,0 203x60 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+            INST "Initials & Picture" 0,0 32x60 fill=#f6f8f9 r=999 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER of="Initials & Picture / Picture Type=False" items=["A"]
+            FRAME "Text-Details" 40,14 163x32 AL:V gap=2 pad=0,0,0,0
+              TEXT "Amit Sharma" 0,0 88x17 fill=#202020 font=Inter/Semi Bold/14 T="Amit Sharma"
+              TEXT "Maruti Swift • MH-02-AB-1234" 0,19 163x13 fill=#8d9eb2 font=Inter/Regular/11 T="Maruti Swift • MH-02-AB-1234"
+          INST "Nano Chip" 319,19 41x22 fill=#e3ab00*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Yellow"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#e3ab00 font=SF Pro Rounded/Semibold/12 T="Label"
+        LINE "Line" 16,88 360x0 stroke=#e6e6e6/0.6000000238418579 stretch
+        FRAME "Card-Body" 16,100 360x31 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Service-Due" 0,0 120x31 AL:V gap=2 pad=0,0,0,0
+            TEXT "SERVICE DUE" 0,0 72x13 fill=#8d9eb2 font=Inter/Regular/11 T="SERVICE DUE"
+            TEXT "General Oil Service" 0,15 120x16 fill=#202020 font=Inter/Semi Bold/13 T="General Oil Service"
+          FRAME "Date-Info" 277,0 83x31 AL:V gap=2 pad=0,0,0,0 cross=MAX
+            TEXT "DUE DATE" 29,0 54x13 fill=#8d9eb2 font=Inter/Regular/11 T="DUE DATE"
+            TEXT "20 May 2024" 0,15 83x16 fill=#202020 font=Inter/Semi Bold/13 T="20 May 2024"
+    FRAME "Warranty-Section" 20,440 392x145 AL:V gap=12 pad=0,0,0,0 stretch
+      FRAME "Section-Title-Row" 0,0 392x17 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "Active Warranties" 0,0 151x17 fill=#202020 font=Inter/Bold/14 ls=1R T="Active Warranties"
+        FRAME "Badge-Count" 369,0 23x17 fill=#f6f8f9 r=100 AL:H gap=0 pad=2,8,2,8
+          TEXT "2" 8,2 7x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="2"
+      FRAME "Warranty-Card" 0,29 392x116 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Header-Row" 16,16 360x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Vehicle-Info" 0,1 123x20 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+            FRAME "Car-Icon" 0,0 20x20
+              VECTOR "Vector" 0,0 17x10 stroke=#1c70d4/2
+            TEXT "BMW 3 Series" 28,2 95x17 fill=#202020 font=Inter/Semi Bold/14 T="BMW 3 Series"
+          INST "Nano Chip" 319,0 41x22 fill=#038c73*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Green"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#00c080 font=SF Pro Rounded/Semibold/12 T="Label"
+        LINE "Line" 16,50 360x0 stroke=#e6e6e6/0.6000000238418579 stretch
+        FRAME "Details-Grid" 16,62 360x38 AL:V gap=8 pad=0,0,0,0 stretch
+          FRAME "Row" 0,0 360x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+            TEXT "Warranty Type" 0,0 83x15 fill=#8d9eb2 font=Inter/Regular/12 T="Warranty Type"
+            TEXT "Extended Powertrain" 238,0 122x15 fill=#202020 font=Inter/Semi Bold/12 T="Extended Powertrain"
+          FRAME "Row" 0,23 360x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+            TEXT "Expiry Date" 0,0 66x15 fill=#8d9eb2 font=Inter/Regular/12 T="Expiry Date"
+            TEXT "28 Oct 2026" 287,0 73x15 fill=#202020 font=Inter/Semi Bold/12 T="28 Oct 2026"
+  FRAME "Nav-And-Indicator" 0,742 432x88 fill=#ffffff AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Bottom-Nav-Bar" 0,0 432x63 stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" 7,26 58x13 fill=#8d9eb2 font=Inter/Medium/11 T="Dashboard"
+      FRAME "Leads" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" 20,26 32x13 fill=#8d9eb2 font=Inter/Medium/11 T="Leads"
+      FRAME "Campaigns" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" 6,26 60x13 fill=#8d9eb2 font=Inter/Medium/11 T="Campaigns"
+      FRAME "More" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#1c70d4/2
+        TEXT "Label" 22,26 28x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="More"
+    FRAME "Home-Indicator" 0,63 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

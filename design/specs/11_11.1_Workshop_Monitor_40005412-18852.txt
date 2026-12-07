@@ -1,0 +1,139 @@
+# 11 — Workshop Monitor (Mobile) / 11.1 — Workshop Monitor [40005412:18852]
+FRAME "11.1 — Workshop Monitor" 80,80 432x1008 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Main-Scroll" 0,0 432x983 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,0 17x11 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 0,0 15x11 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,0 25x12 fill=#202020
+    FRAME "Header-Section" 0,41 432x69 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=16,24,16,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Left-Group" 24,16 206x37 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+        FRAME "Title-Block" 0,0 206x37 AL:V gap=2 pad=0,0,0,0
+          TEXT "Workshop Monitor" 0,0 164x22 fill=#202020 font=Inter/Bold/18 T="Workshop Monitor"
+          TEXT "Live bay space and turnaround tracking" 0,24 206x13 fill=#8d9eb2 font=Inter/Regular/11 T="Live bay space and turnaround tracking"
+      FRAME "Bay-Counter" 353,27 55x16 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+        INST "Badge" 0,0 55x16 fill=#ff424f stroke=#ffffff/1 r=8 AL:H gap=0 pad=0.5,4,0.5,4 main=CENTER cross=CENTER of="Badge / Type=Text"
+          TEXT "Text" 4,1 12x15 fill=#ffffff font=Inter/Bold/10 lh=1.5R align=CENTER T="10"
+    FRAME "Content" 0,110 432x873 AL:V gap=16 pad=20,20,20,20 stretch
+      FRAME "Summary-Banner" 20,20 392x67 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=12 pad=12,12,12,12 stretch
+        FRAME "Sum-Item" 12,12 106x43 AL:V gap=4 pad=0,0,0,0 cross=CENTER grow
+          TEXT "TOTAL BAYS" 17,0 72x15 fill=#8d9eb2 font=Inter/Regular/12 T="TOTAL BAYS"
+          TEXT "6" 46,19 14x24 fill=#202020 font=Inter/Bold/20 T="6"
+        FRAME "Divider-Line" 130,12 1x32 fill=#e6e6e6 AL:H gap=0 pad=0,0,0,0
+        FRAME "Sum-Item" 143,12 106x43 AL:V gap=4 pad=0,0,0,0 cross=CENTER grow
+          TEXT "OCCUPIED" 22,0 63x15 fill=#8d9eb2 font=Inter/Regular/12 T="OCCUPIED"
+          TEXT "3" 46,19 14x24 fill=#1c70d4 font=Inter/Bold/20 T="3"
+        FRAME "Divider-Line" 261,12 1x32 fill=#e6e6e6 AL:H gap=0 pad=0,0,0,0
+        FRAME "Sum-Item" 274,12 106x43 AL:V gap=4 pad=0,0,0,0 cross=CENTER grow
+          TEXT "AVAILABLE" 21,0 64x15 fill=#8d9eb2 font=Inter/Regular/12 T="AVAILABLE"
+          TEXT "2" 47,19 13x24 fill=#00c080 font=Inter/Bold/20 T="2"
+      TEXT "LIVE BAY WORKSPACE" 20,103 392x17 fill=#202020 stretch font=Inter/Bold/14 T="LIVE BAY WORKSPACE"
+      FRAME "Bays-List" 20,136 392x717 AL:V gap=12 pad=0,0,0,0 stretch
+        FRAME "Bay-Card-1" 0,0 392x137 fill=#ffffff stroke=#1c70d4/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+          FRAME "Card-Header" 16,16 360x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            FRAME "Bay-Name-Wrap" 0,0 90x22 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+              TEXT "Bay 1" 0,2 41x19 fill=#202020 font=Inter/Bold/16 T="Bay 1"
+              INST "Nano Chip" 49,0 41x22 fill=#2563eb*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Blue"
+                FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                  TEXT "Label" 0,0 29x14 fill=#2563eb font=SF Pro Rounded/Semibold/12 T="Label"
+            TEXT "WO-2024-011" 281,4 79x15 fill=#8d9eb2 font=Inter/Regular/12 T="WO-2024-011"
+          FRAME "Occupied-Body" 16,50 360x71 AL:V gap=8 pad=0,0,0,0 stretch
+            FRAME "Detail-Row" 0,0 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+              TEXT "Vehicle:" 0,0 48x16 fill=#8d9eb2 font=Inter/Regular/13 T="Vehicle:"
+              TEXT "Kia Seltos" 297,0 63x16 fill=#202020 font=Inter/Semi Bold/13 T="Kia Seltos"
+            FRAME "Detail-Row" 0,24 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+              TEXT "Technician:" 0,0 70x16 fill=#8d9eb2 font=Inter/Regular/13 T="Technician:"
+              TEXT "Vikram Singh" 279,0 81x16 fill=#202020 font=Inter/Regular/13 T="Vikram Singh"
+            FRAME "Progress-Group" 0,48 360x23 AL:V gap=4 pad=0,0,0,0 stretch
+              FRAME "Progress-Labels" 0,0 360x13 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+                TEXT "Turnaround Completion" 0,0 123x13 fill=#8d9eb2 font=Inter/Regular/11 T="Turnaround Completion"
+                TEXT "65%" 336,0 24x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="65%"
+              FRAME "Track" 0,17 360x6 fill=#f6f8f9 r=4 AL:H gap=0 pad=0,0,0,0 stretch
+                ROUNDED_RECTANGLE "Fill" 0,0 240x6 fill=#1c70d4 r=4 stretch
+        FRAME "Bay-Card-2" 0,149 392x137 fill=#ffffff stroke=#1c70d4/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+          FRAME "Card-Header" 16,16 360x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            FRAME "Bay-Name-Wrap" 0,0 92x22 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+              TEXT "Bay 2" 0,2 43x19 fill=#202020 font=Inter/Bold/16 T="Bay 2"
+              INST "Nano Chip" 51,0 41x22 fill=#2563eb*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Blue"
+                FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                  TEXT "Label" 0,0 29x14 fill=#2563eb font=SF Pro Rounded/Semibold/12 T="Label"
+            TEXT "WO-2024-012" 279,4 81x15 fill=#8d9eb2 font=Inter/Regular/12 T="WO-2024-012"
+          FRAME "Occupied-Body" 16,50 360x71 AL:V gap=8 pad=0,0,0,0 stretch
+            FRAME "Detail-Row" 0,0 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+              TEXT "Vehicle:" 0,0 48x16 fill=#8d9eb2 font=Inter/Regular/13 T="Vehicle:"
+              TEXT "Honda City" 290,0 70x16 fill=#202020 font=Inter/Semi Bold/13 T="Honda City"
+            FRAME "Detail-Row" 0,24 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+              TEXT "Technician:" 0,0 70x16 fill=#8d9eb2 font=Inter/Regular/13 T="Technician:"
+              TEXT "Amit Sharma" 281,0 79x16 fill=#202020 font=Inter/Regular/13 T="Amit Sharma"
+            FRAME "Progress-Group" 0,48 360x23 AL:V gap=4 pad=0,0,0,0 stretch
+              FRAME "Progress-Labels" 0,0 360x13 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+                TEXT "Turnaround Completion" 0,0 123x13 fill=#8d9eb2 font=Inter/Regular/11 T="Turnaround Completion"
+                TEXT "40%" 336,0 24x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="40%"
+              FRAME "Track" 0,17 360x6 fill=#f6f8f9 r=4 AL:H gap=0 pad=0,0,0,0 stretch
+                ROUNDED_RECTANGLE "Fill" 0,0 140x6 fill=#1c70d4 r=4 stretch
+        FRAME "Bay-Card-3" 0,298 392x82 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+          FRAME "Card-Header" 16,16 360x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            FRAME "Bay-Name-Wrap" 0,0 93x22 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+              TEXT "Bay 3" 0,2 44x19 fill=#202020 font=Inter/Bold/16 T="Bay 3"
+              INST "Nano Chip" 52,0 41x22 fill=#038c73*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Green"
+                FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                  TEXT "Label" 0,0 29x14 fill=#00c080 font=SF Pro Rounded/Semibold/12 T="Label"
+            TEXT "--" 348,4 12x15 fill=#8d9eb2 font=Inter/Regular/12 T="--"
+          FRAME "Empty-Body" 16,50 360x16 AL:H gap=8 pad=0,0,0,0 cross=CENTER stretch
+            FRAME "info-icon" 0,0 16x16
+              FRAME "info" 0,0 16x16
+                VECTOR "Vector" 1,1 13x13 stroke=#8d9eb2/2
+            TEXT "Ready to assign customer check-in vehicle" 24,0 263x16 fill=#8d9eb2 font=Inter/Regular/13 T="Ready to assign customer check-in vehicle"
+        FRAME "Bay-Card-4" 0,392 392x82 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+          FRAME "Card-Header" 16,16 360x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            FRAME "Bay-Name-Wrap" 0,0 93x22 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+              TEXT "Bay 4" 0,2 44x19 fill=#202020 font=Inter/Bold/16 T="Bay 4"
+              INST "Nano Chip" 52,0 41x22 fill=#e3ab00*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Yellow"
+                FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                  TEXT "Label" 0,0 29x14 fill=#e3ab00 font=SF Pro Rounded/Semibold/12 T="Label"
+            TEXT "--" 348,4 12x15 fill=#8d9eb2 font=Inter/Regular/12 T="--"
+          FRAME "Empty-Body" 16,50 360x16 AL:H gap=8 pad=0,0,0,0 cross=CENTER stretch
+            FRAME "info-icon" 0,0 16x16
+              FRAME "info" 0,0 16x16
+                VECTOR "Vector" 1,1 13x13 stroke=#8d9eb2/2
+            TEXT "Under regular hydraulic valve maintenance" 24,0 262x16 fill=#8d9eb2 font=Inter/Regular/13 T="Under regular hydraulic valve maintenance"
+        FRAME "Bay-Card-5" 0,486 392x137 fill=#ffffff stroke=#1c70d4/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+          FRAME "Card-Header" 16,16 360x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            FRAME "Bay-Name-Wrap" 0,0 92x22 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+              TEXT "Bay 5" 0,2 43x19 fill=#202020 font=Inter/Bold/16 T="Bay 5"
+              INST "Nano Chip" 51,0 41x22 fill=#2563eb*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Blue"
+                FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                  TEXT "Label" 0,0 29x14 fill=#2563eb font=SF Pro Rounded/Semibold/12 T="Label"
+            TEXT "WO-2024-015" 279,4 81x15 fill=#8d9eb2 font=Inter/Regular/12 T="WO-2024-015"
+          FRAME "Occupied-Body" 16,50 360x71 AL:V gap=8 pad=0,0,0,0 stretch
+            FRAME "Detail-Row" 0,0 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+              TEXT "Vehicle:" 0,0 48x16 fill=#8d9eb2 font=Inter/Regular/13 T="Vehicle:"
+              TEXT "BMW 3 Series" 272,0 88x16 fill=#202020 font=Inter/Semi Bold/13 T="BMW 3 Series"
+            FRAME "Detail-Row" 0,24 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+              TEXT "Technician:" 0,0 70x16 fill=#8d9eb2 font=Inter/Regular/13 T="Technician:"
+              TEXT "Sameer Khan" 278,0 82x16 fill=#202020 font=Inter/Regular/13 T="Sameer Khan"
+            FRAME "Progress-Group" 0,48 360x23 AL:V gap=4 pad=0,0,0,0 stretch
+              FRAME "Progress-Labels" 0,0 360x13 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+                TEXT "Turnaround Completion" 0,0 123x13 fill=#8d9eb2 font=Inter/Regular/11 T="Turnaround Completion"
+                TEXT "90%" 336,0 24x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="90%"
+              FRAME "Track" 0,17 360x6 fill=#f6f8f9 r=4 AL:H gap=0 pad=0,0,0,0 stretch
+                ROUNDED_RECTANGLE "Fill" 0,0 320x6 fill=#1c70d4 r=4 stretch
+        FRAME "Bay-Card-6" 0,635 392x82 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+          FRAME "Card-Header" 16,16 360x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            FRAME "Bay-Name-Wrap" 0,0 93x22 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+              TEXT "Bay 6" 0,2 44x19 fill=#202020 font=Inter/Bold/16 T="Bay 6"
+              INST "Nano Chip" 52,0 41x22 fill=#038c73*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Green"
+                FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                  TEXT "Label" 0,0 29x14 fill=#00c080 font=SF Pro Rounded/Semibold/12 T="Label"
+            TEXT "--" 348,4 12x15 fill=#8d9eb2 font=Inter/Regular/12 T="--"
+          FRAME "Empty-Body" 16,50 360x16 AL:H gap=8 pad=0,0,0,0 cross=CENTER stretch
+            FRAME "info-icon" 0,0 16x16
+              FRAME "info" 0,0 16x16
+                VECTOR "Vector" 1,1 13x13 stroke=#8d9eb2/2
+            TEXT "Ready to assign customer check-in vehicle" 24,0 263x16 fill=#8d9eb2 font=Inter/Regular/13 T="Ready to assign customer check-in vehicle"
+  FRAME "Home-Indicator" 0,983 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+    ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

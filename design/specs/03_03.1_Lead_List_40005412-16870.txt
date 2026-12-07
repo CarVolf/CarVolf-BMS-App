@@ -1,0 +1,139 @@
+# 03 — Leads Management (Mobile) / 03.1 — Lead List [40005412:16870]
+FRAME "03.1 — Lead List" 80,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0
+  FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+    TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+    FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+      FRAME "ios-signal" 0,1 17x11
+        VECTOR "Vector" 0,2 16x7 fill=#202020
+      FRAME "ios-wifi-signal" 23,1 15x11
+        VECTOR "Vector" 1,2 13x7 fill=#202020
+      FRAME "ios-battery-full" 44,0 25x12
+        VECTOR "Vector" 0,2 24x8 fill=#202020
+  FRAME "Mobile-Header" 0,41 432x72 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=12 pad=16,24,16,24 cross=CENTER stretch
+    TEXT "Title" 24,25 332x22 fill=#202020 grow font=Inter/Bold/18 T="Leads"
+    FRAME "Trailing-Icon" 368,16 40x40 fill=#ffffff stroke=#e6e6e6/1 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+      FRAME "sliders-horizontal" 11,11 18x18
+        VECTOR "Vector" 1,2 15x14 stroke=#202020/2
+  FRAME "Search-Bar-Container" 0,113 432x66 AL:H gap=0 pad=16,24,8,24 stretch
+    FRAME "Input-Wrapper" 24,16 384x42 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=12 pad=12,16,12,16 cross=CENTER grow
+      FRAME "search" 16,12 18x18
+        VECTOR "Vector" 2,2 14x14 stroke=#8d9eb2/2
+      TEXT "Placeholder" 46,12 104x18 fill=#8d9eb2 font=Inter/Regular/15 T="Search leads..."
+  FRAME "Tabs-Scroll-Container" 0,179 432x57 AL:H gap=8 pad=8,24,16,24 stretch
+    FRAME "Tab-Chip" 24,8 50x33 fill=#1c70d4 r=100 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER
+      TEXT "All" 16,8 18x17 fill=#ffffff font=Inter/Semi Bold/14 T="All"
+    FRAME "Tab-Chip" 82,8 63x33 fill=#ffffff stroke=#e6e6e6/1 r=100 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER
+      TEXT "New" 16,8 31x17 fill=#202020 font=Inter/Medium/14 T="New"
+    FRAME "Tab-Chip" 153,8 103x33 fill=#ffffff stroke=#e6e6e6/1 r=100 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER
+      TEXT "Contacted" 16,8 71x17 fill=#202020 font=Inter/Medium/14 T="Contacted"
+    FRAME "Tab-Chip" 264,8 92x33 fill=#ffffff stroke=#e6e6e6/1 r=100 AL:H gap=0 pad=8,16,8,16 main=CENTER cross=CENTER
+      TEXT "Qualified" 16,8 60x17 fill=#202020 font=Inter/Medium/14 T="Qualified"
+  FRAME "Leads-List" 0,236 432x612 AL:V gap=12 pad=0,24,0,24 grow stretch
+    FRAME "Lead-Card" 24,0 384x129 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+      FRAME "Card-Header" 16,16 352x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "Customer-Name" 0,2 132x19 fill=#202020 font=Inter/Bold/16 T="Rahul Deshmukh"
+        INST "Nano Chip" 311,0 41x22 fill=#2563eb*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Blue"
+          FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+            TEXT "Label" 0,0 29x14 fill=#2563eb font=SF Pro Rounded/Semibold/12 T="Label"
+      FRAME "Card-Details" 16,50 352x36 AL:V gap=4 pad=0,0,0,0 stretch
+        FRAME "Detail-Row" 0,0 104x16 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+          TEXT "Source:" 0,0 47x16 fill=#8d9eb2 font=Inter/Regular/13 T="Source:"
+          TEXT "Website" 53,0 51x16 fill=#202020 font=Inter/Medium/13 T="Website"
+        FRAME "Detail-Row" 0,20 160x16 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+          TEXT "Phone:" 0,0 43x16 fill=#8d9eb2 font=Inter/Regular/13 T="Phone:"
+          TEXT "+91 98230 14452" 49,0 111x16 fill=#202020 font=Inter/Medium/13 T="+91 98230 14452"
+      FRAME "Card-Footer" 16,98 352x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "Today, 10:15 AM" 0,0 93x15 fill=#8d9eb2 font=Inter/Regular/12 T="Today, 10:15 AM"
+        FRAME "chevron-right" 338,1 14x14
+          VECTOR "Vector" 5,4 4x7 stroke=#8d9eb2/2
+    FRAME "Lead-Card" 24,141 384x129 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+      FRAME "Card-Header" 16,16 352x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "Customer-Name" 0,2 111x19 fill=#202020 font=Inter/Bold/16 T="Siddharth Roy"
+        INST "Nano Chip" 311,0 41x22 fill=#e3ab00*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Yellow"
+          FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+            TEXT "Label" 0,0 29x14 fill=#e3ab00 font=SF Pro Rounded/Semibold/12 T="Label"
+      FRAME "Card-Details" 16,50 352x36 AL:V gap=4 pad=0,0,0,0 stretch
+        FRAME "Detail-Row" 0,0 125x16 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+          TEXT "Source:" 0,0 47x16 fill=#8d9eb2 font=Inter/Regular/13 T="Source:"
+          TEXT "Google Ads" 53,0 72x16 fill=#202020 font=Inter/Medium/13 T="Google Ads"
+        FRAME "Detail-Row" 0,20 155x16 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+          TEXT "Phone:" 0,0 43x16 fill=#8d9eb2 font=Inter/Regular/13 T="Phone:"
+          TEXT "+91 97110 56214" 49,0 106x16 fill=#202020 font=Inter/Medium/13 T="+91 97110 56214"
+      FRAME "Card-Footer" 16,98 352x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "Yesterday" 0,0 57x15 fill=#8d9eb2 font=Inter/Regular/12 T="Yesterday"
+        FRAME "chevron-right" 338,1 14x14
+          VECTOR "Vector" 5,4 4x7 stroke=#8d9eb2/2
+    FRAME "Lead-Card" 24,282 384x129 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+      FRAME "Card-Header" 16,16 352x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "Customer-Name" 0,2 104x19 fill=#202020 font=Inter/Bold/16 T="Priya Sharma"
+        INST "Nano Chip" 311,0 41x22 fill=#9333ea*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Purple"
+          FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+            TEXT "Label" 0,0 29x14 fill=#9333ea font=SF Pro Rounded/Semibold/12 T="Label"
+      FRAME "Card-Details" 16,50 352x36 AL:V gap=4 pad=0,0,0,0 stretch
+        FRAME "Detail-Row" 0,0 102x16 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+          TEXT "Source:" 0,0 47x16 fill=#8d9eb2 font=Inter/Regular/13 T="Source:"
+          TEXT "Referral" 53,0 49x16 fill=#202020 font=Inter/Medium/13 T="Referral"
+        FRAME "Detail-Row" 0,20 158x16 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+          TEXT "Phone:" 0,0 43x16 fill=#8d9eb2 font=Inter/Regular/13 T="Phone:"
+          TEXT "+91 95400 98110" 49,0 109x16 fill=#202020 font=Inter/Medium/13 T="+91 95400 98110"
+      FRAME "Card-Footer" 16,98 352x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "12 July 2026" 0,0 73x15 fill=#8d9eb2 font=Inter/Regular/12 T="12 July 2026"
+        FRAME "chevron-right" 338,1 14x14
+          VECTOR "Vector" 5,4 4x7 stroke=#8d9eb2/2
+    FRAME "Lead-Card" 24,423 384x129 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+      FRAME "Card-Header" 16,16 352x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "Customer-Name" 0,2 130x19 fill=#202020 font=Inter/Bold/16 T="Vikram Malhotra"
+        INST "Nano Chip" 311,0 41x22 fill=#038c73*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Green"
+          FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+            TEXT "Label" 0,0 29x14 fill=#00c080 font=SF Pro Rounded/Semibold/12 T="Label"
+      FRAME "Card-Details" 16,50 352x36 AL:V gap=4 pad=0,0,0,0 stretch
+        FRAME "Detail-Row" 0,0 100x16 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+          TEXT "Source:" 0,0 47x16 fill=#8d9eb2 font=Inter/Regular/13 T="Source:"
+          TEXT "Walk-in" 53,0 47x16 fill=#202020 font=Inter/Medium/13 T="Walk-in"
+        FRAME "Detail-Row" 0,20 162x16 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+          TEXT "Phone:" 0,0 43x16 fill=#8d9eb2 font=Inter/Regular/13 T="Phone:"
+          TEXT "+91 99980 43299" 49,0 113x16 fill=#202020 font=Inter/Medium/13 T="+91 99980 43299"
+      FRAME "Card-Footer" 16,98 352x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "10 July 2026" 0,0 73x15 fill=#8d9eb2 font=Inter/Regular/12 T="10 July 2026"
+        FRAME "chevron-right" 338,1 14x14
+          VECTOR "Vector" 5,4 4x7 stroke=#8d9eb2/2
+    FRAME "Lead-Card" 24,564 384x129 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+      FRAME "Card-Header" 16,16 352x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "Customer-Name" 0,2 96x19 fill=#202020 font=Inter/Bold/16 T="Anjali Gupta"
+        INST "Nano Chip" 311,0 41x22 fill=#9333ea*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Purple"
+          FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+            TEXT "Label" 0,0 29x14 fill=#9333ea font=SF Pro Rounded/Semibold/12 T="Label"
+      FRAME "Card-Details" 16,50 352x36 AL:V gap=4 pad=0,0,0,0 stretch
+        FRAME "Detail-Row" 0,0 115x16 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+          TEXT "Source:" 0,0 47x16 fill=#8d9eb2 font=Inter/Regular/13 T="Source:"
+          TEXT "Facebook" 53,0 62x16 fill=#202020 font=Inter/Medium/13 T="Facebook"
+        FRAME "Detail-Row" 0,20 155x16 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+          TEXT "Phone:" 0,0 43x16 fill=#8d9eb2 font=Inter/Regular/13 T="Phone:"
+          TEXT "+91 91234 56711" 49,0 106x16 fill=#202020 font=Inter/Medium/13 T="+91 91234 56711"
+      FRAME "Card-Footer" 16,98 352x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "09 July 2026" 0,0 75x15 fill=#8d9eb2 font=Inter/Regular/12 T="09 July 2026"
+        FRAME "chevron-right" 338,1 14x14
+          VECTOR "Vector" 5,4 4x7 stroke=#8d9eb2/2
+  FRAME "FAB-Wrapper" 352,780 56x56 AL:H gap=0 pad=0,0,0,0
+    FRAME "FAB" 0,0 56x56 fill=#1c70d4 r=100 AL:H gap=0 pad=16,16,16,16 main=CENTER cross=CENTER fx=DROP_SHADOW/12(0,4)#1c70d4@0.25
+      FRAME "plus" 16,16 24x24
+        VECTOR "Vector" 5,5 14x14 stroke=#ffffff/2.5
+  FRAME "Bottom-Nav-Bar" 0,848 432x63 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+    FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+      FRAME "icon" 25,0 22x22
+        VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+      TEXT "Label" 7,26 58x13 fill=#8d9eb2 font=Inter/Medium/11 T="Dashboard"
+    FRAME "Leads" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+      FRAME "icon" 25,0 22x22
+        VECTOR "Vector" 3,2 17x17 stroke=#1c70d4/2
+      TEXT "Label" 20,26 33x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="Leads"
+    FRAME "Appointments" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+      FRAME "icon" 25,0 22x22
+        VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+      TEXT "Label" -1,26 74x13 fill=#8d9eb2 font=Inter/Medium/11 T="Appointments"
+    FRAME "Customers" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+      FRAME "icon" 25,0 22x22
+        VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+      TEXT "Label" 7,26 58x13 fill=#8d9eb2 font=Inter/Medium/11 T="Customers"
+  FRAME "Home-Indicator" 0,911 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+    ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

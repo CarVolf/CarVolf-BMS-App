@@ -1,0 +1,78 @@
+# 11 — Workshop Monitor (Mobile) / 11.2 — Vehicle Bay Status [40005412:18977]
+FRAME "11.2 — Vehicle Bay Status" 552,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Main-Scroll" 0,0 432x732 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,0 17x11 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 0,0 15x11 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,0 25x12 fill=#202020
+    FRAME "Header-Section" 0,41 432x69 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=16,24,16,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Left-Group" 24,16 178x37 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+        FRAME "Back-Icon" 0,1 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+          FRAME "arrow-left" 10,10 16x16
+            VECTOR "Vector" 0,0 16x16 stroke=#202020/2
+        FRAME "Title-Block" 48,0 130x37 AL:V gap=2 pad=0,0,0,0
+          TEXT "Bay 2 Status" 0,0 110x22 fill=#202020 font=Inter/Bold/18 T="Bay 2 Status"
+          TEXT "Live Workspace Tracking" 0,24 130x13 fill=#8d9eb2 font=Inter/Regular/11 T="Live Workspace Tracking"
+    FRAME "Content" 0,110 432x622 AL:V gap=16 pad=20,20,20,20 stretch
+      FRAME "Bay-Hero-Card" 20,20 392x142 fill=#ffffff stroke=#1c70d4/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Title-Row" 16,16 360x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Active Job (WO-0142)" 0,0 198x22 fill=#202020 font=Inter/Bold/18 T="Active Job (WO-0142)"
+          INST "Nano Chip" 319,0 41x22 fill=#2563eb*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Blue"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#2563eb font=SF Pro Rounded/Semibold/12 T="Label"
+        LINE "Line" 16,50 360x0 stroke=#e6e6e6/1 stretch
+        FRAME "Grid-Data" 16,62 360x64 AL:V gap=8 pad=0,0,0,0 stretch
+          FRAME "Data-Row" 0,0 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+            TEXT "Vehicle model:" 0,0 90x16 fill=#8d9eb2 font=Inter/Regular/13 T="Vehicle model:"
+            TEXT "Honda City (Petrol)" 239,0 121x16 fill=#202020 font=Inter/Semi Bold/13 T="Honda City (Petrol)"
+          FRAME "Data-Row" 0,24 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+            TEXT "Reg Number:" 0,0 81x16 fill=#8d9eb2 font=Inter/Regular/13 T="Reg Number:"
+            TEXT "MH-12-CD-5678" 256,0 104x16 fill=#202020 font=Inter/Regular/13 T="MH-12-CD-5678"
+          FRAME "Data-Row" 0,48 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+            TEXT "Assigned Engineer:" 0,0 118x16 fill=#8d9eb2 font=Inter/Regular/13 T="Assigned Engineer:"
+            TEXT "Amit Sharma" 279,0 81x16 fill=#1c70d4 font=Inter/Semi Bold/13 T="Amit Sharma"
+      FRAME "Timeline-Block" 20,178 392x173 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        TEXT "Job Timeline" 16,16 88x17 fill=#202020 font=Inter/Bold/14 T="Job Timeline"
+        FRAME "Timeline-Items" 16,45 360x112 AL:V gap=16 pad=0,0,0,0 stretch
+          FRAME "Step" 0,0 360x16 AL:H gap=12 pad=0,0,0,0 cross=CENTER stretch
+            ELLIPSE "Done-Dot" 0,3 10x10 fill=#00c080
+            TEXT "Check-In Diagnostics Done" 22,0 276x16 fill=#202020 grow font=Inter/Regular/13 T="Check-In Diagnostics Done"
+            TEXT "10:00 AM" 310,2 50x13 fill=#8d9eb2 font=Inter/Regular/11 T="10:00 AM"
+          FRAME "Step" 0,32 360x16 AL:H gap=12 pad=0,0,0,0 cross=CENTER stretch
+            ELLIPSE "Done-Dot2" 0,3 10x10 fill=#00c080
+            TEXT "Brake Pad Replacement" 22,0 280x16 fill=#202020 grow font=Inter/Regular/13 T="Brake Pad Replacement"
+            TEXT "11:15 AM" 314,2 46x13 fill=#8d9eb2 font=Inter/Regular/11 T="11:15 AM"
+          FRAME "Step" 0,64 360x16 AL:H gap=12 pad=0,0,0,0 cross=CENTER stretch
+            ELLIPSE "Active-Dot" 0,3 10x10 fill=#1c70d4
+            TEXT "Engine Tuning & Oil Filter" 22,0 266x16 fill=#1c70d4 grow font=Inter/Semi Bold/13 T="Engine Tuning & Oil Filter"
+            TEXT "In Progress" 300,2 60x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="In Progress"
+          FRAME "Step" 0,96 360x16 AL:H gap=12 pad=0,0,0,0 cross=CENTER stretch
+            ELLIPSE "Pending-Dot" 0,3 10x10 fill=#d6d6d6
+            TEXT "Final Wash & QC Checklist" 22,0 283x16 fill=#8d9eb2 grow font=Inter/Regular/13 T="Final Wash & QC Checklist"
+            TEXT "Pending" 317,2 43x13 fill=#8d9eb2 font=Inter/Regular/11 T="Pending"
+      FRAME "Parts-Block" 20,367 392x117 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        TEXT "Parts Ordered" 16,16 96x17 fill=#202020 font=Inter/Bold/14 T="Parts Ordered"
+        FRAME "Part-Row" 16,45 360x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          TEXT "Mobil 1 Synthetic Engine Oil" 0,0 171x16 fill=#202020 font=Inter/Regular/13 T="Mobil 1 Synthetic Engine Oil"
+          INST "Nano Chip" 319,0 41x22 fill=#038c73*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Green"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#00c080 font=SF Pro Rounded/Semibold/12 T="Label"
+        FRAME "Part-Row" 16,79 360x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          TEXT "Bosch Air Filter Element" 0,0 147x16 fill=#202020 font=Inter/Regular/13 T="Bosch Air Filter Element"
+          INST "Nano Chip" 319,0 41x22 fill=#e3ab00*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Yellow"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#e3ab00 font=SF Pro Rounded/Semibold/12 T="Label"
+      FRAME "Actions-Group" 20,500 392x102 AL:V gap=10 pad=12,0,12,0 stretch
+        INST "Button-CVG" 0,12 392x40 fill=#1c70d4 r=8 AL:H gap=8 pad=12,16,12,16 main=CENTER cross=CENTER stretch of="Button-CVG / Button Type=Admin, IsActive=True"
+          FRAME "Text" 16,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+            TEXT "Button" 0,0 52x18 fill=#f6f8f9 font=SF Pro Rounded/Medium/20 lh=20P align=CENTER T="Button"
+        INST "Button-CVG" 0,62 392x40 fill=#f6f8f9 stroke=#e6e6e6/0.5 r=8 AL:H gap=8 pad=12,16,12,16 main=CENTER cross=CENTER stretch of="Button-CVG / Button Type=Admin, IsActive=False"
+          FRAME "Text" 16,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+            TEXT "Button" 0,0 52x18 fill=#202020 font=SF Pro Rounded/Regular/18 lh=18P align=CENTER T="Button"
+  FRAME "Home-Indicator" 0,911 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+    ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

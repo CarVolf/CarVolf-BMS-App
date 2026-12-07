@@ -1,0 +1,121 @@
+# 25 — AI & Automation (Mobile) / 25.2 — Predictive Maintenance [40005412:23127]
+FRAME "25.2 — Predictive Maintenance" 552,80 432x1152 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Frame" 0,0 432x1064 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x43 AL:H gap=0 pad=14,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,14 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,17 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,2 16x7 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 1,2 13x7 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,2 24x8 fill=#202020
+    FRAME "Header" 0,43 432x84 fill=#ffffff stroke=#e6e6e6/1 AL:V gap=8 pad=8,24,16,24 stretch
+      FRAME "Frame" 24,8 384x36 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        FRAME "Frame" 0,0 272x36 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+          FRAME "Back-Icon" 0,0 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+            FRAME "Frame" 10,10 16x16
+              VECTOR "Vector" 3,3 9x9 stroke=#202020/2
+          TEXT "Predictive Diagnostics" 48,6 224x24 fill=#202020 font=Inter/Extra Bold/20 T="Predictive Diagnostics"
+        FRAME "Badge-Icon" 352,2 32x32 fill=#ebf3fc r=8 AL:H gap=0 pad=6,6,6,6
+          FRAME "cpu" 6,6 20x20
+            VECTOR "Vector" 2,2 17x17 stroke=#1c70d4/2
+      TEXT "Telematics and history-based breakdown prediction analytics" 24,52 384x16 fill=#8d9eb2 stretch font=Inter/Regular/13 T="Telematics and history-based breakdown prediction analytics"
+    FRAME "Frame" 0,127 432x937 AL:V gap=16 pad=20,20,20,20 stretch
+      FRAME "Frame" 20,20 392x112 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=16 pad=16,16,16,16 cross=CENTER stretch
+        INST "Pie Chart" 16,16 80x80 AL:H gap=10 pad=4,4,4,4 main=CENTER cross=CENTER of="Pie Chart"
+          FRAME "Graph" 4,4 72x72 grow
+            ELLIPSE "Base Bar" 0,0 72x72 fill=#f01616 r=2 op=0.16
+            ELLIPSE "Bar" 0,0 72x72 fill=#f01616 r=2 op=0.80
+            FRAME "Text" 13,28 46x16 AL:V gap=0 pad=0,2,0,2 main=CENTER cross=CENTER
+              FRAME "Text 1" 2,0 42x16 AL:H gap=0 pad=0,0,0,0 main=CENTER
+                TEXT "Title" 0,0 34x16 fill=#f01616 font=SF Pro Rounded/Medium/16 lh=16P T="66.9"
+                TEXT "Title" 34,0 8x12 fill=#f01616 font=Geist/Regular/8 T="%"
+        FRAME "Frame" 112,30 264x52 AL:V gap=4 pad=0,0,0,0 grow
+          TEXT "Diagnostics Accuracy" 0,0 161x18 fill=#202020 font=Inter/Bold/15 T="Diagnostics Accuracy"
+          TEXT "High confidence telemetry models aligned across 1.2k monitored vehicles." 0,22 264x30 fill=#8d9eb2 stretch font=Inter/Regular/12 T="High confidence telemetry models aligned across 1.2k monitored vehicles."
+      TEXT "Vehicles Requiring Prompt Attention" 20,148 249x17 fill=#202020 font=Inter/Bold/14 T="Vehicles Requiring Prompt Attention"
+      FRAME "Frame" 20,181 392x736 AL:V gap=12 pad=0,0,0,0 stretch
+        FRAME "Frame" 0,0 392x175 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+          FRAME "Frame" 16,16 360x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "Honda City (MH-02-AB-1234)" 0,3 220x17 fill=#202020 font=Inter/Bold/14 T="Honda City (MH-02-AB-1234)"
+            INST "Nano Chip" 319,0 41x22 fill=#f01616*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Red"
+              FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Label" 0,0 29x14 fill=#f01616 font=SF Pro Rounded/Semibold/12 T="Label"
+          FRAME "Frame" 16,50 360x35 AL:V gap=4 pad=0,0,0,0 stretch
+            TEXT "Predicted Issue: Front Brake Pads Wear" 0,0 245x16 fill=#808080 font=Inter/Regular/13 T="Predicted Issue: Front Brake Pads Wear"
+            TEXT "Confidence Rate: 96%" 0,20 127x15 fill=#8d9eb2 font=Inter/Regular/12 T="Confidence Rate: 96%"
+          LINE "Line" 16,97 360x0 stroke=#e6e6e6/0.6000000238418579 stretch
+          FRAME "Frame" 16,109 360x50 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "₹4,500" 0,17 50x17 fill=#1c70d4 font=Inter/Bold/14 T="₹4,500"
+            INST "Button-CVG" 252,0 108x50 fill=#1c70d4 r=8 AL:H gap=8 pad=12,16,12,16 main=CENTER cross=CENTER of="Button-CVG / Button Type=Admin, IsActive=True"
+              FRAME "Text" 16,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Button" 0,0 52x18 fill=#f6f8f9 font=SF Pro Rounded/Medium/20 lh=20P align=CENTER T="Button"
+        FRAME "Frame" 0,187 392x175 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+          FRAME "Frame" 16,16 360x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "Maruti Swift (MH-04-CD-5678)" 0,3 220x17 fill=#202020 font=Inter/Bold/14 T="Maruti Swift (MH-04-CD-5678)"
+            INST "Nano Chip" 319,0 41x22 fill=#e3ab00*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Yellow"
+              FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Label" 0,0 29x14 fill=#e3ab00 font=SF Pro Rounded/Semibold/12 T="Label"
+          FRAME "Frame" 16,50 360x35 AL:V gap=4 pad=0,0,0,0 stretch
+            TEXT "Predicted Issue: Clutch Overhaul Warning" 0,0 260x16 fill=#808080 font=Inter/Regular/13 T="Predicted Issue: Clutch Overhaul Warning"
+            TEXT "Confidence Rate: 88%" 0,20 127x15 fill=#8d9eb2 font=Inter/Regular/12 T="Confidence Rate: 88%"
+          LINE "Line" 16,97 360x0 stroke=#e6e6e6/0.6000000238418579 stretch
+          FRAME "Frame" 16,109 360x50 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "₹12,800" 0,17 57x17 fill=#1c70d4 font=Inter/Bold/14 T="₹12,800"
+            INST "Button-CVG" 252,0 108x50 fill=#1c70d4 r=8 AL:H gap=8 pad=12,16,12,16 main=CENTER cross=CENTER of="Button-CVG / Button Type=Admin, IsActive=True"
+              FRAME "Text" 16,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Button" 0,0 52x18 fill=#f6f8f9 font=SF Pro Rounded/Medium/20 lh=20P align=CENTER T="Button"
+        FRAME "Frame" 0,374 392x175 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+          FRAME "Frame" 16,16 360x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "BMW 3 Series (MH-12-EF-9012)" 0,3 220x17 fill=#202020 font=Inter/Bold/14 T="BMW 3 Series (MH-12-EF-9012)"
+            INST "Nano Chip" 319,0 41x22 fill=#f01616*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Red"
+              FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Label" 0,0 29x14 fill=#f01616 font=SF Pro Rounded/Semibold/12 T="Label"
+          FRAME "Frame" 16,50 360x35 AL:V gap=4 pad=0,0,0,0 stretch
+            TEXT "Predicted Issue: Transmission Heat Spikes" 0,0 265x16 fill=#808080 font=Inter/Regular/13 T="Predicted Issue: Transmission Heat Spikes"
+            TEXT "Confidence Rate: 74%" 0,20 126x15 fill=#8d9eb2 font=Inter/Regular/12 T="Confidence Rate: 74%"
+          LINE "Line" 16,97 360x0 stroke=#e6e6e6/0.6000000238418579 stretch
+          FRAME "Frame" 16,109 360x50 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "₹45,000" 0,17 59x17 fill=#1c70d4 font=Inter/Bold/14 T="₹45,000"
+            INST "Button-CVG" 252,0 108x50 fill=#1c70d4 r=8 AL:H gap=8 pad=12,16,12,16 main=CENTER cross=CENTER of="Button-CVG / Button Type=Admin, IsActive=True"
+              FRAME "Text" 16,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Button" 0,0 52x18 fill=#f6f8f9 font=SF Pro Rounded/Medium/20 lh=20P align=CENTER T="Button"
+        FRAME "Frame" 0,561 392x175 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+          FRAME "Frame" 16,16 360x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "Hyundai i20 (MH-43-XY-3456)" 0,3 220x17 fill=#202020 font=Inter/Bold/14 T="Hyundai i20 (MH-43-XY-3456)"
+            INST "Nano Chip" 319,0 41x22 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Default"
+              FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Label" 0,0 29x14 fill=#202020 font=SF Pro Rounded/Semibold/12 T="Label"
+          FRAME "Frame" 16,50 360x35 AL:V gap=4 pad=0,0,0,0 stretch
+            TEXT "Predicted Issue: Suspension Bushing Play" 0,0 260x16 fill=#808080 font=Inter/Regular/13 T="Predicted Issue: Suspension Bushing Play"
+            TEXT "Confidence Rate: 68%" 0,20 127x15 fill=#8d9eb2 font=Inter/Regular/12 T="Confidence Rate: 68%"
+          LINE "Line" 16,97 360x0 stroke=#e6e6e6/0.6000000238418579 stretch
+          FRAME "Frame" 16,109 360x50 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "₹6,200" 0,17 50x17 fill=#1c70d4 font=Inter/Bold/14 T="₹6,200"
+            INST "Button-CVG" 252,0 108x50 fill=#1c70d4 r=8 AL:H gap=8 pad=12,16,12,16 main=CENTER cross=CENTER of="Button-CVG / Button Type=Admin, IsActive=True"
+              FRAME "Text" 16,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Button" 0,0 52x18 fill=#f6f8f9 font=SF Pro Rounded/Medium/20 lh=20P align=CENTER T="Button"
+  FRAME "Nav-And-Indicator" 0,1064 432x88 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Bottom-Nav-Bar" 0,0 432x63 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Home" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "Frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Home" 21,26 31x13 fill=#8d9eb2 font=Inter/Medium/11 T="Home"
+      FRAME "Diagnostics" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "Frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#1c70d4/2
+        TEXT "Diagnostics" 5,26 63x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="Diagnostics"
+      FRAME "Alerts" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "Frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+          FRAME "Frame" 9,-2 15x16 AL:H gap=0 pad=0,0,0,0
+            INST "Badge" 0,0 15x16 fill=#ff424f stroke=#ffffff/1 r=8 AL:H gap=0 pad=0.5,4,0.5,4 main=CENTER cross=CENTER of="Badge / Type=Text"
+              TEXT "Text" 4,1 12x15 fill=#ffffff font=Inter/Bold/10 lh=1.5R align=CENTER T="10"
+        TEXT "Alerts" 20,26 32x13 fill=#8d9eb2 font=Inter/Medium/11 T="Alerts"
+      FRAME "Insights" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "Frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Insights" 15,26 42x13 fill=#8d9eb2 font=Inter/Medium/11 T="Insights"
+    FRAME "Home-Indicator" 0,63 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

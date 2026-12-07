@@ -1,0 +1,96 @@
+# 10 — Work Orders (Mobile) / 10.1 — Work Order Dashboard [40005412:18680]
+FRAME "10.1 — Work Order Dashboard" 80,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0
+  FRAME "Header-Section" 0,0 432x112 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,2 16x7 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 1,2 13x7 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,2 24x8 fill=#202020
+    FRAME "Header" 0,41 432x71 fill=#ffffff stroke=#e6e6e6/1 AL:V gap=4 pad=8,24,16,24 stretch
+      FRAME "Frame" 24,8 384x27 AL:H gap=12 pad=0,0,0,0 cross=CENTER stretch
+        TEXT "Work Orders" 0,0 384x27 fill=#202020 grow font=Inter/Bold/22 T="Work Orders"
+      TEXT "Live tracking of workshop floor" 24,39 384x16 fill=#8d9eb2 stretch font=Inter/Regular/13 T="Live tracking of workshop floor"
+  FRAME "Content" 0,112 432x574 AL:V gap=16 pad=16,16,16,16 stretch
+    FRAME "Frame" 16,16 400x82 AL:H gap=8 pad=0,0,0,0 stretch
+      FRAME "Frame" 0,0 128x82 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=4 pad=12,12,12,12 grow
+        TEXT "In Progress" 12,12 67x12 fill=#8d9eb2 font=Inter/Semi Bold/10 T="In Progress"
+        TEXT "12" 12,28 21x22 fill=#202020 font=Inter/Bold/18 T="12"
+        FRAME "Frame" 12,54 71x16 fill=#fffbeb r=4 AL:H gap=0 pad=2,6,2,6
+          TEXT "Active State" 6,2 59x12 fill=#e3ab00 font=Inter/Semi Bold/10 T="Active State"
+      FRAME "Frame" 136,0 128x82 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=4 pad=12,12,12,12 grow
+        TEXT "Completed" 12,12 63x12 fill=#8d9eb2 font=Inter/Semi Bold/10 T="Completed"
+        TEXT "8" 12,28 12x22 fill=#202020 font=Inter/Bold/18 T="8"
+        FRAME "Frame" 12,54 71x16 fill=#ecfdf5 r=4 AL:H gap=0 pad=2,6,2,6
+          TEXT "Active State" 6,2 59x12 fill=#00c080 font=Inter/Semi Bold/10 T="Active State"
+      FRAME "Frame" 272,0 128x82 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=4 pad=12,12,12,12 grow
+        TEXT "On Hold" 12,12 46x12 fill=#8d9eb2 font=Inter/Semi Bold/10 T="On Hold"
+        TEXT "3" 12,28 12x22 fill=#202020 font=Inter/Bold/18 T="3"
+        FRAME "Frame" 12,54 71x16 fill=#fff1f2 r=4 AL:H gap=0 pad=2,6,2,6
+          TEXT "Active State" 6,2 59x12 fill=#ff1619 font=Inter/Semi Bold/10 T="Active State"
+    FRAME "Frame" 16,114 400x444 AL:V gap=12 pad=0,0,0,0 stretch
+      FRAME "Frame" 0,0 400x140 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 368x21 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "WO-2024-0342" 0,2 120x18 fill=#1c70d4 font=Inter/Bold/15 T="WO-2024-0342"
+          FRAME "Frame" 292,0 76x21 fill=#fffbeb r=6 AL:H gap=0 pad=4,8,4,8
+            TEXT "In Progress" 8,4 60x13 fill=#e3ab00 font=Inter/Semi Bold/11 T="In Progress"
+        FRAME "Frame" 16,49 368x36 AL:V gap=4 pad=0,0,0,0 stretch
+          TEXT "Anjali Gupta • Hyundai Creta" 0,0 194x17 fill=#202020 font=Inter/Semi Bold/14 T="Anjali Gupta • Hyundai Creta"
+          TEXT "Technician: Vikram Singh" 0,21 142x15 fill=#8d9eb2 font=Inter/Regular/12 T="Technician: Vikram Singh"
+        FRAME "Frame" 16,97 368x27 AL:V gap=6 pad=0,0,0,0 stretch
+          FRAME "Frame" 0,0 368x13 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+            TEXT "Completion Progress" 0,0 109x13 fill=#8d9eb2 font=Inter/Regular/11 T="Completion Progress"
+            TEXT "40%" 344,0 24x13 fill=#202020 font=Inter/Semi Bold/11 T="40%"
+          FRAME "ProgressBar-Track" 0,19 368x8 fill=#f6f8f9 r=4 AL:H gap=0 pad=0,0,0,0 stretch
+            ROUNDED_RECTANGLE "ProgressBar-Fill" 0,0 160x8 fill=#1c70d4 stretch
+      FRAME "Frame" 0,152 400x140 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 368x21 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "WO-2024-0343" 0,2 120x18 fill=#1c70d4 font=Inter/Bold/15 T="WO-2024-0343"
+          FRAME "Frame" 293,0 75x21 fill=#ecfdf5 r=6 AL:H gap=0 pad=4,8,4,8
+            TEXT "Completed" 8,4 59x13 fill=#00c080 font=Inter/Semi Bold/11 T="Completed"
+        FRAME "Frame" 16,49 368x36 AL:V gap=4 pad=0,0,0,0 stretch
+          TEXT "Sarah Khan • Maruti Swift" 0,0 174x17 fill=#202020 font=Inter/Semi Bold/14 T="Sarah Khan • Maruti Swift"
+          TEXT "Technician: Rohan Patil" 0,21 131x15 fill=#8d9eb2 font=Inter/Regular/12 T="Technician: Rohan Patil"
+        FRAME "Frame" 16,97 368x27 AL:V gap=6 pad=0,0,0,0 stretch
+          FRAME "Frame" 0,0 368x13 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+            TEXT "Completion Progress" 0,0 109x13 fill=#8d9eb2 font=Inter/Regular/11 T="Completion Progress"
+            TEXT "100%" 338,0 30x13 fill=#202020 font=Inter/Semi Bold/11 T="100%"
+          FRAME "ProgressBar-Track" 0,19 368x8 fill=#f6f8f9 r=4 AL:H gap=0 pad=0,0,0,0 stretch
+            ROUNDED_RECTANGLE "ProgressBar-Fill" 0,0 400x8 fill=#00c080 stretch
+      FRAME "Frame" 0,304 400x140 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 368x21 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "WO-2024-0344" 0,2 121x18 fill=#1c70d4 font=Inter/Bold/15 T="WO-2024-0344"
+          FRAME "Frame" 309,0 59x21 fill=#fff1f2 r=6 AL:H gap=0 pad=4,8,4,8
+            TEXT "On Hold" 8,4 43x13 fill=#ff1619 font=Inter/Semi Bold/11 T="On Hold"
+        FRAME "Frame" 16,49 368x36 AL:V gap=4 pad=0,0,0,0 stretch
+          TEXT "Rajesh Singh • BMW 3 Series" 0,0 196x17 fill=#202020 font=Inter/Semi Bold/14 T="Rajesh Singh • BMW 3 Series"
+          TEXT "Technician: Sameer Khan" 0,21 143x15 fill=#8d9eb2 font=Inter/Regular/12 T="Technician: Sameer Khan"
+        FRAME "Frame" 16,97 368x27 AL:V gap=6 pad=0,0,0,0 stretch
+          FRAME "Frame" 0,0 368x13 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+            TEXT "Completion Progress" 0,0 109x13 fill=#8d9eb2 font=Inter/Regular/11 T="Completion Progress"
+            TEXT "10%" 346,0 22x13 fill=#202020 font=Inter/Semi Bold/11 T="10%"
+          FRAME "ProgressBar-Track" 0,19 368x8 fill=#f6f8f9 r=4 AL:H gap=0 pad=0,0,0,0 stretch
+            ROUNDED_RECTANGLE "ProgressBar-Fill" 0,0 40x8 fill=#1c70d4 stretch
+  FRAME "Footer-Section" 0,686 432x88 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Bottom-Nav-Bar" 0,0 432x63 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "home" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Dashboard" 7,26 58x13 fill=#8d9eb2 font=Inter/Medium/11 T="Dashboard"
+      FRAME "Estimates" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "file" 25,0 22x22
+          VECTOR "Vector" 4,2 15x18 stroke=#8d9eb2/2
+        TEXT "Estimates" 10,26 52x13 fill=#8d9eb2 font=Inter/Medium/11 T="Estimates"
+      FRAME "WorkOrders" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "settings" 25,0 22x22
+          VECTOR "Vector" 3,2 16x18 stroke=#1c70d4/2
+        TEXT "Work Orders" 3,26 67x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="Work Orders"
+      FRAME "More" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "settings" 25,0 22x22
+          VECTOR "Vector" 3,2 16x18 stroke=#8d9eb2/2
+        TEXT "More" 23,26 27x13 fill=#8d9eb2 font=Inter/Medium/11 T="More"
+    FRAME "Home-Indicator" 0,63 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

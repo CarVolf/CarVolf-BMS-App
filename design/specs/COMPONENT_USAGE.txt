@@ -1,0 +1,64 @@
+58	Text-CVG / Atom Text=Vertical
+43	Button-CVG / Button Type=Admin, IsActive=True
+40	Nano Chip / Property 1=Green
+36	Calendar Button / State=Default
+36	Switch / Switch=True
+34	Nano Chip / Property 1=Blue
+29	Text-CVG / Atom Text=Horizontal
+29	Nano Chip / Property 1=Default
+24	Nano Chip / Property 1=Yellow
+21	Nano Chip / Property 1=Red
+17	Initials & Picture / Picture Type=False
+16	Initials & Picture / Picture Type=True
+15	Switch / Switch=False
+13	Button-CVG / Button Type=Admin, IsActive=False
+10	Input-CVG / State=Email
+8	Status Bar Section
+8	Status Bar Atom / Change Bar=Status Bar
+8	Time / Dark=False
+8	9:41
+8	Dynamic Island Atom/True
+8	Network / strength=Good signal, Dark=False
+8	Data / connectivity=Wifi, Dark=False
+8	Battery New / Charge status=Medium, Dark=False
+8	Top Bar
+8	Smart Heading / Property 1=Smart
+8	Loading Bar
+8	Badge / Type=Text
+8	Button-CVG / Button Type=App, IsActive=True
+7	JinIcon/mail
+7	Text
+6	Status Bar Atom / Change Bar=Gesture
+6	KPI Card
+6	JinIcon/plus
+6	Engineer Profile-CVG / Profile Type=Default
+6	JinIcon/star
+6	Nano Chip / Property 1=Purple
+6	Smart Text Atom
+6	Chevron / Chevron Type=Dropdown, Change Direction=False
+5	JinIcon/home
+5	Bottom Nav Icon / Icon Type=Application, IsActive=False
+5	Input CarVolf/Dropdown
+5	Calendar Button / State=Disabled
+4	JinIcon/chevron-down
+4	Stat Card / Card Style=Default
+4	Tabs / Size=Small, IsActive=False
+4	Chip-CVG / Chip Type=Default
+3	Car Card / Change Card=Small
+3	Pie Chart
+2	Check/Radio / Type=Check Box, IsChecked=False
+2	Tabs / Size=Small, IsActive=True
+2	Button / Size=Small, Button Active=False
+1	Input-CVG / State=OTP
+1	Bottom Nav / Menu Type=App
+1	JinIcon/calendar
+1	JinIcon/car
+1	JinIcon/clock
+1	JinIcon/user
+1	Search Bar / Search Type=Default
+1	JinIcon/search
+1	Specification Form
+1	Calender-CVG / Change Calendar=True
+1	JinIcon/chevron-left
+1	JinIcon/chevron-right
+1	Calendar Button / State=Active

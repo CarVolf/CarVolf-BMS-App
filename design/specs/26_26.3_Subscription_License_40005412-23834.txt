@@ -1,0 +1,113 @@
+# 26 — Super Admin (Mobile) / 26.3 — Subscription & License [40005412:23834]
+FRAME "26.3 — Subscription & License" 1024,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Frame" 0,0 432x791 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,2 16x7 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 1,2 13x7 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,2 24x8 fill=#202020
+    FRAME "Nav-Header" 0,41 432x69 fill=#ffffff stroke=#e6e6e6/1 AL:V gap=8 pad=16,24,16,24 stretch
+      FRAME "Frame" 24,16 384x37 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        FRAME "Frame" 0,0 260x37 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+          FRAME "Back-Icon" 0,1 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+            FRAME "arrow-left" 10,10 16x16
+              VECTOR "Vector" 3,3 9x9 stroke=#202020/2
+          FRAME "Frame" 48,0 212x37 AL:V gap=2 pad=0,0,0,0
+            TEXT "CRM Revenue" 0,0 80x13 fill=#8d9eb2 font=Inter/Bold/11 ls=1R T="CRM Revenue"
+            TEXT "Subscription & Licenses" 0,15 212x22 fill=#202020 font=Inter/Bold/18 T="Subscription & Licenses"
+    FRAME "Body" 0,110 432x681 AL:V gap=16 pad=20,20,20,20 stretch
+      FRAME "Frame" 20,20 392x80 AL:H gap=8 pad=0,0,0,0 stretch
+        FRAME "Frame" 0,0 125x80 fill=#ffffff stroke=#e6e6e6/1 r=10 AL:V gap=4 pad=12,12,12,12 grow
+          TEXT "Active Licenses" 12,12 82x13 fill=#8d9eb2 font=Inter/Regular/11 T="Active Licenses"
+          TEXT "38" 12,29 27x24 fill=#202020 font=Inter/Bold/20 T="38"
+          TEXT "across 14 tenants" 12,57 76x11 fill=#8d9eb2 font=Inter/Regular/9 T="across 14 tenants"
+        FRAME "Frame" 133,0 125x80 fill=#ffffff stroke=#e6e6e6/1 r=10 AL:V gap=4 pad=12,12,12,12 grow
+          TEXT "MRR" 12,12 24x13 fill=#8d9eb2 font=Inter/Regular/11 T="MRR"
+          TEXT "$14.2K" 12,29 69x24 fill=#202020 font=Inter/Bold/20 T="$14.2K"
+          TEXT "+12% this month" 12,57 71x11 fill=#8d9eb2 font=Inter/Regular/9 T="+12% this month"
+        FRAME "Frame" 267,0 125x80 fill=#ffffff stroke=#e6e6e6/1 r=10 AL:V gap=4 pad=12,12,12,12 grow
+          TEXT "Expiring Soon" 12,12 72x13 fill=#8d9eb2 font=Inter/Regular/11 T="Expiring Soon"
+          TEXT "4" 12,29 14x24 fill=#202020 font=Inter/Bold/20 T="4"
+          TEXT "within 30 days" 12,57 63x11 fill=#8d9eb2 font=Inter/Regular/9 T="within 30 days"
+      TEXT "Active Tenant Subscriptions" 20,116 392x17 fill=#202020 stretch font=Inter/Bold/14 T="Active Tenant Subscriptions"
+      FRAME "Frame" 20,149 392x160 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 360x35 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 172x35 AL:V gap=2 pad=0,0,0,0
+            TEXT "Apex Autocare Mumbai" 0,0 172x18 fill=#202020 font=Inter/Bold/15 T="Apex Autocare Mumbai"
+            TEXT "Enterprise Premium" 0,20 111x15 fill=#8d9eb2 font=Inter/Regular/12 T="Enterprise Premium"
+          FRAME "Frame" 320,7 40x21 fill=#ecfdf5 r=6 AL:H gap=0 pad=4,8,4,8 main=CENTER cross=CENTER
+            TEXT "Paid" 8,4 24x13 fill=#059669 font=Inter/Semi Bold/11 T="Paid"
+        LINE "Line" 16,63 360x0 stroke=#f1f5f9/1 stretch
+        FRAME "Frame" 16,75 360x32 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          FRAME "Frame" 0,0 133x31 AL:V gap=2 pad=0,0,0,0
+            TEXT "Validity Period" 0,0 75x13 fill=#8d9eb2 font=Inter/Regular/11 T="Validity Period"
+            TEXT "Jan 2026 - Dec 2026" 0,15 133x16 fill=#202020 font=Inter/Semi Bold/13 T="Jan 2026 - Dec 2026"
+          FRAME "Frame" 266,0 94x32 AL:V gap=2 pad=0,0,0,0 cross=MAX
+            TEXT "Recurring Amount" 0,0 94x13 fill=#8d9eb2 font=Inter/Regular/11 T="Recurring Amount"
+            TEXT "$1,850/mo" 19,15 75x17 fill=#1c70d4 font=Inter/Bold/14 T="$1,850/mo"
+        FRAME "Frame" 16,119 360x25 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Auto-Renewal: On" 0,5 104x15 fill=#8d9eb2 font=Inter/Regular/12 T="Auto-Renewal: On"
+          FRAME "Frame" 252,0 108x25 fill=#f6f8f9 r=6 AL:H gap=0 pad=6,12,6,12
+            TEXT "Manage Invoice" 12,6 84x13 fill=#202020 font=Inter/Semi Bold/11 T="Manage Invoice"
+      FRAME "Frame" 20,325 392x160 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 360x35 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 145x35 AL:V gap=2 pad=0,0,0,0
+            TEXT "Zenith Motors Delhi" 0,0 145x18 fill=#202020 font=Inter/Bold/15 T="Zenith Motors Delhi"
+            TEXT "Scale Pro Plus" 0,20 81x15 fill=#8d9eb2 font=Inter/Regular/12 T="Scale Pro Plus"
+          FRAME "Frame" 320,7 40x21 fill=#ecfdf5 r=6 AL:H gap=0 pad=4,8,4,8 main=CENTER cross=CENTER
+            TEXT "Paid" 8,4 24x13 fill=#059669 font=Inter/Semi Bold/11 T="Paid"
+        LINE "Line" 16,63 360x0 stroke=#f1f5f9/1 stretch
+        FRAME "Frame" 16,75 360x32 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          FRAME "Frame" 0,0 135x31 AL:V gap=2 pad=0,0,0,0
+            TEXT "Validity Period" 0,0 75x13 fill=#8d9eb2 font=Inter/Regular/11 T="Validity Period"
+            TEXT "Mar 2026 - Sep 2026" 0,15 135x16 fill=#202020 font=Inter/Semi Bold/13 T="Mar 2026 - Sep 2026"
+          FRAME "Frame" 266,0 94x32 AL:V gap=2 pad=0,0,0,0 cross=MAX
+            TEXT "Recurring Amount" 0,0 94x13 fill=#8d9eb2 font=Inter/Regular/11 T="Recurring Amount"
+            TEXT "$890/mo" 29,15 65x17 fill=#1c70d4 font=Inter/Bold/14 T="$890/mo"
+        FRAME "Frame" 16,119 360x25 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Auto-Renewal: On" 0,5 104x15 fill=#8d9eb2 font=Inter/Regular/12 T="Auto-Renewal: On"
+          FRAME "Frame" 252,0 108x25 fill=#f6f8f9 r=6 AL:H gap=0 pad=6,12,6,12
+            TEXT "Manage Invoice" 12,6 84x13 fill=#202020 font=Inter/Semi Bold/11 T="Manage Invoice"
+      FRAME "Frame" 20,501 392x160 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 360x35 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 135x35 AL:V gap=2 pad=0,0,0,0
+            TEXT "Karan Repairs Goa" 0,0 135x18 fill=#202020 font=Inter/Bold/15 T="Karan Repairs Goa"
+            TEXT "Basic Annual" 0,20 73x15 fill=#8d9eb2 font=Inter/Regular/12 T="Basic Annual"
+          FRAME "Frame" 275,7 85x21 fill=#fffbeb r=6 AL:H gap=0 pad=4,8,4,8 main=CENTER cross=CENTER
+            TEXT "Grace Period" 8,4 69x13 fill=#d97706 font=Inter/Semi Bold/11 T="Grace Period"
+        LINE "Line" 16,63 360x0 stroke=#f1f5f9/1 stretch
+        FRAME "Frame" 16,75 360x32 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          FRAME "Frame" 0,0 134x31 AL:V gap=2 pad=0,0,0,0
+            TEXT "Validity Period" 0,0 75x13 fill=#8d9eb2 font=Inter/Regular/11 T="Validity Period"
+            TEXT "Feb 2026 - Aug 2026" 0,15 134x16 fill=#202020 font=Inter/Semi Bold/13 T="Feb 2026 - Aug 2026"
+          FRAME "Frame" 266,0 94x32 AL:V gap=2 pad=0,0,0,0 cross=MAX
+            TEXT "Recurring Amount" 0,0 94x13 fill=#8d9eb2 font=Inter/Regular/11 T="Recurring Amount"
+            TEXT "$240/mo" 30,15 64x17 fill=#1c70d4 font=Inter/Bold/14 T="$240/mo"
+        FRAME "Frame" 16,119 360x25 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Auto-Renewal: Off" 0,5 106x15 fill=#8d9eb2 font=Inter/Regular/12 T="Auto-Renewal: Off"
+          FRAME "Frame" 252,0 108x25 fill=#f6f8f9 r=6 AL:H gap=0 pad=6,12,6,12
+            TEXT "Manage Invoice" 12,6 84x13 fill=#202020 font=Inter/Semi Bold/11 T="Manage Invoice"
+  FRAME "Nav-And-Indicator" 0,848 432x88 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Bottom-Nav-Bar" 0,0 432x63 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "home" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Dashboard" 7,26 58x13 fill=#8d9eb2 font=Inter/Medium/11 T="Dashboard"
+      FRAME "Leads" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "user" 25,0 22x22
+          VECTOR "Vector" 5,3 13x17 stroke=#8d9eb2/2
+        TEXT "Leads" 20,26 32x13 fill=#8d9eb2 font=Inter/Medium/11 T="Leads"
+      FRAME "Appointments" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "calendar" 25,0 22x22
+          VECTOR "Vector" 3,2 17x18 stroke=#8d9eb2/2
+        TEXT "Appointments" -1,26 74x13 fill=#8d9eb2 font=Inter/Medium/11 T="Appointments"
+      FRAME "More" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "settings" 25,0 22x22
+          VECTOR "Vector" 3,2 16x18 stroke=#1c70d4/2
+        TEXT "More" 22,26 28x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="More"
+    FRAME "Home-Indicator" 0,63 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

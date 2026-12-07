@@ -1,0 +1,104 @@
+# 24 — Settings (Mobile) / 24.5 — Tax Configuration [40005412:22649]
+FRAME "24.5 — Tax Configuration" 1968,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Main-Container" 0,0 432x797 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,2 16x7 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 1,2 13x7 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,2 24x8 fill=#202020
+    FRAME "Nav-Header" 0,41 432x72 AL:H gap=0 pad=16,24,16,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Left-Group" 24,16 210x40 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+        FRAME "Back-Icon" 0,0 40x40 fill=#ffffff stroke=#e6e6e6/1 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+          FRAME "arrow-left" 11,11 18x18
+            VECTOR "Vector" 4,4 11x11 stroke=#202020/2
+        TEXT "Title" 52,9 158x22 fill=#202020 font=Inter/Bold/18 T="Tax Configuration"
+      FRAME "Right-Icon" 368,16 40x40 fill=#ffffff stroke=#e6e6e6/1 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+        FRAME "plus" 11,11 18x18
+          VECTOR "Vector" 4,4 11x11 stroke=#202020/2
+    FRAME "Scroll-Content" 0,113 432x684 AL:V gap=16 pad=20,20,20,20 stretch
+      FRAME "Group-Config-Card" 20,20 392x131 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+        TEXT "Section-Title" 16,16 360x17 fill=#1c70d4 stretch font=Inter/Bold/14 ls=1R T="Default Tax Group"
+        FRAME "Frame" 16,45 360x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Standard GST (18%)" 0,5 148x18 fill=#202020 font=Inter/Bold/15 T="Standard GST (18%)"
+          INST "Switch" 304,0 56x28 fill=#ffd600 r=60 AL:H gap=10 pad=4,6,4,6 main=MAX cross=CENTER of="Switch / Switch=True"
+            FRAME "Switch On" 30,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+              ELLIPSE "Switch" 0,0 20x20 fill=#202020 stretch
+        TEXT "Combined CGST (9%) + SGST (9%) automatically applied to invoices." 16,85 360x30 fill=#8d9eb2 stretch font=Inter/Regular/12 T="Combined CGST (9%) + SGST (9%) automatically applied to invoices."
+      TEXT "Section-Title" 20,167 392x17 fill=#1c70d4 stretch font=Inter/Bold/14 ls=1R T="Defined Rates"
+      FRAME "Tax-Card" 20,200 392x88 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 360x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,3 95x22 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+            TEXT "CGST" 0,2 46x19 fill=#202020 font=Inter/Bold/16 T="CGST"
+            INST "Nano Chip" 54,0 41x22 fill=#2563eb*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Blue"
+              FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Label" 0,0 29x14 fill=#2563eb font=SF Pro Rounded/Semibold/12 T="Label"
+          INST "Switch" 304,0 56x28 fill=#ffd600 r=60 AL:H gap=10 pad=4,6,4,6 main=MAX cross=CENTER of="Switch / Switch=True"
+            FRAME "Switch On" 30,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+              ELLIPSE "Switch" 0,0 20x20 fill=#202020 stretch
+        FRAME "Frame" 16,56 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Scope: Services & Parts" 0,0 147x16 fill=#8d9eb2 font=Inter/Regular/13 T="Scope: Services & Parts"
+          FRAME "Frame" 324,1 36x14 AL:H gap=8 pad=0,0,0,0
+            FRAME "pencil" 0,0 14x14
+              VECTOR "Vector" 1,1 12x12 stroke=#1c70d4/2
+            FRAME "trash" 22,0 14x14
+              VECTOR "Vector" 2,1 11x12 stroke=#ff1619/2
+      FRAME "Tax-Card" 20,304 392x88 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 360x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,3 93x22 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+            TEXT "SGST" 0,2 44x19 fill=#202020 font=Inter/Bold/16 T="SGST"
+            INST "Nano Chip" 52,0 41x22 fill=#2563eb*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Blue"
+              FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Label" 0,0 29x14 fill=#2563eb font=SF Pro Rounded/Semibold/12 T="Label"
+          INST "Switch" 304,0 56x28 fill=#ffd600 r=60 AL:H gap=10 pad=4,6,4,6 main=MAX cross=CENTER of="Switch / Switch=True"
+            FRAME "Switch On" 30,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+              ELLIPSE "Switch" 0,0 20x20 fill=#202020 stretch
+        FRAME "Frame" 16,56 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Scope: Services & Parts" 0,0 147x16 fill=#8d9eb2 font=Inter/Regular/13 T="Scope: Services & Parts"
+          FRAME "Frame" 324,1 36x14 AL:H gap=8 pad=0,0,0,0
+            FRAME "pencil" 0,0 14x14
+              VECTOR "Vector" 1,1 12x12 stroke=#1c70d4/2
+            FRAME "trash" 22,0 14x14
+              VECTOR "Vector" 2,1 11x12 stroke=#ff1619/2
+      FRAME "Tax-Card" 20,408 392x88 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 360x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,3 87x22 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+            TEXT "IGST" 0,2 38x19 fill=#202020 font=Inter/Bold/16 T="IGST"
+            INST "Nano Chip" 46,0 41x22 fill=#2563eb*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Blue"
+              FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Label" 0,0 29x14 fill=#2563eb font=SF Pro Rounded/Semibold/12 T="Label"
+          INST "Switch" 304,0 56x28 fill=#ffd600 r=60 AL:H gap=10 pad=4,6,4,6 main=MAX cross=CENTER of="Switch / Switch=True"
+            FRAME "Switch On" 30,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+              ELLIPSE "Switch" 0,0 20x20 fill=#202020 stretch
+        FRAME "Frame" 16,56 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Scope: Interstate Billing" 0,0 146x16 fill=#8d9eb2 font=Inter/Regular/13 T="Scope: Interstate Billing"
+          FRAME "Frame" 324,1 36x14 AL:H gap=8 pad=0,0,0,0
+            FRAME "pencil" 0,0 14x14
+              VECTOR "Vector" 1,1 12x12 stroke=#1c70d4/2
+            FRAME "trash" 22,0 14x14
+              VECTOR "Vector" 2,1 11x12 stroke=#ff1619/2
+      FRAME "Tax-Card" 20,512 392x88 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 360x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,3 140x22 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+            TEXT "Green Cess" 0,2 91x19 fill=#202020 font=Inter/Bold/16 T="Green Cess"
+            INST "Nano Chip" 99,0 41x22 fill=#2563eb*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Blue"
+              FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Label" 0,0 29x14 fill=#2563eb font=SF Pro Rounded/Semibold/12 T="Label"
+          INST "Switch" 304,0 56x28 fill=#e0e7f3 r=60 AL:H gap=10 pad=4,6,4,6 cross=CENTER of="Switch / Switch=False"
+            FRAME "Switch Off" 6,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+              ELLIPSE "Switch" 0,0 20x20 fill=#ffffff stretch
+        FRAME "Frame" 16,56 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Scope: Special Fuel Exhaust" 0,0 173x16 fill=#8d9eb2 font=Inter/Regular/13 T="Scope: Special Fuel Exhaust"
+          FRAME "Frame" 324,1 36x14 AL:H gap=8 pad=0,0,0,0
+            FRAME "pencil" 0,0 14x14
+              VECTOR "Vector" 1,1 12x12 stroke=#1c70d4/2
+            FRAME "trash" 22,0 14x14
+              VECTOR "Vector" 2,1 11x12 stroke=#ff1619/2
+      INST "Button-CVG" 20,616 392x48 fill=#ffd600 r=999 AL:H gap=8 pad=8,20,8,20 main=CENTER cross=CENTER stretch of="Button-CVG / Button Type=App, IsActive=True"
+        FRAME "Text" 20,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "Button" 0,0 52x18 fill=#262626 font=SF Pro Rounded/Medium/20 lh=20P align=CENTER T="Button"
+  FRAME "Home-Indicator" 0,911 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+    ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100
