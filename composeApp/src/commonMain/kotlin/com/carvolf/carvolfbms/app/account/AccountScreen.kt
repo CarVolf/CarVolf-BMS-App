@@ -26,6 +26,7 @@ import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
 import com.carvolf.carvolfbms.app.ghostm.components.GmOption
 import com.carvolf.carvolfbms.app.ghostm.components.GmPageColumn
 import com.carvolf.carvolfbms.app.ghostm.components.GmRadioGroup
+import com.carvolf.carvolfbms.app.ghostm.components.GmSwitch
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
 import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
@@ -33,7 +34,7 @@ import com.carvolf.carvolfbms.shared.api.Me
 import org.koin.compose.viewmodel.koinViewModel
 
 /**
- * Account tab: who is signed in and where, garage and branch switching, sign-out.
+ * Account tab: who is signed in and where, fingerprint unlock, garage and branch switching, sign-out.
  * [onOpenDesignSystem] is set only in debug builds.
  */
 @Composable
@@ -77,6 +78,22 @@ private fun Ready(me: Me, viewModel: AccountViewModel) {
 
         if (me.garage == null) {
             GmAlert("This account isn't active staff of any garage. Ask the garage owner to add you.", tone = Tone.Warning)
+        }
+
+        if (viewModel.biometricAvailable) {
+            val enabled by viewModel.biometricEnabled.collectAsStateWithLifecycle()
+            val message by viewModel.biometricMessage.collectAsStateWithLifecycle()
+            GmCard(title = "Security") {
+                Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
+                    GmSwitch(
+                        checked = enabled,
+                        onCheckedChange = viewModel::setBiometric,
+                        label = "Unlock with Fingerprint",
+                        description = "Ask for your fingerprint or phone PIN each time the app opens. Your password isn't stored.",
+                    )
+                    message?.let { GmAlert(it, tone = Tone.Error) }
+                }
+            }
         }
 
         if (me.memberships.size > 1) GmCard(title = "Garage") {

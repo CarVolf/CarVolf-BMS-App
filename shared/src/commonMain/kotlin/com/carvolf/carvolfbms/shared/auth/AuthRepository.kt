@@ -26,6 +26,12 @@ class AuthRepository(private val api: ApiClient, private val session: SessionSto
         return api.me()
     }
 
+    /**
+     * Forgets the session on this phone only, without the server. For a session that can't be used here any more
+     * (a fingerprint-locked one the person chose not to unlock); it expires on the server on its own.
+     */
+    fun forgetOnThisDevice() = session.clear()
+
     /** Ends the session on the server when it can; forgets it on the device either way. */
     suspend fun signOut() {
         try {

@@ -13,13 +13,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -161,39 +159,9 @@ fun SignInScreen(viewModel: SignInViewModel = koinViewModel(), onExploreDemo: ((
                             onImeAction = { focus.clearFocus(); viewModel.signIn() },
                             fieldModifier = Modifier.semantics { contentType = ContentType.Password },
                         )
-                        if (state.biometricAvailable) {
-                            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                                Checkbox(
-                                    checked = state.biometricEnabled,
-                                    onCheckedChange = viewModel::setBiometricEnabled,
-                                    enabled = !state.busy,
-                                    modifier = Modifier.size(40.dp),
-                                )
-                                Column {
-                                    Text("Use fingerprint next time", style = GmType.body, color = colors.textPrimary)
-                                    Text("Your password is protected by this device's biometrics.", style = GmType.caption, color = colors.textMuted)
-                                }
-                            }
-                        }
                         state.error?.let { GmAlert(it, tone = Tone.Error) }
                         GmButton("Sign In", onClick = { focus.clearFocus(); viewModel.signIn() },
                             size = ButtonSize.Large, loading = state.busy, fullWidth = true)
-                        if (state.biometricEnabled) {
-                            GmButton(
-                                "Sign in with fingerprint",
-                                onClick = { focus.clearFocus(); viewModel.signInWithBiometrics() },
-                                size = ButtonSize.Large,
-                                loading = state.busy,
-                                fullWidth = true,
-                            )
-                            GmButton(
-                                "Remove fingerprint sign-in",
-                                onClick = viewModel::disableBiometricLogin,
-                                variant = ButtonVariant.Link,
-                                size = ButtonSize.Small,
-                                enabled = !state.busy,
-                            )
-                        }
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
                             Text("Forgot password?", style = GmType.caption, color = colors.textMuted)
                             GmButton("Contact your owner", onClick = { page = LoginPage.ForgotPassword; notice = null },
