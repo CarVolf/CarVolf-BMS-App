@@ -14,8 +14,13 @@ import com.carvolf.carvolfbms.app.modules.inventory.InventoryModule
 import com.carvolf.carvolfbms.app.modules.leads.LeadsModule
 import com.carvolf.carvolfbms.app.modules.membership.MembershipModule
 import com.carvolf.carvolfbms.app.modules.notifications.NotificationsModule
+import com.carvolf.carvolfbms.app.modules.payments.PaymentsModule
+import com.carvolf.carvolfbms.app.modules.reports.ReportsModule
+import com.carvolf.carvolfbms.app.modules.settings.SettingsModule
 import com.carvolf.carvolfbms.app.modules.staff.StaffModule
+import com.carvolf.carvolfbms.app.modules.superadmin.SuperAdminModule
 import com.carvolf.carvolfbms.app.modules.vehiclemaster.VehicleMasterModule
+import com.carvolf.carvolfbms.app.modules.workorders.WorkOrdersModule
 
 /** Every module in design order. Add a module here when its file exists. */
 object ModuleRegistry {
@@ -27,14 +32,19 @@ object ModuleRegistry {
         CheckInModule,
         InspectionsModule,
         EstimatesModule,
+        WorkOrdersModule,
         InventoryModule,
         BillingModule,
+        PaymentsModule,
         FeedbackModule,
         MembershipModule,
         CrmModule,
         StaffModule,
         BranchesModule,
+        ReportsModule,
         NotificationsModule,
+        SettingsModule,
+        SuperAdminModule,
         VehicleMasterModule,
     )
 
