@@ -8,7 +8,7 @@ plugins {
 
 kotlin {
     android {
-        namespace = "com.carvolf.carvolfgarage.app"
+        namespace = "com.carvolf.carvolfbms.app"
         compileSdk {
             version = release(libs.versions.android.compileSdk.get().toInt()) { minorApiLevel = 1 }
         }
@@ -43,4 +43,9 @@ kotlin {
             implementation(libs.koin.compose.viewmodel)
         }
     }
+}
+
+// Generated Res class lives under the app's own package, not one derived from the Gradle project name.
+compose.resources {
+    packageOfResClass = "com.carvolf.carvolfbms.app.resources"
 }

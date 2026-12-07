@@ -1,4 +1,4 @@
-rootProject.name = "CarVolfGarage"
+rootProject.name = "CarVolfBMS"
 
 pluginManagement {
     repositories {
