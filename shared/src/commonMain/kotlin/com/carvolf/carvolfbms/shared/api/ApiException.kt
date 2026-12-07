@@ -9,7 +9,8 @@ class ApiException(
     val code: String,
     override val message: String,
     val fieldErrors: Map<String, List<String>> = emptyMap(),
-) : Exception(message) {
+    cause: Throwable? = null,
+) : Exception(message, cause) {
     val isUnauthorized: Boolean get() = status == 401
 
     companion object {

@@ -35,7 +35,12 @@ class AndroidBiometricLock(
     override fun isAvailable(): Boolean {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return false
         val manager = context.getSystemService(BiometricManager::class.java) ?: return false
-        return manager.canAuthenticate(BIOMETRIC_STRONG) == BiometricManager.BIOMETRIC_SUCCESS
+        // A phone that refuses the check (a SecurityException, say) just doesn't offer the option: never a crash.
+        return try {
+            manager.canAuthenticate(BIOMETRIC_STRONG) == BiometricManager.BIOMETRIC_SUCCESS
+        } catch (e: Exception) {
+            false
+        }
     }
 
     override suspend fun enable(): UnlockResult {
