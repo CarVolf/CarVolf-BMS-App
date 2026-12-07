@@ -9,6 +9,8 @@ Kotlin Multiplatform with Compose Multiplatform: one codebase for the Android ap
 | `androidApp` | The Android app: `MainActivity`, Keystore-encrypted session storage, build types. |
 | `iosApp` | Not created yet. It needs Xcode; `composeApp` already builds the `ComposeApp` framework for it. |
 
+Package and application ID: `com.carvolf.carvolfbms` (debug builds `com.carvolf.carvolfbms.debug`, so both fit on one phone).
+
 ## Design system
 
 Every screen is built from **GhostM**, the shared `Gm*` components and tokens, which follow the web's Ghost UI design system. Read [docs/design-system.md](docs/design-system.md) before building a screen; debug builds show every component under Account → Developer → GhostM.
@@ -57,3 +59,30 @@ Only debug builds include the bypass secret, and only debug builds allow plain H
 - Account tab: garage, branch and role, garage and branch switching.
 
 Attendance, check-in and inspections, QC and delivery, and customers, vehicles and estimates follow, in that order.
+
+## Module screens (sample data)
+
+The Modules tab lists the staff modules from the **CarVolf BMS Design System** Figma file (page "CRM Reference",
+sections "02 — Dashboard (Mobile)" to "27 — Vehicle Master (Mobile)"): leads, customers, vehicles, appointments,
+check-in, inspections, estimates, work orders, workshop, QC, inventory, billing, payments, feedback, membership,
+CRM, staff, branches, reports, notifications, audit, settings, AI, super admin and vehicle master. They are built
+from GhostM like every other screen, but **show sample data**: none of them calls the API yet. Each one moves to
+real data, with a view model, when its `/api/v1` endpoint exists.
+
+| Where | What |
+|---|---|
+| `composeApp/.../app/modules/<module>/<Name>Module.kt` | One module: its screens, addressed by design id ("03.1") |
+| `composeApp/.../app/modules/ModuleRegistry.kt` | Every module in design order |
+| `composeApp/.../app/ui/Status.kt` | `Statuses.<group>` mirrors the web's `status.ts`; `localStatusGroup` marks the few groups the web doesn't have yet |
+| `design/specs/` | The Figma frames decoded to one text outline per screen (layers, sizes, colours, text); `design/tools/` regenerates them |
+
+### Browsing them without a server (debug builds)
+
+The sign-in screen has **Explore Demo**, which opens the Modules tab without a session. To open one screen directly:
+
+```bash
+adb shell am start -n com.carvolf.carvolfbms.debug/com.carvolf.carvolfbms.android.SplashActivity --es screen 14.2
+```
+
+Release builds have neither.
+
