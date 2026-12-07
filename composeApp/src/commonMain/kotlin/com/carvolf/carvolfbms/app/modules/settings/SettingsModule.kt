@@ -92,9 +92,20 @@ private fun SaveBar(text: String, onClick: () -> Unit = {}) {
 /** Edit and delete for one record (branch, tax rate, plan). */
 @Composable
 private fun EditDeleteButtons(name: String) {
+    var confirmDelete by rememberSaveable(name) { mutableStateOf(false) }
     Row {
         GmIconButton(GmIcons.Pencil, "Edit $name", onClick = {})
-        GmIconButton(GmIcons.Trash, "Delete $name", onClick = {})
+        GmIconButton(GmIcons.Trash, "Delete $name", onClick = { confirmDelete = true })
+    }
+    if (confirmDelete) {
+        GmConfirmDialog(
+            title = "Delete $name?",
+            description = "$name is removed for everyone. This can't be undone.",
+            confirmLabel = "Delete",
+            destructive = true,
+            onConfirm = { confirmDelete = false },
+            onDismiss = { confirmDelete = false },
+        )
     }
 }
 
