@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
@@ -177,4 +178,45 @@ fun GmSkeleton(modifier: Modifier = Modifier) {
         animationSpec = infiniteRepeatable(tween(900), RepeatMode.Reverse), label = "alpha",
     )
     Box(modifier.alpha(pulse).background(GmTheme.colors.muted, GmRadius.controlShape))
+}
+
+/**
+ * An icon on a tinted 6dp square, for list leads and tiles. [tone] picks the tint; without one it's the
+ * muted fill with the secondary text colour, so blue stays for the one primary thing on the screen.
+ */
+@Composable
+fun GmIconTile(icon: ImageVector, modifier: Modifier = Modifier, tone: Tone? = null, size: Dp = GmControlSize.md) {
+    val colors = GmTheme.colors
+    val fill = tone?.let { colors.tone(it).subtle } ?: colors.muted
+    val ink = tone?.let { colors.tone(it).text } ?: colors.textSecondary
+    Box(modifier.size(size).background(fill, GmRadius.controlShape), contentAlignment = Alignment.Center) {
+        Icon(icon, contentDescription = null, tint = ink, modifier = Modifier.size(if (size >= GmControlSize.md) GmIconSize.md else GmIconSize.sm))
+    }
+}
+
+/** One event in a [GmTimeline]. [tone] colours its marker; the label carries the meaning. */
+data class GmTimelineEntry(val title: String, val description: String? = null, val tone: Tone = Tone.Neutral)
+
+/** Events in order (history, status changes), joined by a hairline. Markers are small squares, never dots. */
+@Composable
+fun GmTimeline(entries: List<GmTimelineEntry>, modifier: Modifier = Modifier) {
+    val colors = GmTheme.colors
+    androidx.compose.foundation.layout.Column(modifier.fillMaxWidth()) {
+        entries.forEachIndexed { i, entry ->
+            val last = i == entries.lastIndex
+            Row(Modifier.height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
+                androidx.compose.foundation.layout.Column(Modifier.fillMaxHeight(), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Box(Modifier.padding(top = 6.dp).size(8.dp).background(colors.tone(entry.tone).color, GmRadius.xsShape))
+                    if (!last) Box(Modifier.padding(top = GmSpacing.xs).width(GmStroke.default).weight(1f).background(colors.border))
+                }
+                androidx.compose.foundation.layout.Column(
+                    Modifier.weight(1f).padding(bottom = if (last) 0.dp else GmSpacing.lg),
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
+                    Text(entry.title, style = GmType.label, color = colors.textPrimary)
+                    if (entry.description != null) Text(entry.description, style = GmType.bodySmall, color = colors.textMuted)
+                }
+            }
+        }
+    }
 }

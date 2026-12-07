@@ -10,6 +10,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        setContent { App() }
+        // Debug only: `adb shell am start -n com.carvolf.carvolfbms.debug/com.carvolf.carvolfbms.android.MainActivity --es screen 14.2`
+        // opens that module screen in the demo, without signing in.
+        val startScreen = if (BuildConfig.DEBUG) intent.getStringExtra("screen") else null
+        setContent { App(startScreen = startScreen) }
     }
 }

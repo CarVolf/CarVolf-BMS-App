@@ -3,7 +3,11 @@ package com.carvolf.carvolfbms.app
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination.Companion.hasRoute
@@ -23,6 +27,8 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
 import com.carvolf.carvolfbms.app.ghostm.showcase.GhostMScreen
 import com.carvolf.carvolfbms.app.jobs.JobCardScreen
 import com.carvolf.carvolfbms.app.jobs.JobCardsScreen
+import com.carvolf.carvolfbms.app.modules.ModuleScreenHost
+import com.carvolf.carvolfbms.app.modules.ModulesScreen
 import com.carvolf.carvolfbms.app.signin.SignInScreen
 import com.carvolf.carvolfbms.shared.auth.AuthRepository
 import kotlinx.serialization.Serializable
@@ -32,22 +38,38 @@ import org.koin.compose.koinInject
 @Serializable data class JobCardRoute(val id: String)
 @Serializable data object AccountRoute
 @Serializable data object DesignSystemRoute
+@Serializable data object ModulesRoute
+@Serializable data class ModuleScreenRoute(val id: String)
 
 /** Top-level sections, in bottom-navigation order. */
-private val TABS = listOf(GmNavItem("Jobs", GmIcons.Wrench) to JobsRoute, GmNavItem("Account", GmIcons.User) to AccountRoute)
+private val TABS = listOf(
+    GmNavItem("Jobs", GmIcons.Wrench) to JobsRoute,
+    GmNavItem("Modules", GmIcons.LayoutGrid) to ModulesRoute,
+    GmNavItem("Account", GmIcons.User) to AccountRoute,
+)
 
-/** Root: sign-in until a session exists, then the tabs. A 401 anywhere returns to sign-in. */
+/**
+ * Root: sign-in until a session exists, then the tabs. A 401 anywhere returns to sign-in.
+ * Debug builds can also browse the sample module screens without a session ("Explore Demo"), and
+ * [startScreen] (a design id such as "14.2", from the launch intent) opens one directly in that demo.
+ */
 @Composable
-fun App() {
+fun App(startScreen: String? = null) {
     GhostMTheme {
         val auth = koinInject<AuthRepository>()
+        val environment = koinInject<AppEnvironment>()
         val signedIn by auth.signedIn.collectAsStateWithLifecycle()
-        if (signedIn) Main() else SignInScreen()
+        var demo by rememberSaveable { mutableStateOf(environment.developerTools && startScreen != null) }
+        when {
+            signedIn -> Main(startScreen = startScreen)
+            demo -> Main(startScreen = startScreen, onExitDemo = { demo = false })
+            else -> SignInScreen(onExploreDemo = if (environment.developerTools) ({ demo = true }) else null)
+        }
     }
 }
 
 @Composable
-private fun Main() {
+private fun Main(startScreen: String? = null, onExitDemo: (() -> Unit)? = null) {
     val nav = rememberNavController()
     val entry by nav.currentBackStackEntryAsState()
     val destination = entry?.destination
@@ -70,14 +92,26 @@ private fun Main() {
             })
         },
     ) {
+        if (startScreen != null) {
+            LaunchedEffect(Unit) { nav.navigate(ModuleScreenRoute(startScreen)) }
+        }
         Box(Modifier.fillMaxSize()) {
-            NavHost(nav, startDestination = JobsRoute) {
+            val start: Any = if (onExitDemo != null) ModulesRoute else JobsRoute
+            NavHost(nav, startDestination = start) {
                 composable<JobsRoute> { JobCardsScreen(onOpen = { nav.navigate(JobCardRoute(it)) }) }
                 composable<JobCardRoute> { JobCardScreen(id = it.toRoute<JobCardRoute>().id, onBack = { nav.popBackStack() }) }
                 composable<AccountRoute> {
                     AccountScreen(onOpenDesignSystem = if (environment.developerTools) ({ nav.navigate(DesignSystemRoute) }) else null)
                 }
                 if (environment.developerTools) composable<DesignSystemRoute> { GhostMScreen(onBack = { nav.popBackStack() }) }
+                composable<ModulesRoute> { ModulesScreen(onOpen = { nav.navigate(ModuleScreenRoute(it)) }, onExitDemo = onExitDemo) }
+                composable<ModuleScreenRoute> {
+                    ModuleScreenHost(
+                        id = it.toRoute<ModuleScreenRoute>().id,
+                        onOpen = { id -> nav.navigate(ModuleScreenRoute(id)) },
+                        onBack = { nav.popBackStack() },
+                    )
+                }
             }
         }
     }

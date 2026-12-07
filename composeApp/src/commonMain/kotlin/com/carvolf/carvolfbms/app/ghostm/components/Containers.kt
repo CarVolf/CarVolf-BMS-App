@@ -37,6 +37,8 @@ import com.carvolf.carvolfbms.app.ghostm.tokens.GmRadius
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmStroke
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
+import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
+import com.carvolf.carvolfbms.app.ghostm.tokens.tone
 
 /*
  * Cards and the things inside them, as Ghost-UI's .cn-card: surface, 16dp corners, a 1px ring, no shadow,
@@ -180,18 +182,34 @@ fun GmKeyValue(
 
 /**
  * A figure with its label and one hint line, as the web's StatCard. Figures shrink from 24 to 18sp in a
- * narrow card so they're never clipped. Put several in [GmStatGrid].
+ * narrow card so they're never clipped. Put several in [GmStatGrid]. [hintTone] colours a trend ("+12%"),
+ * [icon] adds a small tile above the label, [onClick] makes the card open its detail.
  */
 @Composable
-fun GmStatCard(label: String, value: String, modifier: Modifier = Modifier, hint: String? = null, hintIsError: Boolean = false) {
+fun GmStatCard(
+    label: String,
+    value: String,
+    modifier: Modifier = Modifier,
+    hint: String? = null,
+    hintIsError: Boolean = false,
+    hintTone: Tone? = null,
+    icon: ImageVector? = null,
+    onClick: (() -> Unit)? = null,
+) {
     val colors = GmTheme.colors
-    GmCard(modifier, compact = true) {
+    GmCard(modifier, compact = true, onClick = onClick) {
         BoxWithConstraints {
             val figure = if (maxWidth < 140.dp) 18.sp else 24.sp
             Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
+                if (icon != null) GmIconTile(icon, size = GmControlSize.sm, modifier = Modifier.padding(bottom = GmSpacing.xs))
                 Text(label, style = GmType.body, color = colors.textMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(value, style = GmType.h1.copy(fontSize = figure, fontFeatureSettings = "tnum"), color = colors.textPrimary, maxLines = 1)
-                if (hint != null) Text(hint, style = GmType.bodySmall, color = if (hintIsError) colors.errorText else colors.textMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                val hintColor = when {
+                    hintIsError -> colors.errorText
+                    hintTone != null -> colors.tone(hintTone).text
+                    else -> colors.textMuted
+                }
+                if (hint != null) Text(hint, style = GmType.bodySmall, color = hintColor, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
     }

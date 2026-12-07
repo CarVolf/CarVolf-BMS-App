@@ -66,9 +66,12 @@ import org.koin.compose.viewmodel.koinViewModel
 
 private enum class LoginPage { SignIn, ForgotPassword, NewPassword, Verification }
 
-/** Sign-in plus the account recovery screens, using the shared web sign-in design language. */
+/**
+ * Sign-in plus the account recovery screens, using the shared web sign-in design language.
+ * [onExploreDemo] (debug builds only) opens the sample module screens without a session.
+ */
 @Composable
-fun SignInScreen(viewModel: SignInViewModel = koinViewModel()) {
+fun SignInScreen(viewModel: SignInViewModel = koinViewModel(), onExploreDemo: (() -> Unit)? = null) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val focus = LocalFocusManager.current
     val colors = GmTheme.colors
@@ -195,6 +198,9 @@ fun SignInScreen(viewModel: SignInViewModel = koinViewModel()) {
                             Text("Forgot password?", style = GmType.caption, color = colors.textMuted)
                             GmButton("Contact your owner", onClick = { page = LoginPage.ForgotPassword; notice = null },
                                 variant = ButtonVariant.Link, size = ButtonSize.Small)
+                        }
+                        if (onExploreDemo != null) {
+                            GmButton("Explore Demo", onClick = onExploreDemo, variant = ButtonVariant.Ghost, fullWidth = true)
                         }
                     }
 

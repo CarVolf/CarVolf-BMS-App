@@ -42,27 +42,35 @@ import com.carvolf.carvolfbms.app.ghostm.components.BrandLogo
 import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
 import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
 import com.carvolf.carvolfbms.app.ghostm.components.CellAlign
+import com.carvolf.carvolfbms.app.ghostm.components.DigitsOnly
+import com.carvolf.carvolfbms.app.ghostm.components.FieldKind
 import com.carvolf.carvolfbms.app.ghostm.components.GmAlert
 import com.carvolf.carvolfbms.app.ghostm.components.GmAvatar
 import com.carvolf.carvolfbms.app.ghostm.components.GmAvatarGroup
+import com.carvolf.carvolfbms.app.ghostm.components.GmBarChart
 import com.carvolf.carvolfbms.app.ghostm.components.GmBottomSheet
 import com.carvolf.carvolfbms.app.ghostm.components.GmButton
 import com.carvolf.carvolfbms.app.ghostm.components.GmButtonRow
 import com.carvolf.carvolfbms.app.ghostm.components.GmCard
+import com.carvolf.carvolfbms.app.ghostm.components.GmChartSegment
 import com.carvolf.carvolfbms.app.ghostm.components.GmCheckbox
 import com.carvolf.carvolfbms.app.ghostm.components.GmColumn
 import com.carvolf.carvolfbms.app.ghostm.components.GmConfirmDialog
 import com.carvolf.carvolfbms.app.ghostm.components.GmDateField
 import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
+import com.carvolf.carvolfbms.app.ghostm.components.GmDonutChart
 import com.carvolf.carvolfbms.app.ghostm.components.GmEmptyState
 import com.carvolf.carvolfbms.app.ghostm.components.GmFieldGroup
 import com.carvolf.carvolfbms.app.ghostm.components.GmFilterChip
 import com.carvolf.carvolfbms.app.ghostm.components.GmIconButton
+import com.carvolf.carvolfbms.app.ghostm.components.GmIconTile
 import com.carvolf.carvolfbms.app.ghostm.components.GmInset
 import com.carvolf.carvolfbms.app.ghostm.components.GmKeyValue
+import com.carvolf.carvolfbms.app.ghostm.components.GmLineChart
 import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
 import com.carvolf.carvolfbms.app.ghostm.components.GmListSkeleton
 import com.carvolf.carvolfbms.app.ghostm.components.GmMenuItem
+import com.carvolf.carvolfbms.app.ghostm.components.GmMeter
 import com.carvolf.carvolfbms.app.ghostm.components.GmOption
 import com.carvolf.carvolfbms.app.ghostm.components.GmOverflowMenu
 import com.carvolf.carvolfbms.app.ghostm.components.GmPage
@@ -70,6 +78,7 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmPageColumn
 import com.carvolf.carvolfbms.app.ghostm.components.GmPasswordField
 import com.carvolf.carvolfbms.app.ghostm.components.GmPlate
 import com.carvolf.carvolfbms.app.ghostm.components.GmProgressBar
+import com.carvolf.carvolfbms.app.ghostm.components.GmProgressRing
 import com.carvolf.carvolfbms.app.ghostm.components.GmRadioGroup
 import com.carvolf.carvolfbms.app.ghostm.components.GmSearchField
 import com.carvolf.carvolfbms.app.ghostm.components.GmSection
@@ -84,11 +93,12 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmTab
 import com.carvolf.carvolfbms.app.ghostm.components.GmTable
 import com.carvolf.carvolfbms.app.ghostm.components.GmTabs
 import com.carvolf.carvolfbms.app.ghostm.components.GmTextField
-import com.carvolf.carvolfbms.app.ghostm.components.DigitsOnly
-import com.carvolf.carvolfbms.app.ghostm.components.UpperCase
+import com.carvolf.carvolfbms.app.ghostm.components.GmTimeline
+import com.carvolf.carvolfbms.app.ghostm.components.GmTimelineEntry
 import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
-import com.carvolf.carvolfbms.app.ghostm.components.FieldKind
 import com.carvolf.carvolfbms.app.ghostm.components.TabStyle
+import com.carvolf.carvolfbms.app.ghostm.components.UpperCase
+import com.carvolf.carvolfbms.app.ghostm.tokens.GmControlSize
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmElevation
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmIconSize
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmPalette
@@ -405,8 +415,49 @@ private fun DataDisplay() {
             { m -> GmStatCard("Open Job Cards", "14", m, hint = "3 overdue", hintIsError = true) },
             { m -> GmStatCard("Awaiting QC", "4", m, hint = "Oldest 2h") },
             { m -> GmStatCard("Delivered Today", "9", m) },
-            { m -> GmStatCard("Billed Today", "₹2,82,510", m, hint = "11 invoices") },
+            { m -> GmStatCard("Billed Today", "₹2,82,510", m, hint = "+12% vs yesterday", hintTone = Tone.Success, icon = GmIcons.IndianRupee) },
         ))
+    }
+    GmSection("Charts", description = "Series blue, green, amber, brand red, grey. Earlier periods muted beside the current one.") {
+        GmCard(title = "Revenue, Last 6 Months") {
+            GmBarChart(listOf(4.2f, 5.1f, 4.8f, 6.0f, 5.6f, 7.1f), listOf("Jul", "Aug", "Sep", "Oct", "Nov", "Dec"),
+                contentDescription = "Revenue rose from 4.2 lakh in July to 7.1 lakh in December.")
+        }
+        GmCard(title = "Jobs Completed, This Week") {
+            GmLineChart(listOf(12f, 18f, 15f, 22f, 19f, 26f, 24f), listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"),
+                contentDescription = "Jobs completed per day, from 12 on Monday to 24 on Sunday.")
+        }
+        GmCard(title = "Payment Methods") {
+            GmDonutChart(
+                listOf(GmChartSegment("UPI", 54f), GmChartSegment("Card", 26f), GmChartSegment("Cash", 14f), GmChartSegment("Other", 6f)),
+                contentDescription = "UPI 54%, card 26%, cash 14%, other 6%.", center = "₹8.4L",
+            )
+        }
+        GmCard(title = "Targets") {
+            Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.xl), verticalAlignment = Alignment.CenterVertically) {
+                GmProgressRing(0.72f, contentDescription = "72% of the monthly target")
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
+                    GmMeter("Engine oil", "72%", 0.72f)
+                    GmMeter("Brake pads", "41%", 0.41f, tone = Tone.Warning)
+                }
+            }
+        }
+    }
+    GmSection("Icon Tiles and Timeline", description = "Tiles take a tone only when it means something. Timeline markers are squares.") {
+        GmCard {
+            Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
+                GmIconTile(GmIcons.Car)
+                GmIconTile(GmIcons.Receipt, tone = Tone.Info)
+                GmIconTile(GmIcons.CircleCheck, tone = Tone.Success)
+                GmIconTile(GmIcons.TriangleAlert, tone = Tone.Warning)
+                GmIconTile(GmIcons.CircleAlert, tone = Tone.Error, size = GmControlSize.sm)
+            }
+            GmTimeline(listOf(
+                GmTimelineEntry("Vehicle received", "4 Dec 2026, 9:10 am · Gate", Tone.Neutral),
+                GmTimelineEntry("Work started", "4 Dec 2026, 10:05 am · Deepak Yadav", Tone.Info),
+                GmTimelineEntry("QC passed", "4 Dec 2026, 4:40 pm · Meena Joshi", Tone.Success),
+            ))
+        }
     }
     GmSection("Cards and Lists") {
         GmCard(title = "Job", description = "Key–value rows inside a card.", headerAction = { GmButton("Edit", onClick = {}, variant = ButtonVariant.Ghost, size = ButtonSize.Small) },
