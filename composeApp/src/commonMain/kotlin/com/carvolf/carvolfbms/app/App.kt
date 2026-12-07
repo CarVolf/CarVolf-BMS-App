@@ -29,7 +29,9 @@ import com.carvolf.carvolfbms.app.jobs.JobCardScreen
 import com.carvolf.carvolfbms.app.jobs.JobCardsScreen
 import com.carvolf.carvolfbms.app.modules.ModuleScreenHost
 import com.carvolf.carvolfbms.app.modules.ModulesScreen
+import com.carvolf.carvolfbms.app.signin.BiometricLock
 import com.carvolf.carvolfbms.app.signin.SignInScreen
+import com.carvolf.carvolfbms.app.signin.UnlockScreen
 import com.carvolf.carvolfbms.shared.auth.AuthRepository
 import kotlinx.serialization.Serializable
 import org.koin.compose.koinInject
@@ -49,7 +51,8 @@ private val TABS = listOf(
 )
 
 /**
- * Root: sign-in until a session exists, then the tabs. A 401 anywhere returns to sign-in.
+ * Root: sign-in until a session exists, then the tabs. A 401 anywhere returns to sign-in. A session locked with
+ * "Unlock with fingerprint" (switched on in Account) shows [UnlockScreen] first.
  * Debug builds can also browse the sample module screens without a session ("Explore Demo"), and
  * [startScreen] (a design id such as "14.2", from the launch intent) opens one directly in that demo.
  */
@@ -58,9 +61,12 @@ fun App(startScreen: String? = null) {
     GhostMTheme {
         val auth = koinInject<AuthRepository>()
         val environment = koinInject<AppEnvironment>()
+        val lock = koinInject<BiometricLock>()
         val signedIn by auth.signedIn.collectAsStateWithLifecycle()
+        val locked by lock.locked.collectAsStateWithLifecycle()
         var demo by rememberSaveable { mutableStateOf(environment.developerTools && startScreen != null) }
         when {
+            signedIn && locked -> UnlockScreen(lock, onUsePassword = auth::forgetOnThisDevice)
             signedIn -> Main(startScreen = startScreen)
             demo -> Main(startScreen = startScreen, onExitDemo = { demo = false })
             else -> SignInScreen(onExploreDemo = if (environment.developerTools) ({ demo = true }) else null)

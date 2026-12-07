@@ -3,9 +3,9 @@ package com.carvolf.carvolfbms.app
 import com.carvolf.carvolfbms.app.account.AccountViewModel
 import com.carvolf.carvolfbms.app.jobs.JobCardViewModel
 import com.carvolf.carvolfbms.app.jobs.JobCardsViewModel
-import com.carvolf.carvolfbms.app.signin.BiometricLogin
+import com.carvolf.carvolfbms.app.signin.BiometricLock
 import com.carvolf.carvolfbms.app.signin.SignInViewModel
-import com.carvolf.carvolfbms.app.signin.UnavailableBiometricLogin
+import com.carvolf.carvolfbms.app.signin.NoBiometricLock
 import com.carvolf.carvolfbms.shared.api.ApiClient
 import com.carvolf.carvolfbms.shared.api.ApiConfig
 import com.carvolf.carvolfbms.shared.auth.AuthRepository
@@ -22,12 +22,12 @@ fun appModule(
     config: ApiConfig,
     session: SessionStore,
     environment: AppEnvironment = AppEnvironment(),
-    biometricLogin: BiometricLogin = UnavailableBiometricLogin,
+    biometricLock: BiometricLock = NoBiometricLock,
 ) = module {
     single { config }
     single { session }
     single { environment }
-    single { biometricLogin }
+    single { biometricLock }
     single { ApiClient(get(), get()) }
     single { AuthRepository(get(), get()) }
     viewModelOf(::SignInViewModel)
