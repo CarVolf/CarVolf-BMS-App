@@ -1,4 +1,4 @@
-# CarVolf Garage (Android and iOS app)
+# CarVolf BMS (Android and iOS app)
 
 Kotlin Multiplatform with Compose Multiplatform: one codebase for the Android app now and the iOS app later. It talks to the garage web app's `/api/v1`, which lives in the `CarVolf/BMS-CarVolf` repository (`apps/garage/src/app/api/v1`; design in `docs/architecture/mobile-api-v1.md` there). Change the API there first, then the client here.
 

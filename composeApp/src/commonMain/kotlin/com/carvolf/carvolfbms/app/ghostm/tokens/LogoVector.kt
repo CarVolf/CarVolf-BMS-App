@@ -8,7 +8,7 @@ import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.unit.dp
 
 /*
- * The CarVolf Garage wordmark, generated from BMS-CarVolf apps/garage/public/brand/carvolf-logo.svg
+ * The CarVolf wordmark, generated from BMS-CarVolf apps/garage/public/brand/carvolf-logo.svg
  * (528x179). Brand colours are fixed; the dark lettering takes [ink] so the logo reads in dark mode
  * (the web's white variant uses #F6F8F9). Regenerate rather than hand-edit the path data.
  */
