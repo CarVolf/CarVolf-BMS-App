@@ -35,7 +35,10 @@ class SplashActivity : ComponentActivity() {
 
     private fun openMain() {
         val fade = ActivityOptionsCompat.makeCustomAnimation(this, android.R.anim.fade_in, android.R.anim.fade_out)
-        startActivity(Intent(this, MainActivity::class.java), fade.toBundle())
+        val main = Intent(this, MainActivity::class.java)
+        // Debug only: pass on the demo screen to open (see MainActivity).
+        if (BuildConfig.DEBUG) intent.getStringExtra(MainActivity.EXTRA_SCREEN)?.let { main.putExtra(MainActivity.EXTRA_SCREEN, it) }
+        startActivity(main, fade.toBundle())
         finish()
     }
 
