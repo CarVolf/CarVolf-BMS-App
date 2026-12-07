@@ -1,0 +1,69 @@
+# 17 — Membership & Loyalty (Mobile) / 17.1 — Membership Dashboard [40005412:20358]
+FRAME "17.1 — Membership Dashboard" 80,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Content-Stack" 0,0 432x527 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,2 16x7 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 1,2 13x7 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,2 24x8 fill=#202020
+    FRAME "Header" 0,41 432x81 fill=#ffffff stroke=#e6e6e6/1 AL:V gap=8 pad=16,24,12,24 stretch
+      FRAME "Title-Row" 24,16 384x29 AL:H gap=12 pad=0,0,0,0 cross=CENTER stretch
+        TEXT "Title" 0,0 148x29 fill=#202020 font=Inter/Bold/24 T="Membership"
+      TEXT "Subtitle" 24,53 227x16 fill=#8d9eb2 font=Inter/Regular/13 T="Track loyalty contracts & annual tiers"
+    FRAME "Scrollable-Area" 0,122 432x405 AL:V gap=20 pad=20,20,20,20 stretch
+      FRAME "Tiers-Grid" 20,20 392x94 AL:V gap=12 pad=0,0,0,0 stretch
+        TEXT "Plan Distribution" 0,0 114x17 fill=#202020 font=Inter/Bold/14 T="Plan Distribution"
+        FRAME "Frame" 0,29 392x65 AL:H gap=12 pad=0,0,0,0 stretch
+          FRAME "Tier-Box" 0,0 89x65 fill=#ffffff stroke=#e6e6e6/1 r=10 AL:V gap=4 pad=12,12,12,12 grow
+            TEXT "Platinum" 12,12 47x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="Platinum"
+            TEXT "195" 12,29 36x24 fill=#1c70d4 font=Inter/Bold/20 T="195"
+          FRAME "Tier-Box" 101,0 89x65 fill=#ffffff stroke=#e6e6e6/1 r=10 AL:V gap=4 pad=12,12,12,12 grow
+            TEXT "Gold" 12,12 25x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="Gold"
+            TEXT "280" 12,29 40x24 fill=#e3ab00 font=Inter/Bold/20 T="280"
+          FRAME "Tier-Box" 202,0 89x65 fill=#ffffff stroke=#e6e6e6/1 r=10 AL:V gap=4 pad=12,12,12,12 grow
+            TEXT "Silver" 12,12 30x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="Silver"
+            TEXT "120" 12,29 37x24 fill=#88a0bd font=Inter/Bold/20 T="120"
+          FRAME "Tier-Box" 303,0 89x65 fill=#ffffff stroke=#e6e6e6/1 r=10 AL:V gap=4 pad=12,12,12,12 grow
+            TEXT "Basic" 12,12 29x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="Basic"
+            TEXT "450" 12,29 41x24 fill=#bfbfbf font=Inter/Bold/20 T="450"
+      FRAME "Revenue-Card" 20,134 392x110 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=8 pad=16,16,16,16 stretch
+        TEXT "Membership Revenue" 16,16 128x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="Membership Revenue"
+        TEXT "₹12,40,000" 16,37 159x34 fill=#202020 font=Inter/Bold/28 T="₹12,40,000"
+        TEXT "+12% vs last month" 16,79 112x15 fill=#00c080 font=Inter/Medium/12 T="+12% vs last month"
+      FRAME "Trends-Card" 20,264 392x121 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        TEXT "New Subscribers" 16,16 118x17 fill=#202020 font=Inter/Bold/14 T="New Subscribers"
+        FRAME "Frame" 16,45 360x60 AL:H gap=4 pad=0,0,0,0 cross=MAX stretch
+          ROUNDED_RECTANGLE "Rectangle" 0,47 32x13 fill=#1c70d4 r=2 grow
+          ROUNDED_RECTANGLE "Rectangle" 36,41 32x19 fill=#1c70d4 r=2 grow
+          ROUNDED_RECTANGLE "Rectangle" 73,30 32x30 fill=#1c70d4 r=2 grow
+          ROUNDED_RECTANGLE "Rectangle" 109,40 32x20 fill=#1c70d4 r=2 grow
+          ROUNDED_RECTANGLE "Rectangle" 146,37 32x23 fill=#1c70d4 r=2 grow
+          ROUNDED_RECTANGLE "Rectangle" 182,20 32x40 fill=#1c70d4 r=2 grow
+          ROUNDED_RECTANGLE "Rectangle" 218,3 32x57 fill=#1c70d4 r=2 grow
+          ROUNDED_RECTANGLE "Rectangle" 255,0 32x60 fill=#1c70d4 r=2 grow
+          ROUNDED_RECTANGLE "Rectangle" 291,10 32x50 fill=#1c70d4 r=2 grow
+          ROUNDED_RECTANGLE "Rectangle" 328,-3 32x63 fill=#1c70d4 r=2 grow
+  FRAME "Nav-And-Indicator" 0,848 432x88 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Bottom-Nav-Bar" 0,0 432x63 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "dashboard" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" 7,26 58x13 fill=#8d9eb2 font=Inter/Medium/11 T="Dashboard"
+      FRAME "Leads" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "leads" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" 20,26 32x13 fill=#8d9eb2 font=Inter/Medium/11 T="Leads"
+      FRAME "Appointments" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "appointments" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" -1,26 74x13 fill=#8d9eb2 font=Inter/Medium/11 T="Appointments"
+      FRAME "More" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "more" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#1c70d4/2
+        TEXT "Label" 22,26 28x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="More"
+    FRAME "Home-Indicator" 0,63 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

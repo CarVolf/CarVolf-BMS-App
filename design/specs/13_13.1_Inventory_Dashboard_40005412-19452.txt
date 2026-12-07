@@ -1,0 +1,106 @@
+# 13 — Inventory Management (Mobile) / 13.1 — Inventory Dashboard [40005412:19452]
+FRAME "13.1 — Inventory Dashboard" 80,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Top-Section" 0,0 432x109 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,2 16x7 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 1,2 13x7 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,2 24x8 fill=#202020
+    FRAME "Mobile-Header" 0,41 432x68 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=16,24,16,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Header-Left" 24,16 133x36 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+        FRAME "Back-Icon" 0,0 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+          FRAME "arrow-left" 10,10 16x16
+            VECTOR "Vector" 3,3 9x9 stroke=#202020/2
+        TEXT "Inventory" 48,7 85x22 fill=#202020 font=Inter/Bold/18 T="Inventory"
+      FRAME "Header-Right" 372,16 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8
+        FRAME "Frame" 8,8 20x20
+          FRAME "bell" 0,0 20x20
+            VECTOR "Vector" 3,2 15x17 stroke=#202020/2
+  FRAME "Scroll-Content" 0,155 432x584 AL:V gap=20 pad=16,24,16,24 stretch
+    FRAME "Frame" 24,16 384x42 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=12 pad=12,16,12,16 cross=CENTER stretch
+      FRAME "search" 16,12 18x18
+        VECTOR "Vector" 2,2 14x14 stroke=#8d9eb2/2
+      TEXT "Search stock, parts, SKUs..." 46,13 322x17 fill=#8d9eb2 grow font=Inter/Regular/14 T="Search stock, parts, SKUs..."
+    FRAME "Summary-Row" 24,78 384x81 AL:H gap=12 pad=0,0,0,0 stretch
+      FRAME "Summary-Card" 0,0 120x81 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=4 pad=12,12,12,12 grow
+        TEXT "Total SKUs" 12,12 69x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="Total SKUs"
+        TEXT "1,240" 12,29 55x24 fill=#202020 font=Inter/Bold/20 T="1,240"
+        TEXT "+4% this mo" 12,57 60x12 fill=#00c080 font=Inter/Medium/10 T="+4% this mo"
+      FRAME "Summary-Card" 132,0 120x81 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=4 pad=12,12,12,12 grow
+        TEXT "Low Stock" 12,12 67x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="Low Stock"
+        TEXT "14 Items" 12,29 83x24 fill=#ff1619 font=Inter/Bold/20 T="14 Items"
+        TEXT "Action required" 12,57 74x12 fill=#ff1619 font=Inter/Medium/10 T="Action required"
+      FRAME "Summary-Card" 264,0 120x81 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=4 pad=12,12,12,12 grow
+        TEXT "Pending POs" 12,12 75x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="Pending POs"
+        TEXT "3 Orders" 12,29 86x24 fill=#f47531 font=Inter/Bold/20 T="3 Orders"
+        TEXT "Awaiting sign" 12,57 64x12 fill=#f47531 font=Inter/Medium/10 T="Awaiting sign"
+    FRAME "Filter-Chips" 24,179 384x31 AL:H gap=8 pad=0,0,0,0 stretch
+      FRAME "Frame" 0,0 77x31 fill=#1c70d4 r=20 AL:H gap=0 pad=8,14,8,14
+        TEXT "All Parts" 14,8 49x15 fill=#ffffff font=Inter/Semi Bold/12 T="All Parts"
+      FRAME "Frame" 85,0 68x31 fill=#ffffff stroke=#e6e6e6/1 r=20 AL:H gap=0 pad=8,14,8,14
+        TEXT "Engine" 14,8 40x15 fill=#202020 font=Inter/Medium/12 T="Engine"
+      FRAME "Frame" 161,0 68x31 fill=#ffffff stroke=#e6e6e6/1 r=20 AL:H gap=0 pad=8,14,8,14
+        TEXT "Brakes" 14,8 40x15 fill=#202020 font=Inter/Medium/12 T="Brakes"
+      FRAME "Frame" 237,0 50x31 fill=#ffffff stroke=#e6e6e6/1 r=20 AL:H gap=0 pad=8,14,8,14
+        TEXT "Oils" 14,8 22x15 fill=#202020 font=Inter/Medium/12 T="Oils"
+    FRAME "Stock-List" 24,230 384x338 AL:V gap=12 pad=0,0,0,0 stretch
+      TEXT "Current Stock Alert levels" 0,0 177x17 fill=#202020 font=Inter/Bold/14 T="Current Stock Alert levels"
+      FRAME "Stock-Item-Card" 0,29 384x95 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 352x34 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 292x34 AL:V gap=4 pad=0,0,0,0 grow
+            TEXT "Brake Pads Set (Front)" 0,0 152x17 fill=#202020 font=Inter/Semi Bold/14 T="Brake Pads Set (Front)"
+            TEXT "SKU: CVG-BP-HND012 • Honda City" 0,21 189x13 fill=#8d9eb2 font=Inter/Regular/11 T="SKU: CVG-BP-HND012 • Honda City"
+          FRAME "Frame" 292,7 60x21 fill=#00c080*0.10 r=6 AL:H gap=0 pad=4,8,4,8
+            TEXT "In Stock" 8,4 44x13 fill=#00c080 font=Inter/Semi Bold/11 T="In Stock"
+        FRAME "Frame" 16,62 352x17 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Qty: 45 units (Min: 10)" 0,1 138x16 fill=#8d9eb2 font=Inter/Regular/13 T="Qty: 45 units (Min: 10)"
+          TEXT "₹2,450" 303,0 49x17 fill=#1c70d4 font=Inter/Semi Bold/14 T="₹2,450"
+      FRAME "Stock-Item-Card" 0,136 384x95 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 352x34 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 280x34 AL:V gap=4 pad=0,0,0,0 grow
+            TEXT "Shell Helix Ultra Engine Oil 4L" 0,0 199x17 fill=#202020 font=Inter/Semi Bold/14 T="Shell Helix Ultra Engine Oil 4L"
+            TEXT "SKU: CVG-EO-SHL004 • Universal" 0,21 180x13 fill=#8d9eb2 font=Inter/Regular/11 T="SKU: CVG-EO-SHL004 • Universal"
+          FRAME "Frame" 280,7 72x21 fill=#ff1619*0.10 r=6 AL:H gap=0 pad=4,8,4,8
+            TEXT "Low Stock" 8,4 56x13 fill=#ff1619 font=Inter/Semi Bold/11 T="Low Stock"
+        FRAME "Frame" 16,62 352x17 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Qty: 3 units (Min: 8)" 0,1 123x16 fill=#8d9eb2 font=Inter/Regular/13 T="Qty: 3 units (Min: 8)"
+          TEXT "₹3,850" 304,0 48x17 fill=#1c70d4 font=Inter/Semi Bold/14 T="₹3,850"
+      FRAME "Stock-Item-Card" 0,243 384x95 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 352x34 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 292x34 AL:V gap=4 pad=0,0,0,0 grow
+            TEXT "Spark Plug NGK" 0,0 107x17 fill=#202020 font=Inter/Semi Bold/14 T="Spark Plug NGK"
+            TEXT "SKU: CVG-SP-NGK098 • Swift/Dzire" 0,21 190x13 fill=#8d9eb2 font=Inter/Regular/11 T="SKU: CVG-SP-NGK098 • Swift/Dzire"
+          FRAME "Frame" 292,7 60x21 fill=#00c080*0.10 r=6 AL:H gap=0 pad=4,8,4,8
+            TEXT "In Stock" 8,4 44x13 fill=#00c080 font=Inter/Semi Bold/11 T="In Stock"
+        FRAME "Frame" 16,62 352x17 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Qty: 112 units (Min: 50)" 0,1 143x16 fill=#8d9eb2 font=Inter/Regular/13 T="Qty: 112 units (Min: 50)"
+          TEXT "₹450" 316,0 36x17 fill=#1c70d4 font=Inter/Semi Bold/14 T="₹450"
+  FRAME "Bottom-Section" 0,784 432x152 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "FAB-Row" 0,0 432x64 AL:H gap=0 pad=0,24,12,24 main=MAX stretch
+      FRAME "Add-FAB" 356,0 52x52 fill=#1c70d4 r=30 AL:H gap=0 pad=14,14,14,14 main=CENTER cross=CENTER fx=DROP_SHADOW/8(0,4)#000000@0.13
+        FRAME "Frame" 14,14 24x24
+          FRAME "plus" 0,0 100x100
+            VECTOR "Vector" 21,21 58x58 stroke=#ffffff/2
+    FRAME "Bottom-Nav-Bar" 0,64 432x63 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "home" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Home" 21,26 31x13 fill=#8d9eb2 font=Inter/Medium/11 T="Home"
+      FRAME "Inventory" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "inventory" 25,0 22x22
+          VECTOR "Vector" 3,2 17x18 stroke=#1c70d4/2
+        TEXT "Inventory" 11,26 51x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="Inventory"
+      FRAME "Invoices" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "invoices" 25,0 22x22
+          VECTOR "Vector" 4,2 15x18 stroke=#8d9eb2/2
+        TEXT "Invoices" 14,26 44x13 fill=#8d9eb2 font=Inter/Medium/11 T="Invoices"
+      FRAME "Payments" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "payments" 25,0 22x22
+          VECTOR "Vector" 2,5 18x13 stroke=#8d9eb2/2
+        TEXT "Payments" 10,26 52x13 fill=#8d9eb2 font=Inter/Medium/11 T="Payments"
+    FRAME "Home-Indicator" 0,127 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

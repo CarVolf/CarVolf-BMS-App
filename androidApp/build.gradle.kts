@@ -17,14 +17,14 @@ val local = Properties().apply {
 fun quoted(value: String) = "\"" + value.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
 
 android {
-    namespace = "com.carvolf.carvolfgarage.android"
+    namespace = "com.carvolf.carvolfbms.android"
     compileSdk {
         // Compose 1.13 needs API 37.1 to compile against; targetSdk stays separate.
         version = release(libs.versions.android.compileSdk.get().toInt()) { minorApiLevel = 1 }
     }
 
     defaultConfig {
-        applicationId = "com.carvolf.carvolfgarage"
+        applicationId = "com.carvolf.carvolfbms"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = 1

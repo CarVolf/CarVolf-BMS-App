@@ -1,0 +1,87 @@
+# 20 — Branch Operations (Mobile) / 20.2 — Branch Details [40005412:21309]
+FRAME "20.2 — Branch Details" 552,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Frame" 0,0 432x809 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,0 17x11 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 0,0 15x11 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,0 25x12 fill=#202020
+    FRAME "Header" 0,41 432x69 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=16,24,16,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Left-Section" 24,16 195x37 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+        FRAME "Back-Icon" 0,1 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+          FRAME "arrow-left" 10,10 16x16
+            VECTOR "Vector" 3,3 9x9 stroke=#202020/2
+        FRAME "Text-Block" 48,0 147x37 AL:V gap=2 pad=0,0,0,0
+          TEXT "Jaipur Garage" 0,0 124x22 fill=#202020 font=Inter/Bold/18 T="Jaipur Garage"
+          TEXT "Branch Hub Code: CVG-006" 0,24 147x13 fill=#8d9eb2 font=Inter/Regular/11 T="Branch Hub Code: CVG-006"
+    FRAME "Content" 0,110 432x699 AL:V gap=16 pad=20,20,20,20 stretch
+      FRAME "Branch-Hero" 20,20 392x230 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Status-Row" 16,16 360x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          INST "Chip-CVG" 0,2 41x18 fill=#1c70d4*0.10 r=4 AL:H gap=4 pad=2,6,2,6 main=CENTER cross=CENTER of="Chip-CVG / Chip Type=Default"
+            FRAME "Text" 6,2 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#f01616 font=SF Pro Rounded/Medium/12 T="Label"
+          INST "Nano Chip" 319,0 41x22 fill=#038c73*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Green"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#00c080 font=SF Pro Rounded/Semibold/12 T="Label"
+        TEXT "CarVolf - Jaipur" 16,50 155x24 fill=#202020 font=Inter/Bold/20 T="CarVolf - Jaipur"
+        TEXT "B10, M. D. Road, Adarsh Nagar, Jaipur 302004" 16,86 285x16 fill=#8d9eb2 font=Inter/Regular/13 T="B10, M. D. Road, Adarsh Nagar, Jaipur 302004"
+        FRAME "Map-Snippet" 16,114 360x100 fill=#ebf3f9 r=12 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+          ROUNDED_RECTANGLE "Rectangle" 0,0 360x100
+          FRAME "Pin-Overlay" 167,37 26x26 fill=#1c70d4 stroke=#ffffff/2 r=100 AL:H gap=0 pad=6,6,6,6
+            FRAME "Frame" 6,6 14x14
+              VECTOR "Vector" 0,0 17x17 fill=#ffffff
+      FRAME "Hours-Card" 20,266 392x97 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=8 pad=16,16,16,16 stretch
+        TEXT "Operating Hours" 16,16 114x17 fill=#202020 font=Inter/Bold/14 T="Operating Hours"
+        FRAME "Hour-Row" 16,41 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          TEXT "Monday - Saturday" 0,0 118x16 fill=#8d9eb2 font=Inter/Regular/13 T="Monday - Saturday"
+          TEXT "09:00 AM - 08:00 PM" 223,0 137x16 fill=#202020 font=Inter/Semi Bold/13 T="09:00 AM - 08:00 PM"
+        FRAME "Hour-Row" 16,65 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          TEXT "Sunday" 0,0 46x16 fill=#8d9eb2 font=Inter/Regular/13 T="Sunday"
+          TEXT "Closed" 316,0 44x16 fill=#ff1619 font=Inter/Semi Bold/13 T="Closed"
+      FRAME "Staff-Card" 20,379 392x101 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Staff-Header" 16,16 360x17 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Management & Staff" 0,0 140x17 fill=#202020 font=Inter/Bold/14 T="Management & Staff"
+          TEXT "View All (32)" 285,1 75x15 fill=#1c70d4 font=Inter/Semi Bold/12 T="View All (32)"
+        FRAME "Manager-Row" 16,45 360x40 AL:H gap=12 pad=0,0,0,0 cross=CENTER stretch
+          INST "Initials & Picture" 0,0 40x40 fill=#f6f8f9 r=999 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER of="Initials & Picture / Picture Type=False" items=["S"]
+          FRAME "Manager-Info" 52,5 308x31 AL:V gap=2 pad=0,0,0,0 grow
+            TEXT "Sufiyan Jin" 0,0 71x16 fill=#202020 font=Inter/Bold/13 T="Sufiyan Jin"
+            TEXT "Branch Manager (Jaipur Hub)" 0,18 153x13 fill=#8d9eb2 font=Inter/Regular/11 T="Branch Manager (Jaipur Hub)"
+      FRAME "Facility-Card" 20,496 392x122 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=10 pad=16,16,16,16 stretch
+        TEXT "Facility Capacity" 16,16 115x17 fill=#202020 font=Inter/Bold/14 T="Facility Capacity"
+        FRAME "Facility-Grid" 16,43 360x63 AL:H gap=12 pad=0,0,0,0 stretch
+          FRAME "Facility-Item" 0,0 174x63 fill=#f6f8f9 r=10 AL:V gap=4 pad=12,12,12,12 grow
+            TEXT "8 Bays" 12,12 58x22 fill=#202020 font=Inter/Regular/18 T="8 Bays"
+            TEXT "Total Servicing Area" 12,38 105x13 fill=#8d9eb2 font=Inter/Regular/11 T="Total Servicing Area"
+          FRAME "Facility-Item" 186,0 174x63 fill=#f6f8f9 r=10 AL:V gap=4 pad=12,12,12,12 grow
+            TEXT "2 Washing" 12,12 89x22 fill=#1c70d4 font=Inter/Regular/18 T="2 Washing"
+            TEXT "Water Bay Stations" 12,38 99x13 fill=#8d9eb2 font=Inter/Regular/11 T="Water Bay Stations"
+      FRAME "Actions-Group" 20,634 392x45 AL:H gap=12 pad=0,0,0,0 stretch
+        FRAME "ActionButton" 0,0 191x45 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=0 pad=14,14,14,14 main=CENTER cross=CENTER grow
+          TEXT "Edit Branch" 57,14 78x17 fill=#202020 font=Inter/Semi Bold/14 T="Edit Branch"
+        FRAME "ActionButton" 203,0 189x45 fill=#1c70d4 r=12 AL:V gap=0 pad=14,14,14,14 main=CENTER cross=CENTER grow
+          TEXT "Manage Staff" 49,14 91x17 fill=#ffffff font=Inter/Semi Bold/14 T="Manage Staff"
+  FRAME "Nav-And-Indicator" 0,848 432x88 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Bottom-Nav-Bar" 0,0 432x63 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon-frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" 7,26 58x13 fill=#8d9eb2 font=Inter/Medium/11 T="Dashboard"
+      FRAME "Leads" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon-frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" 20,26 32x13 fill=#8d9eb2 font=Inter/Medium/11 T="Leads"
+      FRAME "Appointments" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon-frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" -1,26 74x13 fill=#8d9eb2 font=Inter/Medium/11 T="Appointments"
+      FRAME "More" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon-frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#1c70d4/2
+        TEXT "Label" 22,26 28x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="More"
+    FRAME "Home-Indicator" 0,63 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

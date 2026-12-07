@@ -1,0 +1,64 @@
+# 07 — Check-In & Pickup (Mobile) / 07.2 — Pickup Details & OTP [40005412:17972]
+FRAME "07.2 — Pickup Details & OTP" 552,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Frame" 0,0 432x702 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        VECTOR "ios-signal" 0,1 17x11 fill=#202020
+        VECTOR "ios-wifi-signal" 23,1 15x11 fill=#202020
+        VECTOR "ios-battery-full" 44,0 25x12 fill=#202020
+    FRAME "Nav-Header" 0,41 432x71 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=12 pad=16,24,16,24 cross=CENTER stretch
+      FRAME "Frame" 24,16 384x39 AL:H gap=12 pad=0,0,0,0 cross=CENTER grow
+        FRAME "Back-Icon" 0,2 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+          VECTOR "Vector" 10,10 16x16 stroke=#202020/2
+        FRAME "Frame" 48,0 336x39 AL:V gap=2 pad=0,0,0,0 grow
+          TEXT "Pickup Verification" 0,0 167x22 fill=#202020 font=Inter/Bold/18 T="Pickup Verification"
+          TEXT "PU-2024-0456" 0,24 87x15 fill=#8d9eb2 font=Inter/Regular/12 T="PU-2024-0456"
+    FRAME "Frame" 0,112 432x160 fill=#000000*0.10 AL:V gap=8 pad=16,16,16,16 stretch
+      FRAME "Frame" 12,12 114x23 fill=#000000*0.80 r=6 AL:H gap=0 pad=4,8,4,8
+        TEXT "8.2 km (22 mins)" 8,4 98x15 fill=#ffffff font=Inter/Semi Bold/12 T="8.2 km (22 mins)"
+    FRAME "Frame" 0,272 432x430 AL:V gap=16 pad=16,16,16,16 stretch
+      FRAME "Frame" 16,16 400x153 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        TEXT "Client & Vehicle Details" 16,16 159x17 fill=#202020 font=Inter/Bold/14 T="Client & Vehicle Details"
+        FRAME "Frame" 16,45 368x34 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          FRAME "Frame" 0,0 83x34 AL:V gap=4 pad=0,0,0,0
+            TEXT "CUSTOMER" 0,0 62x13 fill=#8d9eb2 font=Inter/Regular/11 T="CUSTOMER"
+            TEXT "Anjali Gupta" 0,17 83x17 fill=#202020 font=Inter/Semi Bold/14 T="Anjali Gupta"
+          FRAME "Frame" 248,0 120x34 AL:V gap=4 pad=0,0,0,0 cross=MAX
+            TEXT "PHONE" 81,0 39x13 fill=#8d9eb2 font=Inter/Regular/11 T="PHONE"
+            TEXT "+91 98765 43210" 0,17 120x17 fill=#1c70d4 font=Inter/Semi Bold/14 T="+91 98765 43210"
+        LINE "Line" 16,91 368x0 stroke=#e6e6e6/1 stretch
+        FRAME "Frame" 16,103 368x34 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          FRAME "Frame" 0,0 137x34 AL:V gap=4 pad=0,0,0,0
+            TEXT "VEHICLE" 0,0 46x13 fill=#8d9eb2 font=Inter/Regular/11 T="VEHICLE"
+            TEXT "Maruti Swift (White)" 0,17 137x17 fill=#202020 font=Inter/Semi Bold/14 T="Maruti Swift (White)"
+          FRAME "Frame" 254,0 114x34 AL:V gap=4 pad=0,0,0,0 cross=MAX
+            TEXT "REGISTRATION" 35,0 79x13 fill=#8d9eb2 font=Inter/Regular/11 T="REGISTRATION"
+            TEXT "MH-02-AB-1234" 0,17 114x17 fill=#202020 font=Inter/Semi Bold/14 T="MH-02-AB-1234"
+      FRAME "Frame" 16,185 400x99 AL:H gap=12 pad=0,0,0,0 stretch
+        FRAME "Frame" 0,0 194x99 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=8 pad=16,16,16,16 cross=CENTER grow
+          FRAME "camera" 85,16 24x24
+            VECTOR "Vector" 2,4 20x16 stroke=#1c70d4/2
+          TEXT "Capture Photos" 52,48 91x15 fill=#202020 font=Inter/Semi Bold/12 T="Capture Photos"
+          TEXT "4 of 6 taken" 69,71 57x12 fill=#8d9eb2 font=Inter/Regular/10 T="4 of 6 taken"
+        FRAME "Frame" 206,0 194x99 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=8 pad=16,16,16,16 cross=CENTER grow
+          FRAME "check-circle" 85,16 24x24
+            VECTOR "Vector" 2,2 20x20 stroke=#1c70d4/2
+          TEXT "Checklist" 70,48 55x15 fill=#202020 font=Inter/Semi Bold/12 T="Checklist"
+          TEXT "All items green" 62,71 70x12 fill=#8d9eb2 font=Inter/Regular/10 T="All items green"
+      FRAME "Frame" 16,300 400x114 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        TEXT "Enter Customer OTP to Confirm Pickup" 16,16 248x16 fill=#202020 font=Inter/Bold/13 T="Enter Customer OTP to Confirm Pickup"
+        FRAME "Frame" 16,44 368x54 AL:H gap=12 pad=0,0,0,0 main=CENTER stretch
+          FRAME "Frame" 58,0 54x54 fill=#f6f8f9 stroke=#e6e6e6/1 r=8 AL:H gap=0 pad=12,12,12,12 main=CENTER cross=CENTER
+            TEXT "4" 20,15 14x24 fill=#202020 font=Inter/Bold/20 T="4"
+          FRAME "Frame" 124,0 54x54 fill=#f6f8f9 stroke=#e6e6e6/1 r=8 AL:H gap=0 pad=12,12,12,12 main=CENTER cross=CENTER
+            TEXT "2" 21,15 13x24 fill=#202020 font=Inter/Bold/20 T="2"
+          FRAME "Frame" 190,0 54x54 fill=#f6f8f9 stroke=#1c70d4/2 r=8 AL:H gap=0 pad=12,12,12,12 main=CENTER cross=CENTER
+            TEXT "0" 20,15 14x24 fill=#202020 font=Inter/Bold/20 T="0"
+          FRAME "Frame" 256,0 54x54 fill=#f6f8f9 stroke=#e6e6e6/1 r=8 AL:H gap=0 pad=12,12,12,12 main=CENTER cross=CENTER
+            TEXT "9" 20,15 14x24 fill=#202020 font=Inter/Bold/20 T="9"
+  FRAME "Frame" 0,816 432x120 AL:V gap=12 pad=16,16,16,16 stretch
+    FRAME "Frame" 16,16 400x51 fill=#1c70d4 r=12 AL:V gap=0 pad=16,16,16,16 cross=CENTER stretch
+      TEXT "Confirm Pickup" 141,16 119x19 fill=#ffffff font=Inter/Semi Bold/16 T="Confirm Pickup"
+    FRAME "Home-Indicator" 16,79 400x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 133,12 134x5 fill=#202020 r=100

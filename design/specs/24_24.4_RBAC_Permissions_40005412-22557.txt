@@ -1,0 +1,127 @@
+# 24 — Settings (Mobile) / 24.4 — RBAC Permissions [40005412:22557]
+FRAME "24.4 — RBAC Permissions" 1496,80 432x1105 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Main-Container" 0,0 432x1080 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,2 16x7 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 1,2 13x7 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,2 24x8 fill=#202020
+    FRAME "Nav-Header" 0,41 432x72 AL:H gap=0 pad=16,24,16,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Left-Group" 24,16 230x40 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+        FRAME "Back-Icon" 0,0 40x40 fill=#ffffff stroke=#e6e6e6/1 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+          FRAME "arrow-left" 11,11 18x18
+            VECTOR "Vector" 4,4 11x11 stroke=#202020/2
+        TEXT "Title" 52,9 178x22 fill=#202020 font=Inter/Bold/18 T="Access Permissions"
+    FRAME "Scroll-Content" 0,113 432x967 AL:V gap=16 pad=20,20,20,20 stretch
+      FRAME "Role-Selector-Card" 20,20 392x74 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=8 pad=16,16,16,16 stretch
+        TEXT "Role Configuration" 16,16 109x15 fill=#8d9eb2 font=Inter/Semi Bold/12 T="Role Configuration"
+        FRAME "Frame" 16,39 360x19 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Service Advisor" 0,0 125x19 fill=#202020 font=Inter/Bold/16 T="Service Advisor"
+          FRAME "chevron-down" 344,2 16x16
+            VECTOR "Vector" 4,6 8x4 stroke=#202020/2
+      TEXT "Section-Title" 20,110 392x17 fill=#1c70d4 stretch font=Inter/Bold/14 ls=1R T="Permission Scopes"
+      FRAME "Permission-Card" 20,143 392x173 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+        TEXT "Dashboard Metrics" 16,16 131x17 fill=#202020 font=Inter/Bold/14 T="Dashboard Metrics"
+        LINE "Line" 16,45 360x0 stroke=#e6e6e6/1 stretch
+        FRAME "Frame" 16,57 360x100 AL:G gap=0 pad=0,0,0,0 stretch
+          FRAME "Frame" 0,0 174x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER grow
+            TEXT "Read" 0,6 32x16 fill=#8d9eb2 font=Inter/Regular/13 T="Read"
+            INST "Switch" 118,0 56x28 fill=#ffd600 r=60 AL:H gap=10 pad=4,6,4,6 main=MAX cross=CENTER of="Switch / Switch=True"
+              FRAME "Switch On" 30,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+                ELLIPSE "Switch" 0,0 20x20 fill=#202020 stretch
+          FRAME "Frame" 186,0 174x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER grow
+            TEXT "Create" 0,6 42x16 fill=#8d9eb2 font=Inter/Regular/13 T="Create"
+            INST "Switch" 118,0 56x28 fill=#e0e7f3 r=60 AL:H gap=10 pad=4,6,4,6 cross=CENTER of="Switch / Switch=False"
+              FRAME "Switch Off" 6,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+                ELLIPSE "Switch" 0,0 20x20 fill=#ffffff stretch
+          FRAME "Frame" 0,40 174x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER grow
+            TEXT "Edit" 0,6 24x16 fill=#8d9eb2 font=Inter/Regular/13 T="Edit"
+            INST "Switch" 118,0 56x28 fill=#e0e7f3 r=60 AL:H gap=10 pad=4,6,4,6 cross=CENTER of="Switch / Switch=False"
+              FRAME "Switch Off" 6,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+                ELLIPSE "Switch" 0,0 20x20 fill=#ffffff stretch
+          FRAME "Frame" 186,40 174x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER grow
+            TEXT "Delete" 0,6 40x16 fill=#8d9eb2 font=Inter/Regular/13 T="Delete"
+            INST "Switch" 118,0 56x28 fill=#e0e7f3 r=60 AL:H gap=10 pad=4,6,4,6 cross=CENTER of="Switch / Switch=False"
+              FRAME "Switch Off" 6,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+                ELLIPSE "Switch" 0,0 20x20 fill=#ffffff stretch
+      FRAME "Permission-Card" 20,332 392x173 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+        TEXT "Customer Directory" 16,16 136x17 fill=#202020 font=Inter/Bold/14 T="Customer Directory"
+        LINE "Line" 16,45 360x0 stroke=#e6e6e6/1 stretch
+        FRAME "Frame" 16,57 360x100 AL:G gap=0 pad=0,0,0,0 stretch
+          FRAME "Frame" 0,0 174x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER grow
+            TEXT "Read" 0,6 32x16 fill=#8d9eb2 font=Inter/Regular/13 T="Read"
+            INST "Switch" 118,0 56x28 fill=#ffd600 r=60 AL:H gap=10 pad=4,6,4,6 main=MAX cross=CENTER of="Switch / Switch=True"
+              FRAME "Switch On" 30,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+                ELLIPSE "Switch" 0,0 20x20 fill=#202020 stretch
+          FRAME "Frame" 186,0 174x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER grow
+            TEXT "Create" 0,6 42x16 fill=#8d9eb2 font=Inter/Regular/13 T="Create"
+            INST "Switch" 118,0 56x28 fill=#ffd600 r=60 AL:H gap=10 pad=4,6,4,6 main=MAX cross=CENTER of="Switch / Switch=True"
+              FRAME "Switch On" 30,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+                ELLIPSE "Switch" 0,0 20x20 fill=#202020 stretch
+          FRAME "Frame" 0,40 174x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER grow
+            TEXT "Edit" 0,6 24x16 fill=#8d9eb2 font=Inter/Regular/13 T="Edit"
+            INST "Switch" 118,0 56x28 fill=#ffd600 r=60 AL:H gap=10 pad=4,6,4,6 main=MAX cross=CENTER of="Switch / Switch=True"
+              FRAME "Switch On" 30,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+                ELLIPSE "Switch" 0,0 20x20 fill=#202020 stretch
+          FRAME "Frame" 186,40 174x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER grow
+            TEXT "Delete" 0,6 40x16 fill=#8d9eb2 font=Inter/Regular/13 T="Delete"
+            INST "Switch" 118,0 56x28 fill=#e0e7f3 r=60 AL:H gap=10 pad=4,6,4,6 cross=CENTER of="Switch / Switch=False"
+              FRAME "Switch Off" 6,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+                ELLIPSE "Switch" 0,0 20x20 fill=#ffffff stretch
+      FRAME "Permission-Card" 20,521 392x173 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+        TEXT "Job Invoicing" 16,16 92x17 fill=#202020 font=Inter/Bold/14 T="Job Invoicing"
+        LINE "Line" 16,45 360x0 stroke=#e6e6e6/1 stretch
+        FRAME "Frame" 16,57 360x100 AL:G gap=0 pad=0,0,0,0 stretch
+          FRAME "Frame" 0,0 174x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER grow
+            TEXT "Read" 0,6 32x16 fill=#8d9eb2 font=Inter/Regular/13 T="Read"
+            INST "Switch" 118,0 56x28 fill=#ffd600 r=60 AL:H gap=10 pad=4,6,4,6 main=MAX cross=CENTER of="Switch / Switch=True"
+              FRAME "Switch On" 30,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+                ELLIPSE "Switch" 0,0 20x20 fill=#202020 stretch
+          FRAME "Frame" 186,0 174x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER grow
+            TEXT "Create" 0,6 42x16 fill=#8d9eb2 font=Inter/Regular/13 T="Create"
+            INST "Switch" 118,0 56x28 fill=#ffd600 r=60 AL:H gap=10 pad=4,6,4,6 main=MAX cross=CENTER of="Switch / Switch=True"
+              FRAME "Switch On" 30,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+                ELLIPSE "Switch" 0,0 20x20 fill=#202020 stretch
+          FRAME "Frame" 0,40 174x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER grow
+            TEXT "Edit" 0,6 24x16 fill=#8d9eb2 font=Inter/Regular/13 T="Edit"
+            INST "Switch" 118,0 56x28 fill=#ffd600 r=60 AL:H gap=10 pad=4,6,4,6 main=MAX cross=CENTER of="Switch / Switch=True"
+              FRAME "Switch On" 30,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+                ELLIPSE "Switch" 0,0 20x20 fill=#202020 stretch
+          FRAME "Frame" 186,40 174x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER grow
+            TEXT "Delete" 0,6 40x16 fill=#8d9eb2 font=Inter/Regular/13 T="Delete"
+            INST "Switch" 118,0 56x28 fill=#ffd600 r=60 AL:H gap=10 pad=4,6,4,6 main=MAX cross=CENTER of="Switch / Switch=True"
+              FRAME "Switch On" 30,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+                ELLIPSE "Switch" 0,0 20x20 fill=#202020 stretch
+      FRAME "Permission-Card" 20,710 392x173 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+        TEXT "Garage System Settings" 16,16 166x17 fill=#202020 font=Inter/Bold/14 T="Garage System Settings"
+        LINE "Line" 16,45 360x0 stroke=#e6e6e6/1 stretch
+        FRAME "Frame" 16,57 360x100 AL:G gap=0 pad=0,0,0,0 stretch
+          FRAME "Frame" 0,0 174x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER grow
+            TEXT "Read" 0,6 32x16 fill=#8d9eb2 font=Inter/Regular/13 T="Read"
+            INST "Switch" 118,0 56x28 fill=#e0e7f3 r=60 AL:H gap=10 pad=4,6,4,6 cross=CENTER of="Switch / Switch=False"
+              FRAME "Switch Off" 6,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+                ELLIPSE "Switch" 0,0 20x20 fill=#ffffff stretch
+          FRAME "Frame" 186,0 174x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER grow
+            TEXT "Create" 0,6 42x16 fill=#8d9eb2 font=Inter/Regular/13 T="Create"
+            INST "Switch" 118,0 56x28 fill=#e0e7f3 r=60 AL:H gap=10 pad=4,6,4,6 cross=CENTER of="Switch / Switch=False"
+              FRAME "Switch Off" 6,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+                ELLIPSE "Switch" 0,0 20x20 fill=#ffffff stretch
+          FRAME "Frame" 0,40 174x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER grow
+            TEXT "Edit" 0,6 24x16 fill=#8d9eb2 font=Inter/Regular/13 T="Edit"
+            INST "Switch" 118,0 56x28 fill=#e0e7f3 r=60 AL:H gap=10 pad=4,6,4,6 cross=CENTER of="Switch / Switch=False"
+              FRAME "Switch Off" 6,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+                ELLIPSE "Switch" 0,0 20x20 fill=#ffffff stretch
+          FRAME "Frame" 186,40 174x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER grow
+            TEXT "Delete" 0,6 40x16 fill=#8d9eb2 font=Inter/Regular/13 T="Delete"
+            INST "Switch" 118,0 56x28 fill=#e0e7f3 r=60 AL:H gap=10 pad=4,6,4,6 cross=CENTER of="Switch / Switch=False"
+              FRAME "Switch Off" 6,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+                ELLIPSE "Switch" 0,0 20x20 fill=#ffffff stretch
+      INST "Button-CVG" 20,899 392x48 fill=#ffd600 r=999 AL:H gap=8 pad=8,20,8,20 main=CENTER cross=CENTER stretch of="Button-CVG / Button Type=App, IsActive=True"
+        FRAME "Text" 20,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "Button" 0,0 52x18 fill=#262626 font=SF Pro Rounded/Medium/20 lh=20P align=CENTER T="Button"
+  FRAME "Home-Indicator" 0,1080 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+    ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

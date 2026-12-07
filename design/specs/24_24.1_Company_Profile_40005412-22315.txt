@@ -1,0 +1,71 @@
+# 24 — Settings (Mobile) / 24.1 — Company Profile [40005412:22315]
+FRAME "24.1 — Company Profile" 80,80 432x938 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Main-Container" 0,0 432x913 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,2 16x7 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 1,2 13x7 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,2 24x8 fill=#202020
+    FRAME "Nav-Header" 0,41 432x72 AL:H gap=0 pad=16,24,16,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Left-Group" 24,16 198x40 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+        FRAME "Back-Icon" 0,0 40x40 fill=#ffffff stroke=#e6e6e6/1 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+          FRAME "arrow-left" 11,11 18x18
+            VECTOR "Vector" 4,4 11x11 stroke=#202020/2
+        TEXT "Title" 52,9 146x22 fill=#202020 font=Inter/Bold/18 T="Company Profile"
+    FRAME "Scroll-Content" 0,113 432x800 AL:V gap=20 pad=20,20,20,20 stretch
+      FRAME "Upload-Card" 20,20 392x96 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:H gap=16 pad=16,16,16,16 cross=CENTER stretch
+        FRAME "Logo-Placeholder" 16,16 64x64 fill=#f6f8f9 stroke=#1c70d4/1 r=12 AL:V gap=0 pad=16,16,16,16 main=CENTER cross=CENTER
+          FRAME "upload" 20,20 24x24
+            VECTOR "Vector" 3,3 18x18 stroke=#1c70d4/2
+        FRAME "Upload-Text" 96,31 280x34 AL:V gap=2 pad=0,0,0,0 grow
+          TEXT "Company Logo" 0,0 102x17 fill=#202020 font=Inter/Semi Bold/14 T="Company Logo"
+          TEXT "PNG or JPG. Max 2MB" 0,19 127x15 fill=#8d9eb2 font=Inter/Regular/12 T="PNG or JPG. Max 2MB"
+      FRAME "Card-Business" 20,136 392x449 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=16 pad=16,16,16,16 stretch
+        TEXT "Section-Title" 16,16 360x17 fill=#1c70d4 stretch font=Inter/Bold/14 ls=1R T="Business Details"
+        FRAME "Field" 16,49 360x64 AL:V gap=6 pad=0,0,0,0 stretch
+          TEXT "Label" 0,0 360x16 fill=#202020 stretch font=Inter/Semi Bold/13 T="Company Name"
+          FRAME "Input-Wrapper" 0,22 360x42 fill=#f6f8f9 stroke=#e6e6e6/1 r=12 AL:H gap=12 pad=12,16,12,16 cross=CENTER stretch
+            FRAME "briefcase" 16,12 18x18
+              VECTOR "Vector" 1,1 15x14 stroke=#8d9eb2/2
+            TEXT "Value" 46,13 298x17 fill=#202020 grow font=Inter/Regular/14 T="CarVolf Auto Services Pvt. Ltd."
+        FRAME "Field" 16,129 360x64 AL:V gap=6 pad=0,0,0,0 stretch
+          TEXT "Label" 0,0 360x16 fill=#202020 stretch font=Inter/Semi Bold/13 T="GST/Tax Registration Number"
+          FRAME "Input-Wrapper" 0,22 360x42 fill=#f6f8f9 stroke=#e6e6e6/1 r=12 AL:H gap=12 pad=12,16,12,16 cross=CENTER stretch
+            FRAME "file-text" 16,12 18x18
+              VECTOR "Vector" 3,1 12x15 stroke=#8d9eb2/2
+            TEXT "Value" 46,13 298x17 fill=#202020 grow font=Inter/Regular/14 T="29AAFCC1024M1Z4"
+        FRAME "Field" 16,209 360x64 AL:V gap=6 pad=0,0,0,0 stretch
+          TEXT "Label" 0,0 360x16 fill=#202020 stretch font=Inter/Semi Bold/13 T="Email Address"
+          FRAME "Input-Wrapper" 0,22 360x42 fill=#f6f8f9 stroke=#e6e6e6/1 r=12 AL:H gap=12 pad=12,16,12,16 cross=CENTER stretch
+            FRAME "mail" 16,12 18x18
+              VECTOR "Vector" 1,3 15x12 stroke=#8d9eb2/2
+            TEXT "Value" 46,13 298x17 fill=#202020 grow font=Inter/Regular/14 T="corporate@carvolf.com"
+        FRAME "Field" 16,289 360x64 AL:V gap=6 pad=0,0,0,0 stretch
+          TEXT "Label" 0,0 360x16 fill=#202020 stretch font=Inter/Semi Bold/13 T="Phone Number"
+          FRAME "Input-Wrapper" 0,22 360x42 fill=#f6f8f9 stroke=#e6e6e6/1 r=12 AL:H gap=12 pad=12,16,12,16 cross=CENTER stretch
+            FRAME "phone" 16,12 18x18
+              VECTOR "Vector" 1,1 15x15 stroke=#8d9eb2/2
+            TEXT "Value" 46,13 298x17 fill=#202020 grow font=Inter/Regular/14 T="+91 98765 43210"
+        FRAME "Field" 16,369 360x64 AL:V gap=6 pad=0,0,0,0 stretch
+          TEXT "Label" 0,0 360x16 fill=#202020 stretch font=Inter/Semi Bold/13 T="Website"
+          FRAME "Input-Wrapper" 0,22 360x42 fill=#f6f8f9 stroke=#e6e6e6/1 r=12 AL:H gap=12 pad=12,16,12,16 cross=CENTER stretch
+            FRAME "globe" 16,12 18x18
+              VECTOR "Vector" 1,1 15x15 stroke=#8d9eb2/2
+            TEXT "Value" 46,13 298x17 fill=#202020 grow font=Inter/Regular/14 T="www.carvolf.com"
+      FRAME "Card-Hours" 20,605 392x107 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+        TEXT "Section-Title" 16,16 360x17 fill=#1c70d4 stretch font=Inter/Bold/14 ls=1R T="Operating Hours"
+        FRAME "Hour-Row" 16,45 360x17 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Monday - Saturday" 0,0 128x17 fill=#202020 font=Inter/Medium/14 T="Monday - Saturday"
+          TEXT "9:00 AM - 6:00 PM" 234,0 126x17 fill=#8d9eb2 font=Inter/Regular/14 T="9:00 AM - 6:00 PM"
+        FRAME "Hour-Row" 16,74 360x17 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Sunday" 0,0 51x17 fill=#202020 font=Inter/Medium/14 T="Sunday"
+          TEXT "Closed (Holiday)" 247,0 113x17 fill=#ff1619 font=Inter/Semi Bold/14 T="Closed (Holiday)"
+      INST "Button-CVG" 20,732 392x48 fill=#ffd600 r=999 AL:H gap=8 pad=8,20,8,20 main=CENTER cross=CENTER stretch of="Button-CVG / Button Type=App, IsActive=True"
+        FRAME "Text" 20,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "Button" 0,0 52x18 fill=#262626 font=SF Pro Rounded/Medium/20 lh=20P align=CENTER T="Button"
+  FRAME "Home-Indicator" 0,913 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+    ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

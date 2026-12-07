@@ -1,0 +1,124 @@
+# 16 — Customer Feedback (Mobile) / 16.1 — Feedback Dashboard [40005412:20028]
+FRAME "16.1 — Feedback Dashboard" 80,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Content-Stack" 0,0 432x772 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,2 16x7 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 1,2 13x7 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,2 24x8 fill=#202020
+    FRAME "Header" 0,41 432x81 fill=#ffffff stroke=#e6e6e6/1 AL:V gap=8 pad=16,24,12,24 stretch
+      FRAME "Title-Row" 24,16 384x29 AL:H gap=12 pad=0,0,0,0 cross=CENTER stretch
+        TEXT "Title" 0,0 233x29 fill=#202020 font=Inter/Bold/24 T="Feedback Overview"
+      TEXT "Subtitle" 24,53 260x16 fill=#8d9eb2 font=Inter/Regular/13 T="Monitor customer satisfaction & sentiment"
+    FRAME "Scrollable-Area" 0,122 432x650 AL:V gap=20 pad=20,20,20,20 stretch
+      FRAME "KPI-Row" 20,20 392x108 AL:H gap=12 pad=0,0,0,0 stretch
+        FRAME "KPI-Card-CSAT" 0,0 190x108 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=8 pad=16,16,16,16 grow
+          TEXT "CSAT Average" 16,16 84x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="CSAT Average"
+          FRAME "Frame" 16,37 121x34 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+            TEXT "4.6" 0,0 45x34 fill=#202020 font=Inter/Bold/28 T="4.6"
+            FRAME "Stars" 53,11 68x12 AL:H gap=2 pad=0,0,0,0 cross=CENTER
+              VECTOR "Vector" 0,0 12x12 fill=#e3ab00
+              VECTOR "Vector" 14,0 12x12 fill=#e3ab00
+              VECTOR "Vector" 28,0 12x12 fill=#e3ab00
+              VECTOR "Vector" 42,0 12x12 fill=#e3ab00
+              VECTOR "Vector" 56,0 12x12 fill=#d6d6d6
+          TEXT "Excellent (92%)" 16,79 82x13 fill=#00c080 font=Inter/Medium/11 T="Excellent (92%)"
+        FRAME "KPI-Card-NPS" 202,0 190x108 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=8 pad=16,16,16,16 grow
+          TEXT "NPS Score" 16,16 63x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="NPS Score"
+          TEXT "+72" 16,37 53x34 fill=#202020 font=Inter/Bold/28 T="+72"
+          TEXT "+8% vs last month" 16,79 98x13 fill=#00c080 font=Inter/Medium/11 T="+8% vs last month"
+      FRAME "Volume-Trend-Card" 20,148 392x161 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 360x17 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          TEXT "Feedback Volume" 0,0 122x17 fill=#202020 font=Inter/Bold/14 T="Feedback Volume"
+          TEXT "Weekly" 319,0 41x15 fill=#8d9eb2 font=Inter/Regular/12 T="Weekly"
+        FRAME "Chart-Mock" 16,45 360x100 AL:H gap=8 pad=0,0,0,0 cross=MAX stretch
+          FRAME "Frame" 0,54 45x46 AL:V gap=4 pad=0,0,0,0 cross=CENTER grow
+            ROUNDED_RECTANGLE "Rectangle" 0,0 45x30 fill=#1c70d4 r=4 stretch
+            TEXT "W1" 15,34 15x12 fill=#8d9eb2 font=Inter/Regular/10 T="W1"
+          FRAME "Frame" 53,39 45x61 AL:V gap=4 pad=0,0,0,0 cross=CENTER grow
+            ROUNDED_RECTANGLE "Rectangle" 0,0 45x45 fill=#1c70d4 r=4 stretch
+            TEXT "W2" 14,49 16x12 fill=#8d9eb2 font=Inter/Regular/10 T="W2"
+          FRAME "Frame" 105,24 45x76 AL:V gap=4 pad=0,0,0,0 cross=CENTER grow
+            ROUNDED_RECTANGLE "Rectangle" 0,0 45x60 fill=#1c70d4 r=4 stretch
+            TEXT "W3" 14,64 16x12 fill=#8d9eb2 font=Inter/Regular/10 T="W3"
+          FRAME "Frame" 158,59 45x41 AL:V gap=4 pad=0,0,0,0 cross=CENTER grow
+            ROUNDED_RECTANGLE "Rectangle" 0,0 45x25 fill=#1c70d4 r=4 stretch
+            TEXT "W4" 14,29 16x12 fill=#8d9eb2 font=Inter/Regular/10 T="W4"
+          FRAME "Frame" 210,29 45x71 AL:V gap=4 pad=0,0,0,0 cross=CENTER grow
+            ROUNDED_RECTANGLE "Rectangle" 0,0 45x55 fill=#1c70d4 r=4 stretch
+            TEXT "W5" 14,59 16x12 fill=#8d9eb2 font=Inter/Regular/10 T="W5"
+          FRAME "Frame" 263,9 45x91 AL:V gap=4 pad=0,0,0,0 cross=CENTER grow
+            ROUNDED_RECTANGLE "Rectangle" 0,0 45x75 fill=#1c70d4 r=4 stretch
+            TEXT "W6" 14,79 16x12 fill=#8d9eb2 font=Inter/Regular/10 T="W6"
+          FRAME "Frame" 315,-6 45x106 AL:V gap=4 pad=0,0,0,0 cross=CENTER grow
+            ROUNDED_RECTANGLE "Rectangle" 0,0 45x90 fill=#1c70d4 r=4 stretch
+            TEXT "W7" 14,94 16x12 fill=#8d9eb2 font=Inter/Regular/10 T="W7"
+      FRAME "Recent-List-Card" 20,329 392x301 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        TEXT "Recent Customer Voice" 16,16 162x17 fill=#202020 font=Inter/Bold/14 T="Recent Customer Voice"
+        FRAME "Feedback-List" 16,45 360x240 AL:V gap=12 pad=0,0,0,0 stretch
+          FRAME "Feedback-Item" 0,0 360x76 stroke=#f0f0f0/1 AL:V gap=8 pad=0,0,12,0 stretch
+            FRAME "Frame" 0,0 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+              TEXT "Rahul Sharma" 0,0 87x16 fill=#202020 font=Inter/Semi Bold/13 T="Rahul Sharma"
+              TEXT "10m ago" 315,2 45x13 fill=#8d9eb2 font=Inter/Regular/11 T="10m ago"
+            FRAME "Frame" 0,24 127x16 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+              FRAME "Stars" 0,2 68x12 AL:H gap=2 pad=0,0,0,0 cross=CENTER
+                VECTOR "Vector" 0,0 12x12 fill=#e3ab00
+                VECTOR "Vector" 14,0 12x12 fill=#e3ab00
+                VECTOR "Vector" 28,0 12x12 fill=#e3ab00
+                VECTOR "Vector" 42,0 12x12 fill=#e3ab00
+                VECTOR "Vector" 56,0 12x12 fill=#e3ab00
+              FRAME "Frame" 76,0 51x16 fill=#00c080*0.12 r=4 AL:H gap=0 pad=2,6,2,6
+                TEXT "Positive" 6,2 39x12 fill=#00c080 font=Inter/Semi Bold/10 T="Positive"
+            TEXT "\"Fast diagnostic and very responsive workshop team.\"" 0,48 360x16 fill=#8d9eb2 stretch font=Inter/Regular/13 T="\"Fast diagnostic and very responsive workshop team.\""
+          FRAME "Feedback-Item" 0,88 360x76 stroke=#f0f0f0/1 AL:V gap=8 pad=0,0,12,0 stretch
+            FRAME "Frame" 0,0 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+              TEXT "Anjali Desai" 0,0 74x16 fill=#202020 font=Inter/Semi Bold/13 T="Anjali Desai"
+              TEXT "2h ago" 324,2 36x13 fill=#8d9eb2 font=Inter/Regular/11 T="2h ago"
+            FRAME "Frame" 0,24 124x16 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+              FRAME "Stars" 0,2 68x12 AL:H gap=2 pad=0,0,0,0 cross=CENTER
+                VECTOR "Vector" 0,0 12x12 fill=#e3ab00
+                VECTOR "Vector" 14,0 12x12 fill=#e3ab00
+                VECTOR "Vector" 28,0 12x12 fill=#e3ab00
+                VECTOR "Vector" 42,0 12x12 fill=#d6d6d6
+                VECTOR "Vector" 56,0 12x12 fill=#d6d6d6
+              FRAME "Frame" 76,0 48x16 fill=#e3ab00*0.12 r=4 AL:H gap=0 pad=2,6,2,6
+                TEXT "Neutral" 6,2 36x12 fill=#e3ab00 font=Inter/Semi Bold/10 T="Neutral"
+            TEXT "\"Work was perfect but delivery got delayed by 30 mins.\"" 0,48 360x16 fill=#8d9eb2 stretch font=Inter/Regular/13 T="\"Work was perfect but delivery got delayed by 30 mins.\""
+          FRAME "Feedback-Item" 0,176 360x64 AL:V gap=8 pad=0,0,0,0 stretch
+            FRAME "Frame" 0,0 360x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+              TEXT "Anoop Kumar" 0,0 86x16 fill=#202020 font=Inter/Semi Bold/13 T="Anoop Kumar"
+              TEXT "1d ago" 325,2 35x13 fill=#8d9eb2 font=Inter/Regular/11 T="1d ago"
+            FRAME "Frame" 0,24 132x16 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+              FRAME "Stars" 0,2 68x12 AL:H gap=2 pad=0,0,0,0 cross=CENTER
+                VECTOR "Vector" 0,0 12x12 fill=#e3ab00
+                VECTOR "Vector" 14,0 12x12 fill=#e3ab00
+                VECTOR "Vector" 28,0 12x12 fill=#d6d6d6
+                VECTOR "Vector" 42,0 12x12 fill=#d6d6d6
+                VECTOR "Vector" 56,0 12x12 fill=#d6d6d6
+              FRAME "Frame" 76,0 56x16 fill=#ff1619*0.12 r=4 AL:H gap=0 pad=2,6,2,6
+                TEXT "Negative" 6,2 44x12 fill=#ff1619 font=Inter/Semi Bold/10 T="Negative"
+            TEXT "\"Brake sound persists after general check-up.\"" 0,48 360x16 fill=#8d9eb2 stretch font=Inter/Regular/13 T="\"Brake sound persists after general check-up.\""
+  FRAME "Nav-And-Indicator" 0,848 432x88 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Bottom-Nav-Bar" 0,0 432x63 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "dashboard" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" 7,26 58x13 fill=#8d9eb2 font=Inter/Medium/11 T="Dashboard"
+      FRAME "Leads" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "leads" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" 20,26 32x13 fill=#8d9eb2 font=Inter/Medium/11 T="Leads"
+      FRAME "Appointments" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "appointments" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" -1,26 74x13 fill=#8d9eb2 font=Inter/Medium/11 T="Appointments"
+      FRAME "More" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "more" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#1c70d4/2
+        TEXT "Label" 22,26 28x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="More"
+    FRAME "Home-Indicator" 0,63 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

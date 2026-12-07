@@ -1,0 +1,63 @@
+# 08 — Inspections (Mobile) / 08.4 — Inspection Create Form [40005412:18362]
+FRAME "08.4 — Inspection Create Form" 1496,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Frame" 0,0 432x661 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        VECTOR "ios-signal" 0,1 17x11 fill=#202020
+        VECTOR "ios-wifi-signal" 23,1 15x11 fill=#202020
+        VECTOR "ios-battery-full" 44,0 25x12 fill=#202020
+    FRAME "Nav-Header" 0,41 432x71 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=12 pad=16,24,16,24 cross=CENTER stretch
+      FRAME "Frame" 24,16 384x39 AL:H gap=12 pad=0,0,0,0 cross=CENTER grow
+        FRAME "Back-Icon" 0,2 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+          VECTOR "Vector" 10,10 16x16 stroke=#202020/2
+        FRAME "Frame" 48,0 336x39 AL:V gap=2 pad=0,0,0,0 grow
+          TEXT "New Inspection" 0,0 137x22 fill=#202020 font=Inter/Bold/18 T="New Inspection"
+          TEXT "Allocate template & service personnel" 0,24 214x15 fill=#8d9eb2 font=Inter/Regular/12 T="Allocate template & service personnel"
+    FRAME "Frame" 0,112 432x549 AL:V gap=16 pad=16,16,16,16 stretch
+      FRAME "Frame" 16,16 400x63 AL:V gap=6 pad=0,0,0,0 stretch
+        TEXT "Select Customer & Vehicle" 0,0 167x16 fill=#202020 font=Inter/Semi Bold/13 T="Select Customer & Vehicle"
+        FRAME "Frame" 0,22 400x41 fill=#ffffff stroke=#e6e6e6/1 r=10 AL:H gap=0 pad=12,16,12,16 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Vikram Singh • Mahindra Thar (DL-01-AB-1234)" 16,12 316x17 fill=#202020 font=Inter/Regular/14 T="Vikram Singh • Mahindra Thar (DL-01-AB-1234)"
+          FRAME "chevron-down" 370,14 14x14
+            VECTOR "Vector" 4,5 7x4 stroke=#8d9eb2/2
+      FRAME "Frame" 16,95 400x63 AL:V gap=6 pad=0,0,0,0 stretch
+        TEXT "Inspection Type" 0,0 101x16 fill=#202020 font=Inter/Semi Bold/13 T="Inspection Type"
+        FRAME "Frame" 0,22 400x41 fill=#ffffff stroke=#e6e6e6/1 r=10 AL:H gap=0 pad=12,16,12,16 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Full 42-Point Audit" 16,12 123x17 fill=#202020 font=Inter/Regular/14 T="Full 42-Point Audit"
+          FRAME "chevron-down" 370,14 14x14
+            VECTOR "Vector" 4,5 7x4 stroke=#8d9eb2/2
+      FRAME "Frame" 16,174 400x63 AL:V gap=6 pad=0,0,0,0 stretch
+        TEXT "Assign Inspector" 0,0 107x16 fill=#202020 font=Inter/Semi Bold/13 T="Assign Inspector"
+        FRAME "Frame" 0,22 400x41 fill=#ffffff stroke=#e6e6e6/1 r=10 AL:H gap=0 pad=12,16,12,16 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Arjun Sharma (Lead Quality Evaluator)" 16,12 252x17 fill=#202020 font=Inter/Regular/14 T="Arjun Sharma (Lead Quality Evaluator)"
+          FRAME "chevron-down" 370,14 14x14
+            VECTOR "Vector" 4,5 7x4 stroke=#8d9eb2/2
+      FRAME "Frame" 16,253 400x63 AL:H gap=12 pad=0,0,0,0 stretch
+        FRAME "Frame" 0,0 194x63 AL:V gap=6 pad=0,0,0,0 grow
+          TEXT "Priority Level" 0,0 83x16 fill=#202020 font=Inter/Semi Bold/13 T="Priority Level"
+          FRAME "Frame" 0,22 194x41 fill=#ffffff stroke=#e6e6e6/1 r=10 AL:H gap=0 pad=12,16,12,16 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "Urgent" 16,12 47x17 fill=#ff1619 font=Inter/Semi Bold/14 T="Urgent"
+            FRAME "chevron-down" 164,14 14x14
+              VECTOR "Vector" 4,5 7x4 stroke=#8d9eb2/2
+        FRAME "Frame" 206,0 194x63 AL:V gap=6 pad=0,0,0,0 grow
+          TEXT "Checklist Template" 0,0 121x16 fill=#202020 font=Inter/Semi Bold/13 T="Checklist Template"
+          FRAME "Frame" 0,22 194x41 fill=#ffffff stroke=#e6e6e6/1 r=10 AL:H gap=0 pad=12,16,12,16 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "Standard Pre-Service" 16,12 143x17 fill=#202020 font=Inter/Regular/14 T="Standard Pre-Service"
+            FRAME "chevron-down" 164,14 14x14
+              VECTOR "Vector" 4,5 7x4 stroke=#8d9eb2/2
+      FRAME "Frame" 16,332 400x63 AL:V gap=6 pad=0,0,0,0 stretch
+        TEXT "Scheduled Date & Time" 0,0 147x16 fill=#202020 font=Inter/Semi Bold/13 T="Scheduled Date & Time"
+        FRAME "Frame" 0,22 400x41 fill=#ffffff stroke=#e6e6e6/1 r=10 AL:H gap=0 pad=12,16,12,16 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "26 Aug 2026 • 11:30 AM" 16,12 162x17 fill=#202020 font=Inter/Regular/14 T="26 Aug 2026 • 11:30 AM"
+          FRAME "calendar" 370,14 14x14
+            VECTOR "Vector" 2,1 11x12 stroke=#8d9eb2/2
+      FRAME "Frame" 16,411 400x122 AL:V gap=6 pad=0,0,0,0 stretch
+        TEXT "Summary Notes" 0,0 101x16 fill=#202020 font=Inter/Semi Bold/13 T="Summary Notes"
+        FRAME "Frame" 0,22 400x100 fill=#ffffff stroke=#e6e6e6/1 r=10 AL:H gap=0 pad=16,16,16,16 stretch
+          TEXT "Check customer reported steering vibrations above 80 km/h..." 16,16 411x17 fill=#8d9eb2 font=Inter/Regular/14 T="Check customer reported steering vibrations above 80 km/h..."
+  FRAME "Frame" 0,816 432x120 AL:V gap=12 pad=16,16,16,16 stretch
+    FRAME "Frame" 16,16 400x51 fill=#1c70d4 r=12 AL:V gap=0 pad=16,16,16,16 cross=CENTER stretch
+      TEXT "Start Inspection" 138,16 124x19 fill=#ffffff font=Inter/Semi Bold/16 T="Start Inspection"
+    FRAME "Home-Indicator" 16,79 400x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 133,12 134x5 fill=#202020 r=100

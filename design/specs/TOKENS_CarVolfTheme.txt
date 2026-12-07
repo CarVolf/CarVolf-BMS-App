@@ -1,0 +1,219 @@
+== SET CarVolf Theme
+40000001:92 Primary/Primary COLOR #ff1947 | ->Primary/Primary=#ff1947 | ->Primary/Primary=#ff1947
+40000001:94 Primary/OnPrimary COLOR #ffffff | ->Primary/OnPrimary=#f6f8f9 | ->Primary/OnPrimary=#f6f8f9
+40000001:93 Primary/PrimaryLight COLOR #ffb8c6 | ->Primary/PrimaryLight=#ffb8c6 | ->Primary/PrimaryLight=#ffb8c6
+40000001:97 Primary/OnPrimaryLight COLOR #363636 | ->Primary/OnPrimaryLight=#ffffff | ->Primary/OnPrimaryLight=#ffffff
+40000001:95 Primary/PrimaryContainer COLOR #e0effe | ->Primary/PrimaryContainer=#e0effe | ->Primary/PrimaryContainer=#e0effe
+40000001:96 Primary/OnPrimaryContainer COLOR #363636 | ->Primary/OnPrimaryContainer=#ffffff | ->Primary/OnPrimaryContainer=#ffffff
+40000001:98 Secondary/Secondary COLOR #febd17 | ->Secondary/Secondary=#ffbb00 | ->Secondary/Secondary=#ffbb00
+40000001:100 Secondary/OnSecondary COLOR #282828 | ->Secondary/OnSecondary=#202020 | ->Secondary/OnSecondary=#202020
+40000001:99 Secondary/SecondaryLight COLOR #ffe190 | ->Secondary/SecondaryLight=#ffe190 | ->Secondary/SecondaryLight=#ffe190
+40000001:103 Secondary/OnSecondaryLight COLOR #363636 | ->Secondary/OnSecondaryLight=#ffffff | ->Secondary/OnSecondaryLight=#ffffff
+40000001:101 Secondary/SecondaryContainer COLOR #fffbeb | ->Secondary/SecondaryContainer=#fffbeb | ->Secondary/SecondaryContainer=#fffbeb
+40000001:102 Secondary/OnSecondaryContainer COLOR #363636 | ->Secondary/OnSecondaryContainer=#ffffff | ->Secondary/OnSecondaryContainer=#ffffff
+40000001:104 Background/Background COLOR #ffffff | ->Background/Background=#121212 | ->Background/Background=#121212
+40000001:105 Background/OnBackground COLOR #121212 | ->Background/OnBackground=#cdcdcd | ->Background/OnBackground=#cdcdcd
+40000001:106 Background/Surface COLOR #f8f8f8 | ->Background/Surface=#282828 | ->Background/Surface=#282828
+40000001:107 Background/OnSurface COLOR #282828 | ->Background/OnSurface=#474747 | ->Background/OnSurface=#474747
+40000001:108 Background/Keyboard COLOR #bebebe | ->Background/Keyboard=#474747 | ->Background/Keyboard=#474747
+40000001:109 Background/Color 2 COLOR #ffffff | ->Background/Color 2=#474747 | ->Background/Color 2=#474747
+40000001:110 Background/Color 3 COLOR #ffffff | ->Background/Color 3=#474747 | ->Background/Color 3=#474747
+40000001:111 Text Color/Dark COLOR #202020 | ->Text Color/Dark=#ffffff | ->Text Color/Dark=#ffffff
+40000001:112 Text Color/Sub-Text COLOR #808080 | ->Text Color/Light=#808080 | ->Text Color/Light=#808080
+40000001:114 Text Color/Light COLOR #ffffff | ->Text Color/Color 1=#474747 | ->Text Color/Light=#808080
+40000001:113 Text Color/Mono COLOR #8d9eb2 | ->Text Color/Mono=#8d9eb2 | ->Text Color/Mono=#8d9eb2
+40000001:115 Text Color/Color 2 COLOR #ffffff | ->Text Color/Color 2=#474747 | ->Text Color/Color 2=#474747
+40000001:116 Text Color/Color 3 COLOR #ffffff | ->Text Color/Color 3=#474747 | ->Text Color/Color 3=#474747
+40000001:144 Shadow & Stroke/Shadow COLOR #dadada | ->Shadow & Stroke/Shadow=#303030 | ->Shadow & Stroke/Shadow=#303030
+40000001:145 Shadow & Stroke/Stroke COLOR #e6e6e6 | ->Shadow & Stroke/Stroke=#666666 | ->Shadow & Stroke/Stroke=#666666
+40000001:146 Shadow & Stroke/Color 1 COLOR #ffffff | ->Shadow & Stroke/Color 1=#474747 | ->Shadow & Stroke/Color 1=#474747
+40000001:147 Shadow & Stroke/Color 2 COLOR #ffffff | ->Shadow & Stroke/Color 2=#474747 | ->Shadow & Stroke/Color 2=#474747
+40000001:148 Shadow & Stroke/Color 3 COLOR #ffffff | ->Shadow & Stroke/Color 3=#474747 | ->Shadow & Stroke/Color 3=#474747
+40000001:149 Shadow & Stroke/Color 4 COLOR #ffffff | ->Shadow & Stroke/Color 4=#474747 | ->Shadow & Stroke/Color 4=#474747
+40000001:117 Monochrome/Black COLOR #000000 | ->Monochrome/Black=#000000 | ->Monochrome/Black=#000000
+40000001:118 Monochrome/White COLOR #ffffff | ->Monochrome/White=#ffffff | ->Monochrome/White=#ffffff
+40000001:119 Monochrome/Gray COLOR #bfbfbf | ->Monochrome/Gray=#bfbfbf | ->Monochrome/Gray=#bfbfbf
+40000001:120 Monochrome/Color 1 COLOR #ffffff | ->Monochrome/Color 1=#474747 | ->Monochrome/Color 1=#474747
+40000001:121 Monochrome/Color 2 COLOR #ffffff | ->Monochrome/Color 2=#474747 | ->Monochrome/Color 2=#474747
+40000001:122 Monochrome/Color 3 COLOR #ffffff | ->Monochrome/Color 3=#474747 | ->Monochrome/Color 3=#474747
+40000001:123 Colors/Blue COLOR #2563eb | ->Colors/Blue=#2563eb | ->Colors/Blue=#2563eb
+40000001:124 Colors/Indigo COLOR #648bff | ->Colors/Indigo=#648bff | ->Colors/Indigo=#648bff
+40000001:125 Colors/Purple COLOR #9333ea | ->Colors/Purple=#9333ea | ->Colors/Purple=#9333ea
+40000001:126 Colors/Green COLOR #00c080 | ->Colors/Green=#00c080 | ->Colors/Green=#00c080
+40000001:127 Colors/Yellow COLOR #e3ab00 | ->Colors/Yellow=#e3ab00 | ->Colors/Yellow=#e3ab00
+40000001:129 Colors/Orange COLOR #f47531 | ->Colors/Orange=#f47531 | ->Colors/Orange=#f47531
+40000001:128 Colors/Red COLOR #f01616 | ->Colors/Red=#f01616 | ->Colors/Red=#f01616
+40000001:130 Gender Colors/Male COLOR #2563eb | ->Gender Colors/Male=#2563eb | ->Gender Colors/Male=#2563eb
+40000001:131 Gender Colors/Female COLOR #f531d1 | ->Gender Colors/Female=#f531d1 | ->Gender Colors/Female=#f531d1
+40000001:132 Gender Colors/Color 1 COLOR #808080 | ->Gender Colors/Other 1=#f6f8f9 | ->Gender Colors/Other 1=#f6f8f9
+40000001:133 Gender Colors/Color 2 COLOR #808080 | ->Gender Colors/Other 2=#f6f8f9 | ->Gender Colors/Other 2=#f6f8f9
+40000001:134 Gender Colors/Color 3 COLOR #808080 | ->Gender Colors/Other 3=#f6f8f9 | ->Gender Colors/Other 3=#f6f8f9
+40000001:135 Gender Colors/Color 4 COLOR #808080 | ->Gender Colors/Other 4=#f6f8f9 | ->Gender Colors/Other 4=#f6f8f9
+40000001:136 Gender Colors/Color 5 COLOR #808080 | ->Gender Colors/Other 5=#f6f8f9 | ->Gender Colors/Other 5=#f6f8f9
+40000001:150 Warnings/Success COLOR #00a965 | ->Warnings/Success=#00a965 | ->Warnings/Success=#34a853
+40000001:151 Warnings/Error COLOR #b00020 | ->Warnings/Error=#b00020 | ->Warnings/Error=#b00020
+40000001:152 Warnings/Causion COLOR #fba715 | ->Warnings/Causion=#fba715 | ->Warnings/Causion=#fba715
+40000001:153 Warnings/Hyperlink COLOR #0072ff | ->Warnings/Hyperlink=#0000ff | ->Warnings/Hyperlink=#0000ff
+40000001:154 Warnings/Color 1 COLOR #ffffff | ->Warnings/Color 1=#474747 | ->Warnings/Color 1=#474747
+40000001:155 Warnings/Color 2 COLOR #ffffff | ->Warnings/Color 2=#474747 | ->Warnings/Color 2=#474747
+40000001:156 Warnings/Color 3 COLOR #ffffff | ->Warnings/Color 3=#474747 | ->Warnings/Color 3=#474747
+40000001:157 Icon Color/Color 1 COLOR #ff1947 | ->Icon Color/Color 1=#ffffff | ->Icon Color/Color 1=#ffffff
+40000001:137 Brand Colors/CarVolf COLOR #ffd600 | ->Brand Colors/CarVolf=#282828 | ->Brand Colors/CarVolf=#202020
+40000001:143 Brand Colors/OnCarVolf COLOR #262626 | ->Brand Colors/OnCarVolf=#ffd600 | ->Brand Colors/OnCarVolf=#8d9eb2
+40000001:138 Brand Colors/CoD Mobile COLOR #ffe93b | ->Brand Colors/CoD Mobile=#ffe93b | ->Brand Colors/CoD Mobile=#ffe93b
+40000001:140 Brand Colors/Colour 1 COLOR #1c69d4 | ->Brand Colors/Colour 1=#1c69d4 | ->Brand Colors/Colour 1=#1c69d4
+40000001:141 Brand Colors/Colour 2 COLOR #0653b6 | ->Brand Colors/Colour 2=#0653b6 | ->Brand Colors/Colour 2=#0653b6
+40000001:142 Brand Colors/Colour 3 COLOR #ffd600 | ->Brand Colors/Colour 3=#363636 | ->Brand Colors/Colour 3=#282828
+40000001:139 Brand Colors/Colour 4 COLOR #363636 | ->Brand Colors/Colour 4=#ffd600 | ->Brand Colors/Colour 4=#282828
+40000001:158 Icon Color/Color 2 COLOR #cdcdcd | ->Icon Color/Color 2=#363636 | ->Icon Color/Color 2=#363636
+40000001:159 Icon Color/Color 3 COLOR #8d9eb2 | ->Icon Color/Color 3=#ffffff | ->Icon Color/Color 3=#ffffff
+40000001:160 Icon Color/Color 4 COLOR #1c70d4 | ->Icon Color/Color 4=#ffffff | ->Icon Color/Color 4=#282828
+40000001:161 Icon Color/Color 5 COLOR #282828 | ->Icon Color/Color 5=#ffffff | ->Icon Color/Color 5=#88a0bd
+40000001:162 Icon Color/Color 6 COLOR #474747 | ->Icon Color/Color 6=#ffffff | ->Icon Color/Color 6=#ffffff
+40000001:163 Icon Color/Color 7 COLOR #474747 | ->Icon Color/Color 7=#ffffff | ->Icon Color/Color 7=#ffffff
+== SET Dark Mode
+40000001:19 Primary/Primary COLOR #ff1947
+40000001:21 Primary/OnPrimary COLOR #f6f8f9
+40000001:20 Primary/PrimaryLight COLOR #ffb8c6
+40000001:24 Primary/OnPrimaryLight COLOR #ffffff
+40000001:22 Primary/PrimaryContainer COLOR #e0effe
+40000001:23 Primary/OnPrimaryContainer COLOR #ffffff
+40000001:25 Secondary/Secondary COLOR #ffbb00
+40000001:27 Secondary/OnSecondary COLOR #202020
+40000001:26 Secondary/SecondaryLight COLOR #ffe190
+40000001:30 Secondary/OnSecondaryLight COLOR #ffffff
+40000001:28 Secondary/SecondaryContainer COLOR #fffbeb
+40000001:29 Secondary/OnSecondaryContainer COLOR #ffffff
+40000001:31 Background/Background COLOR #121212
+40000001:32 Background/OnBackground COLOR #cdcdcd
+40000001:33 Background/Surface COLOR #282828
+40000001:34 Background/OnSurface COLOR #474747
+40000001:35 Background/Keyboard COLOR #474747
+40000001:36 Background/Color 2 COLOR #474747
+40000001:37 Background/Color 3 COLOR #474747
+40000001:38 Text Color/Dark COLOR #ffffff
+40000001:39 Text Color/Light COLOR #808080
+40000001:40 Text Color/Mono COLOR #8d9eb2
+40000001:41 Text Color/Color 1 COLOR #474747
+40000001:42 Text Color/Color 2 COLOR #474747
+40000001:43 Text Color/Color 3 COLOR #474747
+40000001:71 Shadow & Stroke/Shadow COLOR #303030
+40000001:72 Shadow & Stroke/Stroke COLOR #666666
+40000001:73 Shadow & Stroke/Color 1 COLOR #474747
+40000001:74 Shadow & Stroke/Color 2 COLOR #474747
+40000001:75 Shadow & Stroke/Color 3 COLOR #474747
+40000001:76 Shadow & Stroke/Color 4 COLOR #474747
+40000001:44 Monochrome/Black COLOR #000000
+40000001:45 Monochrome/White COLOR #ffffff
+40000001:46 Monochrome/Gray COLOR #bfbfbf
+40000001:47 Monochrome/Color 1 COLOR #474747
+40000001:48 Monochrome/Color 2 COLOR #474747
+40000001:49 Monochrome/Color 3 COLOR #474747
+40000001:50 Colors/Blue COLOR #2563eb
+40000001:51 Colors/Indigo COLOR #648bff
+40000001:52 Colors/Purple COLOR #9333ea
+40000001:53 Colors/Green COLOR #00c080
+40000001:54 Colors/Yellow COLOR #e3ab00
+40000001:56 Colors/Orange COLOR #f47531
+40000001:55 Colors/Red COLOR #f01616
+40000001:57 Gender Colors/Male COLOR #2563eb
+40000001:58 Gender Colors/Female COLOR #f531d1
+40000001:59 Gender Colors/Other 1 COLOR #f6f8f9
+40000001:60 Gender Colors/Other 2 COLOR #f6f8f9
+40000001:61 Gender Colors/Other 3 COLOR #f6f8f9
+40000001:62 Gender Colors/Other 4 COLOR #f6f8f9
+40000001:63 Gender Colors/Other 5 COLOR #f6f8f9
+40000001:77 Warnings/Success COLOR #00a965
+40000001:78 Warnings/Error COLOR #b00020
+40000001:79 Warnings/Causion COLOR #fba715
+40000001:80 Warnings/Hyperlink COLOR #0000ff
+40000001:81 Warnings/Color 1 COLOR #474747
+40000001:82 Warnings/Color 2 COLOR #474747
+40000001:83 Warnings/Color 3 COLOR #474747
+40000001:84 Icon Color/Color 1 COLOR #ffffff
+40000001:64 Brand Colors/CarVolf COLOR #282828
+40000001:70 Brand Colors/OnCarVolf COLOR #ffd600
+40000001:65 Brand Colors/CoD Mobile COLOR #ffe93b
+40000001:67 Brand Colors/Colour 1 COLOR #1c69d4
+40000001:68 Brand Colors/Colour 2 COLOR #0653b6
+40000001:69 Brand Colors/Colour 3 COLOR #363636
+40000001:66 Brand Colors/Colour 4 COLOR #ffd600
+40000001:85 Icon Color/Color 2 COLOR #363636
+40000001:86 Icon Color/Color 3 COLOR #ffffff
+40000001:87 Icon Color/Color 4 COLOR #ffffff
+40000001:88 Icon Color/Color 5 COLOR #ffffff
+40000001:89 Icon Color/Color 6 COLOR #ffffff
+40000001:90 Icon Color/Color 7 COLOR #ffffff
+== SET Fixed Mode
+40002275:16 Primary/Primary COLOR #ff1947
+40002275:17 Primary/OnPrimary COLOR #f6f8f9
+40002275:18 Primary/PrimaryLight COLOR #ffb8c6
+40002275:19 Primary/OnPrimaryLight COLOR #ffffff
+40002275:20 Primary/PrimaryContainer COLOR #e0effe
+40002275:21 Primary/OnPrimaryContainer COLOR #ffffff
+40002275:22 Secondary/Secondary COLOR #ffbb00
+40002275:23 Secondary/OnSecondary COLOR #202020
+40002275:24 Secondary/SecondaryLight COLOR #ffe190
+40002275:25 Secondary/OnSecondaryLight COLOR #ffffff
+40002275:26 Secondary/SecondaryContainer COLOR #fffbeb
+40002275:27 Secondary/OnSecondaryContainer COLOR #ffffff
+40002275:28 Background/Background COLOR #121212
+40002275:29 Background/OnBackground COLOR #cdcdcd
+40002275:30 Background/Surface COLOR #282828
+40002275:31 Background/OnSurface COLOR #474747
+40002275:32 Background/Keyboard COLOR #474747
+40002275:33 Background/Color 2 COLOR #474747
+40002275:34 Background/Color 3 COLOR #474747
+40002275:35 Text Color/Dark COLOR #ffffff
+40002275:36 Text Color/Light COLOR #808080
+40002275:37 Text Color/Mono COLOR #8d9eb2
+40002275:38 Text Color/Color 1 COLOR #474747
+40002275:39 Text Color/Color 2 COLOR #474747
+40002275:40 Text Color/Color 3 COLOR #474747
+40002275:41 Shadow & Stroke/Shadow COLOR #303030
+40002275:42 Shadow & Stroke/Stroke COLOR #666666
+40002275:43 Shadow & Stroke/Color 1 COLOR #474747
+40002275:44 Shadow & Stroke/Color 2 COLOR #474747
+40002275:45 Shadow & Stroke/Color 3 COLOR #474747
+40002275:46 Shadow & Stroke/Color 4 COLOR #474747
+40002275:47 Monochrome/Black COLOR #000000
+40002275:48 Monochrome/White COLOR #ffffff
+40002275:49 Monochrome/Gray COLOR #bfbfbf
+40002275:50 Monochrome/Color 1 COLOR #474747
+40002275:51 Monochrome/Color 2 COLOR #474747
+40002275:52 Monochrome/Color 3 COLOR #474747
+40002275:53 Colors/Blue COLOR #2563eb
+40002275:54 Colors/Indigo COLOR #648bff
+40002275:55 Colors/Purple COLOR #9333ea
+40002275:56 Colors/Green COLOR #00c080
+40002275:57 Colors/Yellow COLOR #e3ab00
+40002275:58 Colors/Orange COLOR #f47531
+40002275:59 Colors/Red COLOR #f01616
+40002275:60 Gender Colors/Male COLOR #2563eb
+40002275:61 Gender Colors/Female COLOR #f531d1
+40002275:62 Gender Colors/Other 1 COLOR #f6f8f9
+40002275:63 Gender Colors/Other 2 COLOR #f6f8f9
+40002275:64 Gender Colors/Other 3 COLOR #f6f8f9
+40002275:65 Gender Colors/Other 4 COLOR #f6f8f9
+40002275:66 Gender Colors/Other 5 COLOR #f6f8f9
+40002275:67 Warnings/Success COLOR #34a853
+40002275:68 Warnings/Error COLOR #b00020
+40002275:69 Warnings/Causion COLOR #fba715
+40002275:70 Warnings/Hyperlink COLOR #0000ff
+40002275:71 Warnings/Color 1 COLOR #474747
+40002275:72 Warnings/Color 2 COLOR #474747
+40002275:73 Warnings/Color 3 COLOR #474747
+40002275:74 Icon Color/Color 1 COLOR #ffffff
+40002275:75 Icon Color/Color 2 COLOR #363636
+40002275:76 Icon Color/Color 3 COLOR #ffffff
+40002275:77 Icon Color/Color 4 COLOR #282828
+40002275:78 Icon Color/Color 5 COLOR #88a0bd
+40002275:79 Icon Color/Color 6 COLOR #ffffff
+40002275:80 Icon Color/Color 7 COLOR #ffffff
+40002275:81 Brand Colors/CarVolf COLOR #202020
+40002275:82 Brand Colors/OnCarVolf COLOR #8d9eb2
+40002275:83 Brand Colors/CoD Mobile COLOR #ffe93b
+40002275:84 Brand Colors/Colour 1 COLOR #1c69d4
+40002275:85 Brand Colors/Colour 2 COLOR #0653b6
+40002275:86 Brand Colors/Colour 3 COLOR #282828
+40002275:87 Brand Colors/Colour 4 COLOR #282828

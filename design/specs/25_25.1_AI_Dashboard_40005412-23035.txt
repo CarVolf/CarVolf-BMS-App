@@ -1,0 +1,102 @@
+# 25 — AI & Automation (Mobile) / 25.1 — AI Dashboard [40005412:23035]
+FRAME "25.1 — AI Dashboard" 80,80 432x966 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Frame" 0,0 432x878 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x43 AL:H gap=0 pad=14,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,14 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,17 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,2 16x7 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 1,2 13x7 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,2 24x8 fill=#202020
+    FRAME "Header" 0,43 432x96 fill=#ffffff stroke=#e6e6e6/1 AL:V gap=8 pad=8,24,16,24 stretch
+      FRAME "Frame" 24,8 384x32 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        FRAME "Frame" 0,4 181x24 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+          TEXT "AI Operations Hub" 0,0 181x24 fill=#202020 font=Inter/Extra Bold/20 T="AI Operations Hub"
+        FRAME "Badge-Icon" 352,0 32x32 fill=#ebf3fc r=8 AL:H gap=0 pad=6,6,6,6
+          FRAME "cpu" 6,6 20x20
+            VECTOR "Vector" 2,2 17x17 stroke=#1c70d4/2
+      TEXT "Enterprise machine learning models & automated workshop actions" 24,48 384x32 fill=#8d9eb2 stretch font=Inter/Regular/13 T="Enterprise machine learning models & automated workshop actions"
+    FRAME "Frame" 0,139 432x739 AL:V gap=20 pad=20,20,20,20 stretch
+      FRAME "Frame" 20,20 392x91 AL:H gap=12 pad=0,0,0,0 stretch
+        FRAME "Frame" 0,0 123x91 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=6 pad=14,14,14,14 grow
+          TEXT "Active Monitors" 14,14 89x15 fill=#8d9eb2 font=Inter/Regular/12 T="Active Monitors"
+          TEXT "1,247" 14,35 53x24 fill=#202020 font=Inter/Bold/20 T="1,247"
+          TEXT "Stable" 14,65 31x12 fill=#00c080 font=Inter/Semi Bold/10 T="Stable"
+        FRAME "Frame" 135,0 123x91 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=6 pad=14,14,14,14 grow
+          TEXT "Predictions Generated" 14,14 95x15 fill=#8d9eb2 stretch font=Inter/Regular/12 T="Predictions Generated"
+          TEXT "56" 14,35 27x24 fill=#202020 font=Inter/Bold/20 T="56"
+          TEXT "+12%" 14,65 27x12 fill=#00c080 font=Inter/Semi Bold/10 T="+12%"
+        FRAME "Frame" 269,0 123x91 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=6 pad=14,14,14,14 grow
+          TEXT "Prevented Breakdowns" 14,14 95x15 fill=#8d9eb2 stretch font=Inter/Regular/12 T="Prevented Breakdowns"
+          TEXT "12" 14,35 23x24 fill=#202020 font=Inter/Bold/20 T="12"
+          TEXT "-30% Downtime" 14,65 78x12 fill=#00c080 font=Inter/Semi Bold/10 T="-30% Downtime"
+      FRAME "Frame" 20,131 392x116 fill=#f0f7ff stroke=#1c70d4*0.27/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 360x18 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Smart Recommendation" 0,1 166x17 fill=#1c70d4 font=Inter/Bold/14 T="Smart Recommendation"
+          INST "Chip-CVG" 319,0 41x18 fill=#1c70d4*0.10 r=4 AL:H gap=4 pad=2,6,2,6 main=CENTER cross=CENTER of="Chip-CVG / Chip Type=Default"
+            FRAME "Text" 6,2 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#f01616 font=SF Pro Rounded/Medium/12 T="Label"
+        TEXT "Workshop revenue is projected to rise by 14.2% next month. Tight suspension parts inventory is detected — reorder cycle recommended." 16,46 360x54 fill=#202020 stretch font=Inter/Regular/13 lh=18P T="Workshop revenue is projected to rise by 14.2% next month. Tight suspension parts inventory is detected — reorder cycle recommended."
+      FRAME "Frame" 20,267 392x452 AL:V gap=12 pad=0,0,0,0 stretch
+        TEXT "Live Insights Feed" 0,0 123x17 fill=#202020 font=Inter/Bold/14 T="Live Insights Feed"
+        FRAME "Frame" 0,29 392x133 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+          FRAME "Frame" 16,16 360x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            FRAME "Frame" 0,0 114x15 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+              ELLIPSE "Ellipse" 0,4 8x8 fill=#ff1619
+              TEXT "Critical Anomaly" 16,0 98x15 fill=#202020 font=Inter/Bold/12 T="Critical Anomaly"
+            TEXT "Just now" 308,0 52x15 fill=#8d9eb2 font=Inter/Regular/12 T="Just now"
+          TEXT "Predicted front brake pad replacement needed within 1,200 km — Honda City (MH-02-AB-1234)" 16,43 360x36 fill=#808080 stretch font=Inter/Regular/13 lh=18P T="Predicted front brake pad replacement needed within 1,200 km — Honda City (MH-02-AB-1234)"
+          FRAME "Frame" 16,91 360x26 AL:H gap=0 pad=4,0,4,0 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "Confidence: 96%" 0,8 98x15 fill=#8d9eb2 font=Inter/Regular/12 T="Confidence: 96%"
+            INST "Nano Chip" 319,4 41x22 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Default"
+              FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Label" 0,0 29x14 fill=#202020 font=SF Pro Rounded/Semibold/12 T="Label"
+        FRAME "Frame" 0,174 392x133 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+          FRAME "Frame" 16,16 360x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            FRAME "Frame" 0,0 92x15 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+              ELLIPSE "Ellipse" 0,4 8x8 fill=#00c080
+              TEXT "Optimization" 16,0 76x15 fill=#202020 font=Inter/Bold/12 T="Optimization"
+            TEXT "12m ago" 312,0 48x15 fill=#8d9eb2 font=Inter/Regular/12 T="12m ago"
+          TEXT "Auto-scheduled 4 low-priority service appointments for tomorrow's open morning slot" 16,43 360x36 fill=#808080 stretch font=Inter/Regular/13 lh=18P T="Auto-scheduled 4 low-priority service appointments for tomorrow's open morning slot"
+          FRAME "Frame" 16,91 360x26 AL:H gap=0 pad=4,0,4,0 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "Confidence: 92%" 0,8 98x15 fill=#8d9eb2 font=Inter/Regular/12 T="Confidence: 92%"
+            INST "Nano Chip" 319,4 41x22 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Default"
+              FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Label" 0,0 29x14 fill=#202020 font=SF Pro Rounded/Semibold/12 T="Label"
+        FRAME "Frame" 0,319 392x133 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+          FRAME "Frame" 16,16 360x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            FRAME "Frame" 0,0 100x15 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+              ELLIPSE "Ellipse" 0,4 8x8 fill=#f47531
+              TEXT "Cost Directive" 16,0 84x15 fill=#202020 font=Inter/Bold/12 T="Cost Directive"
+            TEXT "1h ago" 322,0 38x15 fill=#8d9eb2 font=Inter/Regular/12 T="1h ago"
+          TEXT "Flagged unusual labor time (4.2 hrs vs 1.8 hrs standard) on clutch plate overhaul estimate" 16,43 360x36 fill=#808080 stretch font=Inter/Regular/13 lh=18P T="Flagged unusual labor time (4.2 hrs vs 1.8 hrs standard) on clutch plate overhaul estimate"
+          FRAME "Frame" 16,91 360x26 AL:H gap=0 pad=4,0,4,0 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "Confidence: 88%" 0,8 98x15 fill=#8d9eb2 font=Inter/Regular/12 T="Confidence: 88%"
+            INST "Nano Chip" 319,4 41x22 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Default"
+              FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+                TEXT "Label" 0,0 29x14 fill=#202020 font=SF Pro Rounded/Semibold/12 T="Label"
+  FRAME "Nav-And-Indicator" 0,878 432x88 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Bottom-Nav-Bar" 0,0 432x63 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Home" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "Frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#1c70d4/2
+        TEXT "Home" 20,26 32x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="Home"
+      FRAME "Diagnostics" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "Frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Diagnostics" 5,26 62x13 fill=#8d9eb2 font=Inter/Medium/11 T="Diagnostics"
+      FRAME "Alerts" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "Frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+          FRAME "Frame" 9,-2 15x16 AL:H gap=0 pad=0,0,0,0
+            INST "Badge" 0,0 15x16 fill=#ff424f stroke=#ffffff/1 r=8 AL:H gap=0 pad=0.5,4,0.5,4 main=CENTER cross=CENTER of="Badge / Type=Text"
+              TEXT "Text" 4,1 12x15 fill=#ffffff font=Inter/Bold/10 lh=1.5R align=CENTER T="10"
+        TEXT "Alerts" 20,26 32x13 fill=#8d9eb2 font=Inter/Medium/11 T="Alerts"
+      FRAME "Insights" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "Frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Insights" 15,26 42x13 fill=#8d9eb2 font=Inter/Medium/11 T="Insights"
+    FRAME "Home-Indicator" 0,63 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

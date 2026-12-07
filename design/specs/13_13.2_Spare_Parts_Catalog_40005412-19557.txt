@@ -1,0 +1,96 @@
+# 13 — Inventory Management (Mobile) / 13.2 — Spare Parts Catalog [40005412:19557]
+FRAME "13.2 — Spare Parts Catalog" 552,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Top-Section" 0,0 432x109 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,2 16x7 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 1,2 13x7 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,2 24x8 fill=#202020
+    FRAME "Mobile-Header" 0,41 432x68 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=16,24,16,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Header-Left" 24,16 168x36 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+        FRAME "Back-Icon" 0,0 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+          FRAME "arrow-left" 10,10 16x16
+            VECTOR "Vector" 3,3 9x9 stroke=#202020/2
+        TEXT "Parts Catalog" 48,7 120x22 fill=#202020 font=Inter/Bold/18 T="Parts Catalog"
+      FRAME "Header-Right" 372,16 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8
+        FRAME "Frame" 8,8 20x20
+          FRAME "sliders-horizontal" 0,0 20x20
+            VECTOR "Vector" 3,3 15x15 stroke=#202020/2
+  FRAME "Scroll-Content" 0,250 432x457 AL:V gap=20 pad=16,24,16,24 stretch
+    FRAME "Frame" 24,16 384x42 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=12 pad=12,16,12,16 cross=CENTER stretch
+      FRAME "search" 16,12 18x18
+        VECTOR "Vector" 2,2 14x14 stroke=#8d9eb2/2
+      TEXT "Search spare parts, compatibility..." 46,13 322x17 fill=#8d9eb2 grow font=Inter/Regular/14 T="Search spare parts, compatibility..."
+    FRAME "Horizontal-Filter" 24,78 384x31 AL:H gap=8 pad=0,0,0,0 stretch
+      FRAME "Frame" 0,0 65x31 fill=#202020 r=20 AL:H gap=0 pad=8,14,8,14
+        TEXT "Filters" 14,8 37x15 fill=#ffffff font=Inter/Semi Bold/12 T="Filters"
+      FRAME "Frame" 73,0 68x31 fill=#ffffff stroke=#e6e6e6/1 r=20 AL:H gap=0 pad=8,14,8,14
+        TEXT "Brakes" 14,8 40x15 fill=#202020 font=Inter/Medium/12 T="Brakes"
+      FRAME "Frame" 149,0 68x31 fill=#ffffff stroke=#e6e6e6/1 r=20 AL:H gap=0 pad=8,14,8,14
+        TEXT "Engine" 14,8 40x15 fill=#202020 font=Inter/Medium/12 T="Engine"
+      FRAME "Frame" 225,0 81x31 fill=#ffffff stroke=#e6e6e6/1 r=20 AL:H gap=0 pad=8,14,8,14
+        TEXT "Electrical" 14,8 53x15 fill=#202020 font=Inter/Medium/12 T="Electrical"
+    FRAME "Parts-List" 24,129 384x312 AL:V gap=12 pad=0,0,0,0 stretch
+      FRAME "Part-Card" 0,0 384x96 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=12 pad=12,12,12,12 cross=CENTER stretch
+        ROUNDED_RECTANGLE "Part-Thumbnail" 12,12 72x72 r=8
+        FRAME "Part-Info" 96,21 232x55 AL:V gap=4 pad=0,0,0,0 grow
+          TEXT "Bosch Oil Filter" 0,0 102x17 fill=#202020 font=Inter/Semi Bold/14 T="Bosch Oil Filter"
+          TEXT "Brand: Bosch • Honda, Hyundai" 0,21 165x13 fill=#8d9eb2 font=Inter/Regular/11 T="Brand: Bosch • Honda, Hyundai"
+          FRAME "Frame" 0,38 232x17 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "₹650" 0,0 36x17 fill=#1c70d4 font=Inter/Bold/14 T="₹650"
+            FRAME "Frame" 180,1 52x16 fill=#00c080*0.08 r=4 AL:H gap=0 pad=2,6,2,6
+              TEXT "In Stock" 6,2 40x12 fill=#00c080 font=Inter/Semi Bold/10 T="In Stock"
+        FRAME "Add-Action" 340,32 32x32 fill=#1c70d4 r=8 AL:H gap=0 pad=8,8,8,8
+          FRAME "Frame" 8,8 16x16
+            FRAME "plus" 0,0 100x100
+              VECTOR "Vector" 21,21 58x58 stroke=#ffffff/2
+      FRAME "Part-Card" 0,108 384x96 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=12 pad=12,12,12,12 cross=CENTER stretch
+        ROUNDED_RECTANGLE "Part-Thumbnail" 12,12 72x72 r=8
+        FRAME "Part-Info" 96,21 232x55 AL:V gap=4 pad=0,0,0,0 grow
+          TEXT "Brembo Front Brake Discs" 0,0 175x17 fill=#202020 font=Inter/Semi Bold/14 T="Brembo Front Brake Discs"
+          TEXT "Brand: Brembo • BMW, Audi" 0,21 146x13 fill=#8d9eb2 font=Inter/Regular/11 T="Brand: Brembo • BMW, Audi"
+          FRAME "Frame" 0,38 232x17 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "₹4,200" 0,0 50x17 fill=#1c70d4 font=Inter/Bold/14 T="₹4,200"
+            FRAME "Frame" 169,1 63x16 fill=#f47531*0.08 r=4 AL:H gap=0 pad=2,6,2,6
+              TEXT "Low Stock" 6,2 51x12 fill=#f47531 font=Inter/Semi Bold/10 T="Low Stock"
+        FRAME "Add-Action" 340,32 32x32 fill=#1c70d4 r=8 AL:H gap=0 pad=8,8,8,8
+          FRAME "Frame" 8,8 16x16
+            FRAME "plus" 0,0 100x100
+              VECTOR "Vector" 21,21 58x58 stroke=#ffffff/2
+      FRAME "Part-Card" 0,216 384x96 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=12 pad=12,12,12,12 cross=CENTER stretch
+        ROUNDED_RECTANGLE "Part-Thumbnail" 12,12 72x72 r=8
+        FRAME "Part-Info" 96,21 232x55 AL:V gap=4 pad=0,0,0,0 grow
+          TEXT "Amaron Pro 12V Battery" 0,0 162x17 fill=#202020 font=Inter/Semi Bold/14 T="Amaron Pro 12V Battery"
+          TEXT "Brand: Amaron • Universal" 0,21 138x13 fill=#8d9eb2 font=Inter/Regular/11 T="Brand: Amaron • Universal"
+          FRAME "Frame" 0,38 232x17 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+            TEXT "₹4,800" 0,0 50x17 fill=#1c70d4 font=Inter/Bold/14 T="₹4,800"
+            FRAME "Frame" 159,1 73x16 fill=#ff1619*0.08 r=4 AL:H gap=0 pad=2,6,2,6
+              TEXT "Out of Stock" 6,2 61x12 fill=#ff1619 font=Inter/Semi Bold/10 T="Out of Stock"
+        FRAME "Add-Action" 340,32 32x32 fill=#d6d6d6 r=8 AL:H gap=0 pad=8,8,8,8
+          FRAME "Frame" 8,8 16x16
+            FRAME "arrow-right" 0,0 100x100
+              VECTOR "Vector" 21,21 58x58 stroke=#202020/2
+  FRAME "Bottom-Section" 0,848 432x88 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Bottom-Nav-Bar" 0,0 432x63 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "home" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Home" 21,26 31x13 fill=#8d9eb2 font=Inter/Medium/11 T="Home"
+      FRAME "Inventory" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "inventory" 25,0 22x22
+          VECTOR "Vector" 3,2 17x18 stroke=#1c70d4/2
+        TEXT "Inventory" 11,26 51x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="Inventory"
+      FRAME "Invoices" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "invoices" 25,0 22x22
+          VECTOR "Vector" 4,2 15x18 stroke=#8d9eb2/2
+        TEXT "Invoices" 14,26 44x13 fill=#8d9eb2 font=Inter/Medium/11 T="Invoices"
+      FRAME "Payments" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "payments" 25,0 22x22
+          VECTOR "Vector" 2,5 18x13 stroke=#8d9eb2/2
+        TEXT "Payments" 10,26 52x13 fill=#8d9eb2 font=Inter/Medium/11 T="Payments"
+    FRAME "Home-Indicator" 0,63 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

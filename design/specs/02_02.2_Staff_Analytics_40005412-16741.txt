@@ -1,0 +1,160 @@
+# 02 — Dashboard (Mobile) / 02.2 — Staff Analytics [40005412:16741]
+FRAME "02.2 — Staff Analytics" 552,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0
+  INST "Status Bar Section" 0,0 432x124 AL:V gap=0 pad=0,0,0,0 of="Status Bar Section" items=["CarVolf Garage"]
+  FRAME "Content-Stack" 0,124 432x746 AL:V gap=16 pad=16,16,16,16 stretch
+    INST "Text-CVG" 16,16 400x52 AL:H gap=8 pad=0,0,0,0 cross=CENTER stretch of="Text-CVG / Atom Text=Vertical"
+      FRAME "Text - V" 0,0 57x17 AL:V gap=4 pad=0,0,0,0 main=CENTER
+        TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="Staff Efficiency"
+        TEXT "Text" 0,21 34x17 fill=#8d9eb2 font=SF Pro Rounded/Medium/14 T="Active output and diagnostic turnaround ratings"
+    FRAME "Quick-Stats" 16,84 400x75 AL:H gap=12 pad=0,0,0,0 stretch
+      FRAME "Stat-Item" 0,0 125x75 fill=#ffffff stroke=#e6e6e6/1 r=10 AL:V gap=8 pad=16,16,16,16 grow
+        TEXT "Count" 16,16 69x21 fill=#202020 font=SF Pro Rounded/Regular/18 T="12 Active"
+        TEXT "Label" 16,45 91x14 fill=#8d9eb2 font=SJ Pro/Regular/12 T="Engineers on floor"
+      FRAME "Stat-Item" 137,0 125x75 fill=#ffffff stroke=#e6e6e6/1 r=10 AL:V gap=8 pad=16,16,16,16 grow
+        TEXT "Count" 16,16 67x21 fill=#202020 font=SF Pro Rounded/Regular/18 T="4.2 Jobs"
+        TEXT "Label" 16,45 98x14 fill=#8d9eb2 font=SJ Pro/Regular/12 T="Avg completed/day"
+      FRAME "Stat-Item" 275,0 125x75 fill=#ffffff stroke=#e6e6e6/1 r=10 AL:V gap=8 pad=16,16,16,16 grow
+        TEXT "Count" 16,16 51x21 fill=#202020 font=SF Pro Rounded/Regular/18 T="89.6%"
+        TEXT "Label" 16,45 100x14 fill=#8d9eb2 font=SJ Pro/Regular/12 T="On-time turnaround"
+    FRAME "Input Card" 16,175 400x274 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=12,12,12,12 main=CENTER stretch
+      INST "Smart Heading" 12,12 376x25 AL:H gap=6 pad=2,2,2,2 main=SPACE_EVENLY cross=CENTER stretch of="Smart Heading / Property 1=Smart"
+        FRAME "Texts" 2,2 396x21 AL:V gap=2 pad=0,0,0,0 main=CENTER grow
+          TEXT "Title here" 0,0 396x21 fill=#202020 stretch font=SF Pro Rounded/Bold/18 T="Turnaround Rates by Technician"
+      FRAME "Bars-Stack" 12,49 376x213 AL:V gap=12 pad=0,0,0,0 stretch
+        INST "Loading Bar" 0,0 376x33 AL:V gap=8 pad=0,0,0,0 stretch of="Loading Bar"
+          FRAME "Text" 0,0 360x17 AL:H gap=16 pad=0,0,0,0 cross=CENTER stretch
+            INST "Text-CVG" 0,0 314x17 AL:H gap=8 pad=0,0,0,0 cross=CENTER grow of="Text-CVG / Atom Text=Vertical"
+              FRAME "Text - V" 0,0 57x17 AL:V gap=4 pad=0,0,0,0 main=CENTER
+                TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="Sufiyan Jin"
+            INST "Text-CVG" 330,0 30x17 AL:H gap=8 pad=0,0,0,0 cross=CENTER of="Text-CVG / Atom Text=Vertical"
+              FRAME "Text - V" 0,0 57x17 AL:V gap=4 pad=0,0,0,0 main=CENTER
+                TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="96%"
+          FRAME "Loading Bar" 0,25 360x8 AL:V gap=10 pad=0,0,0,0 stretch
+            FRAME "Loading Bar" 0,0 360x8 fill=#f8f8f8 r=999 AL:V gap=0 pad=0,80,0,0 main=CENTER stretch
+              ROUNDED_RECTANGLE "Bar" 0,0 280x8 fill=#1c70d4 r=999 grow stretch
+        INST "Loading Bar" 0,45 376x33 AL:V gap=8 pad=0,0,0,0 stretch of="Loading Bar"
+          FRAME "Text" 0,0 360x17 AL:H gap=16 pad=0,0,0,0 cross=CENTER stretch
+            INST "Text-CVG" 0,0 314x17 AL:H gap=8 pad=0,0,0,0 cross=CENTER grow of="Text-CVG / Atom Text=Vertical"
+              FRAME "Text - V" 0,0 57x17 AL:V gap=4 pad=0,0,0,0 main=CENTER
+                TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="Akram Khan"
+            INST "Text-CVG" 330,0 30x17 AL:H gap=8 pad=0,0,0,0 cross=CENTER of="Text-CVG / Atom Text=Vertical"
+              FRAME "Text - V" 0,0 57x17 AL:V gap=4 pad=0,0,0,0 main=CENTER
+                TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="93%"
+          FRAME "Loading Bar" 0,25 360x8 AL:V gap=10 pad=0,0,0,0 stretch
+            FRAME "Loading Bar" 0,0 360x8 fill=#f8f8f8 r=999 AL:V gap=0 pad=0,80,0,0 main=CENTER stretch
+              ROUNDED_RECTANGLE "Bar" 0,0 280x8 fill=#1c70d4 r=999 grow stretch
+        INST "Loading Bar" 0,90 376x33 AL:V gap=8 pad=0,0,0,0 stretch of="Loading Bar"
+          FRAME "Text" 0,0 360x17 AL:H gap=16 pad=0,0,0,0 cross=CENTER stretch
+            INST "Text-CVG" 0,0 314x17 AL:H gap=8 pad=0,0,0,0 cross=CENTER grow of="Text-CVG / Atom Text=Vertical"
+              FRAME "Text - V" 0,0 57x17 AL:V gap=4 pad=0,0,0,0 main=CENTER
+                TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="Rohan Patil"
+            INST "Text-CVG" 330,0 30x17 AL:H gap=8 pad=0,0,0,0 cross=CENTER of="Text-CVG / Atom Text=Vertical"
+              FRAME "Text - V" 0,0 57x17 AL:V gap=4 pad=0,0,0,0 main=CENTER
+                TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="91%"
+          FRAME "Loading Bar" 0,25 360x8 AL:V gap=10 pad=0,0,0,0 stretch
+            FRAME "Loading Bar" 0,0 360x8 fill=#f8f8f8 r=999 AL:V gap=0 pad=0,80,0,0 main=CENTER stretch
+              ROUNDED_RECTANGLE "Bar" 0,0 280x8 fill=#1c70d4 r=999 grow stretch
+        INST "Loading Bar" 0,135 376x33 AL:V gap=8 pad=0,0,0,0 stretch of="Loading Bar"
+          FRAME "Text" 0,0 360x17 AL:H gap=16 pad=0,0,0,0 cross=CENTER stretch
+            INST "Text-CVG" 0,0 314x17 AL:H gap=8 pad=0,0,0,0 cross=CENTER grow of="Text-CVG / Atom Text=Vertical"
+              FRAME "Text - V" 0,0 57x17 AL:V gap=4 pad=0,0,0,0 main=CENTER
+                TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="Vikram Singh"
+            INST "Text-CVG" 330,0 30x17 AL:H gap=8 pad=0,0,0,0 cross=CENTER of="Text-CVG / Atom Text=Vertical"
+              FRAME "Text - V" 0,0 57x17 AL:V gap=4 pad=0,0,0,0 main=CENTER
+                TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="89%"
+          FRAME "Loading Bar" 0,25 360x8 AL:V gap=10 pad=0,0,0,0 stretch
+            FRAME "Loading Bar" 0,0 360x8 fill=#f8f8f8 r=999 AL:V gap=0 pad=0,80,0,0 main=CENTER stretch
+              ROUNDED_RECTANGLE "Bar" 0,0 280x8 fill=#1c70d4 r=999 grow stretch
+        INST "Loading Bar" 0,180 376x33 AL:V gap=8 pad=0,0,0,0 stretch of="Loading Bar"
+          FRAME "Text" 0,0 360x17 AL:H gap=16 pad=0,0,0,0 cross=CENTER stretch
+            INST "Text-CVG" 0,0 314x17 AL:H gap=8 pad=0,0,0,0 cross=CENTER grow of="Text-CVG / Atom Text=Vertical"
+              FRAME "Text - V" 0,0 57x17 AL:V gap=4 pad=0,0,0,0 main=CENTER
+                TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="Aditya Ojha"
+            INST "Text-CVG" 330,0 30x17 AL:H gap=8 pad=0,0,0,0 cross=CENTER of="Text-CVG / Atom Text=Vertical"
+              FRAME "Text - V" 0,0 57x17 AL:V gap=4 pad=0,0,0,0 main=CENTER
+                TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="84%"
+          FRAME "Loading Bar" 0,25 360x8 AL:V gap=10 pad=0,0,0,0 stretch
+            FRAME "Loading Bar" 0,0 360x8 fill=#f8f8f8 r=999 AL:V gap=0 pad=0,80,0,0 main=CENTER stretch
+              ROUNDED_RECTANGLE "Bar" 0,0 280x8 fill=#1c70d4 r=999 grow stretch
+    FRAME "Input Card" 16,465 400x265 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=12,12,12,12 main=CENTER stretch
+      INST "Smart Heading" 12,12 376x25 AL:H gap=6 pad=2,2,2,2 main=SPACE_EVENLY cross=CENTER stretch of="Smart Heading / Property 1=Smart"
+        FRAME "Texts" 2,2 396x21 AL:V gap=2 pad=0,0,0,0 main=CENTER grow
+          TEXT "Title here" 0,0 396x21 fill=#202020 stretch font=SF Pro Rounded/Bold/18 T="Top 3 Performers"
+      FRAME "Performers-List" 12,49 376x204 AL:V gap=12 pad=0,0,0,0 stretch
+        INST "Engineer Profile-CVG" 0,0 376x60 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=8 pad=8,12,8,12 cross=CENTER stretch of="Engineer Profile-CVG / Profile Type=Default"
+          FRAME "Rank" 12,26 24x24 r=999 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+            TEXT "Rank" 4,5 8x14 fill=#1c70d4 font=SJ Pro/Medium/12 T="#"
+            TEXT "Rank" 8,5 8x14 fill=#1c70d4 font=SJ Pro/Medium/12 T="1"
+          INST "Initials & Picture" 12,8 60x60 fill=#f6f8f9 r=999 AL:V gap=0 pad=0,0,0,0 main=MAX cross=CENTER of="Initials & Picture / Picture Type=True" items=[]
+          FRAME "Section" 80,8 304x61 AL:H gap=16 pad=0,0,0,0 cross=CENTER
+            FRAME "Smart Text" 0,0 244x61 AL:V gap=4 pad=2,2,2,2 main=CENTER grow
+              INST "Text-CVG" 2,2 88x21 AL:H gap=8 pad=0,0,0,0 cross=CENTER of="Text-CVG / Atom Text=Vertical"
+                FRAME "Text - V" 0,0 57x17 AL:V gap=4 pad=0,0,0,0 main=CENTER
+                  TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="Sufiyan Jin"
+              INST "Text-CVG" 2,27 104x14 AL:H gap=8 pad=0,0,0,0 cross=CENTER of="Text-CVG / Atom Text=Horizontal"
+                FRAME "Text - H" 0,0 57x17 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+                  TEXT "Text" 0,0 33x17 fill=#8d9eb2 font=SF Pro Rounded/Medium/14 T="Role:"
+                  TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="Lead Engineer"
+            FRAME "Icon" 260,8 44x46 AL:V gap=2 pad=0,0,0,0 main=CENTER cross=CENTER
+              INST "JinIcon/star" 12,0 20x20 of="JinIcon/star"
+              INST "Text-CVG" 0,22 44x24 AL:H gap=4 pad=0,0,0,0 cross=CENTER of="Text-CVG / Atom Text=Vertical"
+                FRAME "Text - V" 0,0 57x17 AL:V gap=4 pad=0,0,0,0 main=CENTER
+                  TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="4.9"
+        INST "Engineer Profile-CVG" 0,72 376x60 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=8 pad=8,12,8,12 cross=CENTER stretch of="Engineer Profile-CVG / Profile Type=Default"
+          FRAME "Rank" 12,26 24x24 r=999 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+            TEXT "Rank" 4,5 8x14 fill=#1c70d4 font=SJ Pro/Medium/12 T="#"
+            TEXT "Rank" 8,5 8x14 fill=#1c70d4 font=SJ Pro/Medium/12 T="1"
+          INST "Initials & Picture" 12,8 60x60 fill=#f6f8f9 r=999 AL:V gap=0 pad=0,0,0,0 main=MAX cross=CENTER of="Initials & Picture / Picture Type=False" items=["S"]
+          FRAME "Section" 80,8 304x61 AL:H gap=16 pad=0,0,0,0 cross=CENTER
+            FRAME "Smart Text" 0,0 244x61 AL:V gap=4 pad=2,2,2,2 main=CENTER grow
+              INST "Text-CVG" 2,2 88x21 AL:H gap=8 pad=0,0,0,0 cross=CENTER of="Text-CVG / Atom Text=Vertical"
+                FRAME "Text - V" 0,0 57x17 AL:V gap=4 pad=0,0,0,0 main=CENTER
+                  TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="Sufiyan Jin"
+              INST "Text-CVG" 2,27 104x14 AL:H gap=8 pad=0,0,0,0 cross=CENTER of="Text-CVG / Atom Text=Horizontal"
+                FRAME "Text - H" 0,0 57x17 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+                  TEXT "Text" 0,0 33x17 fill=#8d9eb2 font=SF Pro Rounded/Medium/14 T="Role:"
+                  TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="Lead Engineer"
+            FRAME "Icon" 260,8 44x46 AL:V gap=2 pad=0,0,0,0 main=CENTER cross=CENTER
+              INST "JinIcon/star" 12,0 20x20 of="JinIcon/star"
+              INST "Text-CVG" 0,22 44x24 AL:H gap=4 pad=0,0,0,0 cross=CENTER of="Text-CVG / Atom Text=Vertical"
+                FRAME "Text - V" 0,0 57x17 AL:V gap=4 pad=0,0,0,0 main=CENTER
+                  TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="4.9"
+        INST "Engineer Profile-CVG" 0,144 376x60 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=8 pad=8,12,8,12 cross=CENTER stretch of="Engineer Profile-CVG / Profile Type=Default"
+          FRAME "Rank" 12,26 24x24 r=999 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+            TEXT "Rank" 4,5 8x14 fill=#1c70d4 font=SJ Pro/Medium/12 T="#"
+            TEXT "Rank" 8,5 8x14 fill=#1c70d4 font=SJ Pro/Medium/12 T="1"
+          INST "Initials & Picture" 12,8 60x60 fill=#f6f8f9 r=999 AL:V gap=0 pad=0,0,0,0 main=MAX cross=CENTER of="Initials & Picture / Picture Type=False" items=["R"]
+          FRAME "Section" 80,8 304x61 AL:H gap=16 pad=0,0,0,0 cross=CENTER
+            FRAME "Smart Text" 0,0 244x61 AL:V gap=4 pad=2,2,2,2 main=CENTER grow
+              INST "Text-CVG" 2,2 88x21 AL:H gap=8 pad=0,0,0,0 cross=CENTER of="Text-CVG / Atom Text=Vertical"
+                FRAME "Text - V" 0,0 57x17 AL:V gap=4 pad=0,0,0,0 main=CENTER
+                  TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="Sufiyan Jin"
+              INST "Text-CVG" 2,27 104x14 AL:H gap=8 pad=0,0,0,0 cross=CENTER of="Text-CVG / Atom Text=Horizontal"
+                FRAME "Text - H" 0,0 57x17 AL:H gap=4 pad=0,0,0,0 cross=CENTER
+                  TEXT "Text" 0,0 33x17 fill=#8d9eb2 font=SF Pro Rounded/Medium/14 T="Role:"
+                  TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="Lead Engineer"
+            FRAME "Icon" 260,8 44x46 AL:V gap=2 pad=0,0,0,0 main=CENTER cross=CENTER
+              INST "JinIcon/star" 12,0 20x20 of="JinIcon/star"
+              INST "Text-CVG" 0,22 44x24 AL:H gap=4 pad=0,0,0,0 cross=CENTER of="Text-CVG / Atom Text=Vertical"
+                FRAME "Text - V" 0,0 57x17 AL:V gap=4 pad=0,0,0,0 main=CENTER
+                  TEXT "Text" 0,0 57x17 fill=#202020 font=SF Pro Rounded/Medium/14 T="4.9"
+  FRAME "Nav-And-Indicator" 0,870 432x88 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Bottom-Nav-Bar" 0,0 432x63 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "home" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" 7,26 58x13 fill=#8d9eb2 font=Inter/Medium/11 T="Dashboard"
+      FRAME "Leads" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "user" 25,0 22x22
+          VECTOR "Vector" 5,3 13x17 stroke=#8d9eb2/2
+        TEXT "Label" 20,26 32x13 fill=#8d9eb2 font=Inter/Medium/11 T="Leads"
+      FRAME "Appointments" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "calendar" 25,0 22x22
+          VECTOR "Vector" 3,2 17x18 stroke=#8d9eb2/2
+        TEXT "Label" -1,26 74x13 fill=#8d9eb2 font=Inter/Medium/11 T="Appointments"
+      FRAME "More" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "settings" 25,0 22x22
+          VECTOR "Vector" 3,2 16x18 stroke=#1c70d4/2
+        TEXT "Label" 22,26 28x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="More"
+    FRAME "Home-Indicator" 0,63 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

@@ -1,0 +1,116 @@
+# 07 — Check-In & Pickup (Mobile) / 07.3 — Check-In Dashboard [40005412:18035]
+FRAME "07.3 — Check-In Dashboard" 1024,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Frame" 0,0 432x795 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        VECTOR "ios-signal" 0,1 17x11 fill=#202020
+        VECTOR "ios-wifi-signal" 23,1 15x11 fill=#202020
+        VECTOR "ios-battery-full" 44,0 25x12 fill=#202020
+    FRAME "Nav-Header" 0,41 432x71 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=12 pad=16,24,16,24 cross=CENTER stretch
+      FRAME "Frame" 24,16 336x39 AL:H gap=12 pad=0,0,0,0 cross=CENTER grow
+        FRAME "Frame" 0,0 336x39 AL:V gap=2 pad=0,0,0,0 grow
+          TEXT "Vehicle Check-In" 0,0 151x22 fill=#202020 font=Inter/Bold/18 T="Vehicle Check-In"
+          TEXT "Monitor active bays and check-in queue" 0,24 227x15 fill=#8d9eb2 font=Inter/Regular/12 T="Monitor active bays and check-in queue"
+      FRAME "Frame" 372,18 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8
+        FRAME "sliders-horizontal" 8,8 20x20
+          VECTOR "Vector" 3,3 15x15 stroke=#202020/2
+    FRAME "Frame" 0,112 432x125 AL:H gap=12 pad=16,16,16,16 stretch
+      FRAME "Frame" 16,16 194x93 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=6 pad=14,14,14,14 grow
+        TEXT "Waiting Queue" 14,14 89x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="Waiting Queue"
+        TEXT "08" 14,33 30x27 fill=#202020 font=Inter/Bold/22 T="08"
+        TEXT "Avg wait: 18m" 14,66 73x13 fill=#e3ab00 font=Inter/Medium/11 T="Avg wait: 18m"
+      FRAME "Frame" 222,16 194x93 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=6 pad=14,14,14,14 grow
+        TEXT "Bays Occupied" 14,14 90x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="Bays Occupied"
+        TEXT "3/6" 14,33 38x27 fill=#202020 font=Inter/Bold/22 T="3/6"
+        TEXT "50% utilization" 14,66 78x13 fill=#00c080 font=Inter/Medium/11 T="50% utilization"
+    FRAME "Frame" 0,237 432x49 AL:H gap=0 pad=0,16,12,16 stretch
+      FRAME "Frame" 16,0 400x37 fill=#ffffff stroke=#e6e6e6/1 r=10 AL:H gap=10 pad=10,14,10,14 cross=CENTER grow
+        FRAME "search" 14,11 16x16
+          VECTOR "Vector" 2,2 12x12 stroke=#8d9eb2/2
+        TEXT "Search registration, customer..." 40,10 207x17 fill=#8d9eb2 font=Inter/Regular/14 T="Search registration, customer..."
+    FRAME "Frame" 0,286 432x509 AL:V gap=12 pad=0,16,0,16 stretch
+      TEXT "Pending Check-In Queue" 16,0 171x17 fill=#202020 font=Inter/Bold/14 T="Pending Check-In Queue"
+      FRAME "Frame" 16,29 400x152 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 368x24 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 136x24 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+            FRAME "Frame" 0,0 24x24 fill=#f6f8f9 r=100 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "1" 9,5 6x15 fill=#202020 font=Inter/Bold/12 T="1"
+            TEXT "Hyundai Creta" 32,3 104x18 fill=#202020 font=Inter/Semi Bold/15 T="Hyundai Creta"
+          INST "Nano Chip" 327,1 41x22 fill=#f01616*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Red"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#f01616 font=SF Pro Rounded/Semibold/12 T="Label"
+        FRAME "Frame" 16,52 368x33 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          FRAME "Frame" 0,0 74x33 AL:V gap=4 pad=0,0,0,0
+            TEXT "CUSTOMER" 0,0 62x13 fill=#8d9eb2 font=Inter/Regular/11 T="CUSTOMER"
+            TEXT "Amit Kumar" 0,17 74x16 fill=#202020 font=Inter/Semi Bold/13 T="Amit Kumar"
+          FRAME "Frame" 262,0 106x33 AL:V gap=4 pad=0,0,0,0 cross=MAX
+            TEXT "REGISTRATION" 27,0 79x13 fill=#8d9eb2 font=Inter/Regular/11 T="REGISTRATION"
+            TEXT "MH-12-CD-5678" 0,17 106x16 fill=#202020 font=Inter/Semi Bold/13 T="MH-12-CD-5678"
+        LINE "Line" 16,97 368x0 stroke=#e6e6e6/1 stretch
+        FRAME "Frame" 16,109 368x27 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Arrived at 09:30 AM • First Free Service" 0,7 209x13 fill=#8d9eb2 font=Inter/Regular/11 T="Arrived at 09:30 AM • First Free Service"
+          FRAME "Frame" 279,0 89x27 fill=#1c70d4 r=6 AL:H gap=0 pad=6,12,6,12
+            TEXT "Assign Bay" 12,6 65x15 fill=#ffffff font=Inter/Semi Bold/12 T="Assign Bay"
+      FRAME "Frame" 16,193 400x152 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 368x24 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 121x24 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+            FRAME "Frame" 0,0 24x24 fill=#f6f8f9 r=100 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "2" 8,5 8x15 fill=#202020 font=Inter/Bold/12 T="2"
+            TEXT "Maruti Swift" 32,3 89x18 fill=#202020 font=Inter/Semi Bold/15 T="Maruti Swift"
+          INST "Nano Chip" 327,1 41x22 fill=#2563eb*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Blue"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#2563eb font=SF Pro Rounded/Semibold/12 T="Label"
+        FRAME "Frame" 16,52 368x33 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          FRAME "Frame" 0,0 82x33 AL:V gap=4 pad=0,0,0,0
+            TEXT "CUSTOMER" 0,0 62x13 fill=#8d9eb2 font=Inter/Regular/11 T="CUSTOMER"
+            TEXT "Rajesh Singh" 0,17 82x16 fill=#202020 font=Inter/Semi Bold/13 T="Rajesh Singh"
+          FRAME "Frame" 262,0 106x33 AL:V gap=4 pad=0,0,0,0 cross=MAX
+            TEXT "REGISTRATION" 27,0 79x13 fill=#8d9eb2 font=Inter/Regular/11 T="REGISTRATION"
+            TEXT "MH-02-AB-1234" 0,17 106x16 fill=#202020 font=Inter/Semi Bold/13 T="MH-02-AB-1234"
+        LINE "Line" 16,97 368x0 stroke=#e6e6e6/1 stretch
+        FRAME "Frame" 16,109 368x27 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Arrived at 10:05 AM • General Maintenance" 0,7 226x13 fill=#8d9eb2 font=Inter/Regular/11 T="Arrived at 10:05 AM • General Maintenance"
+          FRAME "Frame" 279,0 89x27 fill=#1c70d4 r=6 AL:H gap=0 pad=6,12,6,12
+            TEXT "Assign Bay" 12,6 65x15 fill=#ffffff font=Inter/Semi Bold/12 T="Assign Bay"
+      FRAME "Frame" 16,357 400x152 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 368x24 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 105x24 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+            FRAME "Frame" 0,0 24x24 fill=#f6f8f9 r=100 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "3" 8,5 8x15 fill=#202020 font=Inter/Bold/12 T="3"
+            TEXT "Kia Seltos" 32,3 73x18 fill=#202020 font=Inter/Semi Bold/15 T="Kia Seltos"
+          INST "Nano Chip" 327,1 41x22 fill=#2563eb*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Blue"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#2563eb font=SF Pro Rounded/Semibold/12 T="Label"
+        FRAME "Frame" 16,52 368x33 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+          FRAME "Frame" 0,0 62x33 AL:V gap=4 pad=0,0,0,0
+            TEXT "CUSTOMER" 0,0 62x13 fill=#8d9eb2 font=Inter/Regular/11 T="CUSTOMER"
+            TEXT "Priya Nair" 0,17 61x16 fill=#202020 font=Inter/Semi Bold/13 T="Priya Nair"
+          FRAME "Frame" 264,0 104x33 AL:V gap=4 pad=0,0,0,0 cross=MAX
+            TEXT "REGISTRATION" 25,0 79x13 fill=#8d9eb2 font=Inter/Regular/11 T="REGISTRATION"
+            TEXT "MH-03-EF-9012" 0,17 104x16 fill=#202020 font=Inter/Semi Bold/13 T="MH-03-EF-9012"
+        LINE "Line" 16,97 368x0 stroke=#e6e6e6/1 stretch
+        FRAME "Frame" 16,109 368x27 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Arrived at 10:45 AM • Engine Tuning" 0,7 189x13 fill=#8d9eb2 font=Inter/Regular/11 T="Arrived at 10:45 AM • Engine Tuning"
+          FRAME "Frame" 279,0 89x27 fill=#1c70d4 r=6 AL:H gap=0 pad=6,12,6,12
+            TEXT "Assign Bay" 12,6 65x15 fill=#ffffff font=Inter/Semi Bold/12 T="Assign Bay"
+  FRAME "Frame" 0,848 432x88 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Bottom-Nav-Bar" 0,0 432x63 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "Frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#1c70d4/2
+        TEXT "Dashboard" 7,26 59x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="Dashboard"
+      FRAME "Pickups" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "Frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Pickups" 15,26 42x13 fill=#8d9eb2 font=Inter/Medium/11 T="Pickups"
+      FRAME "Inspections" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "Frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Inspections" 6,26 61x13 fill=#8d9eb2 font=Inter/Medium/11 T="Inspections"
+      FRAME "More" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "Frame" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "More" 23,26 27x13 fill=#8d9eb2 font=Inter/Medium/11 T="More"
+    FRAME "Home-Indicator" 0,63 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

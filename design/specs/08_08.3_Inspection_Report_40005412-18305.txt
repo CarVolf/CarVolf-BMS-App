@@ -1,0 +1,64 @@
+# 08 — Inspections (Mobile) / 08.3 — Inspection Report [40005412:18305]
+FRAME "08.3 — Inspection Report" 1024,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Frame" 0,0 432x561 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        VECTOR "ios-signal" 0,1 17x11 fill=#202020
+        VECTOR "ios-wifi-signal" 23,1 15x11 fill=#202020
+        VECTOR "ios-battery-full" 44,0 25x12 fill=#202020
+    FRAME "Nav-Header" 0,41 432x71 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=12 pad=16,24,16,24 cross=CENTER stretch
+      FRAME "Frame" 24,16 384x39 AL:H gap=12 pad=0,0,0,0 cross=CENTER grow
+        FRAME "Back-Icon" 0,2 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+          VECTOR "Vector" 10,10 16x16 stroke=#202020/2
+        FRAME "Frame" 48,0 336x39 AL:V gap=2 pad=0,0,0,0 grow
+          TEXT "Evaluation Report" 0,0 157x22 fill=#202020 font=Inter/Bold/18 T="Evaluation Report"
+          TEXT "CVID-INS-2024-0234" 0,24 125x15 fill=#8d9eb2 font=Inter/Regular/12 T="CVID-INS-2024-0234"
+    FRAME "Frame" 0,112 432x70 fill=#ffffff stroke=#e6e6e6/1 AL:V gap=12 pad=16,16,16,16 stretch
+      FRAME "Frame" 16,16 400x38 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        FRAME "Frame" 0,0 253x38 AL:V gap=4 pad=0,0,0,0
+          TEXT "Hyundai Creta" 0,0 112x19 fill=#202020 font=Inter/Bold/16 T="Hyundai Creta"
+          TEXT "MH-12-CD-5678 • Suresh Kumar (Inspector)" 0,23 253x15 fill=#8d9eb2 font=Inter/Regular/12 T="MH-12-CD-5678 • Suresh Kumar (Inspector)"
+        FRAME "Frame" 321,2 79x35 fill=#00c080*0.10 r=8 AL:H gap=0 pad=8,12,8,12
+          TEXT "7.2 / 10" 12,8 55x19 fill=#00c080 font=Inter/Bold/16 T="7.2 / 10"
+    FRAME "Frame" 0,182 432x95 AL:H gap=12 pad=16,16,16,16 stretch
+      FRAME "Frame" 16,16 125x63 fill=#ffffff stroke=#e6e6e6/1 r=10 AL:V gap=4 pad=12,12,12,12 grow
+        TEXT "32" 12,12 24x22 fill=#202020 font=Inter/Bold/18 T="32"
+        TEXT "Total Checked" 12,38 75x13 fill=#8d9eb2 font=Inter/Regular/11 T="Total Checked"
+      FRAME "Frame" 153,16 125x63 fill=#ffffff stroke=#e6e6e6/1 r=10 AL:V gap=4 pad=12,12,12,12 grow
+        TEXT "04" 12,12 25x22 fill=#f47531 font=Inter/Bold/18 T="04"
+        TEXT "Issues Logged" 12,38 76x13 fill=#8d9eb2 font=Inter/Regular/11 T="Issues Logged"
+      FRAME "Frame" 291,16 125x63 fill=#ffffff stroke=#e6e6e6/1 r=10 AL:V gap=4 pad=12,12,12,12 grow
+        TEXT "02" 12,12 24x22 fill=#ff1619 font=Inter/Bold/18 T="02"
+        TEXT "Critical Flaws" 12,38 70x13 fill=#8d9eb2 font=Inter/Regular/11 T="Critical Flaws"
+    FRAME "Frame" 0,277 432x284 AL:V gap=12 pad=0,16,0,16 stretch
+      TEXT "Detailed Defect Log" 16,0 135x17 fill=#202020 font=Inter/Bold/14 T="Detailed Defect Log"
+      FRAME "Frame" 16,29 400x77 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=8 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 368x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Front Brake Pads" 0,3 115x17 fill=#202020 font=Inter/Semi Bold/14 T="Front Brake Pads"
+          INST "Nano Chip" 327,0 41x22 fill=#f01616*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Red"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#f01616 font=SF Pro Rounded/Semibold/12 T="Label"
+        TEXT "Wear level exceeded safety limits. Immediate replacement required." 16,46 383x15 fill=#8d9eb2 font=Inter/Regular/12 T="Wear level exceeded safety limits. Immediate replacement required."
+      FRAME "Frame" 16,118 400x77 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=8 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 368x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Engine Coolant Low" 0,3 135x17 fill=#202020 font=Inter/Semi Bold/14 T="Engine Coolant Low"
+          INST "Nano Chip" 327,0 41x22 fill=#e3ab00*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Yellow"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#e3ab00 font=SF Pro Rounded/Semibold/12 T="Label"
+        TEXT "Coolant is below minimum level marker." 16,46 223x15 fill=#8d9eb2 font=Inter/Regular/12 T="Coolant is below minimum level marker."
+      FRAME "Frame" 16,207 400x77 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=8 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 368x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Front suspension Leakage" 0,3 178x17 fill=#202020 font=Inter/Semi Bold/14 T="Front suspension Leakage"
+          INST "Nano Chip" 327,0 41x22 fill=#f01616*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Red"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#f01616 font=SF Pro Rounded/Semibold/12 T="Label"
+        TEXT "Front left hydraulic strut has a prominent oil leakage." 16,46 298x15 fill=#8d9eb2 font=Inter/Regular/12 T="Front left hydraulic strut has a prominent oil leakage."
+  FRAME "Frame" 0,821 432x115 AL:V gap=12 pad=16,16,16,16 stretch
+    FRAME "Frame" 16,16 400x46 AL:H gap=12 pad=0,0,0,0 stretch
+      FRAME "Frame" 0,0 195x46 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=0 pad=14,14,14,14 cross=CENTER grow
+        TEXT "Share Report" 50,14 95x18 fill=#202020 font=Inter/Semi Bold/15 T="Share Report"
+      FRAME "Frame" 207,0 193x46 fill=#1c70d4 r=12 AL:V gap=0 pad=14,14,14,14 cross=CENTER grow
+        TEXT "Create Estimate" 38,14 117x18 fill=#ffffff font=Inter/Semi Bold/15 T="Create Estimate"
+    FRAME "Home-Indicator" 16,74 400x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 133,12 134x5 fill=#202020 r=100

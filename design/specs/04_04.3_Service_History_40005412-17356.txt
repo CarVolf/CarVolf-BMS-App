@@ -1,0 +1,121 @@
+# 04 — Customer Management (Mobile) / 04.3 — Service History [40005412:17356]
+FRAME "04.3 — Service History" 1024,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0
+  FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+    TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+    FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+      FRAME "ios-signal" 0,1 17x11
+        VECTOR "Vector" 0,2 16x7 fill=#202020
+      FRAME "ios-wifi-signal" 23,1 15x11
+        VECTOR "Vector" 1,2 13x7 fill=#202020
+      FRAME "ios-battery-full" 44,0 25x12
+        VECTOR "Vector" 0,2 24x8 fill=#202020
+  FRAME "Mobile-Header" 0,41 432x72 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=12 pad=16,24,16,24 cross=CENTER stretch
+    FRAME "Back-Icon" 24,16 40x40 fill=#ffffff stroke=#e6e6e6/1 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+      FRAME "arrow-left" 11,11 18x18
+        VECTOR "Vector" 4,4 11x11 stroke=#202020/2
+    TEXT "Title" 76,25 332x22 fill=#202020 grow font=Inter/Bold/18 T="Service History"
+  FRAME "History-Header" 0,113 432x100 fill=#ffffff stroke=#e6e6e6/1 AL:V gap=12 pad=16,24,16,24 stretch
+    FRAME "Client-Overview" 24,16 384x19 AL:H gap=12 pad=0,0,0,0 cross=CENTER stretch
+      TEXT "Anjali Gupta" 0,0 96x19 fill=#202020 font=Inter/Bold/16 T="Anjali Gupta"
+      ROUNDED_RECTANGLE "Rectangle" 108,3 1x14 fill=#e6e6e6
+      TEXT "Total: 4 Records" 121,1 108x17 fill=#8d9eb2 font=Inter/Regular/14 T="Total: 4 Records"
+    FRAME "Date-Filter-Dropdown" 24,47 384x37 fill=#f6f8f9 r=8 AL:H gap=0 pad=10,16,10,16 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Date Range: All Time" 16,10 141x17 fill=#202020 font=Inter/Semi Bold/14 T="Date Range: All Time"
+      FRAME "chevron-down" 354,12 14x14
+        VECTOR "Vector" 4,5 7x4 stroke=#202020/2
+  FRAME "History-Scroll" 0,213 432x635 AL:V gap=12 pad=16,24,24,24 grow stretch
+    FRAME "History-Card" 24,16 384x147 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+      FRAME "Card-Top" 16,16 352x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "CVS-8219" 0,0 66x16 fill=#1c70d4 font=Inter/Bold/13 T="CVS-8219"
+        TEXT "15 Oct 2026" 276,0 76x16 fill=#8d9eb2 font=Inter/Regular/13 T="15 Oct 2026"
+      FRAME "Card-Main" 16,44 352x41 AL:V gap=6 pad=0,0,0,0 stretch
+        TEXT "Periodic Service (Major)" 0,0 190x19 fill=#202020 font=Inter/Bold/16 T="Periodic Service (Major)"
+        FRAME "Details-Line" 0,25 247x16 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+          TEXT "Hyundai Creta" 0,0 88x16 fill=#8d9eb2 font=Inter/Regular/13 T="Hyundai Creta"
+          TEXT "•" 94,0 8x16 fill=#8d9eb2 font=Inter/Regular/13 T="•"
+          TEXT "Advisor: Rahul Sharma" 108,0 139x16 fill=#8d9eb2 font=Inter/Regular/13 T="Advisor: Rahul Sharma"
+      LINE "Line" 16,97 352x0 stroke=#e6e6e6/1 stretch
+      FRAME "Card-Bottom" 16,109 352x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "₹8,500" 0,2 57x19 fill=#202020 font=Inter/Bold/16 T="₹8,500"
+        FRAME "Status-Trigger" 289,0 63x22 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+          INST "Nano Chip" 0,0 41x22 fill=#2563eb*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Blue"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#2563eb font=SF Pro Rounded/Semibold/12 T="Label"
+          FRAME "chevron-down" 49,4 14x14
+            VECTOR "Vector" 4,5 7x4 stroke=#8d9eb2/2
+    FRAME "History-Card" 24,175 384x147 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+      FRAME "Card-Top" 16,16 352x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "CVS-8212" 0,0 66x16 fill=#1c70d4 font=Inter/Bold/13 T="CVS-8212"
+        TEXT "24 Jun 2026" 274,0 78x16 fill=#8d9eb2 font=Inter/Regular/13 T="24 Jun 2026"
+      FRAME "Card-Main" 16,44 352x41 AL:V gap=6 pad=0,0,0,0 stretch
+        TEXT "Brake Pad Replacement" 0,0 185x19 fill=#202020 font=Inter/Bold/16 T="Brake Pad Replacement"
+        FRAME "Details-Line" 0,25 233x16 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+          TEXT "Hyundai Creta" 0,0 88x16 fill=#8d9eb2 font=Inter/Regular/13 T="Hyundai Creta"
+          TEXT "•" 94,0 8x16 fill=#8d9eb2 font=Inter/Regular/13 T="•"
+          TEXT "Advisor: Sarah Khan" 108,0 125x16 fill=#8d9eb2 font=Inter/Regular/13 T="Advisor: Sarah Khan"
+      LINE "Line" 16,97 352x0 stroke=#e6e6e6/1 stretch
+      FRAME "Card-Bottom" 16,109 352x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "₹4,200" 0,2 57x19 fill=#202020 font=Inter/Bold/16 T="₹4,200"
+        FRAME "Status-Trigger" 289,0 63x22 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+          INST "Nano Chip" 0,0 41x22 fill=#038c73*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Green"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#00c080 font=SF Pro Rounded/Semibold/12 T="Label"
+          FRAME "chevron-down" 49,4 14x14
+            VECTOR "Vector" 4,5 7x4 stroke=#8d9eb2/2
+    FRAME "History-Card" 24,334 384x147 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+      FRAME "Card-Top" 16,16 352x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "CVS-8004" 0,0 70x16 fill=#1c70d4 font=Inter/Bold/13 T="CVS-8004"
+        TEXT "12 Jan 2026" 276,0 76x16 fill=#8d9eb2 font=Inter/Regular/13 T="12 Jan 2026"
+      FRAME "Card-Main" 16,44 352x41 AL:V gap=6 pad=0,0,0,0 stretch
+        TEXT "AC Gas Refill & Clean" 0,0 164x19 fill=#202020 font=Inter/Bold/16 T="AC Gas Refill & Clean"
+        FRAME "Details-Line" 0,25 218x16 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+          TEXT "Maruti Swift" 0,0 75x16 fill=#8d9eb2 font=Inter/Regular/13 T="Maruti Swift"
+          TEXT "•" 81,0 8x16 fill=#8d9eb2 font=Inter/Regular/13 T="•"
+          TEXT "Advisor: Rohan Patil" 95,0 123x16 fill=#8d9eb2 font=Inter/Regular/13 T="Advisor: Rohan Patil"
+      LINE "Line" 16,97 352x0 stroke=#e6e6e6/1 stretch
+      FRAME "Card-Bottom" 16,109 352x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "₹3,100" 0,2 53x19 fill=#202020 font=Inter/Bold/16 T="₹3,100"
+        FRAME "Status-Trigger" 289,0 63x22 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+          INST "Nano Chip" 0,0 41x22 fill=#038c73*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Green"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#00c080 font=SF Pro Rounded/Semibold/12 T="Label"
+          FRAME "chevron-down" 49,4 14x14
+            VECTOR "Vector" 4,5 7x4 stroke=#8d9eb2/2
+    FRAME "History-Card" 24,493 384x147 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+      FRAME "Card-Top" 16,16 352x16 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "CVS-7890" 0,0 68x16 fill=#1c70d4 font=Inter/Bold/13 T="CVS-7890"
+        TEXT "04 Nov 2025" 271,0 81x16 fill=#8d9eb2 font=Inter/Regular/13 T="04 Nov 2025"
+      FRAME "Card-Main" 16,44 352x41 AL:V gap=6 pad=0,0,0,0 stretch
+        TEXT "Wheel Alignment" 0,0 135x19 fill=#202020 font=Inter/Bold/16 T="Wheel Alignment"
+        FRAME "Details-Line" 0,25 220x16 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+          TEXT "Maruti Swift" 0,0 75x16 fill=#8d9eb2 font=Inter/Regular/13 T="Maruti Swift"
+          TEXT "•" 81,0 8x16 fill=#8d9eb2 font=Inter/Regular/13 T="•"
+          TEXT "Advisor: Aditya Ojha" 95,0 125x16 fill=#8d9eb2 font=Inter/Regular/13 T="Advisor: Aditya Ojha"
+      LINE "Line" 16,97 352x0 stroke=#e6e6e6/1 stretch
+      FRAME "Card-Bottom" 16,109 352x22 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "₹1,850" 0,2 53x19 fill=#202020 font=Inter/Bold/16 T="₹1,850"
+        FRAME "Status-Trigger" 289,0 63x22 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+          INST "Nano Chip" 0,0 41x22 fill=#038c73*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Green"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#00c080 font=SF Pro Rounded/Semibold/12 T="Label"
+          FRAME "chevron-down" 49,4 14x14
+            VECTOR "Vector" 4,5 7x4 stroke=#8d9eb2/2
+  FRAME "Bottom-Nav-Bar" 0,848 432x63 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+    FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+      FRAME "icon" 25,0 22x22
+        VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+      TEXT "Label" 7,26 58x13 fill=#8d9eb2 font=Inter/Medium/11 T="Dashboard"
+    FRAME "Leads" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+      FRAME "icon" 25,0 22x22
+        VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+      TEXT "Label" 20,26 32x13 fill=#8d9eb2 font=Inter/Medium/11 T="Leads"
+    FRAME "Appointments" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+      FRAME "icon" 25,0 22x22
+        VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+      TEXT "Label" -1,26 74x13 fill=#8d9eb2 font=Inter/Medium/11 T="Appointments"
+    FRAME "Customers" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+      FRAME "icon" 25,0 22x22
+        VECTOR "Vector" 3,2 17x17 stroke=#1c70d4/2
+      TEXT "Label" 7,26 59x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="Customers"
+  FRAME "Home-Indicator" 0,911 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+    ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

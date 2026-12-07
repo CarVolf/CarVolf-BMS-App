@@ -1,0 +1,102 @@
+# 14 — Billing & Invoicing (Mobile) / 14.1 — Invoice Dashboard [40005412:19653]
+FRAME "14.1 — Invoice Dashboard" 80,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Top-Section" 0,0 432x109 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,2 16x7 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 1,2 13x7 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,2 24x8 fill=#202020
+    FRAME "Mobile-Header" 0,41 432x68 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=16,24,16,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Header-Left" 24,16 122x36 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+        FRAME "Back-Icon" 0,0 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+          FRAME "arrow-left" 10,10 16x16
+            VECTOR "Vector" 3,3 9x9 stroke=#202020/2
+        TEXT "Invoices" 48,7 74x22 fill=#202020 font=Inter/Bold/18 T="Invoices"
+      FRAME "Header-Right" 372,16 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8
+        FRAME "Frame" 8,8 20x20
+          FRAME "plus" 0,0 20x20
+            VECTOR "Vector" 4,4 12x12 stroke=#202020/2
+  FRAME "Scroll-Content" 0,172 432x613 AL:V gap=20 pad=16,24,16,24 stretch
+    FRAME "Metrics-Container" 24,16 384x198 AL:V gap=12 pad=0,0,0,0 stretch
+      FRAME "Metric-Pair" 0,0 384x93 AL:H gap=12 pad=0,0,0,0 stretch
+        FRAME "KPI" 0,0 186x93 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=6 pad=16,16,16,16 grow
+          TEXT "Total Billed" 16,16 76x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="Total Billed"
+          TEXT "₹24.50L" 16,35 81x24 fill=#202020 font=Inter/Bold/20 T="₹24.50L"
+          TEXT "+12% vs last mo" 16,65 77x12 fill=#00c080 font=Inter/Medium/10 T="+12% vs last mo"
+        FRAME "KPI" 198,0 186x93 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=6 pad=16,16,16,16 grow
+          TEXT "Total Paid" 16,16 64x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="Total Paid"
+          TEXT "₹18.40L" 16,35 79x24 fill=#00c080 font=Inter/Bold/20 T="₹18.40L"
+          TEXT "On track" 16,65 41x12 fill=#00c080 font=Inter/Medium/10 T="On track"
+      FRAME "Metric-Pair" 0,105 384x93 AL:H gap=12 pad=0,0,0,0 stretch
+        FRAME "KPI" 0,0 186x93 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=6 pad=16,16,16,16 grow
+          TEXT "Outstanding" 16,16 81x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="Outstanding"
+          TEXT "₹4.25L" 16,35 68x24 fill=#f47531 font=Inter/Bold/20 T="₹4.25L"
+          TEXT "5 Pending" 16,65 48x12 fill=#f47531 font=Inter/Medium/10 T="5 Pending"
+        FRAME "KPI" 198,0 186x93 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=6 pad=16,16,16,16 grow
+          TEXT "Overdue" 16,16 53x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="Overdue"
+          TEXT "₹1.80L" 16,35 65x24 fill=#ff1619 font=Inter/Bold/20 T="₹1.80L"
+          TEXT "Critical action" 16,65 66x12 fill=#ff1619 font=Inter/Medium/10 T="Critical action"
+    FRAME "Filter-Tabs" 24,234 384x31 AL:H gap=8 pad=0,0,0,0 stretch
+      FRAME "Frame" 0,0 39x31 fill=#1c70d4 r=20 AL:H gap=0 pad=8,12,8,12
+        TEXT "All" 12,8 15x15 fill=#ffffff font=Inter/Semi Bold/12 T="All"
+      FRAME "Frame" 47,0 49x31 fill=#ffffff stroke=#e6e6e6/1 r=20 AL:H gap=0 pad=8,12,8,12
+        TEXT "Paid" 12,8 25x15 fill=#202020 font=Inter/Medium/12 T="Paid"
+      FRAME "Frame" 104,0 71x31 fill=#ffffff stroke=#e6e6e6/1 r=20 AL:H gap=0 pad=8,12,8,12
+        TEXT "Pending" 12,8 47x15 fill=#202020 font=Inter/Medium/12 T="Pending"
+      FRAME "Frame" 183,0 73x31 fill=#ffffff stroke=#e6e6e6/1 r=20 AL:H gap=0 pad=8,12,8,12
+        TEXT "Overdue" 12,8 49x15 fill=#202020 font=Inter/Medium/12 T="Overdue"
+    FRAME "Invoice-List" 24,285 384x312 AL:V gap=12 pad=0,0,0,0 stretch
+      FRAME "Invoice-Item" 0,0 384x96 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 352x34 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 158x34 AL:V gap=4 pad=0,0,0,0
+            TEXT "Rahul Sharma" 0,0 94x17 fill=#202020 font=Inter/Semi Bold/14 T="Rahul Sharma"
+            TEXT "INV-2024-0756 • 15 Oct 2024" 0,21 158x13 fill=#8d9eb2 font=Inter/Regular/11 T="INV-2024-0756 • 15 Oct 2024"
+          FRAME "Frame" 310,7 42x21 fill=#00c080*0.10 r=6 AL:H gap=0 pad=4,8,4,8
+            TEXT "PAID" 8,4 26x13 fill=#00c080 font=Inter/Semi Bold/11 T="PAID"
+        FRAME "Frame" 16,62 352x18 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Due Date: 15 Oct 2024" 0,2 129x15 fill=#8d9eb2 font=Inter/Regular/12 T="Due Date: 15 Oct 2024"
+          TEXT "₹13,222" 293,0 59x18 fill=#202020 font=Inter/Bold/15 T="₹13,222"
+      FRAME "Invoice-Item" 0,108 384x96 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 352x34 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 158x34 AL:V gap=4 pad=0,0,0,0
+            TEXT "Amit Verma" 0,0 79x17 fill=#202020 font=Inter/Semi Bold/14 T="Amit Verma"
+            TEXT "INV-2024-0755 • 14 Oct 2024" 0,21 158x13 fill=#8d9eb2 font=Inter/Regular/11 T="INV-2024-0755 • 14 Oct 2024"
+          FRAME "Frame" 286,7 66x21 fill=#f47531*0.10 r=6 AL:H gap=0 pad=4,8,4,8
+            TEXT "PENDING" 8,4 50x13 fill=#f47531 font=Inter/Semi Bold/11 T="PENDING"
+        FRAME "Frame" 16,62 352x18 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Due Date: 20 Oct 2024" 0,2 131x15 fill=#8d9eb2 font=Inter/Regular/12 T="Due Date: 20 Oct 2024"
+          TEXT "₹4,890" 299,0 53x18 fill=#202020 font=Inter/Bold/15 T="₹4,890"
+      FRAME "Invoice-Item" 0,216 384x96 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 352x34 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 158x34 AL:V gap=4 pad=0,0,0,0
+            TEXT "Priya Nair" 0,0 66x17 fill=#202020 font=Inter/Semi Bold/14 T="Priya Nair"
+            TEXT "INV-2024-0754 • 10 Oct 2024" 0,21 158x13 fill=#8d9eb2 font=Inter/Regular/11 T="INV-2024-0754 • 10 Oct 2024"
+          FRAME "Frame" 283,7 69x21 fill=#ff1619*0.10 r=6 AL:H gap=0 pad=4,8,4,8
+            TEXT "OVERDUE" 8,4 53x13 fill=#ff1619 font=Inter/Semi Bold/11 T="OVERDUE"
+        FRAME "Frame" 16,62 352x18 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Due Date: 12 Oct 2024" 0,2 129x15 fill=#8d9eb2 font=Inter/Regular/12 T="Due Date: 12 Oct 2024"
+          TEXT "₹1,850" 302,0 50x18 fill=#202020 font=Inter/Bold/15 T="₹1,850"
+  FRAME "Bottom-Section" 0,848 432x88 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Bottom-Nav-Bar" 0,0 432x63 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "home" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Home" 21,26 31x13 fill=#8d9eb2 font=Inter/Medium/11 T="Home"
+      FRAME "Inventory" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "inventory" 25,0 22x22
+          VECTOR "Vector" 3,2 17x18 stroke=#8d9eb2/2
+        TEXT "Inventory" 11,26 50x13 fill=#8d9eb2 font=Inter/Medium/11 T="Inventory"
+      FRAME "Invoices" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "invoices" 25,0 22x22
+          VECTOR "Vector" 4,2 15x18 stroke=#1c70d4/2
+        TEXT "Invoices" 14,26 45x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="Invoices"
+      FRAME "Payments" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "payments" 25,0 22x22
+          VECTOR "Vector" 2,5 18x13 stroke=#8d9eb2/2
+        TEXT "Payments" 10,26 52x13 fill=#8d9eb2 font=Inter/Medium/11 T="Payments"
+    FRAME "Home-Indicator" 0,63 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

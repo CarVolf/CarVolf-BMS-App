@@ -1,0 +1,129 @@
+# 24 — Settings (Mobile) / 24.7 — Notification Settings [40005412:22805]
+FRAME "24.7 — Notification Settings" 2912,80 432x1087 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Main-Container" 0,0 432x1062 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,2 16x7 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 1,2 13x7 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,2 24x8 fill=#202020
+    FRAME "Nav-Header" 0,41 432x72 AL:H gap=0 pad=16,24,16,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Left-Group" 24,16 233x40 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+        FRAME "Back-Icon" 0,0 40x40 fill=#ffffff stroke=#e6e6e6/1 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+          FRAME "arrow-left" 11,11 18x18
+            VECTOR "Vector" 4,4 11x11 stroke=#202020/2
+        TEXT "Title" 52,9 181x22 fill=#202020 font=Inter/Bold/18 T="Alert Configurations"
+    FRAME "Scroll-Content" 0,113 432x949 AL:V gap=16 pad=20,20,20,20 stretch
+      TEXT "Section-Title" 20,20 392x17 fill=#1c70d4 stretch font=Inter/Bold/14 ls=1R T="Notification Channels"
+      FRAME "Channel-Card" 20,53 392x191 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 360x35 AL:V gap=2 pad=0,0,0,0 stretch
+          TEXT "Job Updates" 0,0 93x18 fill=#202020 font=Inter/Bold/15 T="Job Updates"
+          TEXT "Vehicle check-in, stage completions" 0,20 205x15 fill=#8d9eb2 font=Inter/Regular/12 T="Vehicle check-in, stage completions"
+        LINE "Line" 16,63 360x0 stroke=#e6e6e6/1 stretch
+        FRAME "Frame" 16,75 360x100 AL:G gap=0 pad=0,0,0,0 stretch
+          FRAME "Frame" 0,0 174x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER grow
+            TEXT "Email" 0,6 33x16 fill=#8d9eb2 font=Inter/Regular/13 T="Email"
+            INST "Switch" 118,0 56x28 fill=#ffd600 r=60 AL:H gap=10 pad=4,6,4,6 main=MAX cross=CENTER of="Switch / Switch=True"
+              FRAME "Switch On" 30,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+                ELLIPSE "Switch" 0,0 20x20 fill=#202020 stretch
+          FRAME "Frame" 186,0 174x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER grow
+            TEXT "SMS" 0,6 29x16 fill=#8d9eb2 font=Inter/Regular/13 T="SMS"
+            INST "Switch" 118,0 56x28 fill=#ffd600 r=60 AL:H gap=10 pad=4,6,4,6 main=MAX cross=CENTER of="Switch / Switch=True"
+              FRAME "Switch On" 30,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+                ELLIPSE "Switch" 0,0 20x20 fill=#202020 stretch
+          FRAME "Frame" 0,40 174x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER grow
+            TEXT "Push Alert" 0,6 64x16 fill=#8d9eb2 font=Inter/Regular/13 T="Push Alert"
+            INST "Switch" 118,0 56x28 fill=#ffd600 r=60 AL:H gap=10 pad=4,6,4,6 main=MAX cross=CENTER of="Switch / Switch=True"
+              FRAME "Switch On" 30,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+                ELLIPSE "Switch" 0,0 20x20 fill=#202020 stretch
+          FRAME "Frame" 186,40 174x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER grow
+            TEXT "WhatsApp" 0,6 64x16 fill=#8d9eb2 font=Inter/Regular/13 T="WhatsApp"
+            INST "Switch" 118,0 56x28 fill=#ffd600 r=60 AL:H gap=10 pad=4,6,4,6 main=MAX cross=CENTER of="Switch / Switch=True"
+              FRAME "Switch On" 30,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+                ELLIPSE "Switch" 0,0 20x20 fill=#202020 stretch
+      FRAME "Channel-Card" 20,260 392x191 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 360x35 AL:V gap=2 pad=0,0,0,0 stretch
+          TEXT "Payment Alerts" 0,0 113x18 fill=#202020 font=Inter/Bold/15 T="Payment Alerts"
+          TEXT "Estimates sent, receipt transactions" 0,20 203x15 fill=#8d9eb2 font=Inter/Regular/12 T="Estimates sent, receipt transactions"
+        LINE "Line" 16,63 360x0 stroke=#e6e6e6/1 stretch
+        FRAME "Frame" 16,75 360x100 AL:G gap=0 pad=0,0,0,0 stretch
+          FRAME "Frame" 0,0 174x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER grow
+            TEXT "Email" 0,6 33x16 fill=#8d9eb2 font=Inter/Regular/13 T="Email"
+            INST "Switch" 118,0 56x28 fill=#ffd600 r=60 AL:H gap=10 pad=4,6,4,6 main=MAX cross=CENTER of="Switch / Switch=True"
+              FRAME "Switch On" 30,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+                ELLIPSE "Switch" 0,0 20x20 fill=#202020 stretch
+          FRAME "Frame" 186,0 174x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER grow
+            TEXT "SMS" 0,6 29x16 fill=#8d9eb2 font=Inter/Regular/13 T="SMS"
+            INST "Switch" 118,0 56x28 fill=#e0e7f3 r=60 AL:H gap=10 pad=4,6,4,6 cross=CENTER of="Switch / Switch=False"
+              FRAME "Switch Off" 6,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+                ELLIPSE "Switch" 0,0 20x20 fill=#ffffff stretch
+          FRAME "Frame" 0,40 174x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER grow
+            TEXT "Push Alert" 0,6 64x16 fill=#8d9eb2 font=Inter/Regular/13 T="Push Alert"
+            INST "Switch" 118,0 56x28 fill=#ffd600 r=60 AL:H gap=10 pad=4,6,4,6 main=MAX cross=CENTER of="Switch / Switch=True"
+              FRAME "Switch On" 30,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+                ELLIPSE "Switch" 0,0 20x20 fill=#202020 stretch
+          FRAME "Frame" 186,40 174x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER grow
+            TEXT "WhatsApp" 0,6 64x16 fill=#8d9eb2 font=Inter/Regular/13 T="WhatsApp"
+            INST "Switch" 118,0 56x28 fill=#ffd600 r=60 AL:H gap=10 pad=4,6,4,6 main=MAX cross=CENTER of="Switch / Switch=True"
+              FRAME "Switch On" 30,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+                ELLIPSE "Switch" 0,0 20x20 fill=#202020 stretch
+      FRAME "Channel-Card" 20,467 392x191 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 360x35 AL:V gap=2 pad=0,0,0,0 stretch
+          TEXT "Appointment Reminders" 0,0 179x18 fill=#202020 font=Inter/Bold/15 T="Appointment Reminders"
+          TEXT "Upcoming schedules & drops" 0,20 166x15 fill=#8d9eb2 font=Inter/Regular/12 T="Upcoming schedules & drops"
+        LINE "Line" 16,63 360x0 stroke=#e6e6e6/1 stretch
+        FRAME "Frame" 16,75 360x100 AL:G gap=0 pad=0,0,0,0 stretch
+          FRAME "Frame" 0,0 174x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER grow
+            TEXT "Email" 0,6 33x16 fill=#8d9eb2 font=Inter/Regular/13 T="Email"
+            INST "Switch" 118,0 56x28 fill=#ffd600 r=60 AL:H gap=10 pad=4,6,4,6 main=MAX cross=CENTER of="Switch / Switch=True"
+              FRAME "Switch On" 30,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+                ELLIPSE "Switch" 0,0 20x20 fill=#202020 stretch
+          FRAME "Frame" 186,0 174x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER grow
+            TEXT "SMS" 0,6 29x16 fill=#8d9eb2 font=Inter/Regular/13 T="SMS"
+            INST "Switch" 118,0 56x28 fill=#ffd600 r=60 AL:H gap=10 pad=4,6,4,6 main=MAX cross=CENTER of="Switch / Switch=True"
+              FRAME "Switch On" 30,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+                ELLIPSE "Switch" 0,0 20x20 fill=#202020 stretch
+          FRAME "Frame" 0,40 174x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER grow
+            TEXT "Push Alert" 0,6 64x16 fill=#8d9eb2 font=Inter/Regular/13 T="Push Alert"
+            INST "Switch" 118,0 56x28 fill=#e0e7f3 r=60 AL:H gap=10 pad=4,6,4,6 cross=CENTER of="Switch / Switch=False"
+              FRAME "Switch Off" 6,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+                ELLIPSE "Switch" 0,0 20x20 fill=#ffffff stretch
+          FRAME "Frame" 186,40 174x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER grow
+            TEXT "WhatsApp" 0,6 64x16 fill=#8d9eb2 font=Inter/Regular/13 T="WhatsApp"
+            INST "Switch" 118,0 56x28 fill=#ffd600 r=60 AL:H gap=10 pad=4,6,4,6 main=MAX cross=CENTER of="Switch / Switch=True"
+              FRAME "Switch On" 30,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+                ELLIPSE "Switch" 0,0 20x20 fill=#202020 stretch
+      FRAME "Channel-Card" 20,674 392x191 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 360x35 AL:V gap=2 pad=0,0,0,0 stretch
+          TEXT "System Warnings" 0,0 130x18 fill=#202020 font=Inter/Bold/15 T="System Warnings"
+          TEXT "Staff logins & security reports" 0,20 169x15 fill=#8d9eb2 font=Inter/Regular/12 T="Staff logins & security reports"
+        LINE "Line" 16,63 360x0 stroke=#e6e6e6/1 stretch
+        FRAME "Frame" 16,75 360x100 AL:G gap=0 pad=0,0,0,0 stretch
+          FRAME "Frame" 0,0 174x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER grow
+            TEXT "Email" 0,6 33x16 fill=#8d9eb2 font=Inter/Regular/13 T="Email"
+            INST "Switch" 118,0 56x28 fill=#ffd600 r=60 AL:H gap=10 pad=4,6,4,6 main=MAX cross=CENTER of="Switch / Switch=True"
+              FRAME "Switch On" 30,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+                ELLIPSE "Switch" 0,0 20x20 fill=#202020 stretch
+          FRAME "Frame" 186,0 174x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER grow
+            TEXT "SMS" 0,6 29x16 fill=#8d9eb2 font=Inter/Regular/13 T="SMS"
+            INST "Switch" 118,0 56x28 fill=#e0e7f3 r=60 AL:H gap=10 pad=4,6,4,6 cross=CENTER of="Switch / Switch=False"
+              FRAME "Switch Off" 6,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+                ELLIPSE "Switch" 0,0 20x20 fill=#ffffff stretch
+          FRAME "Frame" 0,40 174x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER grow
+            TEXT "Push Alert" 0,6 64x16 fill=#8d9eb2 font=Inter/Regular/13 T="Push Alert"
+            INST "Switch" 118,0 56x28 fill=#ffd600 r=60 AL:H gap=10 pad=4,6,4,6 main=MAX cross=CENTER of="Switch / Switch=True"
+              FRAME "Switch On" 30,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+                ELLIPSE "Switch" 0,0 20x20 fill=#202020 stretch
+          FRAME "Frame" 186,40 174x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER grow
+            TEXT "WhatsApp" 0,6 64x16 fill=#8d9eb2 font=Inter/Regular/13 T="WhatsApp"
+            INST "Switch" 118,0 56x28 fill=#e0e7f3 r=60 AL:H gap=10 pad=4,6,4,6 cross=CENTER of="Switch / Switch=False"
+              FRAME "Switch Off" 6,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+                ELLIPSE "Switch" 0,0 20x20 fill=#ffffff stretch
+      INST "Button-CVG" 20,881 392x48 fill=#ffd600 r=999 AL:H gap=8 pad=8,20,8,20 main=CENTER cross=CENTER stretch of="Button-CVG / Button Type=App, IsActive=True"
+        FRAME "Text" 20,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "Button" 0,0 52x18 fill=#262626 font=SF Pro Rounded/Medium/20 lh=20P align=CENTER T="Button"
+  FRAME "Home-Indicator" 0,1062 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+    ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

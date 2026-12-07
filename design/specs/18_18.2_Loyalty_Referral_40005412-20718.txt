@@ -1,0 +1,89 @@
+# 18 — CRM & Engagement (Mobile) / 18.2 — Loyalty & Referral [40005412:20718]
+FRAME "18.2 — Loyalty & Referral" 552,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0
+  FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+    TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+    FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+      FRAME "ios-signal" 0,1 17x11
+        VECTOR "Vector" 0,2 16x7 fill=#202020
+      FRAME "ios-wifi-signal" 23,1 15x11
+        VECTOR "Vector" 1,2 13x7 fill=#202020
+      FRAME "ios-battery-full" 44,0 25x12
+        VECTOR "Vector" 0,2 24x8 fill=#202020
+  FRAME "Header" 0,41 432x96 fill=#ffffff stroke=#e6e6e6/1 AL:V gap=12 pad=16,24,16,24 stretch
+    FRAME "Top-Row" 24,16 384x36 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Left-Nav" 0,0 229x36 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+        FRAME "Back-Icon" 0,0 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+          FRAME "arrow-left" 10,10 16x16
+            VECTOR "Vector" 3,3 9x9 stroke=#202020/2
+        TEXT "Title" 44,6 185x24 fill=#202020 font=Inter/Extra Bold/20 ls=-0.5R T="Loyalty & Referrals"
+      FRAME "Right-Actions" 308,0 76x36 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+        FRAME "Notif" 0,0 36x36 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+          FRAME "Icon-Wrapper" 1,1 34x34 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8
+            FRAME "bell" 8,8 18x18
+              VECTOR "Vector" 2,1 14x15 stroke=#202020/2
+          ELLIPSE "Dot" 26,2 8x8 fill=#ff1619 stroke=#ffffff/1.5
+        FRAME "Avatar-Small" 44,2 32x32 fill=#1c70d4 r=100 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "A" 12,9 9x15 fill=#ffffff font=Inter/Bold/12 T="A"
+    TEXT "Subtitle" 24,64 384x16 fill=#8d9eb2 stretch font=Inter/Regular/13 T="Rewards tiers and word-of-mouth growth"
+  FRAME "Scroll-Container" 0,137 432x536 AL:V gap=20 pad=20,20,20,20 stretch
+    FRAME "KPI-Grid" 20,20 392x81 AL:H gap=12 pad=0,0,0,0 stretch
+      FRAME "KPI-Card" 0,0 190x81 fill=#ffffff stroke=#e6e6e6/1 r=10 AL:V gap=4 pad=12,12,12,12 grow
+        TEXT "POINTS ISSUED" 12,12 84x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="POINTS ISSUED"
+        TEXT "45,200 Pts" 12,29 109x24 fill=#1c70d4 font=Inter/Bold/20 T="45,200 Pts"
+        TEXT "+22.1% MoM" 12,57 60x12 fill=#00c080 font=Inter/Regular/10 T="+22.1% MoM"
+      FRAME "KPI-Card" 202,0 190x81 fill=#ffffff stroke=#e6e6e6/1 r=10 AL:V gap=4 pad=12,12,12,12 grow
+        TEXT "REFERRAL REV" 12,12 80x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="REFERRAL REV"
+        TEXT "₹2.85L" 12,29 67x24 fill=#1c70d4 font=Inter/Bold/20 T="₹2.85L"
+        TEXT "+15.3% MoM" 12,57 61x12 fill=#00c080 font=Inter/Regular/10 T="+15.3% MoM"
+    FRAME "Referrers-Section" 20,121 392x225 AL:V gap=12 pad=0,0,0,0 stretch
+      FRAME "Section-Title-Row" 0,0 392x17 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "Top Referrers Leaderboard" 0,0 220x17 fill=#202020 font=Inter/Bold/14 ls=1R T="Top Referrers Leaderboard"
+      FRAME "Referrer-Item" 0,29 392x92 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=12 pad=16,16,16,16 cross=CENTER stretch
+        TEXT "#1" 16,37 19x19 fill=#1c70d4 font=Inter/Bold/16 T="#1"
+        INST "Initials & Picture" 47,16 32x60 fill=#f6f8f9 r=999 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER of="Initials & Picture / Picture Type=False" items=["S"]
+        FRAME "Details" 91,30 223x32 AL:V gap=2 pad=0,0,0,0 grow
+          TEXT "Sufiyan Jin" 0,0 75x17 fill=#202020 font=Inter/Semi Bold/14 T="Sufiyan Jin"
+          TEXT "8 Referrals • Code: SUF966" 0,19 145x13 fill=#8d9eb2 font=Inter/Regular/11 T="8 Referrals • Code: SUF966"
+        FRAME "Rewards" 326,31 50x30 AL:V gap=2 pad=0,0,0,0 cross=MAX
+          TEXT "500 Pts" 0,0 50x16 fill=#00c080 font=Inter/Bold/13 T="500 Pts"
+          TEXT "Earned" 16,18 34x12 fill=#8d9eb2 font=Inter/Regular/10 T="Earned"
+      FRAME "Referrer-Item" 0,133 392x92 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:H gap=12 pad=16,16,16,16 cross=CENTER stretch
+        TEXT "#2" 16,37 21x19 fill=#1c70d4 font=Inter/Bold/16 T="#2"
+        INST "Initials & Picture" 49,16 32x60 fill=#f6f8f9 r=999 AL:V gap=0 pad=0,0,0,0 main=CENTER cross=CENTER of="Initials & Picture / Picture Type=False" items=["P"]
+        FRAME "Details" 93,30 220x32 AL:V gap=2 pad=0,0,0,0 grow
+          TEXT "Priya Nair" 0,0 66x17 fill=#202020 font=Inter/Semi Bold/14 T="Priya Nair"
+          TEXT "5 Referrals • Code: PRIY12" 0,19 139x13 fill=#8d9eb2 font=Inter/Regular/11 T="5 Referrals • Code: PRIY12"
+        FRAME "Rewards" 325,31 51x30 AL:V gap=2 pad=0,0,0,0 cross=MAX
+          TEXT "300 Pts" 0,0 51x16 fill=#00c080 font=Inter/Bold/13 T="300 Pts"
+          TEXT "Earned" 17,18 34x12 fill=#8d9eb2 font=Inter/Regular/10 T="Earned"
+    FRAME "Promotions-Section" 20,366 392x150 AL:V gap=12 pad=0,0,0,0 stretch
+      FRAME "Section-Title-Row" 0,0 392x17 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "Active Loyalty Promos" 0,0 186x17 fill=#202020 font=Inter/Bold/14 ls=1R T="Active Loyalty Promos"
+      FRAME "Promo-Card" 0,29 392x121 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=8 pad=16,16,16,16 stretch
+        TEXT "Double Points Weekend" 16,16 161x17 fill=#202020 font=Inter/Semi Bold/14 T="Double Points Weekend"
+        TEXT "Earn 2x points on all general service bookings from Friday to Sunday." 16,41 360x30 fill=#8d9eb2 stretch font=Inter/Regular/12 T="Earn 2x points on all general service bookings from Friday to Sunday."
+        FRAME "Tag-Row" 16,79 137x26 AL:H gap=8 pad=4,0,4,0 cross=CENTER
+          INST "Nano Chip" 0,4 41x22 fill=#2563eb*0.10 r=4 AL:H gap=4 pad=4,6,4,6 main=CENTER cross=CENTER of="Nano Chip / Property 1=Blue"
+            FRAME "Text" 6,4 29x14 AL:H gap=8 pad=0,0,0,0 main=CENTER cross=CENTER
+              TEXT "Label" 0,0 29x14 fill=#2563eb font=SF Pro Rounded/Semibold/12 T="Label"
+          TEXT "Expires in 3 days" 49,9 88x13 fill=#8d9eb2 font=Inter/Regular/11 T="Expires in 3 days"
+  FRAME "Nav-And-Indicator" 0,673 432x88 fill=#ffffff AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Bottom-Nav-Bar" 0,0 432x63 stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" 7,26 58x13 fill=#8d9eb2 font=Inter/Medium/11 T="Dashboard"
+      FRAME "Leads" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" 20,26 32x13 fill=#8d9eb2 font=Inter/Medium/11 T="Leads"
+      FRAME "Campaigns" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" 6,26 60x13 fill=#8d9eb2 font=Inter/Medium/11 T="Campaigns"
+      FRAME "More" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#1c70d4/2
+        TEXT "Label" 22,26 28x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="More"
+    FRAME "Home-Indicator" 0,63 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

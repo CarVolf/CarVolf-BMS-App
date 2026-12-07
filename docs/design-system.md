@@ -1,4 +1,4 @@
-# GhostM: the CarVolf Garage app's design system
+# GhostM: the CarVolf mobile app's design system
 
 **GhostM** is Ghost UI for mobile: the app uses the same design language as the web app's **Ghost UI** tokens and component specs with the CarVolf choices on top (the `#1C70D4` blue for one thing per screen, 16dp cards, 6dp controls, hairlines instead of shadows, no pill shapes). The web's spec is the source of truth:
 
@@ -123,7 +123,10 @@ Z-order needs no tokens in Compose: dialogs, sheets, menus and toasts are window
 | `GmCard` | `.cn-card` | `title`, `description`, `headerAction`, `footer`, `compact`, `onClick`, `contentPadding` |
 | `GmListRow` | `.cn-item` | `title`, `description`, `meta` (`metaIsError`), `leading`, `trailing`, `titleTrailing`, `showChevron`, `onClick` |
 | `GmKeyValue` | — | `label`, `value`, `mono`, `numeric`, `trailing` |
-| `GmStatCard`, `GmStatGrid` | StatCard | figure shrinks 24→18sp in narrow cards; 2 per row on phones, 4 from 600dp |
+| `GmStatCard`, `GmStatGrid` | StatCard | figure shrinks 24→18sp in narrow cards; 2 per row on phones, 4 from 600dp; `hintTone` for a trend, optional `icon`, `onClick` |
+| `GmBarChart`, `GmLineChart`, `GmDonutChart`, `GmProgressRing`, `GmMeter`, `GmLegend` | charts | series colours `chart1`…`chart5` in order (`GmColors.series(i)`), earlier periods `chartMuted`; bars grow in with `GmMotion.chart`; `contentDescription` (required) says what the chart shows |
+| `GmIconTile` | — | icon on a 6dp tinted square; `tone` only when it means something, else muted |
+| `GmTimeline`, `GmTimelineEntry` | — | events joined by a hairline; square markers coloured by `tone`, the title carries the meaning |
 | `GmTable`, `GmColumn` | `.cn-table-*` | a table from 600dp, stacked rows below; `align` End for numbers |
 | `GmSection`, `GmInset`, `GmDivider`, `GmIconText` | — | page groups, muted inner block, hairline |
 | `GmStatusBadge` | StatusBadge | `label`, `tone`, `icon` |

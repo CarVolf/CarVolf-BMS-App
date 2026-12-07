@@ -1,0 +1,88 @@
+# 15 — Payments (Mobile) / 15.1 — Payment Dashboard [40005412:19853]
+FRAME "15.1 — Payment Dashboard" 80,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Top-Section" 0,0 432x109 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,2 16x7 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 1,2 13x7 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,2 24x8 fill=#202020
+    FRAME "Mobile-Header" 0,41 432x68 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=16,24,16,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Header-Left" 24,16 136x36 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+        FRAME "Back-Icon" 0,0 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+          FRAME "arrow-left" 10,10 16x16
+            VECTOR "Vector" 3,3 9x9 stroke=#202020/2
+        TEXT "Payments" 48,7 88x22 fill=#202020 font=Inter/Bold/18 T="Payments"
+      FRAME "Header-Right" 372,16 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8
+        FRAME "Frame" 8,8 20x20
+          FRAME "plus" 0,0 20x20
+            VECTOR "Vector" 4,4 12x12 stroke=#202020/2
+  FRAME "Scroll-Content" 0,242 432x474 AL:V gap=20 pad=16,24,16,24 stretch
+    FRAME "Metrics-Summary" 24,16 384x81 AL:H gap=12 pad=0,0,0,0 stretch
+      FRAME "Summary-Card" 0,0 120x81 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=4 pad=12,12,12,12 grow
+        TEXT "Today" 12,12 38x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="Today"
+        TEXT "₹85,400" 12,29 85x24 fill=#202020 font=Inter/Bold/20 T="₹85,400"
+        TEXT "UPI / Cash" 12,57 50x12 fill=#00c080 font=Inter/Medium/10 T="UPI / Cash"
+      FRAME "Summary-Card" 132,0 120x81 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=4 pad=12,12,12,12 grow
+        TEXT "This Month" 12,12 71x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="This Month"
+        TEXT "₹18.40L" 12,29 79x24 fill=#00c080 font=Inter/Bold/20 T="₹18.40L"
+        TEXT "Stable" 12,57 31x12 fill=#00c080 font=Inter/Medium/10 T="Stable"
+      FRAME "Summary-Card" 264,0 120x81 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=4 pad=12,12,12,12 grow
+        TEXT "Outstanding" 12,12 81x13 fill=#8d9eb2 font=Inter/Semi Bold/11 T="Outstanding"
+        TEXT "₹4.25L" 12,29 68x24 fill=#ff1619 font=Inter/Bold/20 T="₹4.25L"
+        TEXT "Action needed" 12,57 70x12 fill=#ff1619 font=Inter/Medium/10 T="Action needed"
+    FRAME "Transactions-List" 24,117 384x341 AL:V gap=12 pad=0,0,0,0 stretch
+      TEXT "Recent Transactions" 0,0 141x17 fill=#202020 font=Inter/Bold/14 T="Recent Transactions"
+      FRAME "Txn-Item-Card" 0,29 384x96 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 352x34 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 173x34 AL:V gap=4 pad=0,0,0,0
+            TEXT "Rahul Sharma" 0,0 94x17 fill=#202020 font=Inter/Semi Bold/14 T="Rahul Sharma"
+            TEXT "TXN-82910482 • Google Pay UPI" 0,21 173x13 fill=#8d9eb2 font=Inter/Regular/11 T="TXN-82910482 • Google Pay UPI"
+          FRAME "Frame" 290,7 62x21 fill=#00c080*0.10 r=6 AL:H gap=0 pad=4,8,4,8
+            TEXT "Success" 8,4 46x13 fill=#00c080 font=Inter/Semi Bold/11 T="Success"
+        FRAME "Frame" 16,62 352x18 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "15 Oct 2024" 0,2 70x15 fill=#8d9eb2 font=Inter/Regular/12 T="15 Oct 2024"
+          TEXT "₹13,222" 293,0 59x18 fill=#202020 font=Inter/Bold/15 T="₹13,222"
+      FRAME "Txn-Item-Card" 0,137 384x96 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 352x34 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 166x34 AL:V gap=4 pad=0,0,0,0
+            TEXT "Amit Sharma" 0,0 88x17 fill=#202020 font=Inter/Semi Bold/14 T="Amit Sharma"
+            TEXT "TXN-82910481 • Cash payment" 0,21 166x13 fill=#8d9eb2 font=Inter/Regular/11 T="TXN-82910481 • Cash payment"
+          FRAME "Frame" 290,7 62x21 fill=#00c080*0.10 r=6 AL:H gap=0 pad=4,8,4,8
+            TEXT "Success" 8,4 46x13 fill=#00c080 font=Inter/Semi Bold/11 T="Success"
+        FRAME "Frame" 16,62 352x18 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "15 Oct 2024" 0,2 70x15 fill=#8d9eb2 font=Inter/Regular/12 T="15 Oct 2024"
+          TEXT "₹4,890" 299,0 53x18 fill=#202020 font=Inter/Bold/15 T="₹4,890"
+      FRAME "Txn-Item-Card" 0,245 384x96 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Frame" 16,16 352x34 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Frame" 0,0 180x34 AL:V gap=4 pad=0,0,0,0
+            TEXT "Priya Nair" 0,0 66x17 fill=#202020 font=Inter/Semi Bold/14 T="Priya Nair"
+            TEXT "TXN-82910480 • Mastercard Card" 0,21 180x13 fill=#8d9eb2 font=Inter/Regular/11 T="TXN-82910480 • Mastercard Card"
+          FRAME "Frame" 304,7 48x21 fill=#ff1619*0.10 r=6 AL:H gap=0 pad=4,8,4,8
+            TEXT "Failed" 8,4 32x13 fill=#ff1619 font=Inter/Semi Bold/11 T="Failed"
+        FRAME "Frame" 16,62 352x18 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "14 Oct 2024" 0,2 70x15 fill=#8d9eb2 font=Inter/Regular/12 T="14 Oct 2024"
+          TEXT "₹1,850" 302,0 50x18 fill=#202020 font=Inter/Bold/15 T="₹1,850"
+  FRAME "Bottom-Section" 0,848 432x88 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Bottom-Nav-Bar" 0,0 432x63 fill=#ffffff stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "home" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Home" 21,26 31x13 fill=#8d9eb2 font=Inter/Medium/11 T="Home"
+      FRAME "Inventory" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "inventory" 25,0 22x22
+          VECTOR "Vector" 3,2 17x18 stroke=#8d9eb2/2
+        TEXT "Inventory" 11,26 50x13 fill=#8d9eb2 font=Inter/Medium/11 T="Inventory"
+      FRAME "Invoices" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "invoices" 25,0 22x22
+          VECTOR "Vector" 4,2 15x18 stroke=#8d9eb2/2
+        TEXT "Invoices" 14,26 44x13 fill=#8d9eb2 font=Inter/Medium/11 T="Invoices"
+      FRAME "Payments" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "payments" 25,0 22x22
+          VECTOR "Vector" 2,5 18x13 stroke=#1c70d4/2
+        TEXT "Payments" 10,26 53x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="Payments"
+    FRAME "Home-Indicator" 0,63 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

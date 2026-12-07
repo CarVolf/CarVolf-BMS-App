@@ -1,0 +1,71 @@
+# 24 — Settings (Mobile) / 24.9 — System Preferences [40005412:22968]
+FRAME "24.9 — System Preferences" 3856,80 432x945 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0 main=SPACE_BETWEEN
+  FRAME "Main-Container" 0,0 432x920 AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+      FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+        FRAME "ios-signal" 0,1 17x11
+          VECTOR "Vector" 0,2 16x7 fill=#202020
+        FRAME "ios-wifi-signal" 23,1 15x11
+          VECTOR "Vector" 1,2 13x7 fill=#202020
+        FRAME "ios-battery-full" 44,0 25x12
+          VECTOR "Vector" 0,2 24x8 fill=#202020
+    FRAME "Nav-Header" 0,41 432x72 AL:H gap=0 pad=16,24,16,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Left-Group" 24,16 230x40 AL:H gap=12 pad=0,0,0,0 cross=CENTER
+        FRAME "Back-Icon" 0,0 40x40 fill=#ffffff stroke=#e6e6e6/1 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+          FRAME "arrow-left" 11,11 18x18
+            VECTOR "Vector" 4,4 11x11 stroke=#202020/2
+        TEXT "Title" 52,9 178x22 fill=#202020 font=Inter/Bold/18 T="System Preferences"
+    FRAME "Scroll-Content" 0,113 432x807 AL:V gap=16 pad=20,20,20,20 stretch
+      FRAME "Preferences-Card" 20,20 392x289 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=16 pad=16,16,16,16 stretch
+        TEXT "Section-Title" 16,16 360x17 fill=#1c70d4 stretch font=Inter/Bold/14 ls=1R T="Regional & Localizations"
+        FRAME "Field" 16,49 360x64 AL:V gap=6 pad=0,0,0,0 stretch
+          TEXT "Label" 0,0 360x16 fill=#202020 stretch font=Inter/Semi Bold/13 T="System Default Language"
+          FRAME "Input-Wrapper" 0,22 360x42 fill=#f6f8f9 stroke=#e6e6e6/1 r=12 AL:H gap=12 pad=12,16,12,16 cross=CENTER stretch
+            FRAME "globe" 16,12 18x18
+              VECTOR "Vector" 1,1 15x15 stroke=#8d9eb2/2
+            TEXT "Value" 46,13 298x17 fill=#202020 grow font=Inter/Regular/14 T="English (UK - Professional)"
+        FRAME "Field" 16,129 360x64 AL:V gap=6 pad=0,0,0,0 stretch
+          TEXT "Label" 0,0 360x16 fill=#202020 stretch font=Inter/Semi Bold/13 T="Base Currency Format"
+          FRAME "Input-Wrapper" 0,22 360x42 fill=#f6f8f9 stroke=#e6e6e6/1 r=12 AL:H gap=12 pad=12,16,12,16 cross=CENTER stretch
+            FRAME "indian-rupee" 16,12 18x18
+              VECTOR "Vector" 5,2 9x14 stroke=#8d9eb2/2
+            TEXT "Value" 46,13 298x17 fill=#202020 grow font=Inter/Regular/14 T="Indian Rupee (INR - ₹)"
+        FRAME "Field" 16,209 360x64 AL:V gap=6 pad=0,0,0,0 stretch
+          TEXT "Label" 0,0 360x16 fill=#202020 stretch font=Inter/Semi Bold/13 T="Default Date/Time Zone"
+          FRAME "Input-Wrapper" 0,22 360x42 fill=#f6f8f9 stroke=#e6e6e6/1 r=12 AL:H gap=12 pad=12,16,12,16 cross=CENTER stretch
+            FRAME "clock" 16,12 18x18
+              VECTOR "Vector" 1,1 15x15 stroke=#8d9eb2/2
+            TEXT "Value" 46,13 298x17 fill=#202020 grow font=Inter/Regular/14 T="GMT +5:30 (India Standard Time)"
+      FRAME "Security-Card" 20,325 392x173 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=16 pad=16,16,16,16 stretch
+        TEXT "Section-Title" 16,16 360x17 fill=#1c70d4 stretch font=Inter/Bold/14 ls=1R T="Workspace Security"
+        FRAME "Field" 16,49 360x64 AL:V gap=6 pad=0,0,0,0 stretch
+          TEXT "Label" 0,0 360x16 fill=#202020 stretch font=Inter/Semi Bold/13 T="Automatic De-authorization Timer"
+          FRAME "Input-Wrapper" 0,22 360x42 fill=#f6f8f9 stroke=#e6e6e6/1 r=12 AL:H gap=12 pad=12,16,12,16 cross=CENTER stretch
+            FRAME "shield" 16,12 18x18
+              VECTOR "Vector" 3,1 12x15 stroke=#8d9eb2/2
+            TEXT "Value" 46,13 298x17 fill=#202020 grow font=Inter/Regular/14 T="30 Minutes (Recommended)"
+        FRAME "Frame" 16,129 360x28 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "Strict Two-Factor Authentication" 0,6 224x17 fill=#202020 font=Inter/Semi Bold/14 T="Strict Two-Factor Authentication"
+          INST "Switch" 304,0 56x28 fill=#ffd600 r=60 AL:H gap=10 pad=4,6,4,6 main=MAX cross=CENTER of="Switch / Switch=True"
+            FRAME "Switch On" 30,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+              ELLIPSE "Switch" 0,0 20x20 fill=#202020 stretch
+      FRAME "Operations-Card" 20,514 392x209 fill=#ffffff stroke=#e6e6e6/1 r=16 AL:V gap=16 pad=16,16,16,16 stretch
+        TEXT "Section-Title" 16,16 360x17 fill=#1c70d4 stretch font=Inter/Bold/14 ls=1R T="Defaults & Scope"
+        FRAME "Field" 16,49 360x64 AL:V gap=6 pad=0,0,0,0 stretch
+          TEXT "Label" 0,0 360x16 fill=#202020 stretch font=Inter/Semi Bold/13 T="Default Manager Terminal Branch"
+          FRAME "Input-Wrapper" 0,22 360x42 fill=#f6f8f9 stroke=#e6e6e6/1 r=12 AL:H gap=12 pad=12,16,12,16 cross=CENTER stretch
+            FRAME "map-pin" 16,12 18x18
+              VECTOR "Vector" 3,1 12x15 stroke=#8d9eb2/2
+            TEXT "Value" 46,13 298x17 fill=#202020 grow font=Inter/Regular/14 T="Jaipur Hub (Main Terminal)"
+        FRAME "Field" 16,129 360x64 AL:V gap=6 pad=0,0,0,0 stretch
+          TEXT "Label" 0,0 360x16 fill=#202020 stretch font=Inter/Semi Bold/13 T="Audit Trails Retention Period"
+          FRAME "Input-Wrapper" 0,22 360x42 fill=#f6f8f9 stroke=#e6e6e6/1 r=12 AL:H gap=12 pad=12,16,12,16 cross=CENTER stretch
+            FRAME "calendar" 16,12 18x18
+              VECTOR "Vector" 2,1 14x15 stroke=#8d9eb2/2
+            TEXT "Value" 46,13 298x17 fill=#202020 grow font=Inter/Regular/14 T="7 Years (Compliant)"
+      INST "Button-CVG" 20,739 392x48 fill=#ffd600 r=999 AL:H gap=8 pad=8,20,8,20 main=CENTER cross=CENTER stretch of="Button-CVG / Button Type=App, IsActive=True"
+        FRAME "Text" 20,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "Button" 0,0 52x18 fill=#262626 font=SF Pro Rounded/Medium/20 lh=20P align=CENTER T="Button"
+  FRAME "Home-Indicator" 0,920 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+    ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100

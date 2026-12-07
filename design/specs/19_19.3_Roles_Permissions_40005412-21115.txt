@@ -1,0 +1,91 @@
+# 19 — Staff & HR (Mobile) / 19.3 — Roles & Permissions [40005412:21115]
+FRAME "19.3 — Roles & Permissions" 1024,80 432x936 fill=#f6f8f9 r=36 AL:V gap=0 pad=0,0,0,0
+  FRAME "Mobile-Status-Bar" 0,0 432x41 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+    TEXT "Time" 24,12 30x17 fill=#202020 font=Inter/Semi Bold/14 T="9:41"
+    FRAME "Icons" 339,15 69x12 AL:H gap=6 pad=0,0,0,0 cross=CENTER
+      FRAME "ios-signal" 0,1 17x11
+        VECTOR "Vector" 0,2 16x7 fill=#202020
+      FRAME "ios-wifi-signal" 23,1 15x11
+        VECTOR "Vector" 1,2 13x7 fill=#202020
+      FRAME "ios-battery-full" 44,0 25x12
+        VECTOR "Vector" 0,2 24x8 fill=#202020
+  FRAME "Header" 0,41 432x96 fill=#ffffff stroke=#e6e6e6/1 AL:V gap=12 pad=16,24,16,24 stretch
+    FRAME "Top-Row" 24,16 384x36 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Left-Nav" 0,0 244x36 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+        FRAME "Back-Icon" 0,0 36x36 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8 main=CENTER cross=CENTER
+          FRAME "arrow-left" 10,10 16x16
+            VECTOR "Vector" 3,3 9x9 stroke=#202020/2
+        TEXT "Title" 44,6 200x24 fill=#202020 font=Inter/Extra Bold/20 ls=-0.5R T="Roles & Permissions"
+      FRAME "Right-Actions" 308,0 76x36 AL:H gap=8 pad=0,0,0,0 cross=CENTER
+        FRAME "Notif" 0,0 36x36 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+          FRAME "Icon-Wrapper" 1,1 34x34 fill=#f6f8f9 r=100 AL:H gap=0 pad=8,8,8,8
+            FRAME "bell" 8,8 18x18
+              VECTOR "Vector" 2,1 14x15 stroke=#202020/2
+          ELLIPSE "Dot" 26,2 8x8 fill=#ff1619 stroke=#ffffff/1.5
+        FRAME "Avatar-Small" 44,2 32x32 fill=#1c70d4 r=100 AL:H gap=0 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "A" 12,9 9x15 fill=#ffffff font=Inter/Bold/12 T="A"
+    TEXT "Subtitle" 24,64 384x16 fill=#8d9eb2 stretch font=Inter/Regular/13 T="Access control limits for employee profiles"
+  FRAME "Scroll-Container" 0,137 432x446 AL:V gap=20 pad=20,20,20,20 stretch
+    FRAME "Roles-Section" 20,20 392x346 AL:V gap=12 pad=0,0,0,0 stretch
+      FRAME "Section-Title-Row" 0,0 392x17 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+        TEXT "System Roles" 0,0 109x17 fill=#202020 font=Inter/Bold/14 ls=1R T="System Roles"
+        FRAME "Badge-Count" 368,0 24x17 fill=#f6f8f9 r=100 AL:H gap=0 pad=2,8,2,8
+          TEXT "3" 8,2 8x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="3"
+      FRAME "Role-Card" 0,29 392x104 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Row" 16,16 360x33 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Role-Name" 0,0 155x33 AL:V gap=2 pad=0,0,0,0
+            TEXT "Super Admin" 0,0 94x18 fill=#202020 font=Inter/Semi Bold/15 T="Super Admin"
+            TEXT "Full system read/write access" 0,20 155x13 fill=#8d9eb2 font=Inter/Regular/11 T="Full system read/write access"
+          INST "Switch" 304,3 56x28 fill=#ffd600 r=60 AL:H gap=10 pad=4,6,4,6 main=MAX cross=CENTER of="Switch / Switch=True"
+            FRAME "Switch On" 30,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+              ELLIPSE "Switch" 0,0 20x20 fill=#202020 stretch
+        LINE "Line" 16,61 360x0 stroke=#e6e6e6/0.6000000238418579 stretch
+        FRAME "Footer-Row" 16,73 360x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "2 members assigned" 0,0 118x15 fill=#8d9eb2 font=Inter/Regular/12 T="2 members assigned"
+          TEXT "All Permissions" 271,0 89x15 fill=#1c70d4 font=Inter/Semi Bold/12 T="All Permissions"
+      FRAME "Role-Card" 0,145 392x201 fill=#ffffff stroke=#e6e6e6/1 r=12 AL:V gap=12 pad=16,16,16,16 stretch
+        FRAME "Row" 16,16 360x33 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          FRAME "Role-Name" 0,0 181x33 AL:V gap=2 pad=0,0,0,0
+            TEXT "Lead Engineer" 0,0 104x18 fill=#202020 font=Inter/Semi Bold/15 T="Lead Engineer"
+            TEXT "Manage jobs, diagnostic approvals" 0,20 181x13 fill=#8d9eb2 font=Inter/Regular/11 T="Manage jobs, diagnostic approvals"
+          INST "Switch" 304,3 56x28 fill=#ffd600 r=60 AL:H gap=10 pad=4,6,4,6 main=MAX cross=CENTER of="Switch / Switch=True"
+            FRAME "Switch On" 30,4 20x20 AL:H gap=6 pad=0,0,0,0 main=CENTER cross=CENTER stretch
+              ELLIPSE "Switch" 0,0 20x20 fill=#202020 stretch
+        LINE "Line" 16,61 360x0 stroke=#e6e6e6/0.6000000238418579 stretch
+        FRAME "Matrix-Preview" 16,73 360x85 fill=#f6f8f9 r=8 AL:V gap=8 pad=12,12,12,12 stretch
+          FRAME "Permission-Row" 12,12 336x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+            TEXT "Job Assignment" 0,0 92x15 fill=#202020 font=Inter/Regular/12 T="Job Assignment"
+            TEXT "Granted" 288,0 48x15 fill=#00c080 font=Inter/Semi Bold/12 T="Granted"
+          FRAME "Permission-Row" 12,35 336x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+            TEXT "Diagnostic Override" 0,0 113x15 fill=#202020 font=Inter/Regular/12 T="Diagnostic Override"
+            TEXT "Granted" 288,0 48x15 fill=#00c080 font=Inter/Semi Bold/12 T="Granted"
+          FRAME "Permission-Row" 12,58 336x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN stretch
+            TEXT "Financial Billing" 0,0 87x15 fill=#202020 font=Inter/Regular/12 T="Financial Billing"
+            TEXT "Restricted" 276,0 60x15 fill=#ff1619 font=Inter/Semi Bold/12 T="Restricted"
+        FRAME "Footer-Row" 16,170 360x15 AL:H gap=0 pad=0,0,0,0 main=SPACE_BETWEEN cross=CENTER stretch
+          TEXT "7 members assigned" 0,0 118x15 fill=#8d9eb2 font=Inter/Regular/12 T="7 members assigned"
+          TEXT "14/18 Permissions" 254,0 106x15 fill=#1c70d4 font=Inter/Semi Bold/12 T="14/18 Permissions"
+    FRAME "Button-Row" 20,386 392x40 AL:H gap=0 pad=0,0,0,0 stretch
+      INST "Button-CVG" 0,0 392x40 fill=#1c70d4 r=8 AL:H gap=8 pad=12,16,12,16 main=CENTER cross=CENTER grow of="Button-CVG / Button Type=Admin, IsActive=True"
+        FRAME "Text" 16,15 52x18 AL:H gap=10 pad=0,0,0,0 main=CENTER cross=CENTER
+          TEXT "Button" 0,0 52x18 fill=#f6f8f9 font=SF Pro Rounded/Medium/20 lh=20P align=CENTER T="Button"
+  FRAME "Nav-And-Indicator" 0,583 432x88 fill=#ffffff AL:V gap=0 pad=0,0,0,0 stretch
+    FRAME "Bottom-Nav-Bar" 0,0 432x63 stroke=#e6e6e6/1 AL:H gap=0 pad=12,24,12,24 main=SPACE_BETWEEN cross=CENTER stretch
+      FRAME "Dashboard" 24,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" 7,26 58x13 fill=#8d9eb2 font=Inter/Medium/11 T="Dashboard"
+      FRAME "Leads" 128,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" 20,26 32x13 fill=#8d9eb2 font=Inter/Medium/11 T="Leads"
+      FRAME "Campaigns" 232,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#8d9eb2/2
+        TEXT "Label" 6,26 60x13 fill=#8d9eb2 font=Inter/Medium/11 T="Campaigns"
+      FRAME "More" 336,12 72x39 AL:V gap=4 pad=0,0,0,0 cross=CENTER
+        FRAME "icon" 25,0 22x22
+          VECTOR "Vector" 3,2 17x17 stroke=#1c70d4/2
+        TEXT "Label" 22,26 28x13 fill=#1c70d4 font=Inter/Semi Bold/11 T="More"
+    FRAME "Home-Indicator" 0,63 432x25 AL:V gap=0 pad=12,0,8,0 cross=CENTER stretch
+      ROUNDED_RECTANGLE "Pill" 149,12 134x5 fill=#202020 r=100
