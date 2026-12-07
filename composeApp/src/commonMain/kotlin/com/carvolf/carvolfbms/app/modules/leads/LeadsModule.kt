@@ -3,6 +3,8 @@ package com.carvolf.carvolfbms.app.modules.leads
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.input.rememberTextFieldState
@@ -92,19 +94,23 @@ private fun LeadListScreen() {
             GmIconButton(GmIcons.Plus, "Add lead", onClick = { nav.open("03.3") })
         })
     }) {
-        GmPageColumn {
-            GmSearchField(search, "Search leads")
-            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-                GmFilterChip("All", selected = filter == null, onClick = { filter = null }, count = leads.size)
-                LeadStatus.keys.forEach { key ->
-                    GmFilterChip(LeadStatus.label(key), selected = filter == key, onClick = { filter = key }, count = leads.count { it.status == key })
+        // Search and filters stay put; below them either the scrolling list or, full height, the empty state.
+        // (GmEmptyState is a full-size LazyColumn: never put it inside GmPageColumn's scroll.)
+        Column(Modifier.fillMaxSize()) {
+            Column(Modifier.padding(start = GmSpacing.page, end = GmSpacing.page, top = GmSpacing.page), verticalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
+                GmSearchField(search, "Search leads")
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
+                    GmFilterChip("All", selected = filter == null, onClick = { filter = null }, count = leads.size)
+                    LeadStatus.keys.forEach { key ->
+                        GmFilterChip(LeadStatus.label(key), selected = filter == key, onClick = { filter = key }, count = leads.count { it.status == key })
+                    }
                 }
             }
             val query = search.text.toString().trim()
             val shown = leads.filter { (filter == null || it.status == filter) && (query.isEmpty() || it.name.contains(query, ignoreCase = true)) }
             if (shown.isEmpty()) {
-                GmEmptyState("No leads match this filter.", title = "No Leads")
-            } else {
+                GmEmptyState("No leads match this search or filter.", title = "No Leads")
+            } else GmPageColumn {
                 GmCard(contentPadding = false) {
                     shown.forEachIndexed { i, lead ->
                         if (i > 0) GmDivider()
