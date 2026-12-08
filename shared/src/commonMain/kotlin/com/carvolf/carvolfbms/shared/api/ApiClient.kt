@@ -106,6 +106,53 @@ class ApiClient(
         }
     }
 
+    /** Vehicles at Ready for Delivery at the chosen branch (delivery, view). */
+    suspend fun deliveries(tab: DeliveryTab = DeliveryTab.GatePassIssued, page: Int = 1, size: Int = 50): DeliveryPage =
+        call(DeliveryPage.serializer(), authenticated = true) {
+            http.get("api/v1/deliveries") {
+                withSession()
+                parameter("tab", tab.key)
+                parameter("page", page)
+                parameter("size", size)
+            }
+        }
+
+    /** The pass a scanned QR points at (delivery, edit). The token goes in the body, never the URL. */
+    suspend fun gatePassByToken(token: String): GatePassLookup = call(GatePassLookup.serializer(), authenticated = true) {
+        http.post("api/v1/gate-passes/lookup") {
+            withSession()
+            contentType(ContentType.Application.Json)
+            setBody(TokenBody(token))
+        }
+    }
+
+    /** The pass with this printed number, for release by OTP (delivery, edit). */
+    suspend fun gatePassByNumber(number: String): GatePassLookup = call(GatePassLookup.serializer(), authenticated = true) {
+        http.post("api/v1/gate-passes/lookup") {
+            withSession()
+            contentType(ContentType.Application.Json)
+            setBody(NumberBody(GatePassQr.normaliseNumber(number)))
+        }
+    }
+
+    /** Releases the vehicle on the scanned QR. A refusal is an outcome, not an exception. */
+    suspend fun verifyGateScan(token: String): GateOutcome = call(GateOutcome.serializer(), authenticated = true) {
+        http.post("api/v1/gate-passes/verify-scan") {
+            withSession()
+            contentType(ContentType.Application.Json)
+            setBody(TokenBody(token))
+        }
+    }
+
+    /** Releases the vehicle on the receiver's 6-digit OTP. A wrong OTP is an outcome with attemptsLeft. */
+    suspend fun verifyGateOtp(gatePassId: String, otp: String): GateOutcome = call(GateOutcome.serializer(), authenticated = true) {
+        http.post("api/v1/gate-passes/$gatePassId/verify-otp") {
+            withSession()
+            contentType(ContentType.Application.Json)
+            setBody(OtpBody(otp))
+        }
+    }
+
     private fun HttpRequestBuilder.withSession() {
         session.token()?.let { bearerAuth(it) }
         session.garageId()?.let { header(GARAGE_HEADER, it) }
