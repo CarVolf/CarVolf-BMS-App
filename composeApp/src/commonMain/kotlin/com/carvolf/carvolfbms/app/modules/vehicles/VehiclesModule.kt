@@ -26,7 +26,6 @@ import com.carvolf.carvolfbms.app.ghostm.GmTheme
 import com.carvolf.carvolfbms.app.ghostm.components.AvatarSize
 import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
 import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
-import com.carvolf.carvolfbms.app.ghostm.components.DigitsOnly
 import com.carvolf.carvolfbms.app.ghostm.components.FieldKind
 import com.carvolf.carvolfbms.app.ghostm.components.GmActionBar
 import com.carvolf.carvolfbms.app.ghostm.components.GmAvatar
@@ -183,40 +182,59 @@ private fun VehicleDetailsScreen() {
     }
 }
 
-private val MAKES = listOf("Hyundai", "Maruti Suzuki", "Tata", "Kia", "Toyota", "Volkswagen", "BMW").map { GmOption(it, it) }
-private val MODELS = listOf("Creta", "Swift", "Nexon", "Seltos", "Fortuner", "Polo GT", "3 Series").map { GmOption(it, it) }
+// The design's Model field names the make too ("Hyundai Creta"), so there is no separate Make field; the variants
+// follow the chosen model. Sample lists until the Vehicle Master (27) API exists.
+private val VARIANTS = mapOf(
+    "Hyundai Creta" to listOf("E 1.5 Petrol", "SX 1.5 Diesel", "SX(O) 1.5 Turbo"),
+    "Hyundai i20" to listOf("Magna 1.2", "Asta 1.2", "Asta(O) 1.0 Turbo"),
+    "Maruti Suzuki Swift" to listOf("LXi", "VXi", "ZXi+"),
+    "Tata Nexon" to listOf("Smart", "Creative", "Fearless+"),
+    "Volkswagen Polo GT" to listOf("GT TSI 1.0", "GT TSI 1.2"),
+    "Volkswagen Virtus" to listOf("Comfortline", "Topline", "GT Plus"),
+)
+private val MODELS = VARIANTS.keys.map { GmOption(it, it) }
+private val MAKE_YEARS = (2026 downTo 2010).map { GmOption(it, it.toString()) }
 private val FUELS = listOf("Petrol", "Diesel", "CNG", "Electric", "Hybrid").map { GmOption(it, it) }
-private val TRANSMISSIONS = listOf("Manual", "Automatic", "AMT", "CVT", "DCT").map { GmOption(it, it) }
-private val OWNERS = listOf("Sufiyan Saifi", "Anjali Gupta", "Amit Sharma", "Rahul Verma", "Priya Nair").map { GmOption(it, it) }
+// The design asks for a range rather than an exact odometer reading.
+private val MILEAGE_RANGES = listOf("0 – 10,000", "10,000 – 30,000", "30,000 – 60,000", "60,000 – 1,00,000", "Over 1,00,000").map { GmOption(it, it) }
+private val OWNERS = listOf("Sufiyan Jin", "Anjali Gupta", "Amit Sharma", "Rahul Verma", "Priya Nair").map { GmOption(it, it) }
 
 @Composable
 private fun AddVehicleScreen() {
     val nav = LocalModuleNav.current
-    val registration = rememberTextFieldState()
     val vin = rememberTextFieldState()
-    val year = rememberTextFieldState()
-    var make by rememberSaveable { mutableStateOf<String?>(null) }
-    var model by rememberSaveable { mutableStateOf<String?>(null) }
-    var fuel by rememberSaveable { mutableStateOf<String?>(null) }
-    var transmission by rememberSaveable { mutableStateOf<String?>(null) }
+    val registration = rememberTextFieldState()
     var owner by rememberSaveable { mutableStateOf<String?>(null) }
+    var model by rememberSaveable { mutableStateOf<String?>(null) }
+    var variant by rememberSaveable { mutableStateOf<String?>(null) }
+    var year by rememberSaveable { mutableStateOf<Int?>(null) }
+    var fuel by rememberSaveable { mutableStateOf<String?>(null) }
+    var mileage by rememberSaveable { mutableStateOf<String?>(null) }
+    val variants = VARIANTS[model].orEmpty().map { GmOption(it, it) }
     GmPage(
         topBar = { GmTopBar("Add Vehicle", onBack = nav::back) },
         bottomBar = { GmActionBar { GmButton("Save Vehicle", onClick = nav::back, size = ButtonSize.Large, modifier = Modifier.weight(1f)) } },
     ) {
         GmPageColumn(maxWidth = GmLayout.formMaxWidth) {
             GmFieldGroup {
-                GmTextField(registration, "Registration Number", placeholder = "e.g. MH-12-CD-5678", kind = FieldKind.Code,
+                GmTextField(vin, "VIN / Chassis Number", placeholder = "Enter VIN or scan the QR code", kind = FieldKind.Code,
+                    inputTransformation = UpperCase,
+                    // The camera flow isn't built yet, so the scan button has no destination.
+                    trailing = { GmIconButton(GmIcons.ScanLine, "Scan VIN QR code", onClick = {}, variant = ButtonVariant.Ghost) })
+                GmSelectField(OWNERS, owner, { owner = it }, label = "Owner Name", placeholder = "Select owner", required = true)
+                GmTextField(registration, "Registration No", placeholder = "e.g. RJ14-UF-0666", kind = FieldKind.Code,
                     inputTransformation = UpperCase, required = true)
-                GmSelectField(MAKES, make, { make = it }, label = "Make", required = true)
-                GmSelectField(MODELS, model, { model = it }, label = "Model", required = true)
-                GmTextField(vin, "VIN / Chassis Number", placeholder = "Enter 17-character VIN", kind = FieldKind.Code, inputTransformation = UpperCase)
                 Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
-                    GmSelectField(FUELS, fuel, { fuel = it }, label = "Fuel Type", modifier = Modifier.weight(1f))
-                    GmSelectField(TRANSMISSIONS, transmission, { transmission = it }, label = "Transmission", modifier = Modifier.weight(1f))
+                    GmSelectField(MODELS, model, { if (it != model) variant = null; model = it }, label = "Model",
+                        placeholder = "Select model", required = true, modifier = Modifier.weight(1f))
+                    GmSelectField(variants, variant, { variant = it }, label = "Variant", placeholder = "Select variant",
+                        enabled = model != null, modifier = Modifier.weight(1f))
                 }
-                GmTextField(year, "Model Year", placeholder = "e.g. 2024", kind = FieldKind.Number, inputTransformation = DigitsOnly(max = 4), required = true)
-                GmSelectField(OWNERS, owner, { owner = it }, label = "Owner", required = true)
+                Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
+                    GmSelectField(MAKE_YEARS, year, { year = it }, label = "Make Year", placeholder = "Select year", modifier = Modifier.weight(1f))
+                    GmSelectField(FUELS, fuel, { fuel = it }, label = "Fuel Type", placeholder = "Select fuel type", modifier = Modifier.weight(1f))
+                }
+                GmSelectField(MILEAGE_RANGES, mileage, { mileage = it }, label = "Current Mileage (km)", placeholder = "Select kms range")
             }
         }
     }

@@ -80,7 +80,8 @@ class AndroidBiometricLock(
         val activity = currentActivity() ?: return@withContext PromptResult.Error("Open the app and try again.")
         suspendCancellableCoroutine<PromptResult> { continuation ->
             val cancel = CancellationSignal()
-            continuation.invokeOnCancellation { cancel.cancel() }
+            // A cancellation handler must never throw: an exception here crashes the app, not just the prompt.
+            continuation.invokeOnCancellation { runCatching { cancel.cancel() } }
             val prompt = BiometricPrompt.Builder(activity)
                 .setTitle(title)
                 .apply { if (subtitle != null) setSubtitle(subtitle) }
