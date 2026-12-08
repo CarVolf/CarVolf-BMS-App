@@ -16,13 +16,24 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmPage
 import com.carvolf.carvolfbms.app.ghostm.components.GmPageColumn
 import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
 import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
+import com.carvolf.carvolfbms.shared.api.Access
 
 /**
- * Every module and its screens. [onExitDemo] is set while browsing the sample screens without a session
- * (debug builds only), and shows a notice with a way out.
+ * The modules this release ships ([AppScope]) that [access] lets the person open. [onExitDemo] is set while
+ * browsing the sample screens without a session (debug builds only): then [access] is null, every shipped
+ * module shows, and the modules this release hides are listed after them.
  */
 @Composable
-fun ModulesScreen(onOpen: (String) -> Unit, onExitDemo: (() -> Unit)? = null) {
+fun ModulesScreen(onOpen: (String) -> Unit, access: Access?, onExitDemo: (() -> Unit)? = null) {
+    val modules = if (access == null) AppScope.modules else AppScope.visible(access)
+    if (modules.isEmpty() && onExitDemo == null) {
+        GmEmptyState(
+            icon = GmIcons.Lock,
+            title = "No modules",
+            message = "Your role doesn't include any of these modules. Ask your garage admin for access.",
+        )
+        return
+    }
     GmPageColumn {
         if (onExitDemo != null) {
             GmAlert(
@@ -32,20 +43,34 @@ fun ModulesScreen(onOpen: (String) -> Unit, onExitDemo: (() -> Unit)? = null) {
                 action = { GmButton("Exit Demo", onClick = onExitDemo, variant = ButtonVariant.Outline) },
             )
         }
-        ModuleRegistry.modules.forEach { module ->
-            GmCard(title = "${module.number} · ${module.title}", contentPadding = false, headerAction = { GmIconTile(module.icon) }) {
-                module.screens.forEachIndexed { i, screen ->
-                    if (i > 0) GmDivider(inset = true)
-                    GmListRow(title = screen.title, meta = screen.id, showChevron = true, onClick = { onOpen(screen.id) })
-                }
-            }
+        modules.forEach { ModuleCard(it.module.number, it.title, it.module, it.screens, onOpen) }
+        if (onExitDemo != null) AppScope.hidden.forEach { ModuleCard(it.number, "${it.title} (not in this release)", it, it.screens, onOpen) }
+    }
+}
+
+/** The Gate Pass tab: its screens, which open full-screen. Shown only to people [AppScope.canGatePass] allows. */
+@Composable
+fun GatePassScreen(onOpen: (String) -> Unit) {
+    val gate = AppScope.gatePass
+    GmPageColumn { ModuleCard(gate.module.number, gate.title, gate.module, gate.screens, onOpen) }
+}
+
+@Composable
+private fun ModuleCard(number: String, title: String, module: Module, screens: List<ScreenDef>, onOpen: (String) -> Unit) {
+    GmCard(title = "$number · $title", contentPadding = false, headerAction = { GmIconTile(module.icon) }) {
+        screens.forEachIndexed { i, screen ->
+            if (i > 0) GmDivider(inset = true)
+            GmListRow(title = screen.title, meta = screen.id, showChevron = true, onClick = { onOpen(screen.id) })
         }
     }
 }
 
-/** One module screen by design id, with [ModuleNav] wired to the app's navigation. */
+/**
+ * One module screen by design id, with [ModuleNav] wired to the app's navigation. A screen [canOpen] refuses
+ * (not shipped, or not allowed for this role) shows a notice instead, whichever link led there.
+ */
 @Composable
-fun ModuleScreenHost(id: String, onOpen: (String) -> Unit, onBack: () -> Unit) {
+fun ModuleScreenHost(id: String, onOpen: (String) -> Unit, onBack: () -> Unit, canOpen: (String) -> Boolean = { true }) {
     val screen = ModuleRegistry.byId[id]
     val nav = remember(onOpen, onBack) {
         object : ModuleNav {
@@ -56,6 +81,12 @@ fun ModuleScreenHost(id: String, onOpen: (String) -> Unit, onBack: () -> Unit) {
     if (screen == null) {
         GmPage(topBar = { GmTopBar("Not Found", onBack = onBack) }) {
             GmEmptyState(icon = GmIcons.Inbox, title = "No screen $id", message = "This screen isn't in the app yet.")
+        }
+        return
+    }
+    if (!canOpen(id)) {
+        GmPage(topBar = { GmTopBar(screen.title, onBack = onBack) }) {
+            GmEmptyState(icon = GmIcons.Lock, title = "Not available", message = "This screen isn't in this version of the app, or your role doesn't include it.")
         }
         return
     }
