@@ -55,9 +55,8 @@ Only debug builds allow plain HTTP (to `10.0.2.2` and `localhost`).
 ## What works today
 
 - Sign-in and sign-out; a 401 from any call returns to sign-in. Accounts with two-step sign-in get a message to use the web.
-- Navigation as the web on a phone: a matte app bar with a menu button, and a side menu with **Dashboard, Job Cards,
-  Gate Pass, Payments, Inventory, Settings and Profile** in the web's groups, each shown only when the person's role
-  includes it (Profile always).
+- Bottom navigation with **Dashboard, Job Cards, Payments, Inventory and Profile**, each shown only when the person's
+  role includes it (Profile always). **Gate Pass** and **Settings** open from Profile's More card, again by role.
 - Job Cards: My Jobs and All Open, pull to refresh, refreshed on return from a job card.
 - Job card: vehicle, job, customer (with Call), complaint, requested service (tick or skip), services and parts with stock status, inspection points, and Start Work, Pause, Resume and Work Complete as the person's rights and the job card's status allow.
 - Profile: garage, branch and role, garage and branch switching, fingerprint unlock, and Appearance (Light Mode, the

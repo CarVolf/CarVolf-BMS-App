@@ -20,6 +20,7 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmAlert
 import com.carvolf.carvolfbms.app.ghostm.components.GmAvatar
 import com.carvolf.carvolfbms.app.ghostm.components.GmButton
 import com.carvolf.carvolfbms.app.ghostm.components.GmCard
+import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
 import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
 import com.carvolf.carvolfbms.app.ghostm.components.GmSpinner
 import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
@@ -35,13 +36,16 @@ import com.carvolf.carvolfbms.shared.api.Me
 import org.koin.compose.viewmodel.koinViewModel
 
 /**
- * Profile section: who is signed in and where, fingerprint unlock, garage and branch switching, sign-out.
- * [noModules] says the role opens no other section.
+ * Profile tab: who is signed in and where, fingerprint unlock, garage and branch switching, sign-out. It also
+ * opens Gate Pass ([onOpenGatePass]) and Settings ([onOpenSettings]), each null when the person's role doesn't
+ * include it. [noModules] says the role opens no other section.
  * Appearance (light, dark or the phone's setting) is here too. [onExitDemo] and [onOpenAllScreens] are set only
  * in debug builds' demo mode.
  */
 @Composable
 fun AccountScreen(
+    onOpenGatePass: (() -> Unit)? = null,
+    onOpenSettings: (() -> Unit)? = null,
     noModules: Boolean = false,
     onExitDemo: (() -> Unit)? = null,
     onOpenAllScreens: (() -> Unit)? = null,
@@ -67,6 +71,16 @@ fun AccountScreen(
                 GmButton("Try Again", onClick = viewModel::load, variant = ButtonVariant.Outline, size = ButtonSize.Small)
             })
             is AccountState.Ready -> Ready(s.me, viewModel)
+        }
+
+        if (onOpenGatePass != null || onOpenSettings != null) GmCard(title = "More", contentPadding = false) {
+            if (onOpenGatePass != null) GmListRow("Gate Pass", description = "Vehicles waiting to leave, GP Scanner", leading = {
+                Icon(GmIcons.ScanLine, contentDescription = null, tint = colors.textMuted)
+            }, showChevron = true, onClick = onOpenGatePass)
+            if (onOpenGatePass != null && onOpenSettings != null) GmDivider(inset = true)
+            if (onOpenSettings != null) GmListRow("Settings", description = "Company, branches, users, taxes", leading = {
+                Icon(GmIcons.Settings, contentDescription = null, tint = colors.textMuted)
+            }, showChevron = true, onClick = onOpenSettings)
         }
 
         // Outside the account state, so it works signed out (demo) and offline too.

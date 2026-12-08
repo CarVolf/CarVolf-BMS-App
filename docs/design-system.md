@@ -58,7 +58,7 @@ Domain mappings that use the system stay outside it: `app/ui/Status.kt` (job and
 | `brandSecondary` / `Hover` / `Active` / `Subtle` | `#FF1619` / `#E00F12` / `#BF0C0F` / `#FFE9E9` | `#FF4A4D` / `#FF6366` / `#BF0C0F` / `#3A1517` | Brand red from the logo's flag: chart series 4 and brand moments only |
 | `chart1`…`chart5` | `#1C70D4` `#00A965` `#D1A04A` `#FF1619` `#808089` | `#4C93EA` `#2CC98A` `#E0B466` `#FF4A4D` `#A1A1AA` | Chart series in order: blue, green, amber, brand red, grey |
 | `chartMuted` | `#CBDEFF` (blue200) | `#2C5391` (blue800) | Earlier periods beside the highlighted current one |
-| `sidebar` / `sidebarHover` | `#363636` / `#424242` | `#1A1A1A` / `#2A2A2A` | The matte app bar and side menu (web `--sidebar*`), in both themes |
+| `sidebar` / `sidebarHover` | `#363636` / `#424242` | `#1A1A1A` / `#2A2A2A` | The matte app bar and side menu (web `--sidebar*`), in both themes; unused while the app uses the bottom bar |
 | `sidebarText` / `sidebarTextStrong` / `sidebarLabel` / `sidebarIcon` / `sidebarDivider` | `#C3CBD6` / `#F6F8F9` / `#A6B3C2` / `#8D9EB2` / `#8D9EB2` 25% | same | Menu labels, garage name, group headings, icons, the hairline |
 | `sidebarActive` / `onSidebarActive` | `#1C70D4` / white | same | The current menu item's fill and ink |
 
@@ -127,10 +127,10 @@ Z-order needs no tokens in Compose: dialogs, sheets, menus and toasts are window
 | `GmFieldGroup` | `.cn-field-group` | fields 20dp apart |
 | `GmTabs` | `.cn-tabs-*` | `style` Underline (sections) or Segmented (views of one list), `GmTab(label, count)` |
 | `GmTopBar` | page header | `title`, `onBack`, `subtitle`, `monoTitle`, `divider`, `actions` |
-| `GmAppBar` | phone header in `app-shell.tsx` | matte bar: menu button (`onMenu`), white wordmark, `actions` (`GmAppBarButton`); pads for the status bar |
-| `GmNavDrawer` | `mobile-nav.tsx` sheet + `sidebar-nav.tsx` | side menu around the content: `state`, `groups: List<GmMenuGroup>` of `GmMenuEntry(key, label, icon)`, `selectedKey`, `onSelect`, `context` (garage · branch), `gesturesEnabled`, `footer`; Back closes it |
+| `GmAppBar` | phone header in `app-shell.tsx` | not used by the app now (bottom navigation instead). Matte bar: menu button (`onMenu`), white wordmark, `actions` (`GmAppBarButton`); pads for the status bar |
+| `GmNavDrawer` | `mobile-nav.tsx` sheet + `sidebar-nav.tsx` | not used by the app now. Side menu around the content: `state`, `groups: List<GmMenuGroup>` of `GmMenuEntry(key, label, icon)`, `selectedKey`, `onSelect`, `context` (garage · branch), `gesturesEnabled`, `footer`; Back closes it |
 | `GmMenuRow` | `nav-link.tsx` | a 40dp menu row, blue fill when `selected`; for a drawer `footer` |
-| `GmBottomNav` | `bottom-nav.tsx` | `GmNavItem(label, icon)`. Not used by the app since the side menu replaced it |
+| `GmBottomNav` | `bottom-nav.tsx` | `GmNavItem(label, icon)`. The app's top-level navigation (two to five tabs) |
 | `GmMenu`, `GmMenuItem`, `GmOverflowMenu` | `.cn-dropdown-menu-*` | `destructive` items, icons |
 | `GmFilterChip` | FilterChips | `selected`, `count` |
 | `GmCard` | `.cn-card` | `title`, `description`, `headerAction`, `footer`, `compact`, `onClick`, `contentPadding` |
@@ -190,7 +190,7 @@ The app is designed and checked at 360dp (phone), 600dp (small tablet: the gate 
 - **Tabs:** underline tabs scroll sideways when they don't fit; segmented tabs share the width.
 - **Buttons:** sticky action bars split the width equally; `fullWidth` on phones for a form's main action.
 - **Dialogs and sheets:** dialogs keep a 16dp margin on phones; sheets are full width.
-- **Navigation:** as the web on a phone: the matte `GmAppBar` with the menu button over each section, and the `GmNavDrawer` side menu with the sections in the web's groups. Screens opened from a section cover the app bar with their own Back `GmTopBar`. A permanent side menu on tablets is planned with the first tablet screen.
+- **Navigation:** `GmBottomNav` with up to five tabs (Dashboard, Job Cards, Payments, Inventory, Profile), each drawing its own `GmTopBar`. Screens opened from a tab, and Gate Pass and Settings from Profile, cover the bar with their own Back `GmTopBar`. `GmAppBar` and `GmNavDrawer` (the web's side menu) stay in the library for a later tablet layout.
 
 ## Accessibility
 
@@ -212,7 +212,7 @@ Built in, so screens get it by using the components:
 | --- | --- | --- |
 | Font | SJ Pro, Latin subset; platform mono for codes | The subset keeps the app small (about 350 KB for five weights). **Open: confirm the SJ Pro licence covers embedding in a distributed app before a store release.** |
 | Default field height | 48dp | Phones are touch-only; the web uses 48 on tablets for the same reason |
-| Navigation | Side menu behind a menu button, as the web below 768px | Same groups and order as the web's sidebar |
+| Navigation | Bottom navigation (five tabs at most) | The web uses a side menu; the app keeps a bottom bar, and Gate Pass and Settings open from Profile |
 | Hover | Pressed state uses the web's hover colour | Touch screens have no hover |
 | Dark mode | Profile → Appearance: Light Mode (default), Dark Mode or System Default | The web has tokens but no toggle yet |
 | Tablet layout | Content capped and centred | A navigation rail and two-pane detail screens come with the first tablet screen |
