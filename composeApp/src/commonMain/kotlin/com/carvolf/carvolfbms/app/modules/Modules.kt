@@ -16,11 +16,23 @@ class ScreenDef(val id: String, val title: String, val content: @Composable () -
 /** A module section from the design, e.g. "03", "Leads Management". */
 class Module(val number: String, val title: String, val icon: ImageVector, val screens: List<ScreenDef>)
 
-/** How a module screen moves: [open] another screen by design id, or go [back]. */
+/**
+ * How a module screen moves: [open] another screen by design id, or go [back]. [isTab] is true when the screen is
+ * a bottom-navigation tab, which has nothing to go back to. [canOpen] is false for a screen this release doesn't
+ * ship or the person's role doesn't include: screens hide links to it ([linkTo]).
+ */
 interface ModuleNav {
     fun open(id: String)
     fun back()
+    val isTab: Boolean get() = false
+    fun canOpen(id: String): Boolean = true
 }
+
+/** A click action that opens screen [id], or null (no link) when [ModuleNav.canOpen] refuses it. */
+fun ModuleNav.linkTo(id: String): (() -> Unit)? = if (canOpen(id)) ({ open(id) }) else null
+
+/** The top bar's back action: none on a tab. */
+val ModuleNav.backAction: (() -> Unit)? get() = if (isTab) null else ::back
 
 val LocalModuleNav = staticCompositionLocalOf<ModuleNav> {
     object : ModuleNav {

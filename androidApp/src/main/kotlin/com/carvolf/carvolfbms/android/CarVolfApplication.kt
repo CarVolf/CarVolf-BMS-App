@@ -27,7 +27,7 @@ class CarVolfApplication : Application() {
         registerActivityLifecycleCallbacks(LockOnReturn(session))
         startKoin {
             androidContext(this@CarVolfApplication)
-            modules(appModule(config, session, AppEnvironment(developerTools = BuildConfig.DEBUG), lock))
+            modules(appModule(config, session, AppEnvironment(developerTools = BuildConfig.DEBUG), lock, PrefsThemeStore(this@CarVolfApplication)))
         }
     }
 

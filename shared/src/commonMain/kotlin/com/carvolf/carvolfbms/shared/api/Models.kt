@@ -31,7 +31,14 @@ data class User(val id: String, val name: String, val email: String)
 data class Membership(val garageId: String, val garageName: String, val garageCode: String)
 
 @Serializable
-data class Garage(val id: String, val name: String, val code: String, val status: String)
+data class Garage(
+    val id: String,
+    val name: String,
+    val code: String,
+    val status: String,
+    /** The garage's own primary colour, "#RRGGBB", while its subscription is active; null means the CarVolf blue. */
+    val brandColor: String? = null,
+)
 
 @Serializable
 data class Branch(val id: String, val name: String, val code: String, val isPrimary: Boolean = false)

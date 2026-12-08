@@ -13,6 +13,10 @@ import kotlin.time.Duration.Companion.milliseconds
 /**
  * Launcher entry: holds the branded system splash (Theme.CarVolf.Starting) for SPLASH_DURATION_MS on a
  * fresh launch, then hands off to [MainActivity] with a cross-fade and finishes, so Back never returns here.
+ *
+ * The splash stays up until this activity finishes and is never dismissed on its own. Dismissing it first plays
+ * its exit fade and uncovers this activity's window, whose background on Android 11 and older is the same logo
+ * (the compat splash sets it), so the logo showed twice before [MainActivity] faded in.
  */
 class SplashActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -20,11 +24,9 @@ class SplashActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         if (savedInstanceState == null) {
-            var isReady = false
-            splashScreen.setKeepOnScreenCondition { !isReady }
+            splashScreen.setKeepOnScreenCondition { true }
             lifecycleScope.launch {
                 delay(SPLASH_DURATION_MS.milliseconds)
-                isReady = true
                 openMain()
             }
         } else {

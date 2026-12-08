@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import com.carvolf.carvolfbms.app.ghostm.GhostMTheme
 import com.carvolf.carvolfbms.app.ghostm.GmIcons
 import com.carvolf.carvolfbms.app.ghostm.GmTheme
+import com.carvolf.carvolfbms.app.ghostm.withBrand
 import com.carvolf.carvolfbms.app.ghostm.components.AvatarSize
 import com.carvolf.carvolfbms.app.ghostm.components.BrandLogo
 import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
@@ -96,6 +97,9 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmTextField
 import com.carvolf.carvolfbms.app.ghostm.components.GmTimeline
 import com.carvolf.carvolfbms.app.ghostm.components.GmTimelineEntry
 import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
+import com.carvolf.carvolfbms.app.ghostm.components.GmAppBar
+import com.carvolf.carvolfbms.app.ghostm.components.GmAppBarButton
+import com.carvolf.carvolfbms.app.ghostm.components.GmMenuRow
 import com.carvolf.carvolfbms.app.ghostm.components.TabStyle
 import com.carvolf.carvolfbms.app.ghostm.components.UpperCase
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmControlSize
@@ -156,6 +160,10 @@ private fun Foundations() {
         Swatches("Text", c.textPrimary to "textPrimary", c.textSecondary to "textSecondary", c.textMuted to "textMuted", c.textPlaceholder to "textPlaceholder", c.textLink to "textLink")
         Swatches("Status", c.success to "success", c.warning to "warning", c.error to "error", c.info to "info", c.pending to "pending", c.neutral to "neutral")
         Swatches("Disabled", c.disabledBackground to "disabledBackground", c.disabledText to "disabledText")
+        // A paid garage's own colour replaces the primary family; this shows a sample brand's shades for this theme.
+        val brand = c.withBrand(0xE11D48)
+        Swatches("Brand Colour (#E11D48)", brand.primary to "primary", brand.primaryHover to "primaryHover", brand.primaryActive to "primaryActive", brand.primarySubtle to "primarySubtle", brand.textLink to "textLink")
+        Swatches("Side Menu", c.sidebar to "sidebar", c.sidebarHover to "sidebarHover", c.sidebarText to "sidebarText", c.sidebarTextStrong to "sidebarTextStrong", c.sidebarLabel to "sidebarLabel", c.sidebarIcon to "sidebarIcon", c.sidebarActive to "sidebarActive")
         Swatches("Charts", c.chart1 to "chart1", c.chart2 to "chart2", c.chart3 to "chart3", c.chart4 to "chart4", c.chart5 to "chart5", c.chartMuted to "chartMuted")
         Swatches("Blue Scale", *GmPalette.blues.mapIndexed { i, color -> color to "blue" + listOf(50, 100, 200, 300, 400, 500, 600, 700, 800, 900)[i] }.toTypedArray())
         Swatches("Gray Scale", *GmPalette.grays.mapIndexed { i, color -> color to "gray" + listOf(0, 50, 100, 200, 300, 400, 500, 600, 700, 800, 850, 900)[i] }.toTypedArray())
@@ -194,7 +202,7 @@ private fun Foundations() {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(GmSpacing.lg), verticalArrangement = Arrangement.spacedBy(GmSpacing.lg)) {
                 listOf(
                     GmIcons.ArrowLeft, GmIcons.Calendar, GmIcons.Check, GmIcons.ChevronDown, GmIcons.ChevronRight, GmIcons.CircleAlert,
-                    GmIcons.CircleCheck, GmIcons.Eye, GmIcons.EyeOff, GmIcons.Inbox, GmIcons.Info, GmIcons.MoreVertical, GmIcons.Palette,
+                    GmIcons.CircleCheck, GmIcons.Eye, GmIcons.EyeOff, GmIcons.Inbox, GmIcons.Info, GmIcons.Menu, GmIcons.MoreVertical, GmIcons.Palette,
                     GmIcons.Phone, GmIcons.Plus, GmIcons.Search, GmIcons.TriangleAlert, GmIcons.User, GmIcons.Wrench, GmIcons.X,
                 ).forEach { Icon(it, contentDescription = it.name, tint = c.textPrimary, modifier = Modifier.size(GmIconSize.lg)) }
             }
@@ -355,6 +363,16 @@ private fun Forms() {
 
 @Composable
 private fun Navigation() {
+    GmSection("App Bar and Side Menu", description = "Matte in both themes, as the web's phone header and sidebar. The current section is blue.") {
+        GmCard(contentPadding = false) {
+            GmAppBar(onMenu = {}, actions = { GmAppBarButton(GmIcons.Bell, "Notifications", onClick = {}) })
+            Column(Modifier.background(GmTheme.colors.sidebar).padding(GmSpacing.md), verticalArrangement = Arrangement.spacedBy(GmSpacing.xxs)) {
+                GmMenuRow("Dashboard", GmIcons.LayoutDashboard, onClick = {}, selected = true)
+                GmMenuRow("Job Cards", GmIcons.Wrench, onClick = {})
+                GmMenuRow("Payments", GmIcons.IndianRupee, onClick = {})
+            }
+        }
+    }
     var primary by rememberSaveable { mutableIntStateOf(0) }
     var secondary by rememberSaveable { mutableIntStateOf(0) }
     var chip by rememberSaveable { mutableIntStateOf(0) }

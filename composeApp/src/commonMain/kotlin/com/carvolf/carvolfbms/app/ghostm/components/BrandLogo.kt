@@ -15,9 +15,9 @@ import com.carvolf.carvolfbms.app.ghostm.tokens.carVolfLogo
  * The only way to show the CarVolf wordmark. The lettering follows light and dark like the web's
  * dark and white logo files; never recolour, crop or redraw it. Minimum width 112dp.
  */
+/** The wordmark. [onDark] draws the white ink: on a dark theme by default, and always on the matte side menu. */
 @Composable
-fun BrandLogo(modifier: Modifier = Modifier) {
-    val dark = GmTheme.colors.isDark
-    val logo = remember(dark) { carVolfLogo(ink = if (dark) LOGO_INK_LIGHT else LOGO_INK_DARK) }
+fun BrandLogo(modifier: Modifier = Modifier, onDark: Boolean = GmTheme.colors.isDark) {
+    val logo = remember(onDark) { carVolfLogo(ink = if (onDark) LOGO_INK_LIGHT else LOGO_INK_DARK) }
     Image(logo, contentDescription = "CarVolf BMS", modifier = modifier.aspectRatio(LOGO_ASPECT))
 }

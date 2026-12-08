@@ -56,15 +56,20 @@ Only debug builds include the bypass secret, and only debug builds allow plain H
 ## What works today
 
 - Sign-in and sign-out; a 401 from any call returns to sign-in. Accounts with two-step sign-in get a message to use the web.
-- Jobs tab: My Jobs and All Open, pull to refresh, refreshed on return from a job card.
+- Navigation as the web on a phone: a matte app bar with a menu button, and a side menu with **Dashboard, Job Cards,
+  Gate Pass, Payments, Inventory, Settings and Profile** in the web's groups, each shown only when the person's role
+  includes it (Profile always).
+- Job Cards: My Jobs and All Open, pull to refresh, refreshed on return from a job card.
 - Job card: vehicle, job, customer (with Call), complaint, requested service (tick or skip), services and parts with stock status, inspection points, and Start Work, Pause, Resume and Work Complete as the person's rights and the job card's status allow.
-- Account tab: garage, branch and role, garage and branch switching.
+- Profile: garage, branch and role, garage and branch switching, fingerprint unlock, and Appearance (Light Mode, the
+  default, Dark Mode or System Default).
 
 Attendance, check-in and inspections, QC and delivery, and customers, vehicles and estimates follow, in that order.
 
 ## Module screens (sample data)
 
-The Modules tab lists the staff modules from the **CarVolf BMS Design System** Figma file (page "CRM Reference",
+The app ships only Dashboard, Payments, Inventory and Settings of the staff modules (`AppScope.kt`); the rest stay in
+the code, hidden from staff. The modules come from the **CarVolf BMS Design System** Figma file (page "CRM Reference",
 sections "02 — Dashboard (Mobile)" to "27 — Vehicle Master (Mobile)"), 89 screens in 26 modules: dashboard, leads, customers, vehicles, appointments,
 check-in, inspections, estimates, work orders, workshop, QC, inventory, billing, payments, feedback, membership,
 CRM, staff, branches, reports, notifications, audit, settings, AI, super admin and vehicle master. They are built
@@ -80,7 +85,8 @@ real data, with a view model, when its `/api/v1` endpoint exists.
 
 ### Browsing them without a server (debug builds)
 
-The sign-in screen has **Explore Demo**, which opens the Modules tab without a session. To open one screen directly:
+The sign-in screen has **Explore Demo**, which opens the app without a session; Profile → **All Screens** lists every
+module, hidden ones included. To open one screen directly:
 
 ```bash
 adb shell am start -n com.carvolf.carvolfbms.debug/com.carvolf.carvolfbms.android.SplashActivity --es screen 14.2
