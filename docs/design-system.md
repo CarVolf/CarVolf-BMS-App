@@ -61,6 +61,13 @@ Domain mappings that use the system stay outside it: `app/ui/Status.kt` (job and
 
 "Secondary" in the Ghost-UI sense is the grey `muted` fill (`ButtonVariant.Secondary`). The brand red (`brandSecondary`) is for charts and brand moments only: never errors, which use `error`.
 
+**Garage brand colour.** A garage on an active subscription can set its own colour on the web (Garage Profile →
+Preferences); `/api/v1/me` sends it as `garage.brandColor`. Once signed in, `GmBrandTheme` swaps the blue for it in
+`primary`, `primaryHover`, `primaryActive`, `primarySubtle`, `onPrimary`, `focusRing` and `textLink`, for light and
+dark (`shared/.../brand/BrandColor.kt` builds the shades and keeps them readable). Everything else stays as above,
+including `info`, `chart1` and the splash screen. So a screen that means "blue" whatever the garage uses must read
+`info` or `chart1`, not `primary`.
+
 `GmPalette` holds the raw scales, the same in both themes: `blue50`…`blue900` and `gray0`…`gray900` (with `gray850`). Screens use the semantic colours above; take a scale step only where none fits (a chart, an illustration).
 
 ### Type (`GmType`)

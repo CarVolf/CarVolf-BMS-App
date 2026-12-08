@@ -27,6 +27,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.carvolf.carvolfbms.app.account.AccountScreen
 import com.carvolf.carvolfbms.app.ghostm.GhostMTheme
+import com.carvolf.carvolfbms.app.ghostm.GmBrandTheme
 import com.carvolf.carvolfbms.app.ghostm.GmIcons
 import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
 import com.carvolf.carvolfbms.app.ghostm.components.GmBottomNav
@@ -127,7 +128,10 @@ private fun SignedIn(startScreen: String?) {
         loaded != null -> {
             val access = loaded.rights
             // New tabs need a new start destination: rebuild navigation when the set of tabs changes.
-            key(tabsFor(access).map { it.first.label }) { Main(access = access, startScreen = startScreen) }
+            // A paid garage's own colour replaces CarVolf blue once signed in (sign-in and this spinner stay blue).
+            GmBrandTheme(loaded.garage?.brandColor) {
+                key(tabsFor(access).map { it.first.label }) { Main(access = access, startScreen = startScreen) }
+            }
         }
         // Sign Out too: a saved garage or branch the server now refuses would otherwise leave no way out.
         error != null -> GmPage {
