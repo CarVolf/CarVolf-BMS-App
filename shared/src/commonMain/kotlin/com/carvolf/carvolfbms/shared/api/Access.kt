@@ -1,0 +1,45 @@
+package com.carvolf.carvolfbms.shared.api
+
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+
+/** A right on a module, as the web's `Right` in @bms-carvolf/config/modules. */
+enum class Right(val key: String) { View("view"), Create("create"), Edit("edit"), Delete("delete"), Export("export"), Settings("settings") }
+
+/**
+ * What the signed-in person may do, from GET /api/v1/me `access`: the modules the garage has, and the rights
+ * their role grants per module. Mirrors the web's `Access` and `can()` (packages/authorization/src/access.ts).
+ * It only decides what the app shows; the server still checks every action.
+ */
+class Access(val modules: Set<String>, val permissions: Map<String, Set<String>>) {
+
+    /** The garage has [module] and the person's role grants [right] on it. */
+    fun can(module: String, right: Right = Right.View): Boolean =
+        module in modules && permissions[module]?.contains(right.key) == true
+
+    companion object {
+        /** Grants nothing: used while access is unknown or can't be read. */
+        val None = Access(emptySet(), emptyMap())
+
+        /**
+         * Reads `access` leniently: anything missing or of the wrong type grants nothing, so a bad or newer
+         * payload can never widen what the app shows.
+         */
+        fun from(json: JsonObject?): Access {
+            if (json == null) return None
+            val modules = (json["modules"] as? JsonArray).strings()
+            val permissions = (json["permissions"] as? JsonObject)
+                ?.mapValues { (_, rights) -> (rights as? JsonArray).strings() }
+                ?.filterValues { it.isNotEmpty() }
+                .orEmpty()
+            return Access(modules, permissions)
+        }
+
+        private fun JsonArray?.strings(): Set<String> =
+            this?.mapNotNull { (it as? JsonPrimitive)?.takeIf { p -> p.isString }?.content }?.toSet().orEmpty()
+    }
+}
+
+/** [Me.access] as a typed [Access]; grants nothing when the server sent none. */
+val Me.rights: Access get() = Access.from(access)
