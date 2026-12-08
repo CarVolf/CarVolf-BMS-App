@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.Color
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmColors
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmRadius
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmTypography
@@ -19,6 +20,7 @@ import com.carvolf.carvolfbms.app.ghostm.tokens.LightColors
 import com.carvolf.carvolfbms.app.ghostm.tokens.LocalGmColors
 import com.carvolf.carvolfbms.app.ghostm.tokens.LocalGmTypography
 import com.carvolf.carvolfbms.app.ghostm.tokens.sjProFamily
+import com.carvolf.carvolfbms.shared.brand.BrandColor
 
 /**
  * GhostM, CarVolf's mobile design system (Ghost UI on Compose). Screens use the Gm* components and read tokens from [GmTheme]; Material 3 is the
@@ -33,6 +35,34 @@ fun GhostMTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -
     CompositionLocalProvider(LocalGmColors provides colors, LocalGmTypography provides type) {
         MaterialTheme(colorScheme = colors.toMaterial(), typography = type.toMaterial(), shapes = MaterialShapes, content = content)
     }
+}
+
+/**
+ * The garage's own brand colour ([brandColor], "#RRGGBB" from GET /api/v1/me → garage.brandColor) in place of CarVolf
+ * blue for everything inside: primary buttons, the selected tab, links and focus. Status, chart and surface colours
+ * don't change. Null or malformed keeps the default. Use inside [GhostMTheme]; it follows its light or dark mode.
+ */
+@Composable
+fun GmBrandTheme(brandColor: String?, content: @Composable () -> Unit) {
+    val base = GmTheme.colors
+    val colors = remember(base, brandColor) { base.withBrand(brandColor) }
+    CompositionLocalProvider(LocalGmColors provides colors) {
+        MaterialTheme(colorScheme = colors.toMaterial(), typography = MaterialTheme.typography, shapes = MaterialTheme.shapes, content = content)
+    }
+}
+
+/** These colours with the primary family built from [brandColor]; the same instance when there is none. */
+internal fun GmColors.withBrand(brandColor: String?): GmColors {
+    val s = BrandColor.shades(brandColor, dark = isDark) ?: return this
+    return copy(
+        primary = Color(s.primary),
+        primaryHover = Color(s.primaryHover),
+        primaryActive = Color(s.primaryActive),
+        primarySubtle = Color(s.primarySubtle),
+        onPrimary = Color(s.onPrimary),
+        focusRing = Color(s.focusRing),
+        textLink = Color(s.textLink),
+    )
 }
 
 /** Token access: `GmTheme.colors.textMuted`; text styles through `GmType`. Spacing, radius and the rest are plain objects in `tokens`. */
