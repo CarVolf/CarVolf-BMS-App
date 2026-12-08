@@ -250,7 +250,7 @@ private fun PartsCatalogue(
                                     }
                                     GmListRow(
                                         p.name,
-                                        description = "$fits · ${p.category ?: "—"} · ${p.brand ?: "—"}",
+                                        description = listOfNotNull(fits, p.category, p.brand).joinToString(" · "),
                                         meta = p.partNumber,
                                         titleTrailing = { StatusBadge(Statuses.stockStatus, p.stockStatus) },
                                         trailing = {
