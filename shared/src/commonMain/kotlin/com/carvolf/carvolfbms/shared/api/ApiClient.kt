@@ -49,6 +49,9 @@ class ApiClient(
         install(ContentNegotiation) { json(json) }
         install(HttpTimeout) {
             connectTimeoutMillis = 15_000
+            // Without this OkHttp keeps its own 10 s read timeout, which cuts off a sign-in while the server wakes
+            // from idle (cold function plus a suspended database) long before the 30 s request budget.
+            socketTimeoutMillis = 30_000
             requestTimeoutMillis = 30_000
         }
         defaultRequest {
