@@ -217,16 +217,19 @@ fun GmStatCard(
     }
 }
 
-/** Stat cards two per row on phones, four per row from the compact breakpoint (600dp). */
+/**
+ * Stat cards two per row on phones, four per row from the compact breakpoint (600dp). [columns] fixes the count
+ * instead, for a short set that reads as one row (three counts): figures shrink to fit the narrower cards.
+ */
 @Composable
-fun GmStatGrid(modifier: Modifier = Modifier, content: List<@Composable (Modifier) -> Unit>) {
+fun GmStatGrid(modifier: Modifier = Modifier, columns: Int? = null, content: List<@Composable (Modifier) -> Unit>) {
     BoxWithConstraints(modifier.fillMaxWidth()) {
-        val columns = if (maxWidth >= GmLayout.compact) 4 else 2
+        val perRow = columns ?: if (maxWidth >= GmLayout.compact) 4 else 2
         Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-            content.chunked(columns).forEach { row ->
+            content.chunked(perRow).forEach { row ->
                 Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
                     row.forEach { it(Modifier.weight(1f)) }
-                    repeat(columns - row.size) { Box(Modifier.weight(1f)) }
+                    repeat(perRow - row.size) { Box(Modifier.weight(1f)) }
                 }
             }
         }

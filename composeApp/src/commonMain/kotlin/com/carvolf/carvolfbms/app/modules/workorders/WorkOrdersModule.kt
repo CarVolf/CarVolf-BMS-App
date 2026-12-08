@@ -11,6 +11,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextOverflow
 import com.carvolf.carvolfbms.app.ghostm.GmIcons
 import com.carvolf.carvolfbms.app.ghostm.GmTheme
 import com.carvolf.carvolfbms.app.ghostm.components.AvatarSize
@@ -26,6 +27,7 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
 import com.carvolf.carvolfbms.app.ghostm.components.GmMeter
 import com.carvolf.carvolfbms.app.ghostm.components.GmPage
 import com.carvolf.carvolfbms.app.ghostm.components.GmPageColumn
+import com.carvolf.carvolfbms.app.ghostm.components.GmSection
 import com.carvolf.carvolfbms.app.ghostm.components.GmStatCard
 import com.carvolf.carvolfbms.app.ghostm.components.GmStatGrid
 import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
@@ -57,41 +59,71 @@ private val TaskStatus = localStatusGroup(
 
 /* ---------- 10.1 Work Order Dashboard ---------- */
 
-private data class WorkOrder(val id: String, val status: String, val customer: String, val vehicle: String, val technician: String, val progress: Int)
+// Design: CarVolf-BMS.fig, page "CarVolf-BMS", frame "10.1 — Work Order Dashboard".
+private data class WorkOrder(
+    val id: String, val status: String, val service: String, val owner: String, val vehicle: String,
+    val advisor: String, val technician: String, val progress: Int, val timeLeft: String,
+)
 
-// "On Hold" in the design is the web's "paused" work-order status.
-private val workOrders = listOf(
-    WorkOrder("WO-2024-0342", "in_progress", "Anjali Gupta", "Hyundai Creta", "Vikram Singh", 40),
-    WorkOrder("WO-2024-0343", "completed", "Sarah Khan", "Maruti Swift", "Rohan Patil", 100),
-    WorkOrder("WO-2024-0344", "paused", "Rajesh Singh", "BMW 3 Series", "Sameer Khan", 10),
+// Active jobs only: completed work orders are counted in the stats, not listed.
+private val activeJobs = listOf(
+    WorkOrder("CVG-JS-816", "in_progress", "Periodic Service (Major)", "Sufiyan Jin", "Hyundai Creta", "Sarah Khan", "Imran Khan", 60, "1h 30m left"),
+    WorkOrder("CVG-JS-817", "in_progress", "Deep Cleaning & General Service", "Sameer Khan", "Volkswagen Virtus", "Manish Jain", "Amir Ali", 35, "2h 45m left"),
+    // The design's "On Hold" is the web's "paused" status; its label comes from Status.kt, so it reads "Paused".
+    WorkOrder("CVG-JS-818", "paused", "AC Service & Wheel Alignment", "Sapna Yadav", "Hyundai i20", "Umesh Dinda", "Hemant Sharma", 20, "Paused"),
 )
 
 @Composable
 private fun WorkOrderDashboardScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
-    GmPage(topBar = { GmTopBar("Work Orders", onBack = nav::back, subtitle = "Live tracking of workshop floor") }) {
+    GmPage(topBar = { GmTopBar("Work Orders", onBack = nav::back) }) {
         GmPageColumn {
-            GmStatGrid(content = listOf(
+            // The design puts the three counts in one row.
+            GmStatGrid(columns = 3, content = listOf(
                 { m -> GmStatCard(Statuses.workOrderStatus.label("in_progress"), "12", m) },
-                { m -> GmStatCard(Statuses.workOrderStatus.label("completed"), "8", m) },
-                { m -> GmStatCard(Statuses.workOrderStatus.label("paused"), "3", m) },
+                { m -> GmStatCard(Statuses.workOrderStatus.label("completed"), "9", m) },
+                { m -> GmStatCard(Statuses.workOrderStatus.label("paused"), "1", m) },
             ))
-            workOrders.forEach { wo ->
-                // A card per work order (not a list row): each carries a progress meter.
-                GmCard(compact = true, onClick = { nav.open("10.2") }) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-                        Text(wo.id, style = GmType.code, color = colors.textPrimary, modifier = Modifier.weight(1f))
-                        StatusBadge(Statuses.workOrderStatus, wo.status)
-                    }
-                    Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
-                        Text("${wo.customer} · ${wo.vehicle}", style = GmType.label, color = colors.textPrimary, maxLines = 1)
-                        Text("Technician: ${wo.technician}", style = GmType.bodySmall, color = colors.textMuted)
-                    }
-                    GmMeter("Completion Progress", "${wo.progress}%", wo.progress / 100f, tone = if (wo.progress >= 100) Tone.Success else null)
-                }
+            GmSection("Active Jobs") {
+                activeJobs.forEach { wo -> WorkOrderCard(wo, onClick = { nav.open("10.2") }) }
             }
         }
+    }
+}
+
+@Composable
+private fun WorkOrderCard(wo: WorkOrder, onClick: () -> Unit) {
+    val colors = GmTheme.colors
+    // A card per work order (not a list row): each carries the people on the job and a completion meter.
+    GmCard(compact = true, onClick = onClick) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
+            Text(wo.id, style = GmType.code, color = colors.textPrimary, modifier = Modifier.weight(1f))
+            StatusBadge(Statuses.workOrderStatus, wo.status)
+        }
+        Text(wo.service, style = GmType.h4, color = colors.textPrimary)
+        Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
+                JobFact("Owner", wo.owner, Modifier.weight(1f))
+                JobFact("Vehicle", wo.vehicle, Modifier.weight(1f))
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
+                JobFact("Advisor", wo.advisor, Modifier.weight(1f))
+                JobFact("Technician", wo.technician, Modifier.weight(1f))
+            }
+        }
+        GmDivider()
+        GmMeter("Approx Completion Time", wo.timeLeft, wo.progress / 100f)
+    }
+}
+
+/** "Owner: Sufiyan Jin": the design's two-column facts on a job card. */
+@Composable
+private fun JobFact(label: String, value: String, modifier: Modifier = Modifier) {
+    val colors = GmTheme.colors
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
+        Text("$label:", style = GmType.body, color = colors.textMuted, maxLines = 1)
+        // Two lines, so a long vehicle or name ("Volkswagen Virtus") wraps instead of losing its end.
+        Text(value, style = GmType.body, color = colors.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }
 
