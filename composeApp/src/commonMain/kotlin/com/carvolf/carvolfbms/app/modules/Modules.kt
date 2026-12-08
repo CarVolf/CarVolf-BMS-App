@@ -19,13 +19,15 @@ class Module(val number: String, val title: String, val icon: ImageVector, val s
 /**
  * How a module screen moves: [open] another screen by design id, or go [back]. [isTab] is true when the screen is
  * a bottom-navigation tab, which has nothing to go back to. [canOpen] is false for a screen this release doesn't
- * ship or the person's role doesn't include: screens hide links to it ([linkTo]).
+ * ship or the person's role doesn't include: screens hide links to it ([linkTo]). [live] is true when signed in: a screen
+ * whose /api/v1 endpoint exists then reads real data; in the demo it shows its sample data.
  */
 interface ModuleNav {
     fun open(id: String)
     fun back()
     val isTab: Boolean get() = false
     fun canOpen(id: String): Boolean = true
+    val live: Boolean get() = false
 }
 
 /** A click action that opens screen [id], or null (no link) when [ModuleNav.canOpen] refuses it. */

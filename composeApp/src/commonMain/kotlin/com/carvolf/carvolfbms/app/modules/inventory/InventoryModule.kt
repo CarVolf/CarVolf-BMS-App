@@ -8,6 +8,26 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.snapshotFlow
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.carvolf.carvolfbms.app.ghostm.components.GmAlert
+import com.carvolf.carvolfbms.app.ghostm.components.GmErrorState
+import com.carvolf.carvolfbms.app.ghostm.components.GmListSkeleton
+import com.carvolf.carvolfbms.app.modules.ModuleNav
+import com.carvolf.carvolfbms.app.ui.Remote
+import com.carvolf.carvolfbms.app.ui.formatNumber
+import com.carvolf.carvolfbms.app.ui.formatQuantity
+import com.carvolf.carvolfbms.shared.api.PartRow
+import com.carvolf.carvolfbms.shared.api.PartsPage
+import com.carvolf.carvolfbms.shared.api.StockFilter
+import com.carvolf.carvolfbms.shared.auth.AuthRepository
+import com.carvolf.carvolfbms.shared.format.formatRupees
+import org.koin.compose.koinInject
+import org.koin.compose.viewmodel.koinViewModel
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -49,7 +69,8 @@ import com.carvolf.carvolfbms.app.ui.StatusBadge
 import com.carvolf.carvolfbms.app.ui.Statuses
 
 // Design: 13.1 from CRM Reference / "13 — Inventory Management (Mobile)"; 13.2 is the web's Parts Catalogue
-// (/inventory/parts) on a phone, its table as rows. Sample data until the inventory API exists.
+// (/inventory/parts) on a phone, its table as rows: GET /api/v1/parts when signed in, sample data in the demo. 13.1 is
+// still sample data.
 val InventoryModule = Module(
     "13", "Inventory Management", GmIcons.Package,
     listOf(
@@ -130,43 +151,61 @@ private fun InventoryDashboardScreen() {
 
 /* ---------- 13.2 Parts Catalogue, as the web's /inventory/parts ---------- */
 
-private data class Part(
-    val name: String,
-    val fits: String,
-    val category: String?,
-    val brand: String?,
-    val number: String,
-    val price: String,
-    val available: String,
-    val status: String,
-)
-
-private val parts = listOf(
-    Part("Bosch Oil Filter", "Fits Honda City, Hyundai Creta +3", "Filters", "Bosch", "0 986 AF0 051", "₹650", "24 pcs", "in_stock"),
-    Part("Brembo Front Brake Discs", "Fits BMW 3 Series, Audi A4", "Brakes", "Brembo", "09.C394.13", "₹4,200", "2 pcs", "low_stock"),
-    Part("Shell Helix Ultra 5W-40 4L", "Universal", "Oils", "Shell", "550040755", "₹3,850", "3 cans", "low_stock"),
-    Part("Amaron Pro 12V Battery", "No models linked", "Electrical", "Amaron", "AAM-PR-00042", "₹4,800", "0 pcs", "out_of_stock"),
-    Part("NGK Spark Plug", "Fits Maruti Swift, Dzire", "Engine", null, "BKR6E-11", "₹450", "112 pcs", "in_stock"),
-)
-
-private val STOCK = listOf(null to "Stock: All", "in_stock" to "In Stock", "low_stock" to "Low Stock", "out_of_stock" to "Out of Stock")
-
+/** Signed in: the garage's parts with stock at the chosen branch. In the demo: [sampleParts], filtered here. */
 @Composable
 private fun SparePartsCatalogScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
     val search = rememberTextFieldState()
-    var stock by rememberSaveable { mutableStateOf<String?>(null) }
-    var category by rememberSaveable { mutableStateOf<String?>(null) }
-    val categories = parts.mapNotNull { it.category }.distinct().sorted()
+    if (nav.live) {
+        val viewModel: PartsViewModel = koinViewModel()
+        val stock by viewModel.stock.collectAsStateWithLifecycle()
+        val category by viewModel.category.collectAsStateWithLifecycle()
+        val parts by viewModel.parts.collectAsStateWithLifecycle()
+        val me by koinInject<AuthRepository>().current.collectAsStateWithLifecycle()
+        LaunchedEffect(search) { snapshotFlow { search.text.toString() }.collect(viewModel::search) }
+        PartsCatalogue(
+            nav, me?.branch?.name, search, stock, viewModel::selectStock, category, viewModel::selectCategory, parts,
+            onRetry = viewModel::refresh, onRefresh = viewModel::refresh, demoActions = false,
+        )
+    } else {
+        var stock by rememberSaveable { mutableStateOf<StockFilter?>(null) }
+        var category by rememberSaveable { mutableStateOf<String?>(null) }
+        val query = search.text.toString().trim()
+        val rows = sampleParts.filter {
+            (stock == null || it.stockStatus == stock!!.key) && (category == null || it.category == category) &&
+                (query.isEmpty() || listOfNotNull(it.name, it.partNumber, it.brand).any { f -> f.contains(query, ignoreCase = true) })
+        }
+        val page = PartsPage(rows, rows.size, sampleParts.mapNotNull { it.category }.distinct().sorted())
+        PartsCatalogue(nav, "Mumbai Workshop", search, stock, { stock = it }, category, { category = it }, Remote.of(page), onRetry = {}, demoActions = true)
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun PartsCatalogue(
+    nav: ModuleNav,
+    branch: String?,
+    search: TextFieldState,
+    stock: StockFilter?,
+    onStock: (StockFilter?) -> Unit,
+    category: String?,
+    onCategory: (String?) -> Unit,
+    parts: Remote<PartsPage>,
+    onRetry: () -> Unit,
+    onRefresh: (() -> Unit)? = null,
+    demoActions: Boolean,
+) {
+    val colors = GmTheme.colors
     GmPage(topBar = {
-        GmTopBar("Parts Catalogue", subtitle = "Stock shown for Mumbai Workshop.", onBack = nav.backAction, actions = {
-            // The web's one primary action; its outline ones go in the overflow on a phone.
-            GmButton("Add Part", onClick = {}, size = ButtonSize.Small, leadingIcon = GmIcons.Plus)
-            GmOverflowMenu("More inventory actions") { close ->
-                GmMenuItem("Adjust Stock", onClick = close, leadingIcon = GmIcons.SlidersHorizontal)
-                GmMenuItem("Import from CarVolf", onClick = close, leadingIcon = GmIcons.Download)
-                GmMenuItem("Export CSV", onClick = close, leadingIcon = GmIcons.Download)
+        GmTopBar("Parts Catalogue", subtitle = branch?.let { "Stock shown for $it." }, onBack = nav.backAction, actions = {
+            // Adding and adjusting parts needs the inventory write API; until then only the demo shows them.
+            if (demoActions) {
+                GmButton("Add Part", onClick = {}, size = ButtonSize.Small, leadingIcon = GmIcons.Plus)
+                GmOverflowMenu("More inventory actions") { close ->
+                    GmMenuItem("Adjust Stock", onClick = close, leadingIcon = GmIcons.SlidersHorizontal)
+                    GmMenuItem("Import from CarVolf", onClick = close, leadingIcon = GmIcons.Download)
+                    GmMenuItem("Export CSV", onClick = close, leadingIcon = GmIcons.Download)
+                }
             }
         })
     }) {
@@ -175,43 +214,72 @@ private fun SparePartsCatalogScreen() {
             Column(Modifier.padding(start = GmSpacing.page, end = GmSpacing.page, top = GmSpacing.page), verticalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
                 GmSearchField(search, "Name, part number or brand")
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-                    STOCK.forEach { (key, label) ->
-                        GmFilterChip(label, selected = stock == key, onClick = { stock = key }, count = key?.let { k -> parts.count { it.status == k } })
-                    }
+                    GmFilterChip("Stock: All", selected = stock == null, onClick = { onStock(null) })
+                    StockFilter.entries.forEach { f -> GmFilterChip(f.label, selected = stock == f, onClick = { onStock(f) }) }
                 }
+                val categories = parts.data?.categories.orEmpty()
                 GmSelectField(
                     listOf(GmOption<String?>(null, "Category: All")) + categories.map { GmOption<String?>(it, it) },
                     category,
-                    { category = it },
+                    onCategory,
                     label = null,
                 )
             }
-            val query = search.text.toString().trim()
-            val shown = parts.filter {
-                (stock == null || it.status == stock) && (category == null || it.category == category) &&
-                    (query.isEmpty() || listOfNotNull(it.name, it.number, it.brand).any { f -> f.contains(query, ignoreCase = true) })
-            }
-            if (shown.isEmpty()) {
-                GmEmptyState("Try another name, part number or brand, or clear a filter.", title = "No parts match these filters", icon = GmIcons.Package)
-            } else GmPageColumn {
-                GmCard(contentPadding = false) {
-                    shown.forEachIndexed { i, p ->
-                        if (i > 0) GmDivider()
-                        GmListRow(
-                            p.name,
-                            description = "${p.fits} · ${p.category ?: "—"} · ${p.brand ?: "—"}",
-                            meta = p.number,
-                            titleTrailing = { StatusBadge(Statuses.stockStatus, p.status) },
-                            trailing = {
-                                Column(horizontalAlignment = Alignment.End) {
-                                    Text(p.price, style = GmType.numeric, color = colors.textPrimary)
-                                    Text(p.available, style = GmType.bodySmall, color = colors.textMuted)
+            val data = parts.data
+            when {
+                data == null && parts.error != null && !parts.loading -> GmErrorState(parts.error, onRetry = onRetry, modifier = Modifier.weight(1f))
+                data == null -> GmListSkeleton()
+                data.rows.isEmpty() && parts.error == null -> GmEmptyState(
+                    if (stock == null && category == null && search.text.isBlank()) "Parts added on the web show here, with stock at this branch."
+                    else "Try another name, part number or brand, or clear a filter.",
+                    title = if (stock == null && category == null && search.text.isBlank()) "No parts yet" else "No parts match these filters",
+                    icon = GmIcons.Package,
+                )
+                else -> {
+                    val list: @Composable () -> Unit = {
+                        GmPageColumn {
+                            parts.error?.let { GmAlert(it, tone = Tone.Error) }
+                            GmCard(contentPadding = false) {
+                                data.rows.forEachIndexed { i, p ->
+                                    if (i > 0) GmDivider()
+                                    val fits = when {
+                                        p.isUniversal -> "Universal"
+                                        p.models.isEmpty() -> "No models linked"
+                                        p.models.size <= 2 -> "Fits ${p.models.joinToString(", ")}"
+                                        else -> "Fits ${p.models.take(2).joinToString(", ")} +${p.models.size - 2}"
+                                    }
+                                    GmListRow(
+                                        p.name,
+                                        description = listOfNotNull(fits, p.category, p.brand).joinToString(" · "),
+                                        meta = p.partNumber,
+                                        titleTrailing = { StatusBadge(Statuses.stockStatus, p.stockStatus) },
+                                        trailing = {
+                                            Column(horizontalAlignment = Alignment.End) {
+                                                Text(formatRupees(p.sellingPrice), style = GmType.numeric, color = colors.textPrimary)
+                                                Text("${formatQuantity(p.available)} ${p.unit}", style = GmType.bodySmall, color = colors.textMuted)
+                                            }
+                                        },
+                                    )
                                 }
-                            },
-                        )
+                            }
+                            if (data.total > data.rows.size) {
+                                Text("Showing ${data.rows.size} of ${formatNumber(data.total)} by name. Search to find others.", style = GmType.bodySmall, color = colors.textMuted)
+                            }
+                        }
                     }
+                    if (onRefresh != null) PullToRefreshBox(isRefreshing = parts.refreshing, onRefresh = onRefresh, modifier = Modifier.weight(1f)) { list() }
+                    else list()
                 }
             }
         }
     }
 }
+
+/** The demo's parts, shaped as GET /api/v1/parts answers (paise). */
+private val sampleParts = listOf(
+    PartRow("p1", "Bosch Oil Filter", "0 986 AF0 051", "Filters", "Bosch", "pcs", 65_000, "24", "24", "5", models = listOf("Honda City", "Hyundai Creta", "Kia Seltos", "Maruti Ciaz", "Skoda Rapid")),
+    PartRow("p2", "Brembo Front Brake Discs", "09.C394.13", "Brakes", "Brembo", "pcs", 420_000, "2", "2", "4", models = listOf("BMW 3 Series", "Audi A4")),
+    PartRow("p3", "Shell Helix Ultra 5W-40 4L", "550040755", "Oils", "Shell", "cans", 385_000, "3", "3", "8", isUniversal = true),
+    PartRow("p4", "Amaron Pro 12V Battery", "AAM-PR-00042", "Electrical", "Amaron", "pcs", 480_000, "0", "0", "2"),
+    PartRow("p5", "NGK Spark Plug", "BKR6E-11", "Engine", null, "pcs", 45_000, "112", "112", "50", models = listOf("Maruti Swift", "Maruti Dzire")),
+)

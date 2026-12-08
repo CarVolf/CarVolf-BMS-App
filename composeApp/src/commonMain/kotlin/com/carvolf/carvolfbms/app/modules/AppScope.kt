@@ -40,7 +40,8 @@ object AppScope {
      */
     const val DELIVERY = "delivery"
 
-    val DASHBOARD = ScopedModule(DashboardModule, key = "dashboard")
+    /** Overview only: 02.2 and 02.3 are sample data with no web page behind them yet. */
+    val DASHBOARD = ScopedModule(DashboardModule, key = "dashboard", screenIds = setOf("02.1"))
     val PAYMENTS = ScopedModule(PaymentsModule, key = "payments")
     /** Opens on the Parts Catalogue, as the web's Inventory; the 13.1 stock dashboard has no web page yet. */
     val INVENTORY = ScopedModule(InventoryModule, key = "inventory", screenIds = setOf("13.2"))

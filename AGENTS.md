@@ -19,7 +19,9 @@ CarVolf BMS, the staff app for CarVolf garages. Kotlin Multiplatform with Compos
 - The server is the garage web app's `/api/v1` in the `CarVolf/BMS-CarVolf` repository. Change the API there first,
   then the client here. Release builds always use `https://garage.carvolf.com`.
 - The 89 screens under `composeApp/.../app/modules/` (26 modules, design ids 02.1–27.3) **show sample data**. Each
-  moves to real data, with a view model, when its `/api/v1` endpoint exists. `ModuleRegistry.kt` lists them in order.
+  moves to real data, with a view model, when its `/api/v1` endpoint exists: signed in (`ModuleNav.live`) it reads
+  the API, and the demo keeps the sample. 02.1, 13.2, 15.1 and 15.2 do so now. Signed-in staff never see sample
+  screens. `ModuleRegistry.kt` lists them in order.
 
 ## Build and test
 

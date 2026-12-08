@@ -162,6 +162,43 @@ class ApiClient(
         session.branchId()?.let { header(BRANCH_HEADER, it) }
     }
 
+    suspend fun overview(period: OverviewPeriod = OverviewPeriod.Month): Overview = call(Overview.serializer(), authenticated = true) {
+        http.get("api/v1/overview") {
+            withSession()
+            parameter("period", period.key)
+        }
+    }
+
+    suspend fun payments(period: PaymentsPeriod = PaymentsPeriod.Month): PaymentsOverview = call(PaymentsOverview.serializer(), authenticated = true) {
+        http.get("api/v1/payments") {
+            withSession()
+            parameter("period", period.key)
+        }
+    }
+
+    /** No search: names and plates stay out of the URL, as the server asks. */
+    suspend fun outstanding(age: AgeBucket? = null, page: Int = 1, size: Int = 50): OutstandingPage =
+        call(OutstandingPage.serializer(), authenticated = true) {
+            http.get("api/v1/payments/outstanding") {
+                withSession()
+                age?.let { parameter("age", it.key) }
+                parameter("page", page)
+                parameter("size", size)
+            }
+        }
+
+    suspend fun parts(query: String? = null, stock: StockFilter? = null, category: String? = null, page: Int = 1, size: Int = 50): PartsPage =
+        call(PartsPage.serializer(), authenticated = true) {
+            http.get("api/v1/parts") {
+                withSession()
+                query?.trim()?.takeIf { it.isNotEmpty() }?.let { parameter("q", it) }
+                stock?.let { parameter("stock", it.key) }
+                category?.let { parameter("category", it) }
+                parameter("page", page)
+                parameter("size", size)
+            }
+        }
+
     private suspend fun <T> call(
         serializer: KSerializer<T>,
         authenticated: Boolean,
