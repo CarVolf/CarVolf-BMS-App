@@ -102,9 +102,12 @@ private fun tabsFor(access: Access?): List<Section> =
         }
     }
 
-/** Whether Profile links to Gate Pass and to Settings for [access]; demo mode has no session for Gate Pass. */
+/**
+ * Whether Profile links to Gate Pass and to Settings for [access]; demo mode has no session for Gate Pass. Settings
+ * is sample data until its /api/v1 endpoints exist, so only the demo shows it: signed in, nothing shows made-up data.
+ */
 private fun canGatePass(access: Access?) = access != null && AppScope.canGatePass(access)
-private fun canSettings(access: Access?) = access == null || AppScope.can(AppScope.SETTINGS, access)
+private fun canSettings(access: Access?) = access == null
 
 /**
  * Root: sign-in until a session exists, then the tabs the person's role allows (from /me access). A 401 anywhere
@@ -219,7 +222,7 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
             // Like the web's landingPath: the first section this person can open.
             NavHost(nav, startDestination = tabs.first().route) {
                 val moduleTab: @Composable (Section) -> Unit = { tab ->
-                    ModuleScreenHost(id = tab.module!!.home.id, onOpen = openScreen, onBack = back, canOpen = canOpen, isTab = true)
+                    ModuleScreenHost(id = tab.module!!.home.id, onOpen = openScreen, onBack = back, canOpen = canOpen, isTab = true, live = access != null)
                 }
                 if (DASHBOARD in tabs) composable<DashboardRoute> { moduleTab(DASHBOARD) }
                 if (PAYMENTS in tabs) composable<PaymentsRoute> { moduleTab(PAYMENTS) }
@@ -253,7 +256,7 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
                 }
                 if (onExitDemo != null) composable<AllScreensRoute> { AllScreensScreen(onOpen = openScreen, onBack = back) }
                 composable<ModuleScreenRoute> {
-                    ModuleScreenHost(id = it.toRoute<ModuleScreenRoute>().id, onOpen = openScreen, onBack = back, canOpen = canOpen)
+                    ModuleScreenHost(id = it.toRoute<ModuleScreenRoute>().id, onOpen = openScreen, onBack = back, canOpen = canOpen, live = access != null)
                 }
             }
         }

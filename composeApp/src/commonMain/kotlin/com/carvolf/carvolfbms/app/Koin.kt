@@ -14,6 +14,9 @@ import com.carvolf.carvolfbms.shared.api.ApiClient
 import com.carvolf.carvolfbms.shared.api.ApiConfig
 import com.carvolf.carvolfbms.shared.auth.AuthRepository
 import com.carvolf.carvolfbms.shared.auth.SessionStore
+import com.carvolf.carvolfbms.app.modules.dashboard.OverviewViewModel
+import com.carvolf.carvolfbms.app.modules.inventory.PartsViewModel
+import com.carvolf.carvolfbms.app.modules.payments.PaymentsViewModel
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
@@ -41,5 +44,8 @@ fun appModule(
     viewModelOf(::JobCardsViewModel)
     viewModel { (id: String) -> JobCardViewModel(id, get()) }
     viewModelOf(::GatePassListViewModel)
+    viewModelOf(::OverviewViewModel)
+    viewModelOf(::PaymentsViewModel)
+    viewModelOf(::PartsViewModel)
     viewModel { (number: String) -> GateViewModel(get(), number.ifBlank { null }) }
 }

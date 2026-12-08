@@ -56,7 +56,10 @@ Only debug builds allow plain HTTP (to `10.0.2.2` and `localhost`).
 
 - Sign-in and sign-out; a 401 from any call returns to sign-in. Accounts with two-step sign-in get a message to use the web.
 - Bottom navigation with **Dashboard, Job Cards, Payments, Inventory and Profile**, each shown only when the person's
-  role includes it (Profile always). **Gate Pass** and **Settings** open from Profile's More card, again by role.
+  role includes it (Profile always). **Gate Pass** opens from Profile's More card, again by role.
+- Dashboard (Overview and Engineer Performance), Payments & Outstanding, and the Parts Catalogue show the chosen
+  branch's real numbers from `GET /api/v1/overview`, `/payments`, `/payments/outstanding` and `/parts`, with pull to
+  refresh, and reload when Profile switches garage or branch.
 - Job Cards: My Jobs and All Open, pull to refresh, refreshed on return from a job card.
 - Job card: vehicle, job, customer (with Call), complaint, requested service (tick or skip), services and parts with stock status, inspection points, and Start Work, Pause, Resume and Work Complete as the person's rights and the job card's status allow.
 - Profile: garage, branch and role, garage and branch switching, fingerprint unlock, and Appearance (Light Mode, the
@@ -66,13 +69,16 @@ Attendance, check-in and inspections, QC and delivery, and customers, vehicles a
 
 ## Module screens (sample data)
 
-The app ships only Dashboard, Payments, Inventory and Settings of the staff modules (`AppScope.kt`); the rest stay in
-the code, hidden from staff. The modules come from the **CarVolf BMS Design System** Figma file (page "CRM Reference",
+Signed in, the app shows only real data: Dashboard Overview (02.1), Payments (15.1, 15.2) and the Parts Catalogue
+(13.2) read the API. Settings and every other module are sample data, so they appear only in debug builds' demo mode
+(Explore Demo, Profile → All Screens); the rest stay in the code, hidden from staff.
+
+The modules come from the **CarVolf BMS Design System** Figma file (page "CRM Reference",
 sections "02 — Dashboard (Mobile)" to "27 — Vehicle Master (Mobile)"), 89 screens in 26 modules: dashboard, leads, customers, vehicles, appointments,
 check-in, inspections, estimates, work orders, workshop, QC, inventory, billing, payments, feedback, membership,
 CRM, staff, branches, reports, notifications, audit, settings, AI, super admin and vehicle master. They are built
-from GhostM like every other screen, but **show sample data**: none of them calls the API yet. Each one moves to
-real data, with a view model, when its `/api/v1` endpoint exists.
+from GhostM like every other screen, and **show sample data** until their `/api/v1` endpoint exists. A screen that has
+one reads it when `ModuleNav.live` is true (signed in) and keeps its sample data for the demo.
 
 | Where | What |
 |---|---|

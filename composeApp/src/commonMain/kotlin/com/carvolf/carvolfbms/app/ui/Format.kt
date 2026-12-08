@@ -28,3 +28,4 @@ fun formatNumber(value: Int): String {
 
 /** "1.000" → "1", "2.500" → "2.5": quantities arrive as numeric strings. */
 fun formatQuantity(value: String): String = if ('.' in value) value.trimEnd('0').trimEnd('.') else value
+

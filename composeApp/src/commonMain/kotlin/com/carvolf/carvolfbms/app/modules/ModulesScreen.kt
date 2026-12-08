@@ -62,7 +62,7 @@ private fun ModuleCard(number: String, title: String, module: Module, screens: L
 /**
  * One module screen by design id, with [ModuleNav] wired to the app's navigation. A screen [canOpen] refuses
  * (not shipped, or not allowed for this role) shows a notice instead, whichever link led there. [isTab] is true
- * for a bottom-navigation tab, whose top bar then has no back arrow.
+ * for a bottom-navigation tab, whose top bar then has no back arrow. [live] (signed in) lets a screen read real data.
  */
 @Composable
 fun ModuleScreenHost(
@@ -71,14 +71,16 @@ fun ModuleScreenHost(
     onBack: () -> Unit,
     canOpen: (String) -> Boolean = { true },
     isTab: Boolean = false,
+    live: Boolean = false,
 ) {
     val screen = ModuleRegistry.byId[id]
-    val nav = remember(onOpen, onBack, isTab, canOpen) {
+    val nav = remember(onOpen, onBack, isTab, canOpen, live) {
         object : ModuleNav {
             override fun open(id: String) = onOpen(id)
             override fun back() = onBack()
             override val isTab = isTab
             override fun canOpen(id: String) = canOpen(id)
+            override val live = live
         }
     }
     val back = onBack.takeUnless { isTab }

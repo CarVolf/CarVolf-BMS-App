@@ -4,6 +4,33 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.carvolf.carvolfbms.app.ui.Remote
+import com.carvolf.carvolfbms.app.ui.RemotePage
+import com.carvolf.carvolfbms.app.ui.Statuses
+import com.carvolf.carvolfbms.shared.format.formatAgo
+import com.carvolf.carvolfbms.shared.format.formatDate
+import com.carvolf.carvolfbms.shared.format.formatMonthShort
+import com.carvolf.carvolfbms.app.ui.formatNumber
+import com.carvolf.carvolfbms.shared.format.formatOneDecimal
+import com.carvolf.carvolfbms.shared.format.formatRange
+import com.carvolf.carvolfbms.shared.format.plural
+import com.carvolf.carvolfbms.shared.api.ActivityRow
+import com.carvolf.carvolfbms.shared.api.BranchRef
+import com.carvolf.carvolfbms.shared.api.DateRange
+import com.carvolf.carvolfbms.shared.api.EngineerRow
+import com.carvolf.carvolfbms.shared.api.Headline
+import com.carvolf.carvolfbms.shared.api.MonthRevenue
+import com.carvolf.carvolfbms.shared.api.Overview
+import com.carvolf.carvolfbms.shared.api.OverviewPeriod
+import com.carvolf.carvolfbms.shared.api.PendingInvoice
+import com.carvolf.carvolfbms.shared.api.RatingSummary
+import com.carvolf.carvolfbms.shared.api.StageCount
+import com.carvolf.carvolfbms.shared.format.formatRupees
+import com.carvolf.carvolfbms.shared.format.formatRework
+import com.carvolf.carvolfbms.shared.format.formatTurnaround
+import com.carvolf.carvolfbms.shared.format.lakh
+import org.koin.compose.viewmodel.koinViewModel
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -62,7 +89,7 @@ import com.carvolf.carvolfbms.app.modules.Module
 import com.carvolf.carvolfbms.app.modules.ScreenDef
 
 // Design: the web's Overview (/overview) on a phone; 02.2 and 02.3 from CRM Reference / "02 — Dashboard (Mobile)".
-// Sample data until the dashboard API exists.
+// 02.1 reads GET /api/v1/overview when signed in (sample data in the demo); 02.2 and 02.3 are still sample data.
 val DashboardModule = Module(
     "02", "Dashboard", GmIcons.ChartLine,
     listOf(
@@ -71,9 +98,6 @@ val DashboardModule = Module(
         ScreenDef("02.3", "Branch Analytics") { BranchAnalyticsScreen() },
     ),
 )
-
-// The branch the sample data is for, until the screen reads the real session.
-private const val BRANCH = "Mumbai Workshop"
 
 /** Ranked people or branches: rank, avatar, name, a detail line and a star rating. */
 private data class Ranked(val name: String, val detail: String, val rating: String)
@@ -106,16 +130,6 @@ private fun RankedList(title: String, items: List<Ranked>) {
 
 /* ---------- 02.1 Overview, as the web's /overview ---------- */
 
-private val PERIODS = listOf(
-    "Today" to "8 Dec 2026",
-    "Yesterday" to "7 Dec 2026",
-    "Last 7 Days" to "2 Dec – 8 Dec 2026",
-    "This Month" to "1 Dec – 31 Dec 2026",
-    "Last Month" to "1 Nov – 30 Nov 2026",
-    "This Quarter" to "1 Oct – 31 Dec 2026",
-    "This Financial Year" to "1 Apr 2026 – 31 Mar 2027",
-)
-
 /** The web's Quick Operations, each shown only when its screen is open to this person. */
 private val quickOperations = listOf(
     Triple("New Check-In", GmIcons.CirclePlus, "06.1"),
@@ -123,66 +137,82 @@ private val quickOperations = listOf(
     Triple("Create Estimate", GmIcons.FilePlus, "09.3"),
 )
 
-private val revenueTrend = listOf("Jul" to 9.8f, "Aug" to 11.2f, "Sep" to 10.4f, "Oct" to 12.9f, "Nov" to 11.7f, "Dec" to 12.45f)
-
-private data class PendingInvoice(val invoice: String, val customer: String, val overdue: String, val overdueIsLate: Boolean, val due: String)
-
-private val pendingInvoices = listOf(
-    PendingInvoice("INV-2026-0311", "Rahul Sharma", "12 days", true, "₹13,222"),
-    PendingInvoice("INV-2026-0307", "Priya Nair", "Due 14 Dec 2026", false, "₹8,450"),
-    PendingInvoice("INV-2026-0298", "Amit Verma", "31 days", true, "₹18,500"),
+/** "issued this month", "issued in the last 7 days"…, as the web's PERIOD_PHRASE. */
+private val PERIOD_PHRASE = mapOf(
+    OverviewPeriod.Today to "today",
+    OverviewPeriod.Yesterday to "yesterday",
+    OverviewPeriod.Last7Days to "in the last 7 days",
+    OverviewPeriod.Month to "this month",
+    OverviewPeriod.LastMonth to "last month",
+    OverviewPeriod.Quarter to "this quarter",
+    OverviewPeriod.Year to "this financial year",
 )
 
-private data class Activity(val summary: String, val actor: String, val time: String)
-
-private val activity = listOf(
-    Activity("Checked in MH02-BK-4521 for periodic service", "Neha Gupta", "10 min ago"),
-    Activity("Job card JC-0418 marked complete", "Akram Khan", "42 min ago"),
-    Activity("Payment of ₹13,222 received for INV-2026-0311", "Neha Gupta", "1 h ago"),
-    Activity("Estimate EST-0207 approved by customer", "Sufiyan", "3 h ago"),
-)
-
-private data class Engineer(val name: String, val completed: Int, val active: Int, val turnaround: String, val rework: String)
-
-private val engineers = listOf(
-    Engineer("Sufiyan Jin", 18, 3, "5h 20m", "5.6% (1/18)"),
-    Engineer("Akram Khan", 15, 2, "6h 05m", "0% (0/15)"),
-    Engineer("Rohan Patil", 12, 4, "7h 40m", "8.3% (1/12)"),
-    Engineer("Vikram Singh", 8, 1, "6h 55m", "12.5% (1/8)"),
-)
-
+/** Signed in: the branch's real numbers. In the demo: [sampleOverview]. */
 @Composable
 private fun DashboardOverviewScreen() {
     val nav = LocalModuleNav.current
+    if (nav.live) {
+        val viewModel: OverviewViewModel = koinViewModel()
+        val period by viewModel.period.collectAsStateWithLifecycle()
+        val overview by viewModel.overview.collectAsStateWithLifecycle()
+        OverviewPage(nav, period, viewModel::select, overview, onRetry = viewModel::refresh, onRefresh = viewModel::refresh)
+    } else {
+        var period by rememberSaveable { mutableStateOf(OverviewPeriod.Month) }
+        OverviewPage(nav, period, { period = it }, Remote.of(sampleOverview(period)), onRetry = {})
+    }
+}
+
+@Composable
+private fun OverviewPage(
+    nav: ModuleNav,
+    period: OverviewPeriod,
+    onPeriod: (OverviewPeriod) -> Unit,
+    overview: Remote<Overview>,
+    onRetry: () -> Unit,
+    onRefresh: (() -> Unit)? = null,
+) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
-    var period by rememberSaveable { mutableStateOf("This Month") }
-    val range = PERIODS.first { it.first == period }.second
+    val data = overview.data
+    val subtitle = data?.let { "${it.branch.name} · ${period.label}, ${formatRange(it.range.from, it.range.to)}" } ?: period.label
     GmPage(topBar = {
         Column {
-            GmTopBar("Overview", subtitle = "$BRANCH · $period, $range", onBack = nav.backAction, divider = false)
+            GmTopBar("Overview", subtitle = subtitle, onBack = nav.backAction, divider = false)
             GmTabs(listOf(GmTab("Overview"), GmTab("Engineer Performance")), tab, { tab = it })
         }
     }) {
-        GmPageColumn {
-            GmSelectField(PERIODS.map { GmOption(it.first, it.first) }, period, { period = it }, label = null)
-            if (tab == 0) OverviewTab(nav, period) else EngineerPerformanceTab(period)
+        RemotePage(
+            overview,
+            onRetry = onRetry,
+            onRefresh = onRefresh,
+            header = { GmSelectField(OverviewPeriod.entries.map { GmOption(it, it.label) }, period, onPeriod, label = null) },
+        ) { o ->
+            if (tab == 0) OverviewTab(nav, o, period) else EngineerPerformanceTab(o.engineers, period)
         }
     }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun OverviewTab(nav: ModuleNav, period: String) {
+private fun OverviewTab(nav: ModuleNav, o: Overview, period: OverviewPeriod) {
     val colors = GmTheme.colors
-    val periodLabel = period.lowercase()
+    val phrase = PERIOD_PHRASE.getValue(period)
+    val h = o.headline
     Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
         GmStatGrid(content = listOf(
-            { m -> GmStatCard("Total Revenue", "₹12,45,000", m, hint = "86 invoices issued $periodLabel") },
-            { m -> GmStatCard("Active Jobs", "24", m, hint = "3 awaiting parts") },
-            { m -> GmStatCard("Vehicles in Workshop", "16", m, hint = "4 ready for delivery") },
-            { m -> GmStatCard("Pending Payments", "₹4,25,000", m, hint = "21 invoices · 6 overdue") },
+            { m -> GmStatCard("Total Revenue", formatRupees(h.revenue.value), m, hint = "${plural(h.revenue.invoices, "invoice")} issued $phrase") },
+            { m -> GmStatCard("Active Jobs", formatNumber(h.activeJobs.value), m, hint = "${formatNumber(h.activeJobs.awaitingParts)} awaiting parts") },
+            { m -> GmStatCard("Vehicles in Workshop", formatNumber(h.workshop.value), m, hint = "${formatNumber(h.workshop.ready)} ready for delivery") },
+            { m -> GmStatCard("Pending Payments", formatRupees(h.pending.value), m, hint = "${plural(h.pending.invoices, "invoice")} · ${formatNumber(h.pending.overdue)} overdue") },
         ))
-        GmStatCard("Customer Rating", "4.3 / 5", Modifier.fillMaxWidth(), hint = "38 ratings $periodLabel · Service 4.1", icon = GmIcons.Star)
+        val r = o.rating
+        GmStatCard(
+            "Customer Rating",
+            r.garage?.let { "${formatOneDecimal(it)} / 5" } ?: "—",
+            Modifier.fillMaxWidth(),
+            hint = if (r.count == 0) "No ratings $phrase" else "${plural(r.count, "rating")} $phrase" + (r.service?.let { " · Service ${formatOneDecimal(it)}" } ?: ""),
+            icon = GmIcons.Star,
+        )
     }
 
     val operations = quickOperations.filter { nav.canOpen(it.third) }
@@ -194,77 +224,97 @@ private fun OverviewTab(nav: ModuleNav, period: String) {
         }
     }
 
-    GmCard(title = "Revenue Trend · Last 6 Months") {
+    if (o.revenue.isNotEmpty()) GmCard(title = "Revenue Trend · Last 6 Months") {
+        val top = o.revenue.maxBy { it.invoiced }
         GmBarChart(
-            values = revenueTrend.map { it.second },
-            labels = revenueTrend.map { it.first },
-            contentDescription = "Invoiced by month, July to December: highest ₹12.9 lakh in October, ₹12.45 lakh this month",
+            values = o.revenue.map { lakh(it.invoiced) },
+            labels = o.revenue.map { formatMonthShort(it.month) },
+            contentDescription = "Invoiced by month: highest ${formatRupees(top.invoiced)} in ${formatMonthShort(top.month)}, " +
+                "${formatRupees(o.revenue.last().invoiced)} in ${formatMonthShort(o.revenue.last().month)}",
         )
     }
 
     GmCard(title = "Workshop Status") {
-        Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.lg)) {
+        val stages = o.headline.workshop.byStage.filter { it.n > 0 }
+        if (stages.isEmpty()) {
+            Text("No vehicles in the workshop.", style = GmType.body, color = colors.textMuted)
+        } else Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.lg)) {
+            val stageColor = mapOf(
+                "checked_in" to colors.neutral, "inspection" to colors.info, "estimate" to colors.warning,
+                "in_service" to colors.chart1, "quality_check" to colors.pending, "ready_for_delivery" to colors.success,
+            )
             GmDonutChart(
-                segments = listOf(
-                    GmChartSegment("Checked In", 5f, colors.neutral, "5"),
-                    GmChartSegment("Waiting", 3f, colors.warning, "3"),
-                    GmChartSegment("In Progress", 12f, colors.chart1, "12"),
-                    GmChartSegment("Ready for Delivery", 4f, colors.success, "4"),
-                ),
-                contentDescription = "Workshop status: 24 jobs. 5 checked in, 3 waiting, 12 in progress, 4 ready for delivery",
-                center = "24",
+                segments = stages.map { GmChartSegment(Statuses.jobStage.label(it.stage), it.n.toFloat(), stageColor[it.stage], formatNumber(it.n)) },
+                contentDescription = "Workshop status: ${plural(h.workshop.value, "vehicle")}. " +
+                    stages.joinToString(", ") { "${it.n} ${Statuses.jobStage.label(it.stage).lowercase()}" },
+                center = formatNumber(h.workshop.value),
             )
             GmInset {
                 Row(Modifier.fillMaxWidth()) {
-                    GmKeyValue("Vehicles in Workshop", "16", Modifier.weight(1f), numeric = true)
-                    GmKeyValue("Ready for Delivery", "4", Modifier.weight(1f), numeric = true)
+                    GmKeyValue("Vehicles in Workshop", formatNumber(h.workshop.value), Modifier.weight(1f), numeric = true)
+                    GmKeyValue("Ready for Delivery", formatNumber(h.workshop.ready), Modifier.weight(1f), numeric = true)
                 }
             }
         }
     }
 
-    GmCard(
-        title = "Pending Payments",
-        contentPadding = false,
-        headerAction = nav.linkTo("15.2")?.let { viewAll ->
-            { GmButton("View All", onClick = viewAll, variant = ButtonVariant.Ghost, size = ButtonSize.Small) }
-        },
-    ) {
-        pendingInvoices.forEachIndexed { i, p ->
-            if (i > 0) GmDivider()
-            GmListRow(
-                p.customer,
-                description = p.invoice,
-                meta = p.overdue,
-                metaIsError = p.overdueIsLate,
-                trailing = { Text(p.due, style = GmType.numeric, color = colors.textPrimary) },
-                onClick = nav.linkTo("14.2"),
-            )
+    o.pending?.let { pending ->
+        GmCard(
+            title = "Pending Payments",
+            contentPadding = false,
+            headerAction = nav.linkTo("15.2")?.let { viewAll ->
+                { GmButton("View All", onClick = viewAll, variant = ButtonVariant.Ghost, size = ButtonSize.Small) }
+            },
+        ) {
+            if (pending.isEmpty()) InlineNote("Nothing due at this branch.")
+            pending.forEachIndexed { i, p ->
+                if (i > 0) GmDivider()
+                GmListRow(
+                    p.customerName,
+                    description = p.number,
+                    meta = if (p.daysOverdue > 0) "${plural(p.daysOverdue, "day")} overdue" else p.dueDate?.let { "Due ${formatDate(it)}" },
+                    metaIsError = p.daysOverdue > 0,
+                    trailing = { Text(formatRupees(p.due), style = GmType.numeric, color = colors.textPrimary) },
+                )
+            }
         }
     }
 
-    GmCard(title = "Recent Activity", contentPadding = false) {
-        activity.forEachIndexed { i, a ->
-            if (i > 0) GmDivider()
-            GmListRow(a.summary, description = a.actor, trailing = { Text(a.time, style = GmType.bodySmall, color = colors.textMuted) })
+    o.activity?.let { activity ->
+        GmCard(title = "Recent Activity", contentPadding = false) {
+            if (activity.isEmpty()) InlineNote("No activity yet.")
+            activity.forEachIndexed { i, a ->
+                if (i > 0) GmDivider()
+                GmListRow(a.summary, description = a.actor, trailing = { Text(formatAgo(a.createdAt), style = GmType.bodySmall, color = colors.textMuted) })
+            }
         }
     }
 }
 
+/** A one-line message inside a list card (not GmEmptyState: the page around it scrolls). */
 @Composable
-private fun EngineerPerformanceTab(period: String) {
+private fun InlineNote(text: String) {
+    Text(
+        text, style = GmType.body, color = GmTheme.colors.textMuted,
+        modifier = Modifier.padding(horizontal = GmSpacing.rowHorizontal, vertical = GmSpacing.rowVertical),
+    )
+}
+
+@Composable
+private fun EngineerPerformanceTab(engineers: List<EngineerRow>, period: OverviewPeriod) {
     val colors = GmTheme.colors
     GmCard(contentPadding = false) {
+        if (engineers.isEmpty()) InlineNote("No engineers at this branch yet.")
         engineers.sortedByDescending { it.completed }.forEachIndexed { i, e ->
             if (i > 0) GmDivider()
             GmListRow(
                 e.name,
-                description = "Active ${e.active} · Avg. Turnaround ${e.turnaround}",
-                meta = "Rework Rate ${e.rework}",
+                description = "Active ${e.active} · Avg. Turnaround ${formatTurnaround(e.turnaroundMinutes)}",
+                meta = "Rework Rate ${formatRework(e.qcFails, e.qcAttempts)}",
                 leading = { GmAvatar(e.name) },
                 trailing = {
                     Column(horizontalAlignment = Alignment.End) {
-                        Text(e.completed.toString(), style = GmType.numeric, color = colors.textPrimary)
+                        Text(formatNumber(e.completed), style = GmType.numeric, color = colors.textPrimary)
                         Text("Jobs Completed", style = GmType.bodySmall, color = colors.textMuted)
                     }
                 },
@@ -272,12 +322,47 @@ private fun EngineerPerformanceTab(period: String) {
         }
     }
     Text(
-        "Jobs Completed counts Job Cards completed ${period.lowercase()}. Avg. Turnaround runs from work started to work " +
-            "marked complete, before QC. Rework Rate is the share of completed Job Cards sent back by QC.",
+        "Jobs Completed counts Job Cards completed ${PERIOD_PHRASE.getValue(period)}. Avg. Turnaround runs from work started to " +
+            "work marked complete, before QC. Rework Rate is failed QC attempts out of all QC attempts ${PERIOD_PHRASE.getValue(period)}. " +
+            "Active is open job cards now.",
         style = GmType.bodySmall,
         color = colors.textMuted,
     )
 }
+
+/** The demo's numbers, shaped as GET /api/v1/overview answers (paise). */
+private fun sampleOverview(period: OverviewPeriod) = Overview(
+    period = period.key,
+    range = DateRange("2026-12-01", "2027-01-01"),
+    branch = BranchRef("demo", "Mumbai Workshop"),
+    headline = Headline(
+        revenue = Headline.Revenue(124_500_000, 86),
+        activeJobs = Headline.ActiveJobs(24, 3),
+        workshop = Headline.Workshop(16, 4, listOf(StageCount("checked_in", 5), StageCount("estimate", 3), StageCount("in_service", 4), StageCount("ready_for_delivery", 4))),
+        pending = Headline.PendingTotals(42_500_000, 21, 6),
+    ),
+    rating = RatingSummary(4.3, 4.1, 38),
+    revenue = listOf(
+        MonthRevenue("2026-07", 98_000_000), MonthRevenue("2026-08", 112_000_000), MonthRevenue("2026-09", 104_000_000),
+        MonthRevenue("2026-10", 129_000_000), MonthRevenue("2026-11", 117_000_000), MonthRevenue("2026-12", 124_500_000),
+    ),
+    engineers = listOf(
+        EngineerRow("e1", "Sufiyan Jin", 18, 3, 320.0, 18, 1),
+        EngineerRow("e2", "Akram Khan", 15, 2, 365.0, 15, 0),
+        EngineerRow("e3", "Rohan Patil", 12, 4, 460.0, 12, 1),
+        EngineerRow("e4", "Vikram Singh", 8, 1, 415.0, 8, 1),
+    ),
+    pending = listOf(
+        PendingInvoice("i1", "INV-2026-0311", "Rahul Sharma", "2026-11-26", 12, 1_322_200),
+        PendingInvoice("i2", "INV-2026-0307", "Priya Nair", "2026-12-14", 0, 845_000),
+        PendingInvoice("i3", "INV-2026-0298", "Amit Verma", "2026-11-07", 31, 1_850_000),
+    ),
+    activity = listOf(
+        ActivityRow("a1", "Neha Gupta", "Checked in MH02-BK-4521 for periodic service", "2026-12-08T04:50:00Z"),
+        ActivityRow("a2", "Akram Khan", "Job card JC-0418 marked complete", "2026-12-08T04:18:00Z"),
+        ActivityRow("a3", "Neha Gupta", "Payment of ₹13,222 received for INV-2026-0311", "2026-12-08T04:00:00Z"),
+    ),
+)
 
 /* ---------- 02.2 Staff Analytics ---------- */
 
