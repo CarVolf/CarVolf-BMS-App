@@ -19,7 +19,7 @@ data class GatePassListState(
     val error: String? = null,
 )
 
-/** Gate Pass tab: vehicles at the branch with a gate pass issued, ready for one, or both (delivery, view). */
+/** Gate Pass section: vehicles at the branch with a gate pass issued, ready for one, or both (delivery, view). */
 class GatePassListViewModel(private val api: ApiClient) : ViewModel() {
     private val _state = MutableStateFlow(GatePassListState())
     val state: StateFlow<GatePassListState> = _state

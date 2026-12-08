@@ -8,6 +8,8 @@ import com.carvolf.carvolfbms.app.jobs.JobCardsViewModel
 import com.carvolf.carvolfbms.app.signin.BiometricLock
 import com.carvolf.carvolfbms.app.signin.SignInViewModel
 import com.carvolf.carvolfbms.app.signin.NoBiometricLock
+import com.carvolf.carvolfbms.shared.settings.InMemoryThemeStore
+import com.carvolf.carvolfbms.shared.settings.ThemeStore
 import com.carvolf.carvolfbms.shared.api.ApiClient
 import com.carvolf.carvolfbms.shared.api.ApiConfig
 import com.carvolf.carvolfbms.shared.auth.AuthRepository
@@ -16,20 +18,22 @@ import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 
-/** Build facts the screens need. [developerTools] is true only in debug builds: it shows the Design System screen. */
+/** Build facts the screens need. [developerTools] is true only in debug builds: it allows the sample-data demo. */
 data class AppEnvironment(val developerTools: Boolean = false)
 
-/** Everything the screens need. The platform supplies [ApiConfig], [SessionStore] and [AppEnvironment]. */
+/** Everything the screens need. The platform supplies [ApiConfig], [SessionStore], [AppEnvironment] and [ThemeStore]. */
 fun appModule(
     config: ApiConfig,
     session: SessionStore,
     environment: AppEnvironment = AppEnvironment(),
     biometricLock: BiometricLock = NoBiometricLock,
+    themeStore: ThemeStore = InMemoryThemeStore(),
 ) = module {
     single { config }
     single { session }
     single { environment }
     single { biometricLock }
+    single { themeStore }
     single { ApiClient(get(), get()) }
     single { AuthRepository(get(), get()) }
     viewModelOf(::SignInViewModel)

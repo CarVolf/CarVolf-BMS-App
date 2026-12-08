@@ -44,8 +44,9 @@ private fun DeliveryPage?.tab(tab: DeliveryTab): GmTab = when (tab) {
 }
 
 /**
- * The Gate Pass tab (delivery, view): vehicles at the branch waiting to leave, as on the web's Delivery list.
- * With delivery edit ([canScan]) the bar offers the GP Scanner, and a pass row opens it on that pass for the OTP.
+ * Gate Pass (delivery, view), a side-menu section: vehicles at the branch waiting to leave, as on the web's
+ * Delivery list. With delivery edit ([canScan]) the bar offers the GP Scanner, and a pass row opens it on that pass
+ * for the OTP.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -53,6 +54,7 @@ fun GatePassListScreen(
     canScan: Boolean,
     onScan: () -> Unit,
     onOpenPass: (number: String) -> Unit,
+    onBack: (() -> Unit)? = null,
     viewModel: GatePassListViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -61,7 +63,7 @@ fun GatePassListScreen(
         onPauseOrDispose {}
     }
     Column(Modifier.fillMaxSize()) {
-        GmTopBar("Gate Pass", divider = false, actions = {
+        GmTopBar("Gate Pass", onBack = onBack, divider = false, actions = {
             if (canScan) GmButton("Scan", onClick = onScan, leadingIcon = GmIcons.ScanLine, size = ButtonSize.Small)
         })
         GmTabs(

@@ -20,7 +20,7 @@ data class JobCardsState(
     val error: String? = null,
 )
 
-/** Jobs tab: the person's own open job cards ("My Jobs") or every open one at the branch. */
+/** Job Cards tab: the person's own open job cards ("My Jobs") or every open one at the branch. */
 class JobCardsViewModel(private val api: ApiClient) : ViewModel() {
     private val _state = MutableStateFlow(JobCardsState())
     val state: StateFlow<JobCardsState> = _state

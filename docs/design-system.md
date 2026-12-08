@@ -58,13 +58,16 @@ Domain mappings that use the system stay outside it: `app/ui/Status.kt` (job and
 | `brandSecondary` / `Hover` / `Active` / `Subtle` | `#FF1619` / `#E00F12` / `#BF0C0F` / `#FFE9E9` | `#FF4A4D` / `#FF6366` / `#BF0C0F` / `#3A1517` | Brand red from the logo's flag: chart series 4 and brand moments only |
 | `chart1`…`chart5` | `#1C70D4` `#00A965` `#D1A04A` `#FF1619` `#808089` | `#4C93EA` `#2CC98A` `#E0B466` `#FF4A4D` `#A1A1AA` | Chart series in order: blue, green, amber, brand red, grey |
 | `chartMuted` | `#CBDEFF` (blue200) | `#2C5391` (blue800) | Earlier periods beside the highlighted current one |
+| `sidebar` / `sidebarHover` | `#363636` / `#424242` | `#1A1A1A` / `#2A2A2A` | The matte app bar and side menu (web `--sidebar*`), in both themes |
+| `sidebarText` / `sidebarTextStrong` / `sidebarLabel` / `sidebarIcon` / `sidebarDivider` | `#C3CBD6` / `#F6F8F9` / `#A6B3C2` / `#8D9EB2` / `#8D9EB2` 25% | same | Menu labels, garage name, group headings, icons, the hairline |
+| `sidebarActive` / `onSidebarActive` | `#1C70D4` / white | same | The current menu item's fill and ink |
 
 "Secondary" in the Ghost-UI sense is the grey `muted` fill (`ButtonVariant.Secondary`). The brand red (`brandSecondary`) is for charts and brand moments only: never errors, which use `error`.
 
 **Garage brand colour.** A garage on an active subscription can set its own colour on the web (Garage Profile →
 Preferences); `/api/v1/me` sends it as `garage.brandColor`. Once signed in, `GmBrandTheme` swaps the blue for it in
-`primary`, `primaryHover`, `primaryActive`, `primarySubtle`, `onPrimary`, `focusRing` and `textLink`, for light and
-dark (`shared/.../brand/BrandColor.kt` builds the shades and keeps them readable). Everything else stays as above,
+`primary`, `primaryHover`, `primaryActive`, `primarySubtle`, `onPrimary`, `focusRing`, `textLink` and the side menu's
+`sidebarActive` / `onSidebarActive`, for light and dark (`shared/.../brand/BrandColor.kt` builds the shades and keeps them readable). Everything else stays as above,
 including `info`, `chart1` and the splash screen. So a screen that means "blue" whatever the garage uses must read
 `info` or `chart1`, not `primary`.
 
@@ -124,14 +127,17 @@ Z-order needs no tokens in Compose: dialogs, sheets, menus and toasts are window
 | `GmFieldGroup` | `.cn-field-group` | fields 20dp apart |
 | `GmTabs` | `.cn-tabs-*` | `style` Underline (sections) or Segmented (views of one list), `GmTab(label, count)` |
 | `GmTopBar` | page header | `title`, `onBack`, `subtitle`, `monoTitle`, `divider`, `actions` |
-| `GmBottomNav` | — (web uses a sidebar) | `GmNavItem(label, icon)` |
+| `GmAppBar` | phone header in `app-shell.tsx` | matte bar: menu button (`onMenu`), white wordmark, `actions` (`GmAppBarButton`); pads for the status bar |
+| `GmNavDrawer` | `mobile-nav.tsx` sheet + `sidebar-nav.tsx` | side menu around the content: `state`, `groups: List<GmMenuGroup>` of `GmMenuEntry(key, label, icon)`, `selectedKey`, `onSelect`, `context` (garage · branch), `gesturesEnabled`, `footer`; Back closes it |
+| `GmMenuRow` | `nav-link.tsx` | a 40dp menu row, blue fill when `selected`; for a drawer `footer` |
+| `GmBottomNav` | `bottom-nav.tsx` | `GmNavItem(label, icon)`. Not used by the app since the side menu replaced it |
 | `GmMenu`, `GmMenuItem`, `GmOverflowMenu` | `.cn-dropdown-menu-*` | `destructive` items, icons |
 | `GmFilterChip` | FilterChips | `selected`, `count` |
 | `GmCard` | `.cn-card` | `title`, `description`, `headerAction`, `footer`, `compact`, `onClick`, `contentPadding` |
 | `GmListRow` | `.cn-item` | `title`, `description`, `meta` (`metaIsError`), `leading`, `trailing`, `titleTrailing`, `showChevron`, `onClick` |
 | `GmKeyValue` | — | `label`, `value`, `mono`, `numeric`, `trailing` |
 | `GmStatCard`, `GmStatGrid` | StatCard | figure shrinks 24→18sp in narrow cards; 2 per row on phones, 4 from 600dp, or a fixed `columns` (3 counts in one row); `hintTone` for a trend, optional `icon`, `onClick` |
-| `GmBarChart`, `GmLineChart`, `GmDonutChart`, `GmProgressRing`, `GmMeter`, `GmLegend` | charts | series colours `chart1`…`chart5` in order (`GmColors.series(i)`), earlier periods `chartMuted`; bars grow in with `GmMotion.chart`; `contentDescription` (required) says what the chart shows |
+| `GmBarChart`, `GmLineChart`, `GmDonutChart`, `GmProgressRing`, `GmMeter`, `GmLegend` | charts | series colours `chart1`…`chart5` in order (`GmColors.series(i)`), earlier periods `chartMuted`; a `GmChartSegment` can bring its own `color` (a status donut) and `legendValue` (a count); bars grow in with `GmMotion.chart`; `contentDescription` (required) says what the chart shows |
 | `GmIconTile` | — | icon on a 6dp tinted square; `tone` only when it means something, else muted |
 | `GmTimeline`, `GmTimelineEntry` | — | events joined by a hairline; square markers coloured by `tone`, the title carries the meaning |
 | `GmTable`, `GmColumn` | `.cn-table-*` | a table from 600dp, stacked rows below; `align` End for numbers |
@@ -184,7 +190,7 @@ The app is designed and checked at 360dp (phone), 600dp (small tablet: the gate 
 - **Tabs:** underline tabs scroll sideways when they don't fit; segmented tabs share the width.
 - **Buttons:** sticky action bars split the width equally; `fullWidth` on phones for a form's main action.
 - **Dialogs and sheets:** dialogs keep a 16dp margin on phones; sheets are full width.
-- **Navigation:** bottom navigation on phones. A tablet navigation rail is planned when the first tablet screen (QC, gate) is built.
+- **Navigation:** as the web on a phone: the matte `GmAppBar` with the menu button over each section, and the `GmNavDrawer` side menu with the sections in the web's groups. Screens opened from a section cover the app bar with their own Back `GmTopBar`. A permanent side menu on tablets is planned with the first tablet screen.
 
 ## Accessibility
 
@@ -206,8 +212,8 @@ Built in, so screens get it by using the components:
 | --- | --- | --- |
 | Font | SJ Pro, Latin subset; platform mono for codes | The subset keeps the app small (about 350 KB for five weights). **Open: confirm the SJ Pro licence covers embedding in a distributed app before a store release.** |
 | Default field height | 48dp | Phones are touch-only; the web uses 48 on tablets for the same reason |
-| Navigation | Bottom navigation | Phones have no room for the matte sidebar |
+| Navigation | Side menu behind a menu button, as the web below 768px | Same groups and order as the web's sidebar |
 | Hover | Pressed state uses the web's hover colour | Touch screens have no hover |
-| Dark mode | Follows the system | The web has tokens but no toggle yet |
+| Dark mode | Profile → Appearance: Light Mode (default), Dark Mode or System Default | The web has tokens but no toggle yet |
 | Tablet layout | Content capped and centred | A navigation rail and two-pane detail screens come with the first tablet screen |
 | Not built yet | Multi-select, date range, file upload, stepper, pagination, breadcrumbs, tooltip | No v1 screen needs them (lists scroll and refresh instead of paginating; the camera flow will define upload). Add each with its first screen. |

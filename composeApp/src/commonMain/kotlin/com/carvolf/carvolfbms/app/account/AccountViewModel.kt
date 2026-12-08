@@ -6,6 +6,8 @@ import com.carvolf.carvolfbms.app.signin.BiometricLock
 import com.carvolf.carvolfbms.app.signin.UnlockResult
 import com.carvolf.carvolfbms.shared.api.ApiException
 import com.carvolf.carvolfbms.shared.api.Me
+import com.carvolf.carvolfbms.shared.settings.ThemeMode
+import com.carvolf.carvolfbms.shared.settings.ThemeStore
 import com.carvolf.carvolfbms.shared.auth.AuthRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -17,7 +19,11 @@ sealed interface AccountState {
     data class Failed(val message: String) : AccountState
 }
 
-class AccountViewModel(private val auth: AuthRepository, private val lock: BiometricLock) : ViewModel() {
+class AccountViewModel(
+    private val auth: AuthRepository,
+    private val lock: BiometricLock,
+    private val theme: ThemeStore,
+) : ViewModel() {
     private val _state = MutableStateFlow<AccountState>(AccountState.Loading)
     val state: StateFlow<AccountState> = _state
 
@@ -28,6 +34,10 @@ class AccountViewModel(private val auth: AuthRepository, private val lock: Biome
     private val _biometricMessage = MutableStateFlow<String?>(null)
     val biometricMessage: StateFlow<String?> = _biometricMessage
     private var biometricBusy = false
+
+    val themeMode: StateFlow<ThemeMode> = theme.mode
+
+    fun setThemeMode(mode: ThemeMode) = theme.set(mode)
 
     init {
         load()

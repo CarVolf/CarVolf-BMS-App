@@ -1,6 +1,24 @@
 package com.carvolf.carvolfbms.app.modules.dashboard
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import com.carvolf.carvolfbms.app.ghostm.components.GmBarChart
+import com.carvolf.carvolfbms.app.ghostm.components.GmChartSegment
+import com.carvolf.carvolfbms.app.ghostm.components.GmDonutChart
+import com.carvolf.carvolfbms.app.ghostm.components.GmInset
+import com.carvolf.carvolfbms.app.ghostm.components.GmKeyValue
+import com.carvolf.carvolfbms.app.ghostm.components.GmOption
+import com.carvolf.carvolfbms.app.ghostm.components.GmSelectField
+import com.carvolf.carvolfbms.app.ghostm.components.GmTab
+import com.carvolf.carvolfbms.app.ghostm.components.GmTabs
+import com.carvolf.carvolfbms.app.modules.ModuleNav
+import com.carvolf.carvolfbms.app.modules.backAction
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -39,33 +57,23 @@ import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
 import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
 import com.carvolf.carvolfbms.app.modules.LocalModuleNav
+import com.carvolf.carvolfbms.app.modules.linkTo
 import com.carvolf.carvolfbms.app.modules.Module
 import com.carvolf.carvolfbms.app.modules.ScreenDef
 
-// Design: CRM Reference / "02 — Dashboard (Mobile)". Sample data mirrors the design copy.
+// Design: the web's Overview (/overview) on a phone; 02.2 and 02.3 from CRM Reference / "02 — Dashboard (Mobile)".
+// Sample data until the dashboard API exists.
 val DashboardModule = Module(
     "02", "Dashboard", GmIcons.ChartLine,
     listOf(
-        ScreenDef("02.1", "Dashboard Overview") { DashboardOverviewScreen() },
+        ScreenDef("02.1", "Overview") { DashboardOverviewScreen() },
         ScreenDef("02.2", "Staff Analytics") { StaffAnalyticsScreen() },
         ScreenDef("02.3", "Branch Analytics") { BranchAnalyticsScreen() },
     ),
 )
 
-// The signed-in user, as the old sample session had it, until module screens read the real session.
-private const val USER_NAME = "Sufiyan"
-private const val GARAGE = "CarVolf Garage"
+// The branch the sample data is for, until the screen reads the real session.
 private const val BRANCH = "Mumbai Workshop"
-private const val ROLE = "Admin"
-
-/** A page section heading with one text action on the right ("Analytics", "View All"). */
-@Composable
-private fun SectionHeader(title: String, action: String, onAction: () -> Unit) {
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(title, style = GmType.h4, color = GmTheme.colors.textPrimary, modifier = Modifier.weight(1f).semantics { heading() })
-        GmButton(action, onClick = onAction, variant = ButtonVariant.Ghost, size = ButtonSize.Small)
-    }
-}
 
 /** Ranked people or branches: rank, avatar, name, a detail line and a star rating. */
 private data class Ranked(val name: String, val detail: String, val rating: String)
@@ -96,71 +104,179 @@ private fun RankedList(title: String, items: List<Ranked>) {
     }
 }
 
-/* ---------- 02.1 Dashboard Overview ---------- */
+/* ---------- 02.1 Overview, as the web's /overview ---------- */
 
-private data class UpcomingVehicle(val model: String, val plate: String, val owner: String, val year: String, val fuel: String, val slot: String)
+private val PERIODS = listOf(
+    "Today" to "8 Dec 2026",
+    "Yesterday" to "7 Dec 2026",
+    "Last 7 Days" to "2 Dec – 8 Dec 2026",
+    "This Month" to "1 Dec – 31 Dec 2026",
+    "Last Month" to "1 Nov – 30 Nov 2026",
+    "This Quarter" to "1 Oct – 31 Dec 2026",
+    "This Financial Year" to "1 Apr 2026 – 31 Mar 2027",
+)
 
-private val upcoming = listOf(
-    UpcomingVehicle("BMW M5 Competition", "RJ14-UF-9666", "Sufiyan Jin", "2023", "Petrol", "10:30 am"),
-    UpcomingVehicle("Volkswagen Polo GT", "RJ14-UF-0666", "Aarav Mehta", "2020", "Diesel", "12:00 pm"),
-    UpcomingVehicle("Hyundai Creta", "MH02-BK-4521", "Priya Sharma", "2024", "Petrol", "3:15 pm"),
+/** The web's Quick Operations, each shown only when its screen is open to this person. */
+private val quickOperations = listOf(
+    Triple("New Check-In", GmIcons.CirclePlus, "06.1"),
+    Triple("Add Customer & Vehicle", GmIcons.UserPlus, "04.1"),
+    Triple("Create Estimate", GmIcons.FilePlus, "09.3"),
+)
+
+private val revenueTrend = listOf("Jul" to 9.8f, "Aug" to 11.2f, "Sep" to 10.4f, "Oct" to 12.9f, "Nov" to 11.7f, "Dec" to 12.45f)
+
+private data class PendingInvoice(val invoice: String, val customer: String, val overdue: String, val overdueIsLate: Boolean, val due: String)
+
+private val pendingInvoices = listOf(
+    PendingInvoice("INV-2026-0311", "Rahul Sharma", "12 days", true, "₹13,222"),
+    PendingInvoice("INV-2026-0307", "Priya Nair", "Due 14 Dec 2026", false, "₹8,450"),
+    PendingInvoice("INV-2026-0298", "Amit Verma", "31 days", true, "₹18,500"),
+)
+
+private data class Activity(val summary: String, val actor: String, val time: String)
+
+private val activity = listOf(
+    Activity("Checked in MH02-BK-4521 for periodic service", "Neha Gupta", "10 min ago"),
+    Activity("Job card JC-0418 marked complete", "Akram Khan", "42 min ago"),
+    Activity("Payment of ₹13,222 received for INV-2026-0311", "Neha Gupta", "1 h ago"),
+    Activity("Estimate EST-0207 approved by customer", "Sufiyan", "3 h ago"),
+)
+
+private data class Engineer(val name: String, val completed: Int, val active: Int, val turnaround: String, val rework: String)
+
+private val engineers = listOf(
+    Engineer("Sufiyan Jin", 18, 3, "5h 20m", "5.6% (1/18)"),
+    Engineer("Akram Khan", 15, 2, "6h 05m", "0% (0/15)"),
+    Engineer("Rohan Patil", 12, 4, "7h 40m", "8.3% (1/12)"),
+    Engineer("Vikram Singh", 8, 1, "6h 55m", "12.5% (1/8)"),
 )
 
 @Composable
 private fun DashboardOverviewScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
+    var tab by rememberSaveable { mutableIntStateOf(0) }
+    var period by rememberSaveable { mutableStateOf("This Month") }
+    val range = PERIODS.first { it.first == period }.second
     GmPage(topBar = {
-        GmTopBar(GARAGE, actions = { GmAvatar(USER_NAME, size = AvatarSize.Large, modifier = Modifier.padding(end = GmSpacing.sm)) })
+        Column {
+            GmTopBar("Overview", subtitle = "$BRANCH · $period, $range", onBack = nav.backAction, divider = false)
+            GmTabs(listOf(GmTab("Overview"), GmTab("Engineer Performance")), tab, { tab = it })
+        }
     }) {
         GmPageColumn {
-            Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
-                Text("Hello, $USER_NAME", style = GmType.h2, color = colors.textPrimary)
-                Text("$BRANCH · $ROLE Panel", style = GmType.bodySmall, color = colors.textMuted)
+            GmSelectField(PERIODS.map { GmOption(it.first, it.first) }, period, { period = it }, label = null)
+            if (tab == 0) OverviewTab(nav, period) else EngineerPerformanceTab(period)
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun OverviewTab(nav: ModuleNav, period: String) {
+    val colors = GmTheme.colors
+    val periodLabel = period.lowercase()
+    Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
+        GmStatGrid(content = listOf(
+            { m -> GmStatCard("Total Revenue", "₹12,45,000", m, hint = "86 invoices issued $periodLabel") },
+            { m -> GmStatCard("Active Jobs", "24", m, hint = "3 awaiting parts") },
+            { m -> GmStatCard("Vehicles in Workshop", "16", m, hint = "4 ready for delivery") },
+            { m -> GmStatCard("Pending Payments", "₹4,25,000", m, hint = "21 invoices · 6 overdue") },
+        ))
+        GmStatCard("Customer Rating", "4.3 / 5", Modifier.fillMaxWidth(), hint = "38 ratings $periodLabel · Service 4.1", icon = GmIcons.Star)
+    }
+
+    val operations = quickOperations.filter { nav.canOpen(it.third) }
+    if (operations.isNotEmpty()) GmCard(title = "Quick Operations") {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm), verticalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
+            operations.forEach { (label, icon, id) ->
+                GmButton(label, onClick = { nav.open(id) }, variant = ButtonVariant.Outline, size = ButtonSize.Small, leadingIcon = icon)
             }
-            GmSection("Quick Actions") {
-                Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
-                    QuickAction("New Booking", GmIcons.CirclePlus, Modifier.weight(1f)) { nav.open("06.1") }
-                    QuickAction("Add Customer", GmIcons.UserPlus, Modifier.weight(1f)) { nav.open("04.1") }
-                    QuickAction("Create Estimate", GmIcons.FilePlus, Modifier.weight(1f)) { nav.open("09.3") }
+        }
+    }
+
+    GmCard(title = "Revenue Trend · Last 6 Months") {
+        GmBarChart(
+            values = revenueTrend.map { it.second },
+            labels = revenueTrend.map { it.first },
+            contentDescription = "Invoiced by month, July to December: highest ₹12.9 lakh in October, ₹12.45 lakh this month",
+        )
+    }
+
+    GmCard(title = "Workshop Status") {
+        Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.lg)) {
+            GmDonutChart(
+                segments = listOf(
+                    GmChartSegment("Checked In", 5f, colors.neutral, "5"),
+                    GmChartSegment("Waiting", 3f, colors.warning, "3"),
+                    GmChartSegment("In Progress", 12f, colors.chart1, "12"),
+                    GmChartSegment("Ready for Delivery", 4f, colors.success, "4"),
+                ),
+                contentDescription = "Workshop status: 24 jobs. 5 checked in, 3 waiting, 12 in progress, 4 ready for delivery",
+                center = "24",
+            )
+            GmInset {
+                Row(Modifier.fillMaxWidth()) {
+                    GmKeyValue("Vehicles in Workshop", "16", Modifier.weight(1f), numeric = true)
+                    GmKeyValue("Ready for Delivery", "4", Modifier.weight(1f), numeric = true)
                 }
             }
-            Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
-                SectionHeader("Today's Hub Performance", "Analytics") { nav.open("02.2") }
-                GmStatGrid(content = listOf(
-                    { m -> GmStatCard("Total Vehicles", "16", m, hint = "-2 vs yesterday", hintTone = Tone.Error, icon = GmIcons.Car) },
-                    { m -> GmStatCard("Active Jobs", "24", m, hint = "4 in progress", icon = GmIcons.Wrench) },
-                    { m -> GmStatCard("Pending Approvals", "7 Estimates", m, hint = "Action required", hintTone = Tone.Warning, icon = GmIcons.FileText) },
-                    { m -> GmStatCard("Revenue", "₹12.45L", m, hint = "+12.5% vs last week", hintTone = Tone.Success, icon = GmIcons.IndianRupee) },
-                ))
-            }
-            GmCard(
-                title = "Upcoming Vehicles",
-                contentPadding = false,
-                headerAction = { GmButton("View All", onClick = { nav.open("06.2") }, variant = ButtonVariant.Ghost, size = ButtonSize.Small) },
-            ) {
-                upcoming.forEachIndexed { i, v ->
-                    if (i > 0) GmDivider()
-                    GmListRow(
-                        v.model,
-                        description = "${v.owner} · ${v.year} · ${v.fuel}",
-                        meta = "Slot ${v.slot}",
-                        leading = { GmIconTile(GmIcons.Car) },
-                        trailing = { GmPlate(v.plate) },
-                        onClick = { nav.open("05.2") },
-                    )
-                }
-            }
+        }
+    }
+
+    GmCard(
+        title = "Pending Payments",
+        contentPadding = false,
+        headerAction = nav.linkTo("15.2")?.let { viewAll ->
+            { GmButton("View All", onClick = viewAll, variant = ButtonVariant.Ghost, size = ButtonSize.Small) }
+        },
+    ) {
+        pendingInvoices.forEachIndexed { i, p ->
+            if (i > 0) GmDivider()
+            GmListRow(
+                p.customer,
+                description = p.invoice,
+                meta = p.overdue,
+                metaIsError = p.overdueIsLate,
+                trailing = { Text(p.due, style = GmType.numeric, color = colors.textPrimary) },
+                onClick = nav.linkTo("14.2"),
+            )
+        }
+    }
+
+    GmCard(title = "Recent Activity", contentPadding = false) {
+        activity.forEachIndexed { i, a ->
+            if (i > 0) GmDivider()
+            GmListRow(a.summary, description = a.actor, trailing = { Text(a.time, style = GmType.bodySmall, color = colors.textMuted) })
         }
     }
 }
 
 @Composable
-private fun QuickAction(label: String, icon: ImageVector, modifier: Modifier, onClick: () -> Unit) {
-    GmCard(modifier, compact = true, onClick = onClick) {
-        GmIconTile(icon)
-        Text(label, style = GmType.label, color = GmTheme.colors.textPrimary)
+private fun EngineerPerformanceTab(period: String) {
+    val colors = GmTheme.colors
+    GmCard(contentPadding = false) {
+        engineers.sortedByDescending { it.completed }.forEachIndexed { i, e ->
+            if (i > 0) GmDivider()
+            GmListRow(
+                e.name,
+                description = "Active ${e.active} · Avg. Turnaround ${e.turnaround}",
+                meta = "Rework Rate ${e.rework}",
+                leading = { GmAvatar(e.name) },
+                trailing = {
+                    Column(horizontalAlignment = Alignment.End) {
+                        Text(e.completed.toString(), style = GmType.numeric, color = colors.textPrimary)
+                        Text("Jobs Completed", style = GmType.bodySmall, color = colors.textMuted)
+                    }
+                },
+            )
+        }
     }
+    Text(
+        "Jobs Completed counts Job Cards completed ${period.lowercase()}. Avg. Turnaround runs from work started to work " +
+            "marked complete, before QC. Rework Rate is the share of completed Job Cards sent back by QC.",
+        style = GmType.bodySmall,
+        color = colors.textMuted,
+    )
 }
 
 /* ---------- 02.2 Staff Analytics ---------- */
