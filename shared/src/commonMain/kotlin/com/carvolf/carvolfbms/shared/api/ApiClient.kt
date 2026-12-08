@@ -136,7 +136,10 @@ class ApiClient(
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            throw ApiException(0, ApiException.NETWORK, "Can't reach CarVolf. Check the connection and try again.")
+            // The cause goes to the log (logcat on Android) so a failure that never reaches the server can be
+            // told apart: DNS, TLS, timeout, or a bug building the request. It names no body, so no password.
+            println("CarVolf API: request failed before an answer: $e")
+            throw ApiException(0, ApiException.NETWORK, "Can't reach CarVolf. Check the connection and try again.", cause = e)
         }
         val text = response.bodyAsText()
         if (response.status.isSuccess()) {
