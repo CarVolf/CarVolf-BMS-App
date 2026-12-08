@@ -2,6 +2,7 @@ package com.carvolf.carvolfbms.app
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -40,7 +41,8 @@ import com.carvolf.carvolfbms.app.jobs.JobCardScreen
 import com.carvolf.carvolfbms.app.jobs.JobCardsScreen
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
 import com.carvolf.carvolfbms.app.modules.AppScope
-import com.carvolf.carvolfbms.app.modules.GatePassScreen
+import com.carvolf.carvolfbms.app.gatepass.GatePassListScreen
+import com.carvolf.carvolfbms.app.gatepass.GateScreen
 import com.carvolf.carvolfbms.app.modules.ModuleScreenHost
 import com.carvolf.carvolfbms.app.modules.ModulesScreen
 import com.carvolf.carvolfbms.app.signin.BiometricLock
@@ -60,6 +62,7 @@ import org.koin.compose.koinInject
 @Serializable data object DesignSystemRoute
 @Serializable data object ModulesRoute
 @Serializable data object GatePassRoute
+@Serializable data class GateRoute(val number: String = "")
 @Serializable data class ModuleScreenRoute(val id: String)
 
 private val JOBS_TAB = GmNavItem("Jobs", GmIcons.Wrench) to JobsRoute
@@ -155,7 +158,7 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
         systemBarInsets = false,
         topBar = {
             // Jobs draws its own bar so its tabs can join it; full-screen routes draw theirs.
-            if (current >= 0 && tabs[current].second != JobsRoute) GmTopBar(tabs[current].first.label)
+            if (current >= 0 && tabs[current].second != JobsRoute && tabs[current].second != GatePassRoute) GmTopBar(tabs[current].first.label)
         },
         bottomBar = {
             if (current >= 0) GmBottomNav(tabs.map { it.first }, current, onSelect = { index ->
@@ -182,7 +185,20 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
                     AccountScreen(onOpenDesignSystem = if (environment.developerTools) ({ nav.navigate(DesignSystemRoute) }) else null)
                 }
                 if (environment.developerTools) composable<DesignSystemRoute> { GhostMScreen(onBack = { nav.popBackStack() }) }
-                if (GATE_TAB in tabs) composable<GatePassRoute> { GatePassScreen(onOpen = { nav.navigate(ModuleScreenRoute(it)) }) }
+                if (GATE_TAB in tabs) composable<GatePassRoute> {
+                    // Gate Pass draws its own bar (the Scan button lives there). Demo mode has no session to read passes with.
+                    if (access == null) Column(Modifier.fillMaxSize()) {
+                        GmTopBar("Gate Pass")
+                        GmEmptyState("Sign in to see gate passes and scan them at the gate.", icon = GmIcons.ScanLine)
+                    } else GatePassListScreen(
+                        canScan = AppScope.canScanGatePass(access),
+                        onScan = { nav.navigate(GateRoute()) },
+                        onOpenPass = { nav.navigate(GateRoute(it)) },
+                    )
+                }
+                if (access != null && AppScope.canScanGatePass(access)) composable<GateRoute> {
+                    GateScreen(onBack = { nav.popBackStack() }, startNumber = it.toRoute<GateRoute>().number)
+                }
                 composable<ModulesRoute> { ModulesScreen(onOpen = { nav.navigate(ModuleScreenRoute(it)) }, access = access, onExitDemo = onExitDemo) }
                 composable<ModuleScreenRoute> {
                     ModuleScreenHost(

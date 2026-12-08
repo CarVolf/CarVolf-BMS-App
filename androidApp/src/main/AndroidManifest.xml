@@ -4,6 +4,9 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Fingerprint unlock (AndroidBiometricLock): the platform BiometricPrompt needs it; nothing adds it for us. -->
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <!-- GP Scanner: reads the QR on a printed gate pass. Not required: without a camera the gate uses pass number and OTP. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
 
     <application
         android:name=".CarVolfApplication"

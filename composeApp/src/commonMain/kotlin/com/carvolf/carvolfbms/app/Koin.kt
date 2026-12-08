@@ -1,6 +1,8 @@
 package com.carvolf.carvolfbms.app
 
 import com.carvolf.carvolfbms.app.account.AccountViewModel
+import com.carvolf.carvolfbms.app.gatepass.GatePassListViewModel
+import com.carvolf.carvolfbms.app.gatepass.GateViewModel
 import com.carvolf.carvolfbms.app.jobs.JobCardViewModel
 import com.carvolf.carvolfbms.app.jobs.JobCardsViewModel
 import com.carvolf.carvolfbms.app.signin.BiometricLock
@@ -34,4 +36,6 @@ fun appModule(
     viewModelOf(::AccountViewModel)
     viewModelOf(::JobCardsViewModel)
     viewModel { (id: String) -> JobCardViewModel(id, get()) }
+    viewModelOf(::GatePassListViewModel)
+    viewModel { (number: String) -> GateViewModel(get(), number.ifBlank { null }) }
 }
