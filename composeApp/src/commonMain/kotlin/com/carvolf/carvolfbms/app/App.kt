@@ -39,6 +39,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.carvolf.carvolfbms.app.account.AccountScreen
 import com.carvolf.carvolfbms.app.ghostm.GhostMTheme
+import com.carvolf.carvolfbms.app.ghostm.GmBrandTheme
 import com.carvolf.carvolfbms.app.ghostm.GmIcons
 import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
 import com.carvolf.carvolfbms.app.ghostm.components.GmButton
@@ -64,7 +65,6 @@ import com.carvolf.carvolfbms.app.signin.BiometricLock
 import com.carvolf.carvolfbms.app.signin.SignInScreen
 import com.carvolf.carvolfbms.app.signin.UnlockScreen
 import com.carvolf.carvolfbms.shared.settings.ThemeStore
-import com.carvolf.carvolfbms.shared.settings.parseBrandColor
 import com.carvolf.carvolfbms.shared.api.Access
 import com.carvolf.carvolfbms.shared.api.ApiException
 import com.carvolf.carvolfbms.shared.api.rights
@@ -138,12 +138,9 @@ fun App(startScreen: String? = null, onSystemBarsChange: (SystemBars) -> Unit = 
     var appBarShown by remember { mutableStateOf(false) }
     val bars = SystemBars(statusBarDark = dark || appBarShown, navigationBarDark = dark)
     LaunchedEffect(bars) { onSystemBarsChange(bars) }
-    // A paid garage's own colour (from /me) while signed in to it; the CarVolf blue otherwise, sign-in included.
     val auth = koinInject<AuthRepository>()
     val signedIn by auth.signedIn.collectAsStateWithLifecycle()
-    val me by auth.current.collectAsStateWithLifecycle()
-    val brand = if (signedIn) parseBrandColor(me?.garage?.brandColor) else null
-    CompositionLocalProvider(LocalAppBarShown provides { appBarShown = it }) { GhostMTheme(dark = dark, brandColor = brand) {
+    CompositionLocalProvider(LocalAppBarShown provides { appBarShown = it }) { GhostMTheme(dark = dark) {
         val environment = koinInject<AppEnvironment>()
         val lock = koinInject<BiometricLock>()
         val locked by lock.locked.collectAsStateWithLifecycle()
@@ -184,7 +181,10 @@ private fun SignedIn(startScreen: String?) {
         loaded != null -> {
             val access = loaded.rights
             // New sections can need a new start destination: rebuild navigation when the set changes.
-            key(sectionsFor(access).map { it.item.key }) { Main(access = access, startScreen = startScreen) }
+            // A paid garage's own colour replaces CarVolf blue once signed in (sign-in and this spinner stay blue).
+            GmBrandTheme(loaded.garage?.brandColor) {
+                key(sectionsFor(access).map { it.item.key }) { Main(access = access, startScreen = startScreen) }
+            }
         }
         // Sign Out too: a saved garage or branch the server now refuses would otherwise leave no way out.
         error != null -> GmPage {

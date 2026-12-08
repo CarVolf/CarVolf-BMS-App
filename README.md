@@ -36,10 +36,9 @@ Release builds always use `https://garage.carvolf.com`. Debug builds read `local
 sdk.dir=/Users/<you>/Library/Android/sdk
 # Default: the local garage app (BMS-CarVolf, apps/garage) as the emulator sees it; run it on :6002 with MOBILE_API_ENABLED=true.
 carvolf.apiBaseUrl=http://10.0.2.2:6002
-# Staging instead: the garage Preview plus its Protection Bypass for Automation secret.
-# carvolf.apiBaseUrl=https://cvbms-garage.vercel.app
-# carvolf.vercelBypass=<secret from Vercel>
 ```
+
+Staging is no longer deployed (since 8 Dec 2026): the garage web app deploys only from `main`, to production. Point debug builds at your local garage app, not at a hosted staging.
 
 On a phone connected by USB, `10.0.2.2` doesn't exist: forward the port and use `localhost` instead (the forward lasts until the cable is unplugged):
 
@@ -51,7 +50,7 @@ On a phone connected by USB, `10.0.2.2` doesn't exist: forward the port and use 
 carvolf.apiBaseUrl=http://localhost:6002
 ```
 
-Only debug builds include the bypass secret, and only debug builds allow plain HTTP (to `10.0.2.2` and `localhost`).
+Only debug builds allow plain HTTP (to `10.0.2.2` and `localhost`).
 
 ## What works today
 

@@ -161,7 +161,7 @@ private fun Foundations() {
         Swatches("Status", c.success to "success", c.warning to "warning", c.error to "error", c.info to "info", c.pending to "pending", c.neutral to "neutral")
         Swatches("Disabled", c.disabledBackground to "disabledBackground", c.disabledText to "disabledText")
         // A paid garage's own colour replaces the primary family; this shows a sample brand's shades for this theme.
-        val brand = c.withBrand(0xE11D48)
+        val brand = c.withBrand("#E11D48")
         Swatches("Brand Colour (#E11D48)", brand.primary to "primary", brand.primaryHover to "primaryHover", brand.primaryActive to "primaryActive", brand.primarySubtle to "primarySubtle", brand.textLink to "textLink")
         Swatches("Side Menu", c.sidebar to "sidebar", c.sidebarHover to "sidebarHover", c.sidebarText to "sidebarText", c.sidebarTextStrong to "sidebarTextStrong", c.sidebarLabel to "sidebarLabel", c.sidebarIcon to "sidebarIcon", c.sidebarActive to "sidebarActive")
         Swatches("Charts", c.chart1 to "chart1", c.chart2 to "chart2", c.chart3 to "chart3", c.chart4 to "chart4", c.chart5 to "chart5", c.chartMuted to "chartMuted")

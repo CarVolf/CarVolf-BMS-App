@@ -64,7 +64,12 @@ Domain mappings that use the system stay outside it: `app/ui/Status.kt` (job and
 
 "Secondary" in the Ghost-UI sense is the grey `muted` fill (`ButtonVariant.Secondary`). The brand red (`brandSecondary`) is for charts and brand moments only: never errors, which use `error`.
 
-**Brand colour.** A garage with an active subscription can set its own primary colour on the web (`/me` → `garage.brandColor`, "#RRGGBB"). `GhostMTheme(brandColor = …)` then replaces only the primary family: `primary`, `primaryHover`, `primaryActive`, `primarySubtle`, `onPrimary`, `focusRing`, `textLink`, and the menu's `sidebarActive` / `onSidebarActive`. `brandShades()` (shared, `settings/BrandColor.kt`) works the shades out and nudges each one until it reads (fills 3:1 against the page, text on them 4.5:1, links 4.5:1), so a pale or very dark choice still works. Status colours and charts keep the CarVolf palette. Signed out, the app is always CarVolf blue.
+**Garage brand colour.** A garage on an active subscription can set its own colour on the web (Garage Profile →
+Preferences); `/api/v1/me` sends it as `garage.brandColor`. Once signed in, `GmBrandTheme` swaps the blue for it in
+`primary`, `primaryHover`, `primaryActive`, `primarySubtle`, `onPrimary`, `focusRing`, `textLink` and the side menu's
+`sidebarActive` / `onSidebarActive`, for light and dark (`shared/.../brand/BrandColor.kt` builds the shades and keeps them readable). Everything else stays as above,
+including `info`, `chart1` and the splash screen. So a screen that means "blue" whatever the garage uses must read
+`info` or `chart1`, not `primary`.
 
 `GmPalette` holds the raw scales, the same in both themes: `blue50`…`blue900` and `gray0`…`gray900` (with `gray850`). Screens use the semantic colours above; take a scale step only where none fits (a chart, an illustration).
 
