@@ -8,7 +8,7 @@ plugins {
 /*
  * Per-developer settings live in local.properties at the project root (gitignored):
  *   carvolf.apiBaseUrl=http://10.0.2.2:6002          # debug API; default is the local garage app
- *   carvolf.vercelBypass=<staging bypass secret>      # only when pointing debug at staging
+ *   carvolf.vercelBypass=<Vercel bypass secret>       # unused: staging is no longer deployed (8 Dec 2026)
  * Release builds always use production and never carry the bypass secret.
  */
 val local = Properties().apply {
