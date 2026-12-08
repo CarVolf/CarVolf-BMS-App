@@ -2,7 +2,6 @@ package com.carvolf.carvolfbms.app.modules
 
 import com.carvolf.carvolfbms.app.modules.dashboard.DashboardModule
 import com.carvolf.carvolfbms.app.modules.inventory.InventoryModule
-import com.carvolf.carvolfbms.app.modules.qc.QualityControlModule
 import com.carvolf.carvolfbms.app.modules.settings.SettingsModule
 import com.carvolf.carvolfbms.shared.api.Access
 import com.carvolf.carvolfbms.shared.api.Right
@@ -37,12 +36,12 @@ object AppScope {
     )
 
     /**
-     * The Gate Pass tab. The web's gate pass lives in the Delivery module; a QR scanner (delivery, edit) comes
-     * with its API.
+     * Web module key for delivery: the Gate Pass tab (view) and its GP Scanner (edit), as the web's Delivery list
+     * and `/delivery/gate` (`requireModule("delivery", "edit")`).
      */
-    val gatePass = ScopedModule(QualityControlModule, key = "delivery", title = "Gate Pass", screenIds = setOf("12.5", "12.6"))
+    const val DELIVERY = "delivery"
 
-    private val shipped: List<ScopedModule> = modules + gatePass
+    private val shipped: List<ScopedModule> = modules
 
     private val byScreen: Map<String, ScopedModule> by lazy {
         shipped.flatMap { m -> m.screens.map { it.id to m } }.toMap()
@@ -52,7 +51,10 @@ object AppScope {
     fun visible(access: Access): List<ScopedModule> = modules.filter { access.can(it.key, it.right) }
 
     /** Whether [access] lets this person open the Gate Pass tab. */
-    fun canGatePass(access: Access): Boolean = access.can(gatePass.key, gatePass.right)
+    fun canGatePass(access: Access): Boolean = access.can(DELIVERY)
+
+    /** Whether [access] lets this person use the GP Scanner and release vehicles at the gate. */
+    fun canScanGatePass(access: Access): Boolean = access.can(DELIVERY, Right.Edit)
 
     /** Whether the screen with design id [id] is shipped and [access] lets this person open it. */
     fun canOpen(id: String, access: Access): Boolean = byScreen[id]?.let { access.can(it.key, it.right) } == true

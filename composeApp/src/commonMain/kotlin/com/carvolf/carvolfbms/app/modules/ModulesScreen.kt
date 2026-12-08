@@ -48,13 +48,6 @@ fun ModulesScreen(onOpen: (String) -> Unit, access: Access?, onExitDemo: (() -> 
     }
 }
 
-/** The Gate Pass tab: its screens, which open full-screen. Shown only to people [AppScope.canGatePass] allows. */
-@Composable
-fun GatePassScreen(onOpen: (String) -> Unit) {
-    val gate = AppScope.gatePass
-    GmPageColumn { ModuleCard(gate.module.number, gate.title, gate.module, gate.screens, onOpen) }
-}
-
 @Composable
 private fun ModuleCard(number: String, title: String, module: Module, screens: List<ScreenDef>, onOpen: (String) -> Unit) {
     GmCard(title = "$number · $title", contentPadding = false, headerAction = { GmIconTile(module.icon) }) {
