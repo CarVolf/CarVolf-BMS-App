@@ -12,11 +12,15 @@ enum class Right(val key: String) { View("view"), Create("create"), Edit("edit")
  * their role grants per module. Mirrors the web's `Access` and `can()` (packages/authorization/src/access.ts).
  * It only decides what the app shows; the server still checks every action.
  */
-class Access(val modules: Set<String>, val permissions: Map<String, Set<String>>) {
+class Access(
+    val modules: Set<String>,
+    val permissions: Map<String, Set<String>>,
+    private val owner: Boolean = false,
+) {
 
-    /** The garage has [module] and the person's role grants [right] on it. */
+    /** The garage has [module] and the person's role grants [right] on it; owners have every right on enabled modules. */
     fun can(module: String, right: Right = Right.View): Boolean =
-        module in modules && permissions[module]?.contains(right.key) == true
+        module in modules && (owner || permissions[module]?.contains(right.key) == true)
 
     companion object {
         /** Grants nothing: used while access is unknown or can't be read. */
@@ -26,14 +30,14 @@ class Access(val modules: Set<String>, val permissions: Map<String, Set<String>>
          * Reads `access` leniently: anything missing or of the wrong type grants nothing, so a bad or newer
          * payload can never widen what the app shows.
          */
-        fun from(json: JsonObject?): Access {
+        fun from(json: JsonObject?, owner: Boolean = false): Access {
             if (json == null) return None
             val modules = (json["modules"] as? JsonArray).strings()
             val permissions = (json["permissions"] as? JsonObject)
                 ?.mapValues { (_, rights) -> (rights as? JsonArray).strings() }
                 ?.filterValues { it.isNotEmpty() }
                 .orEmpty()
-            return Access(modules, permissions)
+            return Access(modules, permissions, owner)
         }
 
         private fun JsonArray?.strings(): Set<String> =
@@ -42,4 +46,7 @@ class Access(val modules: Set<String>, val permissions: Map<String, Set<String>>
 }
 
 /** [Me.access] as a typed [Access]; grants nothing when the server sent none. */
-val Me.rights: Access get() = Access.from(access)
+val Me.rights: Access get() = Access.from(access, owner = staff?.roleKey == OWNER_ROLE)
+
+/** Role key supplied by the server for the garage owner. */
+const val OWNER_ROLE = "owner"

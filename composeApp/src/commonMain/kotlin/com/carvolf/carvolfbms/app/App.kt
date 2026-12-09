@@ -1,16 +1,25 @@
 package com.carvolf.carvolfbms.app
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -21,7 +30,11 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.material3.Text
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -34,23 +47,32 @@ import com.carvolf.carvolfbms.app.account.AccountScreen
 import com.carvolf.carvolfbms.app.ghostm.GhostMTheme
 import com.carvolf.carvolfbms.app.ghostm.GmBrandTheme
 import com.carvolf.carvolfbms.app.ghostm.GmIcons
+import com.carvolf.carvolfbms.app.ghostm.components.AvatarSize
+import com.carvolf.carvolfbms.app.ghostm.components.BrandLogo
 import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
+import com.carvolf.carvolfbms.app.ghostm.components.GmAvatar
 import com.carvolf.carvolfbms.app.ghostm.components.GmBottomNav
 import com.carvolf.carvolfbms.app.ghostm.components.GmButton
 import com.carvolf.carvolfbms.app.ghostm.components.GmNavItem
 import com.carvolf.carvolfbms.app.ghostm.components.GmEmptyState
+import com.carvolf.carvolfbms.app.ghostm.components.GmMenu
+import com.carvolf.carvolfbms.app.ghostm.components.GmMenuItem
+import com.carvolf.carvolfbms.app.ghostm.components.GmConfirmDialog
+import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
+import com.carvolf.carvolfbms.app.ghostm.components.LocalGmTopBarInsetHandled
 import com.carvolf.carvolfbms.app.ghostm.components.GmPage
 import com.carvolf.carvolfbms.app.ghostm.components.GmSpinner
 import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
 import com.carvolf.carvolfbms.app.jobs.JobCardScreen
 import com.carvolf.carvolfbms.app.jobs.JobCardsScreen
+import com.carvolf.carvolfbms.app.ghostm.tokens.GmControlSize
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
+import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
 import com.carvolf.carvolfbms.app.modules.AppScope
 import com.carvolf.carvolfbms.app.gatepass.GatePassListScreen
 import com.carvolf.carvolfbms.app.gatepass.GateScreen
 import com.carvolf.carvolfbms.app.modules.ModuleScreenHost
 import com.carvolf.carvolfbms.app.modules.AllScreensScreen
-import com.carvolf.carvolfbms.app.modules.ModuleScreensScreen
 import com.carvolf.carvolfbms.app.modules.ScopedModule
 import com.carvolf.carvolfbms.app.signin.BiometricLock
 import com.carvolf.carvolfbms.app.signin.SignInScreen
@@ -84,7 +106,7 @@ private class Section(val item: GmNavItem, val route: Any, val module: ScopedMod
 
 private val DASHBOARD = Section(GmNavItem("Dashboard", GmIcons.LayoutDashboard), DashboardRoute, AppScope.DASHBOARD)
 private val JOBS = Section(GmNavItem("Job Cards", GmIcons.Wrench), JobsRoute)
-private val PAYMENTS = Section(GmNavItem("Payments", GmIcons.IndianRupee), PaymentsRoute, AppScope.PAYMENTS)
+private val PAYMENTS = Section(GmNavItem("Payment", GmIcons.IndianRupee), PaymentsRoute, AppScope.PAYMENTS)
 private val INVENTORY_SECTION = Section(GmNavItem("Inventory", GmIcons.Package), InventoryRoute, AppScope.INVENTORY)
 private val PROFILE = Section(GmNavItem("Profile", GmIcons.User), AccountRoute)
 
@@ -93,7 +115,7 @@ private val PROFILE = Section(GmNavItem("Profile", GmIcons.User), AccountRoute)
  * has no session for Job Cards to read. Profile is never gated. Gate Pass and Settings open from Profile.
  */
 private fun tabsFor(access: Access?): List<Section> =
-    listOf(DASHBOARD, JOBS, PAYMENTS, INVENTORY_SECTION, PROFILE).filter { tab ->
+    listOf(DASHBOARD, JOBS, INVENTORY_SECTION, PAYMENTS, PROFILE).filter { tab ->
         when {
             tab === PROFILE -> true
             access == null -> tab !== JOBS
@@ -102,12 +124,9 @@ private fun tabsFor(access: Access?): List<Section> =
         }
     }
 
-/**
- * Whether Profile links to Gate Pass and to Settings for [access]; demo mode has no session for Gate Pass. Settings
- * is sample data until its /api/v1 endpoints exist, so only the demo shows it: signed in, nothing shows made-up data.
- */
+/** Gate Pass remains permission-gated. Settings contains only supported personal preferences. */
 private fun canGatePass(access: Access?) = access != null && AppScope.canGatePass(access)
-private fun canSettings(access: Access?) = access == null
+private fun canSettings() = true
 
 /**
  * Root: sign-in until a session exists, then the tabs the person's role allows (from /me access). A 401 anywhere
@@ -165,7 +184,7 @@ private fun SignedIn(startScreen: String?) {
             // New tabs can need a new start destination: rebuild navigation when the set changes.
             // A paid garage's own colour replaces CarVolf blue once signed in (sign-in and this spinner stay blue).
             GmBrandTheme(loaded.garage?.brandColor) {
-                key(tabsFor(access).map { it.item.label } + canGatePass(access) + canSettings(access)) { Main(access = access, startScreen = startScreen) }
+                key(tabsFor(access).map { it.item.label } + canGatePass(access) + canSettings()) { Main(access = access, startScreen = startScreen) }
             }
         }
         // Sign Out too: a saved garage or branch the server now refuses would otherwise leave no way out.
@@ -180,6 +199,50 @@ private fun SignedIn(startScreen: String?) {
         }
         else -> GmPage { Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { GmSpinner() } }
     }
+}
+
+/** The app-wide header keeps branding and the profile menu available on every primary section. */
+@Composable
+private fun AppHeader(
+    userName: String,
+    userRole: String,
+    expanded: Boolean,
+    onAvatarClick: () -> Unit,
+    onDismiss: () -> Unit,
+    onProfile: () -> Unit,
+    onSettings: () -> Unit,
+    onLogout: () -> Unit,
+    logoutLabel: String,
+) {
+    val colors = com.carvolf.carvolfbms.app.ghostm.GmTheme.colors
+    Row(
+        Modifier.fillMaxWidth().background(colors.surface)
+            .windowInsetsPadding(WindowInsets.statusBars)
+            .padding(horizontal = GmSpacing.page, vertical = GmSpacing.xs)
+            .height(GmControlSize.lg),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        BrandLogo(Modifier.width(GmControlSize.lg + GmSpacing.huge + GmSpacing.xl))
+        Spacer(Modifier.weight(1f))
+        Box {
+            Box(
+                Modifier.height(GmControlSize.lg).width(GmControlSize.lg)
+                    .clickable(role = Role.Button, onClick = onAvatarClick)
+                    .semantics { contentDescription = "Open profile menu for $userName" },
+                contentAlignment = Alignment.Center,
+            ) { GmAvatar(userName, size = AvatarSize.Medium) }
+            GmMenu(expanded = expanded, onDismiss = onDismiss) {
+                Text(userName, style = GmType.label, color = colors.textPrimary, modifier = Modifier.padding(horizontal = GmSpacing.md, vertical = GmSpacing.xs))
+                Text(userRole, style = GmType.bodySmall, color = colors.textMuted, modifier = Modifier.padding(horizontal = GmSpacing.md, vertical = GmSpacing.xs))
+                GmDivider()
+                GmMenuItem("View Profile", onClick = onProfile, leadingIcon = GmIcons.User)
+                GmMenuItem("Settings", onClick = onSettings, leadingIcon = GmIcons.Settings)
+                GmDivider()
+                GmMenuItem(logoutLabel, onClick = onLogout, leadingIcon = GmIcons.LogOut, destructive = true)
+            }
+        }
+    }
+    GmDivider()
 }
 
 /**
@@ -198,11 +261,44 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
     val canOpen: (String) -> Boolean = { id -> access == null || AppScope.canOpen(id, access) }
     val openScreen: (String) -> Unit = { id -> nav.navigate(ModuleScreenRoute(id)) }
     val back: () -> Unit = { nav.popBackStack() }
+    val scope = rememberCoroutineScope()
     val gatePass = canGatePass(access)
-    val settings = canSettings(access)
+    val settings = canSettings()
+    val auth = koinInject<AuthRepository>()
+    val me by auth.current.collectAsStateWithLifecycle()
+    var profileMenu by rememberSaveable { mutableStateOf(false) }
+    var confirmLogout by rememberSaveable { mutableStateOf(false) }
+    val userName = me?.staff?.name ?: me?.user?.name ?: "Profile"
+    val userRole = me?.staff?.roleName ?: me?.staff?.roleKey?.replace('_', ' ')?.replaceFirstChar { it.uppercase() } ?: "Garage staff"
 
+    if (confirmLogout) GmConfirmDialog(
+        title = if (me != null) "Sign out?" else "Exit demo?",
+        description = if (me != null) "You'll need to sign in again to access this garage." else "Return to the sign-in screen.",
+        confirmLabel = if (me != null) "Sign Out" else "Exit Demo",
+        destructive = true,
+        onConfirm = {
+            confirmLogout = false
+            if (me != null) scope.launch { auth.signOut() } else onExitDemo?.invoke()
+        },
+        onDismiss = { confirmLogout = false },
+    )
+
+    CompositionLocalProvider(LocalGmTopBarInsetHandled provides true) {
     GmPage(
         systemBarInsets = false,
+        topBar = {
+            AppHeader(
+                userName = userName,
+                userRole = userRole,
+                expanded = profileMenu,
+                onAvatarClick = { profileMenu = true },
+                onDismiss = { profileMenu = false },
+                onProfile = { profileMenu = false; nav.navigate(AccountRoute) },
+                onSettings = { profileMenu = false; nav.navigate(SettingsRoute) },
+                onLogout = { profileMenu = false; confirmLogout = true },
+                logoutLabel = if (me != null) "Sign Out" else "Exit Demo",
+            )
+        },
         bottomBar = {
             if (current >= 0) GmBottomNav(tabs.map { it.item }, current, onSelect = { index ->
                 nav.navigate(tabs[index].route) {
@@ -242,7 +338,7 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
                 if (access != null && AppScope.canScanGatePass(access)) composable<GateRoute> {
                     GateScreen(onBack = back, startNumber = it.toRoute<GateRoute>().number)
                 }
-                if (settings) composable<SettingsRoute> { ModuleScreensScreen(AppScope.SETTINGS, onOpen = openScreen, onBack = back) }
+                if (settings) composable<SettingsRoute> { AppSettingsScreen(onBack = back) }
                 composable<AccountRoute> {
                     GmPage(topBar = { GmTopBar(PROFILE.item.label) }, systemBarInsets = false) {
                         AccountScreen(
@@ -260,5 +356,6 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
                 }
             }
         }
+    }
     }
 }

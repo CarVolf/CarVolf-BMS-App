@@ -32,6 +32,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -53,6 +54,9 @@ import com.carvolf.carvolfbms.app.ghostm.tokens.GmRadius
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmStroke
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
+
+/** The app shell consumes status-bar insets once; child page headers avoid adding them again. */
+val LocalGmTopBarInsetHandled = staticCompositionLocalOf { false }
 
 /*
  * Navigation: the top bar, bottom navigation and the two Ghost-UI tab looks.
@@ -156,7 +160,8 @@ fun GmTopBar(
     actions: @Composable RowScope.() -> Unit = {},
 ) {
     val colors = GmTheme.colors
-    Column(modifier.fillMaxWidth().background(colors.surface).windowInsetsPadding(WindowInsets.statusBars)) {
+    val inset = if (LocalGmTopBarInsetHandled.current) Modifier else Modifier.windowInsetsPadding(WindowInsets.statusBars)
+    Column(modifier.fillMaxWidth().background(colors.surface).then(inset)) {
         Row(
             Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(start = if (onBack != null) GmSpacing.xs else GmSpacing.page, end = GmSpacing.xs),
             verticalAlignment = Alignment.CenterVertically,
