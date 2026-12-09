@@ -24,6 +24,7 @@ import io.ktor.http.isSuccess
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.KSerializer
+import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 
@@ -155,6 +156,75 @@ class ApiClient(
             setBody(OtpBody(otp))
         }
     }
+
+    // ---------- Create Job Card ----------
+
+    /** What Create Job Card offers (job_sheets, create). */
+    suspend fun jobCardFormOptions(): JobCardFormOptions = call(JobCardFormOptions.serializer(), authenticated = true) {
+        http.get("api/v1/options/job-card") { withSession() }
+    }
+
+    /** Vehicles by registration, owner mobile or owner name. The text goes in the body, never the URL. */
+    suspend fun searchVehicles(query: String): List<VehicleOption> =
+        call(ListSerializer(VehicleOption.serializer()), authenticated = true) {
+            http.post("api/v1/check-ins/vehicle-search") { jsonBody(SearchBody(query)) }
+        }
+
+    /** Opens the visit and its job card. A vehicle with an open job comes back as [CreatedJobCard.openJob], creating nothing. */
+    suspend fun createJobCard(body: CreateJobCardBody): Saved<CreatedJobCard> = saved(CreatedJobCard.serializer()) {
+        http.post("api/v1/job-cards") { jsonBody(body) }
+    }
+
+    // ---------- Create Estimate ----------
+
+    /** Open visits at the chosen branch to quote for (estimates, create). */
+    suspend fun estimateJobs(): List<EstimateJob> = call(ListSerializer(EstimateJob.serializer()), authenticated = true) {
+        http.get("api/v1/estimates/open-jobs") { withSession() }
+    }
+
+    suspend fun estimateFormOptions(jobId: String): EstimateFormOptions = call(EstimateFormOptions.serializer(), authenticated = true) {
+        http.get("api/v1/options/estimate") {
+            withSession()
+            parameter("jobId", jobId)
+        }
+    }
+
+    suspend fun createEstimate(body: CreateEstimateBody): Saved<SavedEstimate> = saved(SavedEstimate.serializer()) {
+        http.post("api/v1/estimates") { jsonBody(body) }
+    }
+
+    // ---------- Create Counter Sale ----------
+
+    suspend fun invoiceFormOptions(): InvoiceFormOptions = call(InvoiceFormOptions.serializer(), authenticated = true) {
+        http.get("api/v1/options/invoice") { withSession() }
+    }
+
+    /** Customers by name, mobile or code. The text goes in the body, never the URL. */
+    suspend fun searchBillingCustomers(query: String): List<CustomerOption> =
+        call(ListSerializer(CustomerOption.serializer()), authenticated = true) {
+            http.post("api/v1/invoices/customer-search") { jsonBody(SearchBody(query)) }
+        }
+
+    suspend fun billingCustomer(id: String): BillingCustomer = call(BillingCustomer.serializer(), authenticated = true) {
+        http.get("api/v1/invoices/customers/$id") { withSession() }
+    }
+
+    suspend fun createInvoice(body: CreateInvoiceBody): Saved<SavedInvoice> = saved(SavedInvoice.serializer()) {
+        http.post("api/v1/invoices") { jsonBody(body) }
+    }
+
+    private inline fun <reified B> HttpRequestBuilder.jsonBody(body: B) {
+        withSession()
+        contentType(ContentType.Application.Json)
+        setBody(body)
+    }
+
+    /** A create: the record and the server's message. Never retried here, so a slow answer can't make a second record. */
+    private suspend fun <T> saved(serializer: KSerializer<T>, request: suspend () -> HttpResponse): Saved<T> =
+        decode(authenticated = true, request) { text, _ ->
+            val envelope = json.decodeFromString(Envelope.serializer(serializer), text)
+            Saved(envelope.data, envelope.message)
+        }
 
     private fun HttpRequestBuilder.withSession() {
         session.token()?.let { bearerAuth(it) }

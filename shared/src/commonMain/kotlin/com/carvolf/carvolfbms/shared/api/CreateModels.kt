@@ -1,0 +1,247 @@
+package com.carvolf.carvolfbms.shared.api
+
+import kotlinx.serialization.Serializable
+
+/*
+ * Create Job Card, Create Estimate and Create Counter Sale (POST /api/v1/job-cards, /estimates, /invoices) and
+ * their pickers. Request bodies carry the web form's own values: money as rupee text ("450.50"), GST rates as
+ * basis-point text ("1800"), quantities as text. The server runs the web's action, so its rules and messages apply.
+ * Request fields have no defaults: the client doesn't encode defaults, and every field must reach the server.
+ */
+
+@Serializable
+data class SearchBody(val q: String)
+
+/** A fixed choice from the server: a visit source or a fuel level. */
+@Serializable
+data class Choice(val key: String, val label: String)
+
+@Serializable
+data class StaffOption(val id: String, val name: String)
+
+/** GET /api/v1/options/job-card. */
+@Serializable
+data class JobCardFormOptions(
+    val sources: List<Choice>,
+    val fuelLevels: List<Choice>,
+    val staff: List<StaffOption>,
+    val defaultAdvisorId: String? = null,
+)
+
+@Serializable
+data class OpenJobRef(val id: String, val jobNumber: String)
+
+/** A vehicle from POST /api/v1/check-ins/vehicle-search, with its owner and any open job. */
+@Serializable
+data class VehicleOption(
+    val id: String,
+    val registrationNo: String,
+    val make: String,
+    val model: String,
+    val customerName: String,
+    val customerPhone: String,
+    val lastOdometerKm: Long? = null,
+    val openJob: OpenJobRef? = null,
+)
+
+@Serializable
+data class CreateJobCardBody(
+    val vehicleId: String,
+    val odometerIn: String,
+    val fuelIn: String,
+    val source: String,
+    val complaint: String,
+    val advisorStaffId: String,
+    val engineerStaffId: String,
+    /** YYYY-MM-DD, or "" for none. */
+    val expectedDate: String,
+    val allowSecondOpenJob: Boolean,
+)
+
+@Serializable
+data class OpenJobNumber(val jobNumber: String)
+
+/** POST /api/v1/job-cards: the new job card, or [openJob] when the vehicle already has one and nothing was created. */
+@Serializable
+data class CreatedJobCard(
+    val id: String? = null,
+    val number: String? = null,
+    val jobNumber: String? = null,
+    val openJob: OpenJobNumber? = null,
+)
+
+/** A create's answer: what was made and the server's confirmation, as the web's toast says it. */
+data class Saved<T>(val data: T, val message: String?)
+
+// ---------- Estimates ----------
+
+@Serializable
+data class EstimateRef(val id: String, val number: String? = null, val version: Int? = null)
+
+/** An open visit from GET /api/v1/estimates/open-jobs. A job with [estimate] already has one. */
+@Serializable
+data class EstimateJob(
+    val id: String,
+    val jobNumber: String,
+    val stage: String,
+    val checkedInAt: String,
+    val customerName: String,
+    val vehicle: String,
+    val registrationNo: String,
+    val complaint: String? = null,
+    val estimate: EstimateRef? = null,
+)
+
+/** A catalogue service. [unitPrice] is paise before GST, [taxRate] basis points. */
+@Serializable
+data class CatalogueService(
+    val id: String,
+    val name: String,
+    val category: String? = null,
+    val minutes: Int? = null,
+    val sacCode: String? = null,
+    val unitPrice: Long,
+    val taxRate: Int,
+)
+
+/** A catalogue part with stock [available] at the branch (numeric text). */
+@Serializable
+data class CataloguePart(
+    val id: String,
+    val partNumber: String,
+    val name: String,
+    val brand: String? = null,
+    val unit: String = "nos",
+    val hsnCode: String? = null,
+    val unitPrice: Long,
+    val taxRate: Int,
+    val available: String = "0",
+)
+
+@Serializable
+data class JobRef(val id: String, val jobNumber: String)
+
+/** GET /api/v1/options/estimate?jobId=. [canSend]: the person may Save & Send, not only save a draft. */
+@Serializable
+data class EstimateFormOptions(
+    val job: JobRef,
+    val services: List<CatalogueService>,
+    val parts: List<CataloguePart>,
+    val canSend: Boolean = false,
+)
+
+@Serializable
+data class EstimateServiceLine(
+    /** false = picked from the catalogue ([garageServiceId] set); true = typed by hand. */
+    val custom: Boolean,
+    val garageServiceId: String,
+    val description: String,
+    val minutes: String,
+    val unitPrice: String,
+    val taxRate: String,
+)
+
+/** [partId] "" for a part bought outside, typed by name: billed, not taken from stock. */
+@Serializable
+data class EstimatePartLine(val partId: String, val description: String, val quantity: String, val unitPrice: String, val taxRate: String)
+
+/** [kind]: labour or other. */
+@Serializable
+data class EstimateChargeLine(val kind: String, val description: String, val unitPrice: String, val taxRate: String)
+
+@Serializable
+data class CreateEstimateBody(
+    val jobId: String,
+    val services: List<EstimateServiceLine>,
+    val parts: List<EstimatePartLine>,
+    val charges: List<EstimateChargeLine>,
+    /** amount or percent. */
+    val discountMode: String,
+    val discountValue: String,
+    val withGst: Boolean,
+    val notes: String,
+    /** draft or send. */
+    val intent: String,
+)
+
+@Serializable
+data class SavedEstimate(val id: String, val number: String, val revised: Boolean = false)
+
+// ---------- Counter sales ----------
+
+@Serializable
+data class CustomerOption(val id: String, val name: String, val code: String, val phone: String)
+
+@Serializable
+data class IdLabel(val id: String, val label: String)
+
+/** GET /api/v1/invoices/customers/{id}: the picked customer's GSTIN, state and vehicles. */
+@Serializable
+data class BillingCustomer(
+    val id: String,
+    val name: String,
+    val code: String,
+    val phone: String,
+    val gstin: String? = null,
+    val stateId: String? = null,
+    val vehicles: List<IdLabel> = emptyList(),
+)
+
+@Serializable
+data class StateOption(val id: String, val name: String, val gstCode: String)
+
+/** GET /api/v1/options/invoice. [canIssue]: the person may issue, not only save a draft. */
+@Serializable
+data class InvoiceFormOptions(
+    val services: List<CatalogueService>,
+    val parts: List<CataloguePart>,
+    val states: List<StateOption>,
+    val sellerStateId: String? = null,
+    val terms: String = "",
+    val canIssue: Boolean = false,
+)
+
+/** One counter-sale line. [kind]: service, part, labour or other. */
+@Serializable
+data class InvoiceLineBody(
+    val kind: String,
+    val custom: Boolean,
+    val garageServiceId: String,
+    val partId: String,
+    val description: String,
+    val hsnSac: String,
+    val quantity: String,
+    val unit: String,
+    val unitPrice: String,
+    val discount: String,
+    val taxRate: String,
+)
+
+@Serializable
+data class CreateInvoiceBody(
+    val customerId: String,
+    val vehicleId: String,
+    val customerGstin: String,
+    val placeOfSupplyStateId: String,
+    val withGst: Boolean,
+    val lines: List<InvoiceLineBody>,
+    val dueDate: String,
+    val notes: String,
+    val terms: String,
+    /** draft or issue. */
+    val intent: String,
+)
+
+/** [number] is null for a draft; an issued invoice gets its number. */
+@Serializable
+data class SavedInvoice(val id: String, val number: String? = null)
+
+/** GST rates the web's line editors offer, in basis points. */
+val GST_RATES: List<Int> = listOf(0, 500, 1200, 1800, 2800)
+
+/** Paise as the rupee text a form field holds: 45050 → "450.50", 45000 → "450". */
+fun rupeeText(paise: Long): String {
+    val rupees = paise / 100
+    val rest = paise % 100
+    return if (rest == 0L) rupees.toString() else "$rupees.${rest.toString().padStart(2, '0')}"
+}

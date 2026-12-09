@@ -103,6 +103,7 @@ H5 and H6 are not defined: a phone screen has no use for six heading levels, and
 | `GmRadius` | `xs 4` (checkbox, thumb), `control 6` (every control), `card 16` (cards, dialogs, sheets), `surface 20` |
 | `GmStroke` | `hairline` (1px), `default 1dp`, `focus 2dp`, `focusHalo 3dp` |
 | `GmControlSize` | `xs 28`, `sm 32`, `md 40`, `lg 48`; every touch target is at least 48dp |
+| `GmCardSize` | `stat 96` | minimum height for consistent stat cards |
 | `GmIconSize` | `xs 14`, `sm 16`, `md 20`, `lg 24`, `xl 40` |
 | `GmElevation` | `none`, `overlay 6dp` (menus), `modal 12dp` (dialogs, sheets) |
 | `GmMotion` | `fast 120ms` (press, colour), `medium 180ms` (tabs, switch), `slow 200ms` (overlays, sliding highlight), `chart 900ms` (bars grow in, `chartDelay 80` + `chartStagger 60` per bar); easings `easeOut` (standard), `easeExit`, `easeEmphasized` |
@@ -136,7 +137,7 @@ Z-order needs no tokens in Compose: dialogs, sheets, menus and toasts are window
 | `GmCard` | `.cn-card` | `title`, `description`, `headerAction`, `footer`, `compact`, `onClick`, `contentPadding` |
 | `GmListRow` | `.cn-item` | `title`, `description`, `meta` (`metaIsError`), `leading`, `trailing`, `titleTrailing`, `showChevron`, `onClick` |
 | `GmKeyValue` | — | `label`, `value`, `mono`, `numeric`, `trailing` |
-| `GmStatCard`, `GmStatGrid` | StatCard | figure shrinks 24→18sp in narrow cards; 2 per row on phones, 4 from 600dp, or a fixed `columns` (3 counts in one row); `hintTone` for a trend, optional `icon`, `onClick` |
+| `GmStatCard`, `GmStatGrid` | StatCard | one 20sp figure size, 96dp minimum card height; 2 per row on phones, 4 from 600dp, or a fixed `columns` (3 counts in one row); `hintTone` for a trend, optional `icon`, `onClick` |
 | `GmBarChart`, `GmLineChart`, `GmDonutChart`, `GmProgressRing`, `GmMeter`, `GmLegend` | charts | series colours `chart1`…`chart5` in order (`GmColors.series(i)`), earlier periods `chartMuted`; a `GmChartSegment` can bring its own `color` (a status donut) and `legendValue` (a count); bars grow in with `GmMotion.chart`; `contentDescription` (required) says what the chart shows |
 | `GmIconTile` | — | icon on a 6dp tinted square; `tone` only when it means something, else muted |
 | `GmTimeline`, `GmTimelineEntry` | — | events joined by a hairline; square markers coloured by `tone`, the title carries the meaning |
@@ -186,11 +187,11 @@ The app is designed and checked at 360dp (phone), 600dp (small tablet: the gate 
 
 - **Content width:** `GmPage` caps content at 840dp and centres it; forms at 560dp; dialogs at 480dp.
 - **Tables:** `GmTable` is a real table from 600dp and stacked label–value rows below, so nothing scrolls sideways on a phone.
-- **Stat cards:** two per row below 600dp, four from 600dp; figures shrink so they're never clipped.
+- **Stat cards:** two per row below 600dp, four from 600dp; figures use one 20sp style and cards have a 96dp minimum height.
 - **Tabs:** underline tabs scroll sideways when they don't fit; segmented tabs share the width.
 - **Buttons:** sticky action bars split the width equally; `fullWidth` on phones for a form's main action.
 - **Dialogs and sheets:** dialogs keep a 16dp margin on phones; sheets are full width.
-- **Navigation:** `GmBottomNav` with up to five tabs (Dashboard, Job Cards, Payments, Inventory, Profile), each drawing its own `GmTopBar`. Screens opened from a tab, and Gate Pass and Settings from Profile, cover the bar with their own Back `GmTopBar`. `GmAppBar` and `GmNavDrawer` (the web's side menu) stay in the library for a later tablet layout.
+- **Navigation:** `GmBottomNav` with up to five tabs (Dashboard, Job Cards, Payments, Inventory, Profile), each drawing its own `GmTopBar`. The shared app shell places CarVolf branding and the signed-in profile menu above page bars. Screens opened from a tab, and Gate Pass and Settings, keep their own Back `GmTopBar`. `GmAppBar` and `GmNavDrawer` (the web's side menu) stay in the library for a later tablet layout.
 
 ## Accessibility
 

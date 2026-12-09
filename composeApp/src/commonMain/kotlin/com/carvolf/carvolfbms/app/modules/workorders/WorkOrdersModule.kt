@@ -1,8 +1,12 @@
 package com.carvolf.carvolfbms.app.modules.workorders
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -11,7 +15,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import com.carvolf.carvolfbms.app.ghostm.GmIcons
 import com.carvolf.carvolfbms.app.ghostm.GmTheme
 import com.carvolf.carvolfbms.app.ghostm.components.AvatarSize
@@ -24,13 +31,14 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmCard
 import com.carvolf.carvolfbms.app.ghostm.components.GmCheckbox
 import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
 import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
-import com.carvolf.carvolfbms.app.ghostm.components.GmMeter
 import com.carvolf.carvolfbms.app.ghostm.components.GmPage
 import com.carvolf.carvolfbms.app.ghostm.components.GmPageColumn
+import com.carvolf.carvolfbms.app.ghostm.components.GmStatusBadge
 import com.carvolf.carvolfbms.app.ghostm.components.GmSection
 import com.carvolf.carvolfbms.app.ghostm.components.GmStatCard
 import com.carvolf.carvolfbms.app.ghostm.components.GmStatGrid
 import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
+import com.carvolf.carvolfbms.app.ghostm.tokens.GmRadius
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
 import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
@@ -57,20 +65,28 @@ private val TaskStatus = localStatusGroup(
     "pending" to ("Pending" tone Tone.Neutral),
 )
 
+private val AssignmentStatus = localStatusGroup("assigned" to ("Assigned" tone Tone.Success))
+
 /* ---------- 10.1 Work Order Dashboard ---------- */
 
 // Design: CarVolf-BMS.fig, page "CarVolf-BMS", frame "10.1 — Work Order Dashboard".
 private data class WorkOrder(
-    val id: String, val status: String, val service: String, val owner: String, val vehicle: String,
-    val advisor: String, val technician: String, val progress: Int, val timeLeft: String,
+    val time: String,
+    val registration: String,
+    val status: String,
+    val service: String,
+    val owner: String,
+    val vehicle: String,
+    val advisor: String,
+    val technician: String,
 )
 
 // Active jobs only: completed work orders are counted in the stats, not listed.
 private val activeJobs = listOf(
-    WorkOrder("CVG-JS-816", "in_progress", "Periodic Service (Major)", "Sufiyan Jin", "Hyundai Creta", "Sarah Khan", "Imran Khan", 60, "1h 30m left"),
-    WorkOrder("CVG-JS-817", "in_progress", "Deep Cleaning & General Service", "Sameer Khan", "Volkswagen Virtus", "Manish Jain", "Amir Ali", 35, "2h 45m left"),
+    WorkOrder("9:00 AM", "RJ14-UF-0666", "in_progress", "Brake Service", "Sufiyan Jin", "Volkswagen Polo - 1.5 TDI", "Rahul Sharma", "Mohseen Khan"),
+    WorkOrder("10:30 AM", "RJ14-AB-2418", "in_progress", "Deep Cleaning & General Service", "Sameer Khan", "Volkswagen Virtus", "Manish Jain", "Amir Ali"),
     // The design's "On Hold" is the web's "paused" status; its label comes from Status.kt, so it reads "Paused".
-    WorkOrder("CVG-JS-818", "paused", "AC Service & Wheel Alignment", "Sapna Yadav", "Hyundai i20", "Umesh Dinda", "Hemant Sharma", 20, "Paused"),
+    WorkOrder("2:00 PM", "RJ14-CD-5302", "paused", "AC Service & Wheel Alignment", "Sapna Yadav", "Hyundai i20", "Umesh Dinda", "Hemant Sharma"),
 )
 
 @Composable
@@ -94,37 +110,60 @@ private fun WorkOrderDashboardScreen() {
 @Composable
 private fun WorkOrderCard(wo: WorkOrder, onClick: () -> Unit) {
     val colors = GmTheme.colors
-    // A card per work order (not a list row): each carries the people on the job and a completion meter.
     GmCard(compact = true, onClick = onClick) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-            Text(wo.id, style = GmType.code, color = colors.textPrimary, modifier = Modifier.weight(1f))
-            StatusBadge(Statuses.workOrderStatus, wo.status)
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm),
+        ) {
+            Text(wo.time, style = GmType.label, color = colors.infoText, maxLines = 1)
+            Box(
+                Modifier.background(colors.primarySubtle, GmRadius.xsShape)
+                    .padding(horizontal = GmSpacing.inline, vertical = GmSpacing.xxs),
+            ) {
+                Text(wo.registration, style = GmType.code, color = colors.textLink, maxLines = 1)
+            }
+            Row(Modifier.weight(1f), horizontalArrangement = Arrangement.End) {
+                StatusBadge(Statuses.workOrderStatus, wo.status)
+            }
         }
         Text(wo.service, style = GmType.h4, color = colors.textPrimary)
-        Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
-                JobFact("Owner", wo.owner, Modifier.weight(1f))
-                JobFact("Vehicle", wo.vehicle, Modifier.weight(1f))
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
-                JobFact("Advisor", wo.advisor, Modifier.weight(1f))
-                JobFact("Technician", wo.technician, Modifier.weight(1f))
-            }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm),
+        ) {
+            InlineJobFact("Owner", wo.owner, Modifier.weight(1f))
+            Text("·", style = GmType.bodySmall, color = colors.textMuted)
+            InlineJobFact("Vehicle", wo.vehicle, Modifier.weight(1.4f))
         }
         GmDivider()
-        GmMeter("Approx Completion Time", wo.timeLeft, wo.progress / 100f)
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm),
+        ) {
+            InlineJobFact("Advisor", wo.advisor, Modifier.weight(1f), small = true)
+            InlineJobFact("Mechanic", wo.technician, Modifier.weight(1f), small = true)
+            GmStatusBadge(AssignmentStatus.label("assigned"), AssignmentStatus.tone("assigned"))
+        }
     }
 }
 
-/** "Owner: Sufiyan Jin": the design's two-column facts on a job card. */
 @Composable
-private fun JobFact(label: String, value: String, modifier: Modifier = Modifier) {
+private fun InlineJobFact(label: String, value: String, modifier: Modifier = Modifier, small: Boolean = false) {
     val colors = GmTheme.colors
-    Row(modifier, horizontalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
-        Text("$label:", style = GmType.body, color = colors.textMuted, maxLines = 1)
-        // Two lines, so a long vehicle or name ("Volkswagen Virtus") wraps instead of losing its end.
-        Text(value, style = GmType.body, color = colors.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
-    }
+    val style = if (small) GmType.bodySmall else GmType.body
+    Text(
+        buildAnnotatedString {
+            withStyle(SpanStyle(color = colors.textMuted)) { append("$label: ") }
+            withStyle(SpanStyle(color = colors.textPrimary)) { append(value) }
+        },
+        style = style,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        modifier = modifier,
+    )
 }
 
 /* ---------- 10.2 Work Order Details ---------- */
