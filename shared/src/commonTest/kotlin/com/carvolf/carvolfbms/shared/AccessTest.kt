@@ -1,7 +1,11 @@
 package com.carvolf.carvolfbms.shared
 
 import com.carvolf.carvolfbms.shared.api.Access
+import com.carvolf.carvolfbms.shared.api.Me
 import com.carvolf.carvolfbms.shared.api.Right
+import com.carvolf.carvolfbms.shared.api.Staff
+import com.carvolf.carvolfbms.shared.api.User
+import com.carvolf.carvolfbms.shared.api.rights
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonObject
@@ -33,6 +37,25 @@ class AccessTest {
         val a = access("""{"modules":["delivery"],"permissions":{"delivery":["view"]}}""")
         assertTrue(a.can("delivery", Right.View))
         assertFalse(a.can("delivery", Right.Edit))
+    }
+
+    @Test
+    fun ownerBypassesRoleRightsOnlyForEnabledGarageModules() {
+        val owner = Access(modules = setOf("dashboard", "inventory"), permissions = emptyMap(), owner = true)
+        assertTrue(owner.can("dashboard", Right.Delete))
+        assertTrue(owner.can("inventory", Right.Create))
+        assertFalse(owner.can("payments", Right.View))
+    }
+
+    @Test
+    fun ownerRoleMapsToOwnerAccess() {
+        val me = Me(
+            user = User("user-1", "Garage Owner", "owner@example.com"),
+            staff = Staff("staff-1", "Garage Owner", roleKey = "owner"),
+            access = Json.parseToJsonElement("""{"modules":["dashboard"],"permissions":{}}""").jsonObject,
+        )
+        assertTrue(me.rights.can("dashboard", Right.Delete))
+        assertFalse(me.rights.can("inventory", Right.View))
     }
 
     @Test

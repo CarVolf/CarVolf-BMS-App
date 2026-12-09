@@ -75,6 +75,11 @@ object GmControlSize {
     val minTouchTarget = 48.dp
 }
 
+/** Standard minimum height for a stat card so dashboard grid rows stay visually consistent. */
+object GmCardSize {
+    val stat = 96.dp
+}
+
 object GmIconSize {
     val xs = 14.dp // in 32dp buttons
     val sm = 16.dp // inline, in buttons and badges

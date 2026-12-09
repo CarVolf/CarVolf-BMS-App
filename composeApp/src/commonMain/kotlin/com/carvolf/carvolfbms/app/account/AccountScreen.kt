@@ -31,16 +31,13 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmSwitch
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
 import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
-import com.carvolf.carvolfbms.shared.settings.ThemeMode
 import com.carvolf.carvolfbms.shared.api.Me
 import org.koin.compose.viewmodel.koinViewModel
 
 /**
- * Profile tab: who is signed in and where, fingerprint unlock, garage and branch switching, sign-out. It also
- * opens Gate Pass ([onOpenGatePass]) and Settings ([onOpenSettings]), each null when the person's role doesn't
- * include it. [noModules] says the role opens no other section.
- * Appearance (light, dark or the phone's setting) is here too. [onExitDemo] and [onOpenAllScreens] are set only
- * in debug builds' demo mode.
+ * Profile tab: who is signed in and where, plus garage and branch switching. Sign-out and personal preferences are
+ * available from the shared header. Gate Pass ([onOpenGatePass]) remains role-gated; Settings ([onOpenSettings])
+ * contains the functional device preferences. [onExitDemo] and [onOpenAllScreens] are set only in debug demo mode.
  */
 @Composable
 fun AccountScreen(
@@ -52,13 +49,12 @@ fun AccountScreen(
     viewModel: AccountViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
     val colors = GmTheme.colors
     GmPageColumn {
         if (onExitDemo != null) GmAlert(
             tone = Tone.Info,
             title = "Demo mode",
-            message = "You're not signed in. Dashboard, Payments, Inventory and Settings show sample data; the rest need a session.",
+            message = "You're not signed in. Dashboard, Payments and Inventory show sample data; garage workflows need a session.",
             action = { GmButton("Exit Demo", onClick = onExitDemo, variant = ButtonVariant.Outline) },
         )
         if (noModules) GmAlert(
@@ -78,19 +74,9 @@ fun AccountScreen(
                 Icon(GmIcons.ScanLine, contentDescription = null, tint = colors.textMuted)
             }, showChevron = true, onClick = onOpenGatePass)
             if (onOpenGatePass != null && onOpenSettings != null) GmDivider(inset = true)
-            if (onOpenSettings != null) GmListRow("Settings", description = "Company, branches, users, taxes", leading = {
+            if (onOpenSettings != null) GmListRow("Settings", description = "Appearance, sign-in security, app info", leading = {
                 Icon(GmIcons.Settings, contentDescription = null, tint = colors.textMuted)
             }, showChevron = true, onClick = onOpenSettings)
-        }
-
-        // Outside the account state, so it works signed out (demo) and offline too.
-        GmCard(title = "Appearance") {
-            GmRadioGroup(
-                options = ThemeMode.entries.map { GmOption(it, it.label) },
-                selected = themeMode,
-                onSelect = viewModel::setThemeMode,
-                label = null,
-            )
         }
 
         if (onOpenAllScreens != null) GmCard(title = "Demo", description = "Shown in debug builds only.", contentPadding = false) {
@@ -99,7 +85,6 @@ fun AccountScreen(
             }, showChevron = true, onClick = onOpenAllScreens)
         }
 
-        if (state is AccountState.Ready) GmButton("Sign Out", onClick = viewModel::signOut, variant = ButtonVariant.Outline, fullWidth = true)
     }
 }
 

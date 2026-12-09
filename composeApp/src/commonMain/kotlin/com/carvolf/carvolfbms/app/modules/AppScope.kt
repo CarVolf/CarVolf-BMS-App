@@ -63,6 +63,19 @@ object AppScope {
     /** Whether [access] lets this person open Gate Pass. */
     fun canGatePass(access: Access): Boolean = access.can(DELIVERY)
 
+    /** Web module keys for Create Estimate and Create Counter Sale, which open from the header's New menu. */
+    const val ESTIMATES = "estimates"
+    const val INVOICES = "invoices"
+
+    /** Create Job Card (job_sheets, create), as the web's Job Cards page. */
+    fun canCreateJobCard(access: Access): Boolean = access.can(JOB_CARDS, Right.Create)
+
+    /** Create Estimate: estimates create, plus view for its list of open jobs (the web's /estimates/new). */
+    fun canCreateEstimate(access: Access): Boolean = access.can(ESTIMATES) && access.can(ESTIMATES, Right.Create)
+
+    /** Create Counter Sale: invoices create, plus view for its catalogue (the web's /invoices/new). */
+    fun canCreateInvoice(access: Access): Boolean = access.can(INVOICES) && access.can(INVOICES, Right.Create)
+
     /** Whether [access] lets this person use the GP Scanner and release vehicles at the gate. */
     fun canScanGatePass(access: Access): Boolean = access.can(DELIVERY, Right.Edit)
 
