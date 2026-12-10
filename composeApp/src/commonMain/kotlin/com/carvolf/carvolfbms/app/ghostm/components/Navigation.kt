@@ -32,7 +32,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -64,9 +63,6 @@ import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
  *   a 3dp inset, the active item on the surface.
  * Filters are chips, not tabs.
  */
-
-/** True when the shared app header above a nested page already handles status-bar insets. */
-val LocalGmTopBarInsetHandled = staticCompositionLocalOf { false }
 
 data class GmTab(val label: String, val count: Int? = null)
 
@@ -160,9 +156,7 @@ fun GmTopBar(
     actions: @Composable RowScope.() -> Unit = {},
 ) {
     val colors = GmTheme.colors
-    Column(modifier.fillMaxWidth().background(colors.surface).then(
-        if (LocalGmTopBarInsetHandled.current) Modifier else Modifier.windowInsetsPadding(WindowInsets.statusBars),
-    )) {
+    Column(modifier.fillMaxWidth().background(colors.surface).windowInsetsPadding(WindowInsets.statusBars)) {
         Row(
             Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(start = if (onBack != null) GmSpacing.xs else GmSpacing.page, end = GmSpacing.xs),
             verticalAlignment = Alignment.CenterVertically,

@@ -19,6 +19,12 @@ val local = Properties().apply {
 tasks.matching { it.name.endsWith("DebugBuildConfig") }.configureEach {
     inputs.file(localPropertiesFile)
 }
+
+// BuildConfig fields come from local.properties. Track it as an input so changing the debug API URL
+// regenerates BuildConfig instead of leaving a stale endpoint in an otherwise up-to-date APK.
+tasks.matching { it.name.endsWith("DebugBuildConfig") }.configureEach {
+    inputs.file(rootProject.file("local.properties"))
+}
 fun quoted(value: String) = "\"" + value.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
 
 android {

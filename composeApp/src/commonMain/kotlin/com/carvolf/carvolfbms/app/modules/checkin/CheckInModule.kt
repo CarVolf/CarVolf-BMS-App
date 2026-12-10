@@ -107,7 +107,7 @@ private fun DriverDashboardScreen() {
                     GmCard(
                         title = a.customer,
                         onClick = { nav.open("07.2") },
-                        headerAction = { StatusBadge(AssignmentStatus, a.status, Modifier.padding(end = GmSpacing.md)) },
+                        headerAction = { StatusBadge(AssignmentStatus, a.status, Modifier.padding(end = GmSpacing.sm)) },
                         footer = {
                             Text("Scheduled: ${a.time}", style = GmType.label, color = colors.textPrimary, modifier = Modifier.weight(1f))
                             GmButton("Directions", onClick = {}, variant = ButtonVariant.Outline, size = ButtonSize.Small, leadingIcon = GmIcons.MapPin)
@@ -140,7 +140,7 @@ private fun PickupDetailsScreen() {
         GmPageColumn {
             // Map preview: the design shows a map image with a distance badge.
             GmInset {
-                Column(Modifier.fillMaxWidth().padding(vertical = GmSpacing.xxl), horizontalAlignment = Alignment.CenterHorizontally,
+                Column(Modifier.fillMaxWidth().padding(vertical = GmSpacing.sm), horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
                     Icon(GmIcons.Map, contentDescription = null, tint = colors.textMuted, modifier = Modifier.size(GmIconSize.xl))
                     Text("8.2 km (22 mins)", style = GmType.label, color = colors.textPrimary)

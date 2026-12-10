@@ -20,22 +20,22 @@ object GmSpacing {
     val xxxl = 32.dp
     val huge = 48.dp
 
-    /** Left and right page margin, and the gap between page sections (bars, cards, tabs, lists). */
-    val page = lg
-    val section = lg
-    /** Inside a card (Ghost-UI --card-spacing 20); `cardCompact` for small and stat cards. */
-    val card = xl
-    val cardCompact = lg
+    /** Default screen margin and padding (8dp). */
+    val page = sm
+    val section = sm
+    /** Card content padding. */
+    val card = sm
+    val cardCompact = sm
     /** List row padding. */
-    val rowHorizontal = lg
-    val rowVertical = md
-    /** Between form fields (Ghost-UI field-group gap-5), and between a label and its control (field gap-2). */
-    val field = xl
+    val rowHorizontal = sm
+    val rowVertical = sm
+    /** Form field and label spacing. */
+    val field = sm
     val label = sm
     /** Between buttons and other controls in a row. */
     val control = sm
     /** Between an icon and its text inside a control. */
-    val inline = 6.dp
+    val inline = sm
 }
 
 /** Concentric corners. Never fully rounded: radio buttons are the only circles. */

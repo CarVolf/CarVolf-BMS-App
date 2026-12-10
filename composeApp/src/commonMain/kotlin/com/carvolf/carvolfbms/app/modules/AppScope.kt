@@ -3,7 +3,6 @@ package com.carvolf.carvolfbms.app.modules
 import com.carvolf.carvolfbms.app.modules.dashboard.DashboardModule
 import com.carvolf.carvolfbms.app.modules.inventory.InventoryModule
 import com.carvolf.carvolfbms.app.modules.payments.PaymentsModule
-import com.carvolf.carvolfbms.app.modules.settings.SettingsModule
 import com.carvolf.carvolfbms.shared.api.Access
 import com.carvolf.carvolfbms.shared.api.Right
 
@@ -26,7 +25,8 @@ class ScopedModule(
 
 /**
  * What this release of the app ships: the bottom-navigation modules ([DASHBOARD], [PAYMENTS], [INVENTORY]) plus
- * Job Cards and Profile, with Gate Pass and [SETTINGS] reached from Profile. Every other module in
+ * Job Cards and Profile, with Gate Pass reached from Profile. Personal settings use the shared preferences screen.
+ * Every other module in
  * [ModuleRegistry] stays in the code but is hidden from signed-in people; debug builds still list them in demo
  * mode. Profile is never gated.
  */
@@ -45,10 +45,8 @@ object AppScope {
     val PAYMENTS = ScopedModule(PaymentsModule, key = "payments")
     /** Opens on the Parts Catalogue, as the web's Inventory; the 13.1 stock dashboard has no web page yet. */
     val INVENTORY = ScopedModule(InventoryModule, key = "inventory", screenIds = setOf("13.2"))
-    val SETTINGS = ScopedModule(SettingsModule, key = "settings")
-
     /** Every shipped module, in design order. */
-    val modules: List<ScopedModule> = listOf(DASHBOARD, INVENTORY, PAYMENTS, SETTINGS)
+    val modules: List<ScopedModule> = listOf(DASHBOARD, INVENTORY, PAYMENTS)
 
     private val byScreen: Map<String, ScopedModule> by lazy {
         modules.flatMap { m -> m.screens.map { it.id to m } }.toMap()

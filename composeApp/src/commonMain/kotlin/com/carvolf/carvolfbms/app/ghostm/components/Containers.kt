@@ -27,9 +27,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.carvolf.carvolfbms.app.ghostm.GmIcons
 import com.carvolf.carvolfbms.app.ghostm.GmTheme
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmCardSize
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmControlSize
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmIconSize
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmLayout
@@ -183,8 +183,8 @@ fun GmKeyValue(
 }
 
 /**
- * A figure with its label and one hint line, as the web's StatCard. All stat figures use the same 20sp style and
- * cards have a 96dp minimum height. Put several in [GmStatGrid]. [hintTone] colours a trend ("+12%"),
+ * A figure with its label and one hint line, as the web's StatCard. Figures shrink from 24 to 18sp in a
+ * narrow card so they're never clipped. Put several in [GmStatGrid]. [hintTone] colours a trend ("+12%"),
  * [icon] adds a small tile above the label, [onClick] makes the card open its detail.
  */
 @Composable
@@ -199,24 +199,27 @@ fun GmStatCard(
     onClick: (() -> Unit)? = null,
 ) {
     val colors = GmTheme.colors
-    GmCard(modifier.heightIn(min = GmCardSize.stat), compact = true, onClick = onClick) {
-        Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
-            if (icon != null) GmIconTile(icon, size = GmControlSize.sm, modifier = Modifier.padding(bottom = GmSpacing.xs))
-            Text(label, style = GmType.body, color = colors.textMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(value, style = GmType.h2.copy(fontFeatureSettings = "tnum"), color = colors.textPrimary, maxLines = 1)
-            val hintColor = when {
-                hintIsError -> colors.errorText
-                hintTone != null -> colors.tone(hintTone).text
-                else -> colors.textMuted
+    GmCard(modifier, compact = true, onClick = onClick) {
+        BoxWithConstraints {
+            val figure = if (maxWidth < 140.dp) 18.sp else 24.sp
+            Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
+                if (icon != null) GmIconTile(icon, size = GmControlSize.sm, modifier = Modifier.padding(bottom = GmSpacing.xs))
+                Text(label, style = GmType.body, color = colors.textMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(value, style = GmType.h1.copy(fontSize = figure, fontFeatureSettings = "tnum"), color = colors.textPrimary, maxLines = 1)
+                val hintColor = when {
+                    hintIsError -> colors.errorText
+                    hintTone != null -> colors.tone(hintTone).text
+                    else -> colors.textMuted
+                }
+                if (hint != null) Text(hint, style = GmType.bodySmall, color = hintColor, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            if (hint != null) Text(hint, style = GmType.bodySmall, color = hintColor, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
 
 /**
  * Stat cards two per row on phones, four per row from the compact breakpoint (600dp). [columns] fixes the count
- * instead, for a short set that reads as one row (three counts). Stat figures keep one type size at every width.
+ * instead, for a short set that reads as one row (three counts): figures shrink to fit the narrower cards.
  */
 @Composable
 fun GmStatGrid(modifier: Modifier = Modifier, columns: Int? = null, content: List<@Composable (Modifier) -> Unit>) {

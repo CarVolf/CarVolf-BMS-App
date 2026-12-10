@@ -366,7 +366,7 @@ private fun Navigation() {
     GmSection("App Bar and Side Menu", description = "Matte in both themes, as the web's phone header and sidebar. The current section is blue.") {
         GmCard(contentPadding = false) {
             GmAppBar(onMenu = {}, actions = { GmAppBarButton(GmIcons.Bell, "Notifications", onClick = {}) })
-            Column(Modifier.background(GmTheme.colors.sidebar).padding(GmSpacing.md), verticalArrangement = Arrangement.spacedBy(GmSpacing.xxs)) {
+            Column(Modifier.background(GmTheme.colors.sidebar).padding(GmSpacing.sm), verticalArrangement = Arrangement.spacedBy(GmSpacing.xxs)) {
                 GmMenuRow("Dashboard", GmIcons.LayoutDashboard, onClick = {}, selected = true)
                 GmMenuRow("Job Cards", GmIcons.Wrench, onClick = {})
                 GmMenuRow("Payments", GmIcons.IndianRupee, onClick = {})
@@ -379,7 +379,7 @@ private fun Navigation() {
     GmSection("Tabs, Chips and Menus", description = "Underline tabs for sections; segmented tabs for views of one list; chips filter.") {
         GmCard(contentPadding = false) {
             GmTabs(listOf(GmTab("My Jobs"), GmTab("All Open"), GmTab("Completed", 12)), primary, { primary = it })
-            Column(Modifier.padding(GmSpacing.card), verticalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
+            Column(Modifier.padding(GmSpacing.sm), verticalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
                 GmTabs(listOf(GmTab("In Progress"), GmTab("Ready"), GmTab("Delivered")), secondary, { secondary = it }, style = TabStyle.Segmented)
                 Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
                     listOf("All" to null, "Approved" to 4, "Pending" to 2).forEachIndexed { i, (label, count) ->

@@ -135,7 +135,7 @@ private fun AiDashboardScreen() {
             { m -> GmStatCard("Predictions Generated", "56", m, hint = "+12%", hintTone = Tone.Success, icon = GmIcons.ChartLine) },
             { m -> GmStatCard("Prevented Breakdowns", "12", m, hint = "-30% Downtime", hintTone = Tone.Success, icon = GmIcons.ShieldCheck) },
         ))
-        GmCard(title = "Smart Recommendation", headerAction = { StatusBadge(ImpactLevel, "high", Modifier.padding(end = GmSpacing.md)) }, onClick = { nav.open("25.6") }) {
+        GmCard(title = "Smart Recommendation", headerAction = { StatusBadge(ImpactLevel, "high", Modifier.padding(end = GmSpacing.sm)) }, onClick = { nav.open("25.6") }) {
             Text(
                 "Workshop revenue is projected to rise by 14.2% next month. Tight suspension parts inventory is detected — reorder cycle recommended.",
                 style = GmType.body, color = colors.textPrimary,
@@ -189,7 +189,7 @@ private fun PredictiveMaintenanceScreen() {
             predictions.forEach { p ->
                 GmCard(
                     title = p.vehicle,
-                    headerAction = { StatusBadge(RiskLevel, p.risk, Modifier.padding(end = GmSpacing.md)) },
+                    headerAction = { StatusBadge(RiskLevel, p.risk, Modifier.padding(end = GmSpacing.sm)) },
                     footer = { GmButton("Get Estimate", onClick = { nav.open("25.3") }, variant = ButtonVariant.Outline) },
                 ) {
                     GmPlate(p.plate)
@@ -225,7 +225,7 @@ private fun AiCostEstimationScreen() {
             }
             GmButton("Generate AI Estimate", onClick = {}, size = ButtonSize.Large, leadingIcon = GmIcons.Sparkles, fullWidth = true)
         }
-        GmCard(title = "AI Generated Estimate Breakdown", headerAction = { GmStatusBadge("Optimized", Statuses.markerTone, Modifier.padding(end = GmSpacing.md)) }) {
+        GmCard(title = "AI Generated Estimate Breakdown", headerAction = { GmStatusBadge("Optimized", Statuses.markerTone, Modifier.padding(end = GmSpacing.sm)) }) {
             Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.xxs)) {
                 Text("₹4,500", style = GmType.h1, color = colors.textPrimary)
                 Text("Estimated Total", style = GmType.bodySmall, color = colors.textMuted)
@@ -265,7 +265,7 @@ private fun PartsRecommendationScreen() {
                 GmCard(
                     title = p.name,
                     description = p.note,
-                    headerAction = { StatusBadge(PartFit, p.fit, Modifier.padding(end = GmSpacing.md)) },
+                    headerAction = { StatusBadge(PartFit, p.fit, Modifier.padding(end = GmSpacing.sm)) },
                     footer = {
                         if (inStock) GmButton("Add to Job Card", onClick = {}, variant = ButtonVariant.Outline, leadingIcon = GmIcons.Plus)
                         else GmButton("Request Procurement", onClick = {}, variant = ButtonVariant.Ghost)
@@ -317,7 +317,7 @@ private fun SmartAlertsScreen() {
         smartAlerts.filter { filter == null || it.severity == filter }.forEach { a ->
             GmCard(
                 title = a.title,
-                headerAction = { StatusBadge(Statuses.severityTag, a.severity, Modifier.padding(end = GmSpacing.md)) },
+                headerAction = { StatusBadge(Statuses.severityTag, a.severity, Modifier.padding(end = GmSpacing.sm)) },
                 footer = {
                     GmButton("Dismiss", onClick = {}, variant = ButtonVariant.Ghost)
                     GmButton(a.action, onClick = {}, variant = ButtonVariant.Outline)
@@ -352,7 +352,7 @@ private fun BusinessInsightsScreen() {
     AiScreen("AI Business Insights", "Generative business forecasting & prescriptive directives", onBack = nav::back) {
         GmCard(
             title = "Monthly Revenue Forecast",
-            headerAction = { Text("+14.2%", style = GmType.numeric, color = colors.successText, modifier = Modifier.padding(end = GmSpacing.md)) },
+            headerAction = { Text("+14.2%", style = GmType.numeric, color = colors.successText, modifier = Modifier.padding(end = GmSpacing.sm)) },
         ) {
             GmBarChart(
                 listOf(40f, 56f, 70f, 92f), listOf("W1", "W2", "W3", "W4 (AI)"),
@@ -365,7 +365,7 @@ private fun BusinessInsightsScreen() {
                 GmCard(
                     title = d.title,
                     description = d.priority,
-                    headerAction = { StatusBadge(ImpactLevel, d.impact, Modifier.padding(end = GmSpacing.md)) },
+                    headerAction = { StatusBadge(ImpactLevel, d.impact, Modifier.padding(end = GmSpacing.sm)) },
                     footer = { GmButton(d.action, onClick = {}, variant = ButtonVariant.Outline) },
                 ) {
                     Text(d.body, style = GmType.body, color = colors.textSecondary)

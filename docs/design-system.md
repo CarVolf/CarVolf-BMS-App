@@ -29,7 +29,7 @@ Domain mappings that use the system stay outside it: `app/ui/Status.kt` (job and
 ## Rules
 
 1. **Screens use `Gm*` components only.** No `Button`, `OutlinedTextField`, `Card`, `TabRow`, `AlertDialog` or `NavigationBar` from Material in a screen. Material is the engine inside the components; the theme is derived from our tokens so pieces we use directly (pull to refresh, the date picker, bottom sheets) still match.
-2. **No raw values in screens.** Colours come from `GmTheme.colors`, text styles from `GmType`, sizes from `GmSpacing` / `GmRadius` / `GmControlSize` / `GmIconSize`. No hex, no `16.dp` in a feature file.
+2. **No raw values in screens.** Colours come from `GmTheme.colors`, text styles from `GmType`, sizes from `GmSpacing` / `GmRadius` / `GmControlSize` / `GmIconSize`. Use `GmSpacing.sm` (8dp) for all screen-level margins and padding; semantic screen-padding tokens also resolve to 8dp. Only GhostM components may use different internal insets when their component spec requires them. No hex or raw dp padding in a feature file.
 3. **Blue for one thing.** One `Primary` button per screen or section; everything else `Outline` or `Ghost`.
 4. **Borders first.** Cards and bars have hairlines, not shadows. Shadows only on menus, dialogs and sheets.
 5. **Never fully rounded.** Radio buttons are the only circles; avatars, badges, switches and chips are 6dp rectangles.
@@ -99,7 +99,7 @@ H5 and H6 are not defined: a phone screen has no use for six heading levels, and
 
 | Token | Values |
 | --- | --- |
-| `GmSpacing` | `xs 4`, `sm 8`, `md 12`, `lg 16`, `xl 20`, `xxl 24`, `xxxl 32`, `huge 48`; semantic: `page 16`, `section 16`, `card 20` (`cardCompact 16`), `rowHorizontal 16`, `rowVertical 12`, `field 20` (between fields), `label 8` (label to control), `control 8` (between buttons), `inline 6` (icon to text) |
+| `GmSpacing` | Screen margin and padding use the 8dp `sm` token by default. Semantic padding tokens `page`, `section`, `card`, `cardCompact`, `rowHorizontal`, `rowVertical`, and `field` all resolve to 8dp. Use `xs 4`, `md 12`, `lg 16`, `xl 20`, `xxl 24`, `xxxl 32`, and `huge 48` for component sizing and spacing where needed; `label`, `control`, and `inline` resolve to 8dp. |
 | `GmRadius` | `xs 4` (checkbox, thumb), `control 6` (every control), `card 16` (cards, dialogs, sheets), `surface 20` |
 | `GmStroke` | `hairline` (1px), `default 1dp`, `focus 2dp`, `focusHalo 3dp` |
 | `GmControlSize` | `xs 28`, `sm 32`, `md 40`, `lg 48`; every touch target is at least 48dp |

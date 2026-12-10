@@ -106,7 +106,7 @@ private fun ServiceRemindersScreen() {
             GmSection("Active Warranties", description = "2 warranties") {
                 GmCard(
                     title = "BMW 3 Series",
-                    headerAction = { StatusBadge(Statuses.activeState, "active", Modifier.padding(end = GmSpacing.md)) },
+                    headerAction = { StatusBadge(Statuses.activeState, "active", Modifier.padding(end = GmSpacing.sm)) },
                 ) {
                     GmKeyValue("Warranty Type", "Extended Powertrain")
                     GmKeyValue("Expiry Date", "28 Oct 2026")
@@ -162,7 +162,7 @@ private fun LoyaltyReferralScreen() {
                 GmCard(
                     title = "Double Points Weekend",
                     description = "Earn 2x points on all general service bookings from Friday to Sunday.",
-                    headerAction = { StatusBadge(Statuses.activeState, "active", Modifier.padding(end = GmSpacing.md)) },
+                    headerAction = { StatusBadge(Statuses.activeState, "active", Modifier.padding(end = GmSpacing.sm)) },
                 ) {
                     Text("Expires in 3 days", style = GmType.bodySmall, color = colors.textMuted)
                 }

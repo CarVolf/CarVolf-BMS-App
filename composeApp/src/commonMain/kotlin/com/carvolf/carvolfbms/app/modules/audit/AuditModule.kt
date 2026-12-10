@@ -127,7 +127,7 @@ private fun LoginHistoryScreen() {
         GmPageColumn {
             Intro("Monitor user login sessions, suspicious activity, and failed password attempts.")
             loginSessions.forEach { s ->
-                GmCard(title = s.user, description = s.role, headerAction = { StatusBadge(LoginResult, s.result, Modifier.padding(end = GmSpacing.md)) }) {
+                GmCard(title = s.user, description = s.role, headerAction = { StatusBadge(LoginResult, s.result, Modifier.padding(end = GmSpacing.sm)) }) {
                     GmKeyValue("Login Time", s.time)
                     GmKeyValue("Session Duration", s.duration)
                     GmKeyValue("Device / Browser", s.device)
@@ -160,7 +160,7 @@ private fun ChangeHistoryScreen() {
                 GmCard(
                     title = ch.entity,
                     description = "By ${ch.by} · ${ch.ago}",
-                    headerAction = { GmStatusBadge(ch.field, Statuses.markerTone, Modifier.padding(end = GmSpacing.md)) },
+                    headerAction = { GmStatusBadge(ch.field, Statuses.markerTone, Modifier.padding(end = GmSpacing.sm)) },
                     footer = {
                         GmIconText(GmIcons.ShieldCheck, "State backup secure", Modifier.weight(1f))
                         GmButton("Revert", onClick = { confirmRevert = true }, variant = ButtonVariant.Outline, size = ButtonSize.Small, leadingIcon = GmIcons.History)
