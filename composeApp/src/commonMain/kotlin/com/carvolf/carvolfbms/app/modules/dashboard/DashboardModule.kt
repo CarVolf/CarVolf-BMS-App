@@ -13,7 +13,6 @@ import com.carvolf.carvolfbms.shared.format.formatDate
 import com.carvolf.carvolfbms.shared.format.formatMonthShort
 import com.carvolf.carvolfbms.app.ui.formatNumber
 import com.carvolf.carvolfbms.shared.format.formatOneDecimal
-import com.carvolf.carvolfbms.shared.format.formatRange
 import com.carvolf.carvolfbms.shared.format.plural
 import com.carvolf.carvolfbms.shared.api.ActivityRow
 import com.carvolf.carvolfbms.shared.api.BranchRef
@@ -173,13 +172,8 @@ private fun OverviewPage(
     onRefresh: (() -> Unit)? = null,
 ) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
-    val data = overview.data
-    val subtitle = data?.let { "${it.branch.name} · ${period.label}, ${formatRange(it.range.from, it.range.to)}" } ?: period.label
     GmPage(topBar = {
-        Column {
-            GmTopBar("Overview", subtitle = subtitle, onBack = nav.backAction, divider = false)
-            GmTabs(listOf(GmTab("Overview"), GmTab("Engineer Performance")), tab, { tab = it })
-        }
+        GmTabs(listOf(GmTab("Overview"), GmTab("Engineer Performance")), tab, { tab = it })
     }) {
         RemotePage(
             overview,

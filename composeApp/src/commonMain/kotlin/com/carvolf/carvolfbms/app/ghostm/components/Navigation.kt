@@ -57,6 +57,7 @@ import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
 
 /** The app shell consumes status-bar insets once; child page headers avoid adding them again. */
 val LocalGmTopBarInsetHandled = staticCompositionLocalOf { false }
+val LocalGmTopBarActions = staticCompositionLocalOf<(@Composable RowScope.() -> Unit)?> { null }
 
 /*
  * Navigation: the top bar, bottom navigation and the two Ghost-UI tab looks.
@@ -160,6 +161,7 @@ fun GmTopBar(
     actions: @Composable RowScope.() -> Unit = {},
 ) {
     val colors = GmTheme.colors
+    val appActions = LocalGmTopBarActions.current
     val inset = if (LocalGmTopBarInsetHandled.current) Modifier else Modifier.windowInsetsPadding(WindowInsets.statusBars)
     Column(modifier.fillMaxWidth().background(colors.surface).then(inset)) {
         Row(
@@ -178,7 +180,10 @@ fun GmTopBar(
                 )
                 if (subtitle != null) Text(subtitle, style = GmType.bodySmall, color = colors.textMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            Row(verticalAlignment = Alignment.CenterVertically, content = actions)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                actions()
+                appActions?.invoke(this)
+            }
         }
         if (divider) Box(Modifier.fillMaxWidth().height(GmStroke.hairline).background(colors.border))
     }

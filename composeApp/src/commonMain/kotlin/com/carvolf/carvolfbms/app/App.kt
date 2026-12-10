@@ -6,6 +6,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -59,6 +60,7 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmMenu
 import com.carvolf.carvolfbms.app.ghostm.components.GmMenuItem
 import com.carvolf.carvolfbms.app.ghostm.components.GmConfirmDialog
 import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
+import com.carvolf.carvolfbms.app.ghostm.components.LocalGmTopBarActions
 import com.carvolf.carvolfbms.app.ghostm.components.LocalGmTopBarInsetHandled
 import com.carvolf.carvolfbms.app.ghostm.components.GmPage
 import com.carvolf.carvolfbms.app.ghostm.components.GmSpinner
@@ -270,6 +272,26 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
     var confirmLogout by rememberSaveable { mutableStateOf(false) }
     val userName = me?.staff?.name ?: me?.user?.name ?: "Profile"
     val userRole = me?.staff?.roleName ?: me?.staff?.roleKey?.replace('_', ' ')?.replaceFirstChar { it.uppercase() } ?: "Garage staff"
+    val showOverviewHeader = destination?.hasRoute(DashboardRoute::class) == true
+    val profileTopBarAction: (@Composable RowScope.() -> Unit)? = if (showOverviewHeader) null else ({
+        Box {
+            Box(
+                Modifier.height(GmControlSize.lg).width(GmControlSize.lg)
+                    .clickable(role = Role.Button, onClick = { profileMenu = true })
+                    .semantics { contentDescription = "Open profile menu for $userName" },
+                contentAlignment = Alignment.Center,
+            ) { GmAvatar(userName, size = AvatarSize.Medium) }
+            GmMenu(expanded = profileMenu, onDismiss = { profileMenu = false }) {
+                Text(userName, style = GmType.label, color = com.carvolf.carvolfbms.app.ghostm.GmTheme.colors.textPrimary, modifier = Modifier.padding(horizontal = GmSpacing.md, vertical = GmSpacing.xs))
+                Text(userRole, style = GmType.bodySmall, color = com.carvolf.carvolfbms.app.ghostm.GmTheme.colors.textMuted, modifier = Modifier.padding(horizontal = GmSpacing.md, vertical = GmSpacing.xs))
+                GmDivider()
+                GmMenuItem("View Profile", onClick = { profileMenu = false; nav.navigate(AccountRoute) }, leadingIcon = GmIcons.User)
+                GmMenuItem("Settings", onClick = { profileMenu = false; nav.navigate(SettingsRoute) }, leadingIcon = GmIcons.Settings)
+                GmDivider()
+                GmMenuItem(if (me != null) "Sign Out" else "Exit Demo", onClick = { profileMenu = false; confirmLogout = true }, leadingIcon = GmIcons.LogOut, destructive = true)
+            }
+        }
+    })
 
     if (confirmLogout) GmConfirmDialog(
         title = if (me != null) "Sign out?" else "Exit demo?",
@@ -283,21 +305,26 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
         onDismiss = { confirmLogout = false },
     )
 
-    CompositionLocalProvider(LocalGmTopBarInsetHandled provides true) {
+    CompositionLocalProvider(
+        LocalGmTopBarInsetHandled provides showOverviewHeader,
+        LocalGmTopBarActions provides profileTopBarAction,
+    ) {
     GmPage(
         systemBarInsets = false,
         topBar = {
-            AppHeader(
-                userName = userName,
-                userRole = userRole,
-                expanded = profileMenu,
-                onAvatarClick = { profileMenu = true },
-                onDismiss = { profileMenu = false },
-                onProfile = { profileMenu = false; nav.navigate(AccountRoute) },
-                onSettings = { profileMenu = false; nav.navigate(SettingsRoute) },
-                onLogout = { profileMenu = false; confirmLogout = true },
-                logoutLabel = if (me != null) "Sign Out" else "Exit Demo",
-            )
+            if (showOverviewHeader) {
+                AppHeader(
+                    userName = userName,
+                    userRole = userRole,
+                    expanded = profileMenu,
+                    onAvatarClick = { profileMenu = true },
+                    onDismiss = { profileMenu = false },
+                    onProfile = { profileMenu = false; nav.navigate(AccountRoute) },
+                    onSettings = { profileMenu = false; nav.navigate(SettingsRoute) },
+                    onLogout = { profileMenu = false; confirmLogout = true },
+                    logoutLabel = if (me != null) "Sign Out" else "Exit Demo",
+                )
+            }
         },
         bottomBar = {
             if (current >= 0) GmBottomNav(tabs.map { it.item }, current, onSelect = { index ->
