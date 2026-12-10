@@ -242,7 +242,7 @@ private fun SystemAlertsScreen() {
                 GmCard(
                     title = a.title,
                     description = a.system,
-                    headerAction = { StatusBadge(Statuses.severityTag, a.severity, Modifier.padding(end = GmSpacing.md)) },
+                    headerAction = { StatusBadge(Statuses.severityTag, a.severity, Modifier.padding(end = GmSpacing.sm)) },
                     footer = {
                         Text(a.time, style = GmType.bodySmall, color = colors.textMuted, modifier = Modifier.weight(1f))
                         GmButton(a.action, onClick = {}, variant = ButtonVariant.Outline, size = ButtonSize.Small)

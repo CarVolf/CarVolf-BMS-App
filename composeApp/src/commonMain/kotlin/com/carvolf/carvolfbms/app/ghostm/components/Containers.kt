@@ -203,7 +203,7 @@ fun GmStatCard(
         BoxWithConstraints {
             val figure = if (maxWidth < 140.dp) 18.sp else 24.sp
             Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
-                if (icon != null) GmIconTile(icon, size = GmControlSize.sm, modifier = Modifier.padding(bottom = GmSpacing.xs))
+                if (icon != null) GmIconTile(icon, size = GmControlSize.sm, modifier = Modifier.padding(bottom = GmSpacing.sm))
                 Text(label, style = GmType.body, color = colors.textMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(value, style = GmType.h1.copy(fontSize = figure, fontFeatureSettings = "tnum"), color = colors.textPrimary, maxLines = 1)
                 val hintColor = when {
@@ -253,7 +253,7 @@ fun GmSection(title: String, modifier: Modifier = Modifier, description: String?
 @Composable
 fun GmInset(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     Column(
-        modifier.fillMaxWidth().background(GmTheme.colors.muted, GmRadius.controlShape).padding(GmSpacing.md),
+        modifier.fillMaxWidth().background(GmTheme.colors.muted, GmRadius.controlShape).padding(GmSpacing.sm),
         verticalArrangement = Arrangement.spacedBy(GmSpacing.xs),
         content = content,
     )

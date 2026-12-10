@@ -220,7 +220,7 @@ private fun AppHeader(
     Row(
         Modifier.fillMaxWidth().background(colors.surface)
             .windowInsetsPadding(WindowInsets.statusBars)
-            .padding(horizontal = GmSpacing.page, vertical = GmSpacing.xs)
+            .padding(horizontal = GmSpacing.page, vertical = GmSpacing.sm)
             .height(GmControlSize.lg),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -234,8 +234,8 @@ private fun AppHeader(
                 contentAlignment = Alignment.Center,
             ) { GmAvatar(userName, size = AvatarSize.Medium) }
             GmMenu(expanded = expanded, onDismiss = onDismiss) {
-                Text(userName, style = GmType.label, color = colors.textPrimary, modifier = Modifier.padding(horizontal = GmSpacing.md, vertical = GmSpacing.xs))
-                Text(userRole, style = GmType.bodySmall, color = colors.textMuted, modifier = Modifier.padding(horizontal = GmSpacing.md, vertical = GmSpacing.xs))
+                Text(userName, style = GmType.label, color = colors.textPrimary, modifier = Modifier.padding(horizontal = GmSpacing.sm, vertical = GmSpacing.sm))
+                Text(userRole, style = GmType.bodySmall, color = colors.textMuted, modifier = Modifier.padding(horizontal = GmSpacing.sm, vertical = GmSpacing.sm))
                 GmDivider()
                 GmMenuItem("View Profile", onClick = onProfile, leadingIcon = GmIcons.User)
                 GmMenuItem("Settings", onClick = onSettings, leadingIcon = GmIcons.Settings)
@@ -282,8 +282,8 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
                 contentAlignment = Alignment.Center,
             ) { GmAvatar(userName, size = AvatarSize.Medium) }
             GmMenu(expanded = profileMenu, onDismiss = { profileMenu = false }) {
-                Text(userName, style = GmType.label, color = com.carvolf.carvolfbms.app.ghostm.GmTheme.colors.textPrimary, modifier = Modifier.padding(horizontal = GmSpacing.md, vertical = GmSpacing.xs))
-                Text(userRole, style = GmType.bodySmall, color = com.carvolf.carvolfbms.app.ghostm.GmTheme.colors.textMuted, modifier = Modifier.padding(horizontal = GmSpacing.md, vertical = GmSpacing.xs))
+                Text(userName, style = GmType.label, color = com.carvolf.carvolfbms.app.ghostm.GmTheme.colors.textPrimary, modifier = Modifier.padding(horizontal = GmSpacing.sm, vertical = GmSpacing.sm))
+                Text(userRole, style = GmType.bodySmall, color = com.carvolf.carvolfbms.app.ghostm.GmTheme.colors.textMuted, modifier = Modifier.padding(horizontal = GmSpacing.sm, vertical = GmSpacing.sm))
                 GmDivider()
                 GmMenuItem("View Profile", onClick = { profileMenu = false; nav.navigate(AccountRoute) }, leadingIcon = GmIcons.User)
                 GmMenuItem("Settings", onClick = { profileMenu = false; nav.navigate(SettingsRoute) }, leadingIcon = GmIcons.Settings)

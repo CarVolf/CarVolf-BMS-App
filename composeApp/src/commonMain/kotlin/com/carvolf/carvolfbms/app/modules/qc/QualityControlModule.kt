@@ -126,7 +126,7 @@ private fun RepairRequestCard(r: RepairRequest) {
     GmCard(
         title = r.vehicle,
         headerAction = {
-            Row(Modifier.padding(end = GmSpacing.md), horizontalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
+            Row(Modifier.padding(end = GmSpacing.sm), horizontalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
                 if (r.urgent && decision == "pending") StatusBadge(Statuses.priorityTag, "high")
                 StatusBadge(Statuses.approvalStatus, decision)
             }
@@ -170,7 +170,7 @@ private fun QcDashboardScreen() {
                 qcQueue.forEach { item ->
                     GmCard(
                         title = item.vehicle,
-                        headerAction = { StatusBadge(QcQueueStatus, item.status, Modifier.padding(end = GmSpacing.md)) },
+                        headerAction = { StatusBadge(QcQueueStatus, item.status, Modifier.padding(end = GmSpacing.sm)) },
                         footer = { GmButton("Start Inspection", onClick = { nav.open("12.3") }, variant = ButtonVariant.Outline) },
                     ) {
                         GmPlate(item.plate)
@@ -266,7 +266,7 @@ private fun ReworkQueueScreen() {
             reworks.forEach { r ->
                 GmCard(
                     title = r.vehicle,
-                    headerAction = { StatusBadge(ReworkStatus, r.status, Modifier.padding(end = GmSpacing.md)) },
+                    headerAction = { StatusBadge(ReworkStatus, r.status, Modifier.padding(end = GmSpacing.sm)) },
                     footer = { GmButton("Re-inspect Vehicle", onClick = { nav.open("12.3") }, variant = ButtonVariant.Outline) },
                 ) {
                     GmPlate(r.plate)
@@ -301,7 +301,7 @@ private fun DeliveryQueueScreen() {
             deliveries.forEach { d ->
                 GmCard(
                     title = d.vehicle,
-                    headerAction = { StatusBadge(DeliverySlotStatus, d.status, Modifier.padding(end = GmSpacing.md)) },
+                    headerAction = { StatusBadge(DeliverySlotStatus, d.status, Modifier.padding(end = GmSpacing.sm)) },
                     footer = { GmButton("Start Handover", onClick = { nav.open("12.6") }, variant = ButtonVariant.Outline) },
                 ) {
                     GmPlate(d.plate)
@@ -359,7 +359,7 @@ private fun VehicleHandoverScreen() {
                 // Signature pad placeholder until the capture flow exists.
                 GmInset {
                     Text("Anjali Gupta (Digitally Signed)", style = GmType.body, color = colors.textMuted,
-                        modifier = Modifier.padding(vertical = GmSpacing.xxl).align(Alignment.CenterHorizontally))
+                        modifier = Modifier.padding(vertical = GmSpacing.sm).align(Alignment.CenterHorizontally))
                 }
             }
             GmCard(title = "Verify OTP for Security Gatepass") {

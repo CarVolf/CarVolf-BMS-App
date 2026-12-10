@@ -148,7 +148,7 @@ private fun VehicleDetailsScreen() {
         GmPageColumn {
             // Vehicle banner: the design uses a photo; until vehicles have photos, a muted block with the car glyph.
             Box(
-                Modifier.fillMaxWidth().background(colors.muted, GmRadius.cardShape).padding(vertical = GmSpacing.huge),
+                Modifier.fillMaxWidth().background(colors.muted, GmRadius.cardShape).padding(vertical = GmSpacing.sm),
                 contentAlignment = Alignment.Center,
             ) { Icon(GmIcons.Car, contentDescription = null, tint = colors.textMuted, modifier = Modifier.size(GmIconSize.xl)) }
             GmCard {

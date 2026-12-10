@@ -146,7 +146,7 @@ fun <T> GmTable(
                         Text(
                             col.header, style = GmType.label, color = colors.textMuted, maxLines = 1,
                             textAlign = if (col.align == CellAlign.End) TextAlign.End else TextAlign.Start,
-                            modifier = Modifier.weight(col.weight).padding(horizontal = GmSpacing.xl),
+                            modifier = Modifier.weight(col.weight).padding(horizontal = GmSpacing.sm),
                         )
                     }
                 }
@@ -155,7 +155,7 @@ fun <T> GmTable(
                     key(key(item)) {
                         Row(
                             Modifier.fillMaxWidth().then(if (onRowClick != null) Modifier.clickable { onRowClick(item) } else Modifier)
-                                .padding(vertical = GmSpacing.md),
+                                .padding(vertical = GmSpacing.sm),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             columns.forEach { col ->
@@ -168,7 +168,7 @@ fun <T> GmTable(
                                     },
                                     color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis,
                                     textAlign = if (col.align == CellAlign.End) TextAlign.End else TextAlign.Start,
-                                    modifier = Modifier.weight(col.weight).padding(horizontal = GmSpacing.xl),
+                                    modifier = Modifier.weight(col.weight).padding(horizontal = GmSpacing.sm),
                                 )
                             }
                         }
@@ -182,7 +182,7 @@ fun <T> GmTable(
                     key(key(item)) {
                         if (compactRow != null) compactRow(item) else Column(
                             Modifier.fillMaxWidth().then(if (onRowClick != null) Modifier.clickable { onRowClick(item) } else Modifier)
-                                .padding(horizontal = GmSpacing.rowHorizontal, vertical = GmSpacing.rowVertical),
+                                .padding(horizontal = GmSpacing.sm, vertical = GmSpacing.sm),
                             verticalArrangement = Arrangement.spacedBy(GmSpacing.xs),
                         ) {
                             val first = columns.first()

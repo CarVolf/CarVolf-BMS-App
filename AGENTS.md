@@ -49,7 +49,9 @@ The short version:
 
 1. Screens use `Gm*` components only, never Material `Button`, `Card`, `TextField`, `AlertDialog` and so on.
 2. No raw values in screens: colours from `GmTheme.colors`, text from `GmType`, sizes from `GmSpacing`, `GmRadius`,
-   `GmControlSize`, `GmIconSize`. No hex, no `16.dp` in a feature file.
+   `GmControlSize`, `GmIconSize`. No hex or raw dp padding in a feature file. Use `GmSpacing.sm` (8dp) for all
+   screen-level margins and padding; semantic screen-padding tokens also resolve to 8dp. Only GhostM components may
+   use different internal insets when their component spec requires them.
 3. One `Primary` button per screen; everything else `Outline` or `Ghost`. Nothing fully rounded.
 4. Status labels and tones come only from `composeApp/.../app/ui/Status.kt` (`Statuses.<group>`), which mirrors the
    web's `status.ts`. A group the web doesn't have yet is a `localStatusGroup` and should be added to the web.

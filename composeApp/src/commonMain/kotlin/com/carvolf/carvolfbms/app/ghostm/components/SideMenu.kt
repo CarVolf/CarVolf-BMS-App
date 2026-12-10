@@ -70,11 +70,11 @@ private val MenuWidth = 288.dp
 fun GmAppBar(onMenu: () -> Unit, modifier: Modifier = Modifier, actions: @Composable RowScope.() -> Unit = {}) {
     val colors = GmTheme.colors
     Box(modifier.fillMaxWidth().background(colors.sidebar).windowInsetsPadding(WindowInsets.statusBars).height(56.dp)) {
-        Row(Modifier.align(Alignment.CenterStart).padding(start = GmSpacing.xs)) {
+        Row(Modifier.align(Alignment.CenterStart).padding(start = GmSpacing.sm)) {
             GmAppBarButton(GmIcons.Menu, "Open navigation", onMenu)
         }
         BrandLogo(Modifier.align(Alignment.Center).width(112.dp), onDark = true)
-        Row(Modifier.align(Alignment.CenterEnd).padding(end = GmSpacing.xs), verticalAlignment = Alignment.CenterVertically, content = actions)
+        Row(Modifier.align(Alignment.CenterEnd).padding(end = GmSpacing.sm), verticalAlignment = Alignment.CenterVertically, content = actions)
     }
 }
 
@@ -83,7 +83,7 @@ fun GmAppBar(onMenu: () -> Unit, modifier: Modifier = Modifier, actions: @Compos
 fun GmAppBarButton(icon: ImageVector, contentDescription: String, onClick: () -> Unit) {
     val colors = GmTheme.colors
     Box(
-        Modifier.size(GmControlSize.minTouchTarget).padding(GmSpacing.xs)
+        Modifier.size(GmControlSize.minTouchTarget).padding(GmSpacing.sm)
             .background(colors.sidebar, GmRadius.controlShape)
             .clickable(role = Role.Button, onClick = onClick)
             .semantics { this.contentDescription = contentDescription },
@@ -128,7 +128,7 @@ fun GmNavDrawer(
                     Modifier.fillMaxHeight().verticalScroll(rememberScrollState())
                         .windowInsetsPadding(WindowInsets.statusBars).windowInsetsPadding(WindowInsets.navigationBars),
                 ) {
-                    Column(Modifier.padding(start = GmSpacing.xxl, end = GmSpacing.xxl, top = GmSpacing.xxl, bottom = GmSpacing.lg)) {
+                    Column(Modifier.padding(start = GmSpacing.sm, end = GmSpacing.sm, top = GmSpacing.sm, bottom = GmSpacing.sm)) {
                         BrandLogo(Modifier.width(144.dp), onDark = true)
                         if (context != null) Text(
                             context,
@@ -136,11 +136,11 @@ fun GmNavDrawer(
                             color = colors.sidebarLabel,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.padding(top = GmSpacing.md),
+                            modifier = Modifier.padding(top = GmSpacing.sm),
                         )
                     }
                     Column(
-                        Modifier.padding(horizontal = GmSpacing.md).selectableGroup(),
+                        Modifier.padding(horizontal = GmSpacing.sm).selectableGroup(),
                         verticalArrangement = Arrangement.spacedBy(GmSpacing.lg),
                     ) {
                         groups.filter { it.items.isNotEmpty() }.forEach { group ->
@@ -149,14 +149,14 @@ fun GmNavDrawer(
                                     group.label.uppercase(),
                                     style = GmType.overline,
                                     color = colors.sidebarLabel,
-                                    modifier = Modifier.padding(start = GmSpacing.md, bottom = GmSpacing.xs).semantics { heading() },
+                                    modifier = Modifier.padding(start = GmSpacing.sm, bottom = GmSpacing.sm).semantics { heading() },
                                 )
                                 group.items.forEach { item -> MenuRow(item, item.key == selectedKey) { onSelect(item.key) } }
                             }
                         }
                     }
-                    Box(Modifier.padding(GmSpacing.md).fillMaxWidth().height(GmStroke.hairline).background(colors.sidebarDivider))
-                    Column(Modifier.padding(horizontal = GmSpacing.md, vertical = GmSpacing.sm), content = footer)
+                    Box(Modifier.padding(GmSpacing.sm).fillMaxWidth().height(GmStroke.hairline).background(colors.sidebarDivider))
+                    Column(Modifier.padding(horizontal = GmSpacing.sm, vertical = GmSpacing.sm), content = footer)
                 }
             }
         },
@@ -178,7 +178,7 @@ private fun MenuRow(item: GmMenuEntry, selected: Boolean, onClick: () -> Unit) {
         Modifier.fillMaxWidth().height(GmControlSize.md)
             .background(if (selected) colors.sidebarActive else colors.sidebar, GmRadius.controlShape)
             .selectable(selected = selected, role = Role.Tab, onClick = onClick)
-            .padding(horizontal = GmSpacing.md),
+            .padding(horizontal = GmSpacing.sm),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(GmSpacing.md),
     ) {

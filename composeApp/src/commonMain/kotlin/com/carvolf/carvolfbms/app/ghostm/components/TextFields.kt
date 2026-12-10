@@ -256,8 +256,8 @@ internal fun FieldBox(
             .heightIn(min = size.height)
             .background(fill, GmRadius.controlShape)
             .border(width, stroke, GmRadius.controlShape)
-            .padding(start = if (leadingIcon != null) GmSpacing.md else GmSpacing.md, end = if (trailing != null) GmSpacing.xs else GmSpacing.md)
-            .padding(vertical = if (multiline) GmSpacing.sm + GmSpacing.xs else GmSpacing.none),
+            .padding(start = if (leadingIcon != null) GmSpacing.sm else GmSpacing.sm, end = if (trailing != null) GmSpacing.xs else GmSpacing.md)
+            .padding(vertical = if (multiline) GmSpacing.sm else GmSpacing.none),
         verticalAlignment = if (multiline) Alignment.Top else Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm),
     ) {

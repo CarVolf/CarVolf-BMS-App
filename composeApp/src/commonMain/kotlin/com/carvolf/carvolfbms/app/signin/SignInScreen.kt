@@ -117,7 +117,7 @@ fun SignInScreen(viewModel: SignInViewModel = koinViewModel(), onExploreDemo: ((
                     )
                 )
                 Column(
-                    Modifier.align(Alignment.BottomStart).padding(horizontal = GmSpacing.xxl, vertical = GmSpacing.lg),
+                    Modifier.align(Alignment.BottomStart).padding(horizontal = GmSpacing.sm, vertical = GmSpacing.sm),
                     verticalArrangement = Arrangement.spacedBy(GmSpacing.sm),
                 ) {
                     Text("TRUST  •  EXPERTISE  •  TECHNOLOGY", style = GmType.overline, color = colors.textSecondary)
@@ -127,16 +127,16 @@ fun SignInScreen(viewModel: SignInViewModel = koinViewModel(), onExploreDemo: ((
                     GmIconButton(
                         GmIcons.ArrowLeft, "Back",
                         onClick = { page = LoginPage.SignIn; notice = null },
-                        modifier = Modifier.align(Alignment.TopStart).padding(start = GmSpacing.md, top = GmSpacing.sm),
+                        modifier = Modifier.align(Alignment.TopStart).padding(start = GmSpacing.sm, top = GmSpacing.sm),
                         size = ButtonSize.Medium,
                     )
                     Text("CarVolf BMS", style = GmType.h4, color = colors.textPrimary,
-                        modifier = Modifier.align(Alignment.TopStart).padding(start = 58.dp, top = 19.dp))
+                        modifier = Modifier.align(Alignment.TopStart).padding(start = GmSpacing.sm, top = GmSpacing.sm))
                 }
             }
 
             Column(
-                Modifier.padding(horizontal = GmSpacing.xxl, vertical = GmSpacing.xxl)
+                Modifier.padding(horizontal = GmSpacing.sm, vertical = GmSpacing.sm)
                     .widthIn(max = GmLayout.formMaxWidth).fillMaxWidth(),
             ) {
                 Text(pageTitle, style = GmType.h1, color = colors.textPrimary, modifier = Modifier.semantics { heading() })
@@ -218,7 +218,7 @@ fun SignInScreen(viewModel: SignInViewModel = koinViewModel(), onExploreDemo: ((
                         GmButton("Verify", onClick = {
                             notice = if (verificationCode.text.length == 6) "Two-step verification isn't connected yet." else "Enter the 6-digit code."
                         }, size = ButtonSize.Large, fullWidth = true)
-                        Column(Modifier.fillMaxWidth().padding(top = GmSpacing.md), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Column(Modifier.fillMaxWidth().padding(top = GmSpacing.sm), horizontalAlignment = Alignment.CenterHorizontally) {
                             Text("Didn't receive the code?", style = GmType.caption, color = colors.textMuted)
                             GmButton("Resend code", onClick = {
                                 notice = "Code delivery isn't connected yet. Please contact your garage owner."

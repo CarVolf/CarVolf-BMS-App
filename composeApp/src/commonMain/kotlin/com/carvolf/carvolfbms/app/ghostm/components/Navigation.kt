@@ -104,7 +104,7 @@ private fun UnderlineTabs(tabs: List<GmTab>, selectedIndex: Int, onSelect: (Int)
                         .heightIn(min = GmControlSize.lg)
                         .onGloballyPositioned { with(density) { bounds[index] = it.positionInParent().x.toDp() to it.size.width.toDp() } }
                         .selectable(selected, role = Role.Tab, onClick = { onSelect(index) })
-                        .padding(horizontal = GmSpacing.lg),
+                        .padding(horizontal = GmSpacing.sm),
                     contentAlignment = Alignment.Center,
                 ) {
                     TabLabel(tab, if (selected) colors.primary else colors.textMuted)
@@ -129,7 +129,7 @@ private fun SegmentedTabs(tabs: List<GmTab>, selectedIndex: Int, onSelect: (Int)
                 Modifier.weight(1f).fillMaxHeight()
                     .then(if (selected) Modifier.background(colors.surface, GmRadius.xsShape).border(GmStroke.hairline, colors.border, GmRadius.xsShape) else Modifier)
                     .selectable(selected, role = Role.Tab, onClick = { onSelect(index) })
-                    .padding(horizontal = GmSpacing.md),
+                    .padding(horizontal = GmSpacing.sm),
                 contentAlignment = Alignment.Center,
             ) {
                 TabLabel(tab, if (selected) colors.textPrimary else colors.textMuted)
@@ -165,11 +165,11 @@ fun GmTopBar(
     val inset = if (LocalGmTopBarInsetHandled.current) Modifier else Modifier.windowInsetsPadding(WindowInsets.statusBars)
     Column(modifier.fillMaxWidth().background(colors.surface).then(inset)) {
         Row(
-            Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(start = if (onBack != null) GmSpacing.xs else GmSpacing.page, end = GmSpacing.xs),
+            Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(start = GmSpacing.sm, end = GmSpacing.sm),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (onBack != null) GmIconButton(GmIcons.ArrowLeft, "Back", onClick = onBack)
-            Column(Modifier.weight(1f).padding(start = if (onBack != null) GmSpacing.xs else 0.dp)) {
+            Column(Modifier.weight(1f).padding(start = if (onBack != null) GmSpacing.sm else 0.dp)) {
                 Text(
                     title,
                     style = if (monoTitle) GmType.codeLarge else GmType.h3,

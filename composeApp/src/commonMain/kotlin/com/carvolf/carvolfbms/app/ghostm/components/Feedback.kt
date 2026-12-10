@@ -76,7 +76,7 @@ fun GmAlert(
         modifier.fillMaxWidth()
             .background(if (tone == Tone.Neutral) colors.surface else c.subtle, GmRadius.controlShape)
             .border(GmStroke.hairline, if (tone == Tone.Neutral) colors.border else c.color.copy(alpha = 0.35f), GmRadius.controlShape)
-            .padding(horizontal = GmSpacing.md, vertical = GmSpacing.sm + GmSpacing.xxs)
+            .padding(horizontal = GmSpacing.sm, vertical = GmSpacing.sm)
             .semantics(mergeDescendants = true) { if (tone == Tone.Error || tone == Tone.Warning) liveRegion = LiveRegionMode.Polite },
         horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm),
     ) {
@@ -84,7 +84,7 @@ fun GmAlert(
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GmSpacing.xxs)) {
             if (title != null) Text(title, style = GmType.label, color = c.text)
             Text(message, style = GmType.body, color = if (title != null) colors.textSecondary else c.text)
-            if (action != null) Box(Modifier.padding(top = GmSpacing.xs)) { action() }
+            if (action != null) Box(Modifier.padding(top = GmSpacing.sm)) { action() }
         }
     }
 }
@@ -105,7 +105,7 @@ fun GmEmptyState(
     LazyColumn(modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
         item {
             Column(
-                Modifier.widthIn(max = GmLayout.dialogMaxWidth).padding(GmSpacing.xxl),
+                Modifier.widthIn(max = GmLayout.dialogMaxWidth).padding(GmSpacing.sm),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(GmSpacing.sm),
             ) {
@@ -168,13 +168,13 @@ fun GmDialog(
             shadowElevation = GmElevation.modal,
         ) {
             Column {
-                Column(Modifier.padding(GmSpacing.lg), verticalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
+                Column(Modifier.padding(GmSpacing.sm), verticalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
                     Text(title, style = GmType.h4, color = colors.textPrimary, modifier = Modifier.semantics { heading() })
                     if (description != null) Text(description, style = GmType.body, color = colors.textMuted)
                     if (content != null) Column(Modifier.padding(top = GmSpacing.sm), verticalArrangement = Arrangement.spacedBy(GmSpacing.md), content = content)
                 }
                 GmDivider()
-                Box(Modifier.fillMaxWidth().background(colors.muted.copy(alpha = 0.5f)).padding(GmSpacing.lg)) {
+                Box(Modifier.fillMaxWidth().background(colors.muted.copy(alpha = 0.5f)).padding(GmSpacing.sm)) {
                     GmButtonRow(Modifier.fillMaxWidth()) { buttons() }
                 }
             }
