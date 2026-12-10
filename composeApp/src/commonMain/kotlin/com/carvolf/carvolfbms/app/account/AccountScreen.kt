@@ -27,6 +27,7 @@ import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
 import com.carvolf.carvolfbms.app.ghostm.components.GmOption
 import com.carvolf.carvolfbms.app.ghostm.components.GmPageColumn
 import com.carvolf.carvolfbms.app.ghostm.components.GmRadioGroup
+import com.carvolf.carvolfbms.app.ghostm.components.GmSwitch
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
 import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
@@ -34,10 +35,9 @@ import com.carvolf.carvolfbms.shared.api.Me
 import org.koin.compose.viewmodel.koinViewModel
 
 /**
- * Profile tab: who is signed in and where, plus garage and branch switching. Gate Pass and Settings are
- * secondary links when available; account security and appearance preferences live in Settings.
- * [noModules] says the role opens no other section. [onExitDemo] and [onOpenAllScreens] are set only
- * in debug builds' demo mode.
+ * Profile tab: who is signed in and where, plus garage and branch switching. Sign-out and personal preferences are
+ * available from the shared header. Gate Pass ([onOpenGatePass]) remains role-gated; Settings ([onOpenSettings])
+ * contains the functional device preferences. [onExitDemo] and [onOpenAllScreens] are set only in debug demo mode.
  */
 @Composable
 fun AccountScreen(
@@ -54,7 +54,7 @@ fun AccountScreen(
         if (onExitDemo != null) GmAlert(
             tone = Tone.Info,
             title = "Demo mode",
-            message = "You're not signed in. Dashboard, Payments and Inventory show sample data; the rest need a session.",
+            message = "You're not signed in. Dashboard, Payments and Inventory show sample data; garage workflows need a session.",
             action = { GmButton("Exit Demo", onClick = onExitDemo, variant = ButtonVariant.Outline) },
         )
         if (noModules) GmAlert(
@@ -74,7 +74,7 @@ fun AccountScreen(
                 Icon(GmIcons.ScanLine, contentDescription = null, tint = colors.textMuted)
             }, showChevron = true, onClick = onOpenGatePass)
             if (onOpenGatePass != null && onOpenSettings != null) GmDivider(inset = true)
-            if (onOpenSettings != null) GmListRow("Settings", description = "Appearance and security preferences", leading = {
+            if (onOpenSettings != null) GmListRow("Settings", description = "Appearance, sign-in security, app info", leading = {
                 Icon(GmIcons.Settings, contentDescription = null, tint = colors.textMuted)
             }, showChevron = true, onClick = onOpenSettings)
         }
@@ -105,6 +105,22 @@ private fun Ready(me: Me, viewModel: AccountViewModel) {
 
         if (me.garage == null) {
             GmAlert("This account isn't active staff of any garage. Ask the garage owner to add you.", tone = Tone.Warning)
+        }
+
+        if (viewModel.biometricAvailable) {
+            val enabled by viewModel.biometricEnabled.collectAsStateWithLifecycle()
+            val message by viewModel.biometricMessage.collectAsStateWithLifecycle()
+            GmCard(title = "Security") {
+                Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
+                    GmSwitch(
+                        checked = enabled,
+                        onCheckedChange = viewModel::setBiometric,
+                        label = "Unlock with Fingerprint",
+                        description = "Ask for your fingerprint or phone PIN each time the app opens. Your password isn't stored.",
+                    )
+                    message?.let { GmAlert(it, tone = Tone.Error) }
+                }
+            }
         }
 
         if (me.memberships.size > 1) GmCard(title = "Garage") {

@@ -32,7 +32,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -54,10 +53,6 @@ import com.carvolf.carvolfbms.app.ghostm.tokens.GmRadius
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmStroke
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
-
-/** The app shell consumes status-bar insets once; child page headers avoid adding them again. */
-val LocalGmTopBarInsetHandled = staticCompositionLocalOf { false }
-val LocalGmTopBarActions = staticCompositionLocalOf<(@Composable RowScope.() -> Unit)?> { null }
 
 /*
  * Navigation: the top bar, bottom navigation and the two Ghost-UI tab looks.
@@ -104,7 +99,7 @@ private fun UnderlineTabs(tabs: List<GmTab>, selectedIndex: Int, onSelect: (Int)
                         .heightIn(min = GmControlSize.lg)
                         .onGloballyPositioned { with(density) { bounds[index] = it.positionInParent().x.toDp() to it.size.width.toDp() } }
                         .selectable(selected, role = Role.Tab, onClick = { onSelect(index) })
-                        .padding(horizontal = GmSpacing.sm),
+                        .padding(horizontal = GmSpacing.lg),
                     contentAlignment = Alignment.Center,
                 ) {
                     TabLabel(tab, if (selected) colors.primary else colors.textMuted)
@@ -129,7 +124,7 @@ private fun SegmentedTabs(tabs: List<GmTab>, selectedIndex: Int, onSelect: (Int)
                 Modifier.weight(1f).fillMaxHeight()
                     .then(if (selected) Modifier.background(colors.surface, GmRadius.xsShape).border(GmStroke.hairline, colors.border, GmRadius.xsShape) else Modifier)
                     .selectable(selected, role = Role.Tab, onClick = { onSelect(index) })
-                    .padding(horizontal = GmSpacing.sm),
+                    .padding(horizontal = GmSpacing.md),
                 contentAlignment = Alignment.Center,
             ) {
                 TabLabel(tab, if (selected) colors.textPrimary else colors.textMuted)
@@ -161,15 +156,13 @@ fun GmTopBar(
     actions: @Composable RowScope.() -> Unit = {},
 ) {
     val colors = GmTheme.colors
-    val appActions = LocalGmTopBarActions.current
-    val inset = if (LocalGmTopBarInsetHandled.current) Modifier else Modifier.windowInsetsPadding(WindowInsets.statusBars)
-    Column(modifier.fillMaxWidth().background(colors.surface).then(inset)) {
+    Column(modifier.fillMaxWidth().background(colors.surface).windowInsetsPadding(WindowInsets.statusBars)) {
         Row(
-            Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(start = GmSpacing.sm, end = GmSpacing.sm),
+            Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(start = if (onBack != null) GmSpacing.xs else GmSpacing.page, end = GmSpacing.xs),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (onBack != null) GmIconButton(GmIcons.ArrowLeft, "Back", onClick = onBack)
-            Column(Modifier.weight(1f).padding(start = if (onBack != null) GmSpacing.sm else 0.dp)) {
+            Column(Modifier.weight(1f).padding(start = if (onBack != null) GmSpacing.xs else 0.dp)) {
                 Text(
                     title,
                     style = if (monoTitle) GmType.codeLarge else GmType.h3,
@@ -180,10 +173,7 @@ fun GmTopBar(
                 )
                 if (subtitle != null) Text(subtitle, style = GmType.bodySmall, color = colors.textMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                actions()
-                appActions?.invoke(this)
-            }
+            Row(verticalAlignment = Alignment.CenterVertically, content = actions)
         }
         if (divider) Box(Modifier.fillMaxWidth().height(GmStroke.hairline).background(colors.border))
     }

@@ -12,13 +12,9 @@ enum class Right(val key: String) { View("view"), Create("create"), Edit("edit")
  * their role grants per module. Mirrors the web's `Access` and `can()` (packages/authorization/src/access.ts).
  * It only decides what the app shows; the server still checks every action.
  */
-class Access(
-    val modules: Set<String>,
-    val permissions: Map<String, Set<String>>,
-    private val owner: Boolean = false,
-) {
+class Access(val modules: Set<String>, val permissions: Map<String, Set<String>>, private val owner: Boolean = false) {
 
-    /** The garage has [module] and the person's role grants [right] on it; owners have every right on enabled modules. */
+    /** The garage has [module] and the person's role grants [right] on it. Owner bypasses role rights. */
     fun can(module: String, right: Right = Right.View): Boolean =
         module in modules && (owner || permissions[module]?.contains(right.key) == true)
 
@@ -46,7 +42,4 @@ class Access(
 }
 
 /** [Me.access] as a typed [Access]; grants nothing when the server sent none. */
-val Me.rights: Access get() = Access.from(access, owner = staff?.roleKey == OWNER_ROLE)
-
-/** Role key supplied by the server for the garage owner. */
-const val OWNER_ROLE = "owner"
+val Me.rights: Access get() = Access.from(access, owner = staff?.roleKey == "owner")

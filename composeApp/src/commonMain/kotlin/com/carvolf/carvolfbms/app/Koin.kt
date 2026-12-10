@@ -1,6 +1,9 @@
 package com.carvolf.carvolfbms.app
 
 import com.carvolf.carvolfbms.app.account.AccountViewModel
+import com.carvolf.carvolfbms.app.create.CreateEstimateViewModel
+import com.carvolf.carvolfbms.app.create.CreateInvoiceViewModel
+import com.carvolf.carvolfbms.app.create.CreateJobCardViewModel
 import com.carvolf.carvolfbms.app.gatepass.GatePassListViewModel
 import com.carvolf.carvolfbms.app.gatepass.GateViewModel
 import com.carvolf.carvolfbms.app.jobs.JobCardViewModel
@@ -43,6 +46,9 @@ fun appModule(
     viewModelOf(::AccountViewModel)
     viewModelOf(::JobCardsViewModel)
     viewModel { (id: String) -> JobCardViewModel(id, get()) }
+    viewModelOf(::CreateJobCardViewModel)
+    viewModelOf(::CreateEstimateViewModel)
+    viewModelOf(::CreateInvoiceViewModel)
     viewModelOf(::GatePassListViewModel)
     viewModelOf(::OverviewViewModel)
     viewModelOf(::PaymentsViewModel)

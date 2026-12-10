@@ -11,8 +11,13 @@ plugins {
  *   carvolf.vercelBypass=<Vercel bypass secret>       # unused: staging is no longer deployed (8 Dec 2026)
  * Release builds always use production and never carry the bypass secret.
  */
+val localPropertiesFile = rootProject.file("local.properties")
 val local = Properties().apply {
-    rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
+    localPropertiesFile.takeIf { it.exists() }?.inputStream()?.use { load(it) }
+}
+// BuildConfig fields read local.properties. Track the file so a changed debug API URL regenerates the APK.
+tasks.matching { it.name.endsWith("DebugBuildConfig") }.configureEach {
+    inputs.file(localPropertiesFile)
 }
 
 // BuildConfig fields come from local.properties. Track it as an input so changing the debug API URL

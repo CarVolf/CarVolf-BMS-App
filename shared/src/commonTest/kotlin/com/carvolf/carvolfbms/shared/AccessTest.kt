@@ -40,27 +40,22 @@ class AccessTest {
     }
 
     @Test
-    fun ownerGetsEveryRightOnlyOnModulesEnabledForTheGarage() {
-        val access = Access.from(
-            Json.parseToJsonElement("""{"modules":["dashboard","job_sheets"],"permissions":{}}""").jsonObject,
-            owner = true,
-        )
-        Right.entries.forEach { right ->
-            assertTrue(access.can("dashboard", right))
-            assertTrue(access.can("job_sheets", right))
-        }
-        assertFalse(access.can("payments"))
+    fun ownerBypassesRoleRightsOnlyForEnabledGarageModules() {
+        val owner = Access(modules = setOf("dashboard", "inventory"), permissions = emptyMap(), owner = true)
+        assertTrue(owner.can("dashboard", Right.Delete))
+        assertTrue(owner.can("inventory", Right.Create))
+        assertFalse(owner.can("payments", Right.View))
     }
 
     @Test
-    fun ownerRoleExpandsRightsWithinModulesReturnedByTheServer() {
+    fun ownerRoleMapsToOwnerAccess() {
         val me = Me(
-            user = User("u1", "Garage Owner", "owner@example.com"),
-            staff = Staff("s1", "Garage Owner", roleKey = "owner"),
+            user = User("user-1", "Garage Owner", "owner@example.com"),
+            staff = Staff("staff-1", "Garage Owner", roleKey = "owner"),
             access = Json.parseToJsonElement("""{"modules":["dashboard"],"permissions":{}}""").jsonObject,
         )
         assertTrue(me.rights.can("dashboard", Right.Delete))
-        assertFalse(me.rights.can("payments"))
+        assertFalse(me.rights.can("inventory", Right.View))
     }
 
     @Test

@@ -12,7 +12,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.carvolf.carvolfbms.app.ghostm.GmIcons
+import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
 import com.carvolf.carvolfbms.app.ghostm.components.GmAlert
+import com.carvolf.carvolfbms.app.ghostm.components.GmButton
 import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
 import com.carvolf.carvolfbms.app.ghostm.components.GmEmptyState
 import com.carvolf.carvolfbms.app.ghostm.components.GmErrorState
@@ -33,7 +36,7 @@ private val SCOPES = listOf(JobScope.Mine to GmTab("My Jobs"), JobScope.All to G
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun JobCardsScreen(onOpen: (String) -> Unit, viewModel: JobCardsViewModel = koinViewModel()) {
+fun JobCardsScreen(onOpen: (String) -> Unit, onCreate: (() -> Unit)? = null, viewModel: JobCardsViewModel = koinViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     LifecycleResumeEffect(viewModel) {
         viewModel.reloadQuietly()
@@ -41,7 +44,10 @@ fun JobCardsScreen(onOpen: (String) -> Unit, viewModel: JobCardsViewModel = koin
     }
     Column(Modifier.fillMaxSize()) {
         // Primary tabs join the top bar: the bar drops its own hairline and the tabs draw theirs.
-        GmTopBar("Jobs", divider = false)
+        GmTopBar("Jobs", divider = false) {
+            // Only with job_sheets create, as the web's Create Job Card button.
+            if (onCreate != null) GmButton("New", onClick = onCreate, leadingIcon = GmIcons.Plus, size = ButtonSize.Small)
+        }
         GmTabs(
             tabs = SCOPES.map { it.second },
             selectedIndex = SCOPES.indexOfFirst { it.first == state.scope },

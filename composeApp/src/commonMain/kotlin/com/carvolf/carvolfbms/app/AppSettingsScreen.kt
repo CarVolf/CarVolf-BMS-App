@@ -22,24 +22,22 @@ import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
 import com.carvolf.carvolfbms.shared.settings.ThemeMode
 import org.koin.compose.viewmodel.koinViewModel
 
-/** Functional, user-level preferences only. Garage administration remains on the web until its APIs are available. */
+/** User preferences backed by the existing theme and biometric-lock stores. */
 @Composable
 fun AppSettingsScreen(onBack: () -> Unit, viewModel: AccountViewModel = koinViewModel()) {
     val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
     val biometricEnabled by viewModel.biometricEnabled.collectAsStateWithLifecycle()
     val biometricMessage by viewModel.biometricMessage.collectAsStateWithLifecycle()
 
-    GmPage(topBar = { GmTopBar("Settings", onBack = onBack) }) {
+    GmPage(topBar = { GmTopBar("Settings", onBack = onBack) }, systemBarInsets = false) {
         GmPageColumn {
             GmCard(title = "Appearance") {
-                Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-                    GmRadioGroup(
-                        options = ThemeMode.entries.map { GmOption(it, it.label) },
-                        selected = themeMode,
-                        onSelect = viewModel::setThemeMode,
-                        label = null,
-                    )
-                }
+                GmRadioGroup(
+                    options = ThemeMode.entries.map { GmOption(it, it.label) },
+                    selected = themeMode,
+                    onSelect = viewModel::setThemeMode,
+                    label = null,
+                )
             }
             if (viewModel.biometricAvailable) GmCard(title = "Security") {
                 Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
