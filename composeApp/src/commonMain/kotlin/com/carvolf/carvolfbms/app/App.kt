@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -64,7 +63,6 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmEmptyState
 import com.carvolf.carvolfbms.app.ghostm.components.GmMenu
 import com.carvolf.carvolfbms.app.ghostm.components.GmMenuItem
 import com.carvolf.carvolfbms.app.ghostm.components.GmPage
-import com.carvolf.carvolfbms.app.ghostm.components.LocalGmTopBarInsetHandled
 import com.carvolf.carvolfbms.app.ghostm.components.GmSpinner
 import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
 import com.carvolf.carvolfbms.app.jobs.JobCardScreen
@@ -303,7 +301,6 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
         onDismiss = { confirmLogout = false },
     )
 
-    CompositionLocalProvider(LocalGmTopBarInsetHandled provides true) {
     GmPage(
         systemBarInsets = false,
         topBar = {
@@ -391,6 +388,5 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
                 }
             }
         }
-    }
     }
 }
