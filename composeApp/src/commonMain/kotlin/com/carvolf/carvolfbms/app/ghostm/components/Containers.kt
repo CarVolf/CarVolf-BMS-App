@@ -81,7 +81,9 @@ fun GmCard(
                     top = if (title != null) (if (contentPadding) GmSpacing.md else GmSpacing.sm) else if (contentPadding) pad else 0.dp,
                     bottom = if (contentPadding) pad else 0.dp,
                 ),
-                verticalArrangement = Arrangement.spacedBy(GmSpacing.md),
+                // A card without content padding holds edge-to-edge rows separated by GmDivider: no gap between them,
+                // or every row grows by the gap above and below its divider.
+                verticalArrangement = if (contentPadding) Arrangement.spacedBy(GmSpacing.md) else Arrangement.Top,
                 content = content,
             )
             if (footer != null) {
