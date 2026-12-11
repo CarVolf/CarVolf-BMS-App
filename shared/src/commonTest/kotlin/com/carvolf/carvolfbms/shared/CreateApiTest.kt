@@ -35,7 +35,10 @@ class CreateApiTest {
         saveToken("tok.sig")
         selectGarage("g1", "b1")
     }
-    private val body = CreateJobCardBody("v1", "45210", "", "walk_in", "Brake noise", "s1", "", "", allowSecondOpenJob = false)
+    private val body = CreateJobCardBody(
+        "v1", "45210", "", "walk_in", "Brake noise", "s1", "", "", allowSecondOpenJob = false,
+        services = emptyList(), parts = emptyList(), charges = emptyList(), discountMode = "amount", discountValue = "", withGst = true, notes = "",
+    )
 
     @Test
     fun createJobCardPostsEveryFieldAndReadsTheMessage() = runTest {

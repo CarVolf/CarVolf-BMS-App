@@ -59,6 +59,8 @@ internal fun LinesEditor(
     onChange: (DraftLine) -> Unit,
     onRemove: (Long) -> Unit,
     error: String? = null,
+    /** false: the garage has services switched off for job cards; work goes on as labour. */
+    allowServices: Boolean = true,
 ) {
     var picking by rememberSaveable { mutableStateOf<Picking?>(null) }
     Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
@@ -72,7 +74,7 @@ internal fun LinesEditor(
             LineCard(line, withQuantity(line.kind), errors[line.key], onChange = onChange, onRemove = { onRemove(line.key) })
         }
         Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.control)) {
-            GmButton("Service", onClick = { picking = Picking.Service }, variant = ButtonVariant.Outline, leadingIcon = GmIcons.Plus, modifier = Modifier.weight(1f))
+            if (allowServices) GmButton("Service", onClick = { picking = Picking.Service }, variant = ButtonVariant.Outline, leadingIcon = GmIcons.Plus, modifier = Modifier.weight(1f))
             GmButton("Part", onClick = { picking = Picking.Part }, variant = ButtonVariant.Outline, leadingIcon = GmIcons.Plus, modifier = Modifier.weight(1f))
             GmButton("Charge", onClick = onAddCharge, variant = ButtonVariant.Outline, leadingIcon = GmIcons.Plus, modifier = Modifier.weight(1f))
         }
