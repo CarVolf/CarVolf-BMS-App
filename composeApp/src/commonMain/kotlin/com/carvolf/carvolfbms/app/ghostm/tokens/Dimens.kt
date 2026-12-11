@@ -73,6 +73,8 @@ object GmControlSize {
     /** Workshop actions (job card steps, QC, gate) and the sign-in button. */
     val lg = 48.dp
     val minTouchTarget = 48.dp
+    /** The floating action button that starts a new record. */
+    val fab = 56.dp
 }
 
 /** Standard minimum height for a stat card so dashboard grid rows stay visually consistent. */
@@ -93,6 +95,8 @@ object GmElevation {
     val none = 0.dp
     /** Menus and popovers. */
     val overlay = 6.dp
+    /** The floating action button over a list. */
+    val floating = 6.dp
     /** Dialogs and sheets (over the scrim). */
     val modal = 12.dp
 }

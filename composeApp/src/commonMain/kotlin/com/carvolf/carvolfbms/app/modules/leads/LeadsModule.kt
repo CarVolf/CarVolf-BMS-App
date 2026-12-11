@@ -30,6 +30,7 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmButton
 import com.carvolf.carvolfbms.app.ghostm.components.GmCard
 import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
 import com.carvolf.carvolfbms.app.ghostm.components.GmEmptyState
+import com.carvolf.carvolfbms.app.ghostm.components.GmFab
 import com.carvolf.carvolfbms.app.ghostm.components.GmFieldGroup
 import com.carvolf.carvolfbms.app.ghostm.components.GmFilterChip
 import com.carvolf.carvolfbms.app.ghostm.components.GmIconButton
@@ -88,10 +89,9 @@ private fun LeadListScreen() {
     val nav = LocalModuleNav.current
     val search = rememberTextFieldState()
     var filter by rememberSaveable { mutableStateOf<String?>(null) }
-    GmPage(topBar = {
+    GmPage(floatingActionButton = { GmFab("Add lead", onClick = { nav.open("03.3") }) }, topBar = {
         GmTopBar("Leads", onBack = nav::back, actions = {
             GmIconButton(GmIcons.SlidersHorizontal, "Filters", onClick = {})
-            GmIconButton(GmIcons.Plus, "Add lead", onClick = { nav.open("03.3") })
         })
     }) {
         // Search and filters stay put; below them either the scrolling list or, full height, the empty state.
@@ -110,7 +110,7 @@ private fun LeadListScreen() {
             val shown = leads.filter { (filter == null || it.status == filter) && (query.isEmpty() || it.name.contains(query, ignoreCase = true)) }
             if (shown.isEmpty()) {
                 GmEmptyState("No leads match this search or filter.", title = "No Leads")
-            } else GmPageColumn {
+            } else GmPageColumn(fabClearance = true) {
                 GmCard(contentPadding = false) {
                     shown.forEachIndexed { i, lead ->
                         if (i > 0) GmDivider()

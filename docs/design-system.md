@@ -116,6 +116,7 @@ Z-order needs no tokens in Compose: dialogs, sheets, menus and toasts are window
 | Component | Ghost-UI | Key parameters |
 | --- | --- | --- |
 | `GmButton` | `.cn-button` | `variant` (Primary, Outline, Secondary, Ghost, Destructive, Link), `size` (Small 32, Medium 40, Large 48), `leadingIcon`, `trailingIcon`, `loading`, `enabled`, `fullWidth` |
+| `GmFab` | Material FAB, card-rounded | `contentDescription` (required, names what it creates: "New job card"), `onClick`, `icon` (default plus). 56dp, blue, bottom end: pass to `GmPage(floatingActionButton = …)`, or in a `Box` align it `BottomEnd` with `GmSpacing.page` padding and pad the list's end with `GmFabClearance` (`GmPageColumn(fabClearance = true)`). The only way to start a new record from a list; never a plus in the top bar |
 | `GmIconButton` | `size-icon*` | `icon`, `contentDescription` (required), `variant`, `size` |
 | `GmButtonRow` | dialog footer | Buttons right-aligned, primary last |
 | `GmFormField` | `.cn-field` | `label`, `required`, `optional`, `description`, `helper`, `error`, and the control |

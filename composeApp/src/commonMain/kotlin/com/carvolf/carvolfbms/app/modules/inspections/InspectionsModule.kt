@@ -23,8 +23,8 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmButton
 import com.carvolf.carvolfbms.app.ghostm.components.GmCard
 import com.carvolf.carvolfbms.app.ghostm.components.GmDateField
 import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
+import com.carvolf.carvolfbms.app.ghostm.components.GmFab
 import com.carvolf.carvolfbms.app.ghostm.components.GmFieldGroup
-import com.carvolf.carvolfbms.app.ghostm.components.GmIconButton
 import com.carvolf.carvolfbms.app.ghostm.components.GmIconText
 import com.carvolf.carvolfbms.app.ghostm.components.GmInset
 import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
@@ -96,12 +96,10 @@ private val evaluations = listOf(
 private fun InspectionDashboardScreen() {
     val nav = LocalModuleNav.current
     val search = rememberTextFieldState()
-    GmPage(topBar = {
-        GmTopBar("Inspections", onBack = nav::back, subtitle = "Auto-evaluation and vehicle health records", actions = {
-            GmIconButton(GmIcons.Plus, "New inspection", onClick = { nav.open("08.4") })
-        })
+    GmPage(floatingActionButton = { GmFab("New inspection", onClick = { nav.open("08.4") }) }, topBar = {
+        GmTopBar("Inspections", onBack = nav::back, subtitle = "Auto-evaluation and vehicle health records")
     }) {
-        GmPageColumn {
+        GmPageColumn(fabClearance = true) {
             GmStatGrid(content = listOf(
                 { m -> GmStatCard("Pending", "08", m, hint = "Need Allocation", hintTone = Tone.Warning) },
                 { m -> GmStatCard("In Progress", "03", m, hint = "Active on floor", hintTone = Tone.Info) },

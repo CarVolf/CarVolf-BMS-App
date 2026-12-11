@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -336,7 +337,15 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
         }
         // The bottom bar keeps tabs above the phone's navigation bar; other screens without their own GmPage
         // (Gate Pass) need the padding themselves.
-        Box(Modifier.fillMaxSize().then(if (current < 0) Modifier.windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom)) else Modifier)) {
+        // The app header above already sits below the status bar, so the screens under it must not pad for it
+        // again: each GmTopBar would otherwise add a blank band the height of the status bar.
+        // Likewise at the bottom: the bottom navigation (or this Box, when there is none) already clears the
+        // navigation bar, so a screen's own GmPage must not add that gap again below its scrolling content.
+        Box(
+            Modifier.fillMaxSize()
+                .consumeWindowInsets(WindowInsets.statusBars)
+                .then(if (current < 0) Modifier.windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom)) else Modifier.consumeWindowInsets(WindowInsets.navigationBars)),
+        ) {
             // Like the web's landingPath: the first section this person can open.
             NavHost(nav, startDestination = tabs.first().route) {
                 val moduleTab: @Composable (Section) -> Unit = { tab ->

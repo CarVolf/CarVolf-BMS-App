@@ -25,6 +25,7 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmButton
 import com.carvolf.carvolfbms.app.ghostm.components.GmCard
 import com.carvolf.carvolfbms.app.ghostm.components.GmColumn
 import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
+import com.carvolf.carvolfbms.app.ghostm.components.GmFab
 import com.carvolf.carvolfbms.app.ghostm.components.GmFilterChip
 import com.carvolf.carvolfbms.app.ghostm.components.GmIconButton
 import com.carvolf.carvolfbms.app.ghostm.components.GmKeyValue
@@ -71,12 +72,10 @@ private fun InvoiceDashboardScreen() {
     val nav = LocalModuleNav.current
     val colors = GmTheme.colors
     var filter by rememberSaveable { mutableStateOf<String?>(null) }
-    GmPage(topBar = {
-        GmTopBar("Invoices", onBack = nav::back, actions = {
-            GmIconButton(GmIcons.Plus, "New invoice", onClick = {})
-        })
+    GmPage(floatingActionButton = { GmFab("New invoice", onClick = {}) }, topBar = {
+        GmTopBar("Invoices", onBack = nav::back)
     }) {
-        GmPageColumn {
+        GmPageColumn(fabClearance = true) {
             GmStatGrid(content = listOf(
                 { m -> GmStatCard("Total Billed", "₹24.50L", m, hint = "+12% vs last month", hintTone = Tone.Success) },
                 { m -> GmStatCard("Total Paid", "₹18.40L", m, hint = "On track", hintTone = Tone.Success) },
