@@ -64,6 +64,7 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmDateField
 import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
 import com.carvolf.carvolfbms.app.ghostm.components.GmDonutChart
 import com.carvolf.carvolfbms.app.ghostm.components.GmEmptyState
+import com.carvolf.carvolfbms.app.ghostm.components.GmFab
 import com.carvolf.carvolfbms.app.ghostm.components.GmFieldGroup
 import com.carvolf.carvolfbms.app.ghostm.components.GmFilterChip
 import com.carvolf.carvolfbms.app.ghostm.components.GmIconButton
@@ -294,6 +295,8 @@ private fun Buttons() {
                 GmIconButton(GmIcons.Plus, "Add", onClick = {}, variant = ButtonVariant.Outline)
                 GmIconButton(GmIcons.Check, "Done", onClick = {}, variant = ButtonVariant.Primary)
             }
+            Text("Floating action button (starts a new record; one per list screen, bottom end)", style = GmType.label, color = GmTheme.colors.textPrimary)
+            GmFab("New job card", onClick = {})
             GmButton("Full Width (Large)", onClick = {}, size = ButtonSize.Large, fullWidth = true)
             GmButtonRow(Modifier.fillMaxWidth()) {
                 GmButton("Cancel", onClick = {}, variant = ButtonVariant.Ghost)

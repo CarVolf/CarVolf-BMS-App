@@ -27,6 +27,7 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmButton
 import com.carvolf.carvolfbms.app.ghostm.components.GmCard
 import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
 import com.carvolf.carvolfbms.app.ghostm.components.GmEmptyState
+import com.carvolf.carvolfbms.app.ghostm.components.GmFab
 import com.carvolf.carvolfbms.app.ghostm.components.GmFieldGroup
 import com.carvolf.carvolfbms.app.ghostm.components.GmFilterChip
 import com.carvolf.carvolfbms.app.ghostm.components.GmIconButton
@@ -87,10 +88,9 @@ private fun VehicleListScreen() {
     val nav = LocalModuleNav.current
     val search = rememberTextFieldState()
     var filter by rememberSaveable { mutableStateOf<String?>(null) }
-    GmPage(topBar = {
+    GmPage(floatingActionButton = { GmFab("Add vehicle", onClick = { nav.open("05.3") }) }, topBar = {
         GmTopBar("Vehicles", onBack = nav::back, actions = {
             GmIconButton(GmIcons.SlidersHorizontal, "Filters", onClick = {})
-            GmIconButton(GmIcons.Plus, "Add vehicle", onClick = { nav.open("05.3") })
         })
     }) {
         // Search and filters stay put; below them either the scrolling list or, full height, the empty state.
@@ -112,7 +112,7 @@ private fun VehicleListScreen() {
             }
             if (shown.isEmpty()) {
                 GmEmptyState("No vehicles match this search or filter.", title = "No Vehicles", icon = GmIcons.Car)
-            } else GmPageColumn {
+            } else GmPageColumn(fabClearance = true) {
                 shown.forEach { v ->
                     GmVehicleCard(
                         v.model, v.plate,
