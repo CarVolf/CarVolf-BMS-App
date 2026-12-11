@@ -45,6 +45,7 @@ import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
  */
 
 /**
+ * @param floatingActionButton a [GmFab] that starts a new record; sits bottom end above any bottom bar.
  * @param systemBarInsets keeps content clear of the system navigation bar when there is no bottom bar.
  *   Pass false only for a shell whose child screens handle the insets themselves (the tabbed root).
  */
@@ -53,6 +54,7 @@ fun GmPage(
     modifier: Modifier = Modifier,
     topBar: @Composable () -> Unit = {},
     bottomBar: @Composable () -> Unit = {},
+    floatingActionButton: @Composable () -> Unit = {},
     toasts: SnackbarHostState? = null,
     systemBarInsets: Boolean = true,
     content: @Composable (PaddingValues) -> Unit,
@@ -61,6 +63,7 @@ fun GmPage(
         modifier = modifier,
         topBar = topBar,
         bottomBar = bottomBar,
+        floatingActionButton = floatingActionButton,
         snackbarHost = { if (toasts != null) GmToastHost(toasts) },
         containerColor = GmTheme.colors.background,
         contentColor = GmTheme.colors.textPrimary,
@@ -74,14 +77,22 @@ fun GmPage(
     }
 }
 
-/** Scrolling page body: sections 16dp apart inside the page margin. For long lists use a LazyColumn. */
+/**
+ * Scrolling page body: sections 16dp apart inside the page margin. For long lists use a LazyColumn.
+ * @param fabClearance true on a screen with a [GmFab], so the last section can scroll clear of the button.
+ */
 @Composable
-fun GmPageColumn(modifier: Modifier = Modifier, maxWidth: Dp = GmLayout.contentMaxWidth, content: @Composable ColumnScope.() -> Unit) {
+fun GmPageColumn(
+    modifier: Modifier = Modifier,
+    maxWidth: Dp = GmLayout.contentMaxWidth,
+    fabClearance: Boolean = false,
+    content: @Composable ColumnScope.() -> Unit,
+) {
     Box(modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         Column(
             Modifier.widthIn(max = maxWidth).fillMaxWidth()
                 .verticalScroll(rememberScrollState())
-                .padding(GmSpacing.page),
+                .padding(start = GmSpacing.page, top = GmSpacing.page, end = GmSpacing.page, bottom = if (fabClearance) GmFabClearance else GmSpacing.page),
             verticalArrangement = Arrangement.spacedBy(GmSpacing.section),
             content = content,
         )

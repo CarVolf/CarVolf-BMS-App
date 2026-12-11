@@ -26,6 +26,7 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmCard
 import com.carvolf.carvolfbms.app.ghostm.components.GmCustomerCard
 import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
 import com.carvolf.carvolfbms.app.ghostm.components.GmEmptyState
+import com.carvolf.carvolfbms.app.ghostm.components.GmFab
 import com.carvolf.carvolfbms.app.ghostm.components.GmFilterChip
 import com.carvolf.carvolfbms.app.ghostm.components.GmIconButton
 import com.carvolf.carvolfbms.app.ghostm.components.GmKeyValue
@@ -81,11 +82,10 @@ private fun CustomerDirectoryScreen() {
     val search = rememberTextFieldState()
     var filter by rememberSaveable { mutableStateOf<String?>(null) }
     val activity = Statuses.activeState
-    GmPage(topBar = {
+    // No "Add Customer" screen exists in the design yet; the button has no destination.
+    GmPage(floatingActionButton = { GmFab("Add customer", onClick = {}) }, topBar = {
         GmTopBar("Customers", onBack = nav::back, actions = {
             GmIconButton(GmIcons.SlidersHorizontal, "Filters", onClick = {})
-            // No "Add Customer" screen exists in the design yet; the action has no destination.
-            GmIconButton(GmIcons.Plus, "Add customer", onClick = {})
         })
     }) {
         // Search and filters stay put; below them either the scrolling list or, full height, the empty state.
@@ -106,7 +106,7 @@ private fun CustomerDirectoryScreen() {
             }
             if (shown.isEmpty()) {
                 GmEmptyState("No customers match this search or filter.", title = "No Customers")
-            } else GmPageColumn {
+            } else GmPageColumn(fabClearance = true) {
                 shown.forEach { cu -> CustomerCard(cu, onClick = { nav.open("04.2") }) }
             }
         }

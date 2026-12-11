@@ -16,6 +16,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.carvolf.carvolfbms.app.ghostm.components.GmAlert
 import com.carvolf.carvolfbms.app.ghostm.components.GmErrorState
+import com.carvolf.carvolfbms.app.ghostm.components.GmFab
 import com.carvolf.carvolfbms.app.ghostm.components.GmListSkeleton
 import com.carvolf.carvolfbms.app.modules.ModuleNav
 import com.carvolf.carvolfbms.app.ui.Remote
@@ -97,13 +98,12 @@ private fun InventoryDashboardScreen() {
     val colors = GmTheme.colors
     val search = rememberTextFieldState()
     var category by rememberSaveable { mutableStateOf<String?>(null) }
-    GmPage(topBar = {
+    GmPage(floatingActionButton = { GmFab("Add part", onClick = { nav.open("13.2") }) }, topBar = {
         GmTopBar("Inventory", onBack = nav.backAction, actions = {
             GmIconButton(GmIcons.Bell, "Notifications", onClick = {})
-            GmIconButton(GmIcons.Plus, "Add part", onClick = { nav.open("13.2") })
         })
     }) {
-        GmPageColumn {
+        GmPageColumn(fabClearance = true) {
             GmSearchField(search, "Search stock, parts, SKUs")
             GmStatGrid(content = listOf(
                 { m -> GmStatCard("Total SKUs", "1,240", m, hint = "+4% this mo", hintTone = Tone.Success) },

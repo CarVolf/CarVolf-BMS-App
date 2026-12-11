@@ -24,6 +24,7 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmAlert
 import com.carvolf.carvolfbms.app.ghostm.components.GmButton
 import com.carvolf.carvolfbms.app.ghostm.components.GmCard
 import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
+import com.carvolf.carvolfbms.app.ghostm.components.GmFab
 import com.carvolf.carvolfbms.app.ghostm.components.GmFieldGroup
 import com.carvolf.carvolfbms.app.ghostm.components.GmIconButton
 import com.carvolf.carvolfbms.app.ghostm.components.GmKeyValue
@@ -83,12 +84,10 @@ private fun EstimateDashboardScreen() {
     val nav = LocalModuleNav.current
     val colors = GmTheme.colors
     val search = rememberTextFieldState()
-    GmPage(topBar = {
-        GmTopBar("Estimates", onBack = nav::back, subtitle = "Manage and track customer quotes", actions = {
-            GmIconButton(GmIcons.Plus, "New estimate", onClick = { nav.open("09.3") })
-        })
+    GmPage(floatingActionButton = { GmFab("New estimate", onClick = { nav.open("09.3") }) }, topBar = {
+        GmTopBar("Estimates", onBack = nav::back, subtitle = "Manage and track customer quotes")
     }) {
-        GmPageColumn {
+        GmPageColumn(fabClearance = true) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
                 GmSearchField(search, "Search estimates…", Modifier.weight(1f))
                 GmIconButton(GmIcons.SlidersHorizontal, "Filters", onClick = {})
