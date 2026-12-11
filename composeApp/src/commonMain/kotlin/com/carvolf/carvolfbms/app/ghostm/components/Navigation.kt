@@ -41,6 +41,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -142,8 +143,16 @@ private fun TabLabel(tab: GmTab, color: androidx.compose.ui.graphics.Color) {
 }
 
 /**
+ * Screens show no heading: the bottom navigation and the screen's own content say where you are. Set to true to
+ * bring back the title and subtitle text in every [GmTopBar].
+ */
+private const val SHOW_SCREEN_TITLES = false
+
+/**
  * The screen's top bar: surface fill, a hairline under it (none when [GmTabs] follow and draw their own),
- * an optional Back button, the title, and up to two actions at the end (more go in a GmOverflowMenu).
+ * an optional Back button and up to two actions at the end (more go in a GmOverflowMenu). The title and
+ * subtitle are not drawn (see [SHOW_SCREEN_TITLES]); [title] still names the screen for screen readers. With
+ * no Back button and no actions the bar has no height.
  */
 @Composable
 fun GmTopBar(
@@ -156,13 +165,13 @@ fun GmTopBar(
     actions: @Composable RowScope.() -> Unit = {},
 ) {
     val colors = GmTheme.colors
-    Column(modifier.fillMaxWidth().background(colors.surface).windowInsetsPadding(WindowInsets.statusBars)) {
+    Column(modifier.fillMaxWidth().background(colors.surface).windowInsetsPadding(WindowInsets.statusBars).semantics { paneTitle = title }) {
         Row(
-            Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(start = if (onBack != null) GmSpacing.xs else GmSpacing.page, end = GmSpacing.xs),
+            Modifier.fillMaxWidth().heightIn(min = if (onBack != null) 56.dp else 0.dp).padding(start = if (onBack != null) GmSpacing.xs else GmSpacing.page, end = GmSpacing.xs),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (onBack != null) GmIconButton(GmIcons.ArrowLeft, "Back", onClick = onBack)
-            Column(Modifier.weight(1f).padding(start = if (onBack != null) GmSpacing.xs else 0.dp)) {
+            if (SHOW_SCREEN_TITLES) Column(Modifier.weight(1f).padding(start = if (onBack != null) GmSpacing.xs else 0.dp)) {
                 Text(
                     title,
                     style = if (monoTitle) GmType.codeLarge else GmType.h3,
@@ -172,7 +181,7 @@ fun GmTopBar(
                     modifier = Modifier.semantics { heading() },
                 )
                 if (subtitle != null) Text(subtitle, style = GmType.bodySmall, color = colors.textMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
+            } else Spacer(Modifier.weight(1f))
             Row(verticalAlignment = Alignment.CenterVertically, content = actions)
         }
         if (divider) Box(Modifier.fillMaxWidth().height(GmStroke.hairline).background(colors.border))
