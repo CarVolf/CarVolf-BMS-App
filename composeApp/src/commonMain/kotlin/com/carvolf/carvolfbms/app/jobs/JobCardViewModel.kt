@@ -61,6 +61,8 @@ class JobCardViewModel(private val id: String, private val api: ApiClient) : Vie
             try {
                 val detail = api.jobCard(id)
                 _state.update { it.copy(detail = detail, loading = false) }
+                // Whether the garage has services on decides the Add Service button, so read the catalogue now.
+                if (detail.actions.editLines && lineOptions.value.data == null) loadLineOptions()
             } catch (e: ApiException) {
                 _state.update { it.copy(loading = false, error = e.message) }
             }
@@ -121,8 +123,11 @@ class JobCardViewModel(private val id: String, private val api: ApiClient) : Vie
                     _messages.send(CHECK_AFTER_DROP)
                     reload()
                 } else {
+                    val fields = e.fieldErrors.mapValues { (_, v) -> v.first() }
+                    // A field the form doesn't show (a service's part, say) would leave nothing highlighted: say it in the alert.
+                    val hidden = fields.filterKeys { it !in shownFields(open.sheet) }.values.firstOrNull()
                     _state.update { s ->
-                        s.copy(sheet = s.sheet?.copy(saving = false, error = e.message, fieldErrors = e.fieldErrors.mapValues { (_, v) -> v.first() }))
+                        s.copy(sheet = s.sheet?.copy(saving = false, error = listOfNotNull(e.message, hidden).joinToString(" "), fieldErrors = fields))
                     }
                 }
             } finally {
@@ -155,6 +160,15 @@ class JobCardViewModel(private val id: String, private val api: ApiClient) : Vie
         } catch (e: ApiException) {
             _messages.send(e.message)
         }
+    }
+
+    /** The field errors each add form shows under its fields, by the server's keys. */
+    private fun shownFields(sheet: JobCardSheet): Set<String> = when (sheet) {
+        JobCardSheet.Request -> setOf("text")
+        JobCardSheet.Service -> setOf("unitPrice", "discount")
+        JobCardSheet.Part -> setOf("partId", "description", "quantity", "unitPrice", "discount", "taxRate")
+        JobCardSheet.Charge -> setOf("description", "unitPrice", "discount", "taxRate")
+        JobCardSheet.InspectionPoint -> setOf("title", "result", "note", "photo")
     }
 
     private companion object {

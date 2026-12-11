@@ -158,7 +158,8 @@ class CreateJobCardViewModel(private val api: ApiClient) : ViewModel() {
                         parts = lines.parts,
                         charges = lines.charges,
                         discountMode = f.discountMode,
-                        discountValue = f.discountValue.trim(),
+                        // The discount section shows only with lines: a value left from removed lines isn't sent.
+                        discountValue = if (f.lines.isEmpty()) "" else f.discountValue.trim(),
                         withGst = f.withGst,
                         notes = f.notes,
                     ),
