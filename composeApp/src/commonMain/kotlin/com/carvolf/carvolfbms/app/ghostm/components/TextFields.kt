@@ -63,7 +63,7 @@ enum class FieldSize(internal val height: Dp) { Medium(GmControlSize.md), Large(
 
 /** What the keyboard offers. Each sets the keyboard type, capitalisation and autocorrect for that kind of value. */
 enum class FieldKind(internal val keyboard: KeyboardOptions) {
-    Text(KeyboardOptions(capitalization = KeyboardCapitalization.Sentences)),
+    Text(KeyboardOptions(capitalization = KeyboardCapitalization.Words)),
     Name(KeyboardOptions(capitalization = KeyboardCapitalization.Words, autoCorrectEnabled = false)),
     Email(KeyboardOptions(keyboardType = KeyboardType.Email, autoCorrectEnabled = false)),
     /** Indian mobile numbers: pair with prefix = "+91". */
@@ -72,7 +72,7 @@ enum class FieldKind(internal val keyboard: KeyboardOptions) {
     Decimal(KeyboardOptions(keyboardType = KeyboardType.Decimal)),
     /** Registration, part and Job ID codes: capitals, no autocorrect. */
     Code(KeyboardOptions(capitalization = KeyboardCapitalization.Characters, autoCorrectEnabled = false)),
-    Search(KeyboardOptions(imeAction = ImeAction.Search, autoCorrectEnabled = false)),
+    Search(KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Search, autoCorrectEnabled = false)),
 }
 
 /**
