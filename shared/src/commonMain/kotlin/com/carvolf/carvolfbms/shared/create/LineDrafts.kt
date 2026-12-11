@@ -6,6 +6,7 @@ import com.carvolf.carvolfbms.shared.api.EstimateChargeLine
 import com.carvolf.carvolfbms.shared.api.EstimatePartLine
 import com.carvolf.carvolfbms.shared.api.EstimateServiceLine
 import com.carvolf.carvolfbms.shared.api.InvoiceLineBody
+import com.carvolf.carvolfbms.shared.api.ServicePart
 import com.carvolf.carvolfbms.shared.api.rupeeText
 
 /** What a line bills for. Services and parts can come from the catalogue; charges are typed. */
@@ -47,6 +48,13 @@ data class DraftLine(
             key, LineKind.Service, catalogueId = service.id, description = service.name,
             unitPrice = rupeeText(service.unitPrice), taxRate = service.taxRate.toString(),
             minutes = service.minutes?.toString().orEmpty(), hsnSac = service.sacCode.orEmpty(),
+        )
+
+        /** A part a job card service brings with it, at its selling price ("1.000" → "1"). */
+        fun of(key: Long, part: ServicePart) = DraftLine(
+            key, LineKind.Part, catalogueId = part.partId, description = part.name, unit = part.unit,
+            quantity = part.quantity.let { if ('.' in it) it.trimEnd('0').trimEnd('.') else it },
+            unitPrice = rupeeText(part.unitPrice), taxRate = part.taxRate.toString(),
         )
 
         fun of(key: Long, part: CataloguePart) = DraftLine(
@@ -131,4 +139,13 @@ private fun errorsByLine(fieldErrors: Map<String, List<String>>, keys: Map<Strin
         val key = keys[prefix] ?: continue
         if (key !in this) messages.firstOrNull()?.let { put(key, it) }
     }
+}
+
+/**
+ * The parts of [service] to add with it on Create Job Card, as the web does: those not on the draft already,
+ * because the server refuses the same part twice.
+ */
+fun serviceParts(lines: List<DraftLine>, service: CatalogueService): List<ServicePart> {
+    val onDraft = lines.filter { it.kind == LineKind.Part }.map { it.catalogueId }.toSet()
+    return service.parts.filter { it.partId !in onDraft }
 }

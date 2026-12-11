@@ -7,11 +7,14 @@ import com.carvolf.carvolfbms.shared.api.ApiException
 import com.carvolf.carvolfbms.shared.api.CreateJobCardBody
 import com.carvolf.carvolfbms.shared.api.JobCardDetail
 import com.carvolf.carvolfbms.shared.api.PhotoUpload
+import com.carvolf.carvolfbms.shared.api.CatalogueService
+import com.carvolf.carvolfbms.shared.api.ServicePart
 import com.carvolf.carvolfbms.shared.api.ServicePartBody
 import com.carvolf.carvolfbms.shared.auth.InMemorySessionStore
 import com.carvolf.carvolfbms.shared.create.DraftLine
 import com.carvolf.carvolfbms.shared.create.EstimateLines
 import com.carvolf.carvolfbms.shared.create.LineKind
+import com.carvolf.carvolfbms.shared.create.serviceParts
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.MockRequestHandleScope
 import io.ktor.client.engine.mock.respond
@@ -214,5 +217,21 @@ class JobCardActionsApiTest {
         assertTrue(detail.actions.editLines)
         assertTrue(detail.actions.inspect)
         assertEquals("other", detail.lines.single().kind)
+    }
+
+    @Test
+    fun aServiceBringsOnlyThePartsNotOnTheDraftAtTheirSellingPrice() {
+        val pads = ServicePart("p1", "Brake pads — front", "BP-SW-1", "set", "1.000", 145050, 2800, "4")
+        val fluid = ServicePart("p2", "Brake fluid DOT 4", null, "ltr", "0.500", 32000, 1800, "10")
+        val service = CatalogueService("s1", "Brake service", unitPrice = 120000, taxRate = 1800, parts = listOf(pads, fluid))
+        val draft = listOf(DraftLine(1, LineKind.Part, catalogueId = "p2", description = "Brake fluid DOT 4"))
+        val added = serviceParts(draft, service).map { DraftLine.of(9, it) }
+        assertEquals(listOf("p1"), added.map { it.catalogueId })
+        val line = added.single()
+        assertEquals("1", line.quantity)
+        assertEquals("1450.50", line.unitPrice)
+        assertEquals("2800", line.taxRate)
+        assertEquals("set", line.unit)
+        assertEquals("0.5", DraftLine.of(10, fluid).quantity)
     }
 }

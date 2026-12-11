@@ -1,6 +1,8 @@
 package com.carvolf.carvolfbms.android
 
+import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.core.app.ActivityOptionsCompat
@@ -19,6 +21,20 @@ import kotlin.time.Duration.Companion.milliseconds
  * (the compat splash sets it), so the logo showed twice before [MainActivity] faded in.
  */
 class SplashActivity : ComponentActivity() {
+    override fun attachBaseContext(newBase: Context) {
+        // The platform splash resolves values-night from the activity configuration. Match that configuration
+        // to the saved in-app choice so an explicit Light/Dark mode also applies before Compose starts.
+        val mode = newBase.getSharedPreferences(THEME_PREFS, Context.MODE_PRIVATE)
+            .getString(THEME_MODE_KEY, null)
+        val configuration = Configuration(newBase.resources.configuration)
+        configuration.uiMode = when (mode) {
+            "Dark" -> (configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or Configuration.UI_MODE_NIGHT_YES
+            "Light", null -> (configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or Configuration.UI_MODE_NIGHT_NO
+            else -> configuration.uiMode // System Default follows the device's current night mode.
+        }
+        super.attachBaseContext(newBase.createConfigurationContext(configuration))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         val splashScreen = installSplashScreen()
         super.onCreate(savedInstanceState)
@@ -45,6 +61,8 @@ class SplashActivity : ComponentActivity() {
     }
 
     private companion object {
+        const val THEME_PREFS = "carvolf_settings"
+        const val THEME_MODE_KEY = "theme_mode"
         const val SPLASH_DURATION_MS = 1_200L
     }
 }
