@@ -25,6 +25,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import com.carvolf.carvolfbms.shared.api.PhotoUpload
+import com.carvolf.carvolfbms.shared.images.FitOptions
+import com.carvolf.carvolfbms.shared.images.ImageLimits
+import com.carvolf.carvolfbms.shared.images.fitToBytes
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -32,8 +35,7 @@ import java.io.ByteArrayOutputStream
 import java.io.File
 import kotlin.math.max
 
-private const val LONG_SIDE = 1600
-private const val MAX_BYTES = 1_000_000
+private const val LONG_SIDE = ImageLimits.PHOTO_LONG_SIDE
 
 /**
  * The camera (TakePicture, into the app's cache through its FileProvider) or the system photo picker (no storage
@@ -87,7 +89,10 @@ actual fun rememberPhotoPicker(onPhoto: (PhotoUpload) -> Unit, onError: (String)
     }
 }
 
-/** Decodes [uri] at about [LONG_SIDE] px on the long side, upright, and encodes JPEG under [MAX_BYTES]. */
+/**
+ * Decodes [uri] at about [LONG_SIDE] px on the long side, upright, and encodes the best-looking JPEG under
+ * [ImageLimits.PHOTO_MAX_BYTES] (see [fitToBytes]).
+ */
 private fun scaledJpeg(context: Context, uri: Uri): ByteArray {
     val bitmap = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
         // ImageDecoder applies the EXIF rotation itself.
@@ -99,13 +104,20 @@ private fun scaledJpeg(context: Context, uri: Uri): ByteArray {
     } else {
         legacyDecode(context, uri)
     }
-    var quality = 85
-    while (true) {
-        val out = ByteArrayOutputStream()
-        bitmap.compress(Bitmap.CompressFormat.JPEG, quality, out)
-        if (out.size() <= MAX_BYTES || quality <= 40) return out.toByteArray()
-        quality -= 15
+    val sourceLongSide = max(bitmap.width, bitmap.height)
+    var scaled: Bitmap? = null
+    val bytes = fitToBytes(sourceLongSide, FitOptions(ImageLimits.PHOTO_MAX_BYTES)) { side, quality ->
+        val frame = if (side >= sourceLongSide) bitmap else {
+            scaled?.takeIf { max(it.width, it.height) == side } ?: run {
+                scaled?.recycle()
+                Bitmap.createScaledBitmap(bitmap, bitmap.width * side / sourceLongSide, bitmap.height * side / sourceLongSide, true).also { scaled = it }
+            }
+        }
+        ByteArrayOutputStream().also { frame.compress(Bitmap.CompressFormat.JPEG, quality, it) }.toByteArray()
     }
+    scaled?.recycle()
+    bitmap.recycle()
+    return bytes
 }
 
 /** Android 8 and 8.1: sample down while decoding, then scale and turn by the EXIF orientation. */

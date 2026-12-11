@@ -4,8 +4,8 @@ import androidx.compose.runtime.Composable
 import com.carvolf.carvolfbms.shared.api.PhotoUpload
 
 /**
- * Takes or chooses a photo for an inspection point and hands it over scaled down: JPEG, about 1600 px on the long
- * side and under 1 MB, upright. [available] is false where the platform can't yet ([unavailableReason] says so).
+ * Takes or chooses a photo for an inspection point and hands it over scaled down: JPEG, upright, at most 1600 px
+ * on the long side and under 256 KB (ImageLimits.PHOTO_MAX_BYTES), at the best quality that fits. [available] is false where the platform can't yet ([unavailableReason] says so).
  */
 interface PhotoPicker {
     val available: Boolean
