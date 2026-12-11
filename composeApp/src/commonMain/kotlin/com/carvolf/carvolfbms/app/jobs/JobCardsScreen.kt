@@ -1,8 +1,9 @@
 package com.carvolf.carvolfbms.app.jobs
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -16,20 +17,20 @@ import com.carvolf.carvolfbms.app.ghostm.GmIcons
 import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
 import com.carvolf.carvolfbms.app.ghostm.components.GmAlert
 import com.carvolf.carvolfbms.app.ghostm.components.GmButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
 import com.carvolf.carvolfbms.app.ghostm.components.GmEmptyState
 import com.carvolf.carvolfbms.app.ghostm.components.GmErrorState
-import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
+import com.carvolf.carvolfbms.app.ghostm.components.GmServiceCard
 import com.carvolf.carvolfbms.app.ghostm.components.GmListSkeleton
 import com.carvolf.carvolfbms.app.ghostm.components.GmTab
 import com.carvolf.carvolfbms.app.ghostm.components.GmTabs
 import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
 import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
 import com.carvolf.carvolfbms.app.ui.WorkOrderBadge
 import com.carvolf.carvolfbms.app.ui.formatDateTime
 import com.carvolf.carvolfbms.shared.api.JobCardRow
+import com.carvolf.carvolfbms.shared.format.completion
+import com.carvolf.carvolfbms.shared.format.formatDuration
 import org.koin.compose.viewmodel.koinViewModel
 
 private val SCOPES = listOf(JobScope.Mine to GmTab("My Jobs"), JobScope.All to GmTab("All Open"))
@@ -61,28 +62,41 @@ fun JobCardsScreen(onOpen: (String) -> Unit, onCreate: (() -> Unit)? = null, vie
                 rows.isNullOrEmpty() -> GmEmptyState(
                     if (state.scope == JobScope.Mine) "No open job cards assigned to you. Pull down to check again." else "No open job cards at this branch.",
                 )
-                else -> LazyColumn(Modifier.fillMaxSize()) {
-                    state.error?.let { item { GmAlert(it, Modifier.padding(GmSpacing.page), tone = Tone.Error) } }
-                    items(rows, key = { it.id }) { row ->
-                        JobCardItem(row, onClick = { onOpen(row.id) })
-                        GmDivider()
-                    }
+                else -> LazyColumn(
+                    Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(GmSpacing.page),
+                    verticalArrangement = Arrangement.spacedBy(GmSpacing.section),
+                ) {
+                    state.error?.let { item { GmAlert(it, tone = Tone.Error) } }
+                    items(rows, key = { it.id }) { row -> JobCardItem(row, onClick = { onOpen(row.id) }) }
                 }
             }
         }
     }
 }
 
+/**
+ * The list's service card. The list API has no service name or advisor yet, so the card is titled with the
+ * vehicle and shows the technician and bay; the time to completion runs from the start to the promised delivery.
+ */
 @Composable
 private fun JobCardItem(row: JobCardRow, onClick: () -> Unit) {
-    val due = formatDateTime(row.expectedDeliveryAt)
-    GmListRow(
-        title = row.registrationNo,
-        titleStyle = GmType.code.copy(fontSize = GmType.bodyLarge.fontSize, lineHeight = GmType.bodyLarge.lineHeight),
-        titleTrailing = { WorkOrderBadge(row.status) },
-        description = "${row.vehicle} · ${row.customerName}",
-        meta = listOfNotNull(row.number, row.engineer, row.bay, due?.let { if (row.overdue) "Overdue · due $it" else "Due $it" }).joinToString(" · "),
-        metaIsError = row.overdue,
+    val done = completion(row.startedAt, row.expectedDeliveryAt)
+    val overdue = done?.overdue ?: row.overdue
+    GmServiceCard(
+        row.number, row.vehicle,
+        registration = row.registrationNo,
+        status = { WorkOrderBadge(row.status) },
+        facts = listOf(
+            "Owner" to row.customerName,
+            "Technician" to row.engineer,
+            "Bay" to row.bay,
+            // Without a start time there is no bar, so the due time goes with the facts.
+            "Due" to formatDateTime(row.expectedDeliveryAt).takeIf { done == null },
+        ),
+        timeValue = done?.let { if (it.overdue) "Overdue by ${formatDuration(it.remaining)}" else formatDuration(it.remaining) },
+        progress = done?.progress,
+        overdue = overdue,
         onClick = onClick,
     )
 }

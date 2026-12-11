@@ -53,6 +53,9 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmBottomSheet
 import com.carvolf.carvolfbms.app.ghostm.components.GmButton
 import com.carvolf.carvolfbms.app.ghostm.components.GmButtonRow
 import com.carvolf.carvolfbms.app.ghostm.components.GmCard
+import com.carvolf.carvolfbms.app.ghostm.components.GmServiceCard
+import com.carvolf.carvolfbms.app.ghostm.components.GmCustomerCard
+import com.carvolf.carvolfbms.app.ghostm.components.GmVehicleCard
 import com.carvolf.carvolfbms.app.ghostm.components.GmChartSegment
 import com.carvolf.carvolfbms.app.ghostm.components.GmCheckbox
 import com.carvolf.carvolfbms.app.ghostm.components.GmColumn
@@ -427,6 +430,29 @@ private fun DataDisplay() {
                 GmAvatarGroup(listOf("Arvind Gupta", "Deepak Yadav", "Test Technician", "Ravi Kumar", "Meena Joshi"))
             }
         }
+    }
+    GmSection("Record Cards", description = "One card per vehicle, customer or service job; the screen passes the status badge.") {
+        GmVehicleCard(
+            "Volkswagen Polo GT", "RJ14-UF-0666", makeYear = "2020",
+            facts = listOf("Last Service" to "16 Jul 2025", "Fuel Type" to "Diesel", "Mileage" to "67,897 km"),
+            status = { GmStatusBadge("Active", Tone.Success) },
+        )
+        GmCustomerCard(
+            "Sufiyan Jin", tier = { GmStatusBadge("Premium Pro", Tone.Neutral) }, vehicles = 2, lastVisit = "15 Jul 2026",
+            phone = "97856 69666", email = "sufiyan@carvolf.com", address = "F157 M. D. Road, Adarsh Nagar, Jaipur 302004",
+        )
+        GmServiceCard(
+            "CVG-JS-816", "Periodic Service (Major)", registration = "RJ45-CG-8733",
+            status = { GmStatusBadge("In Progress", Tone.Info) },
+            facts = listOf("Owner" to "Sufiyan Jin", "Vehicle" to "Hyundai Creta", "Advisor" to "Sarah Khan", "Technician" to "Imran Khan"),
+            timeValue = "2h 36m", progress = 0.8f,
+        )
+        GmServiceCard(
+            "CVG-JS-790", "Brake Pad Replacement", registration = "RJ14-CD-5302",
+            status = { GmStatusBadge("Awaiting Parts", Tone.Warning) },
+            facts = listOf("Owner" to "Sapna Yadav", "Technician" to "Hemant Sharma"),
+            timeValue = "Overdue by 1h 10m", progress = 1f, overdue = true,
+        )
     }
     GmSection("Stat Cards", description = "Two per row on phones, four from 600dp.") {
         GmStatGrid(content = listOf(
