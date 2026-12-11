@@ -65,7 +65,7 @@ import com.carvolf.carvolfbms.shared.format.formatRupees
 internal fun RequestSheet(sheet: SheetState, onAdd: (String) -> Unit, onTyped: (String) -> Unit, onDismiss: () -> Unit) {
     var text by rememberSaveable { mutableStateOf("") }
     GmBottomSheet("Add Requested Service", onDismiss = onDismiss) {
-        sheet.error?.takeIf { sheet.fieldErrors.isEmpty() }?.let { GmAlert(it, tone = Tone.Error) }
+        sheet.error?.let { GmAlert(it, tone = Tone.Error) }
         BoundTextField(
             text, { text = it; onTyped("text") }, label = "Requested service", required = true, placeholder = "e.g. AC not cooling",
             helper = "Becomes a task to tick off and is added to Work Requested.", error = sheet.fieldErrors["text"],
@@ -83,6 +83,7 @@ internal fun ServiceSheet(sheet: SheetState, options: Remote<JobCardLineOptions>
         when {
             loaded == null && options.loading -> GmSpinner()
             loaded == null -> GmErrorState(options.error ?: "The service catalogue couldn't be loaded.", onRetry = onRetry)
+            !loaded.servicesEnabled -> Text("Services aren't turned on for job cards in this garage. Add the work as labour instead.", style = GmType.body, color = GmTheme.colors.textMuted)
             serviceId == null -> CatalogueList(
                 items = loaded.services.map { PickItem(it.id, it.name, listOfNotNull(it.category, formatRupees(it.unitPrice), it.minutes?.let { m -> "$m min" }).joinToString(" · ")) },
                 empty = "No active services in the catalogue. Add the work as labour instead.",
