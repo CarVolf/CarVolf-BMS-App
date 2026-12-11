@@ -56,6 +56,15 @@ data class CreateJobCardBody(
     /** YYYY-MM-DD, or "" for none. */
     val expectedDate: String,
     val allowSecondOpenJob: Boolean,
+    /** The lines, in the estimate's shape ([com.carvolf.carvolfbms.shared.create.EstimateLines]). Inventory parts reserve stock. */
+    val services: List<EstimateServiceLine>,
+    val parts: List<EstimatePartLine>,
+    val charges: List<EstimateChargeLine>,
+    /** amount or percent. */
+    val discountMode: String,
+    val discountValue: String,
+    val withGst: Boolean,
+    val notes: String,
 )
 
 @Serializable
@@ -102,6 +111,8 @@ data class CatalogueService(
     val sacCode: String? = null,
     val unitPrice: Long,
     val taxRate: Int,
+    /** Job cards only: the parts the service brings with it (Settings → Service Parts). */
+    val parts: List<ServicePart> = emptyList(),
 )
 
 /** A catalogue part with stock [available] at the branch (numeric text). */

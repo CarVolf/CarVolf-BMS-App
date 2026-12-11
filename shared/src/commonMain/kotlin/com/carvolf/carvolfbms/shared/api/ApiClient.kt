@@ -5,10 +5,14 @@ import io.ktor.client.HttpClient
 import io.ktor.client.HttpClientConfig
 import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.plugins.HttpTimeout
+import io.ktor.client.plugins.timeout
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.defaultRequest
 import io.ktor.client.request.HttpRequestBuilder
 import io.ktor.client.request.bearerAuth
+import io.ktor.client.request.delete
+import io.ktor.client.request.forms.formData
+import io.ktor.client.request.forms.submitFormWithBinaryData
 import io.ktor.client.request.get
 import io.ktor.client.request.header
 import io.ktor.client.request.parameter
@@ -18,6 +22,7 @@ import io.ktor.client.request.setBody
 import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.ContentType
+import io.ktor.http.Headers
 import io.ktor.http.HttpHeaders
 import io.ktor.http.contentType
 import io.ktor.http.isSuccess
@@ -107,6 +112,72 @@ class ApiClient(
             withSession()
             contentType(ContentType.Application.Json)
             setBody(TaskStatusBody(status))
+        }
+    }
+
+    // ---------- Job card lines, requests and inspection points ----------
+    // Each change is a creating or removing request: never retried here (a retry could add a line and reserve
+    // stock twice). After a network error the screen reloads the job card before the person tries again.
+
+    /** Adds a requested-service task (and a Work Requested line). Open job cards only. */
+    suspend fun addRequest(id: String, text: String): String? = message(authenticated = true) {
+        http.post("api/v1/job-cards/$id/requests") { jsonBody(RequestBody(text)) }
+    }
+
+    /** Adds one service, part, labour or other-charge line. An inventory part reserves stock. */
+    suspend fun addLine(id: String, line: AddLineBody): String? = message(authenticated = true) {
+        http.post("api/v1/job-cards/$id/lines") { jsonBody(line) }
+    }
+
+    /** Removes a line; a reserved part goes back to stock. */
+    suspend fun removeLine(id: String, lineId: String): String? = message(authenticated = true) {
+        http.delete("api/v1/job-cards/$id/lines/$lineId") { withSession() }
+    }
+
+    /** Adds an inspection point, with an optional photo, as multipart form data. Returns the server's confirmation. */
+    suspend fun addInspectionPoint(id: String, title: String, result: String, note: String, photo: PhotoUpload?): String? =
+        message(authenticated = true) {
+            http.submitFormWithBinaryData(
+                "api/v1/job-cards/$id/inspection-points",
+                formData {
+                    append("title", title.trim())
+                    append("result", result)
+                    append("note", note.trim())
+                    // The filename is what makes the server read this part as a file, not text.
+                    if (photo != null) append(
+                        "photo",
+                        photo.bytes,
+                        Headers.build {
+                            append(HttpHeaders.ContentType, photo.contentType)
+                            append(HttpHeaders.ContentDisposition, "filename=\"${photo.fileName}\"")
+                        },
+                    )
+                },
+            ) {
+                withSession()
+                // A photo on a slow workshop connection needs longer than a JSON call.
+                timeout { requestTimeoutMillis = 90_000; socketTimeoutMillis = 90_000 }
+            }
+        }
+
+    /** Removes an inspection point and its photo. */
+    suspend fun removeInspectionPoint(id: String, pointId: String): String? = message(authenticated = true) {
+        http.delete("api/v1/job-cards/$id/inspection-points/$pointId") { withSession() }
+    }
+
+    /** The line picker for an existing job card: its branch's catalogue, for its car (job_sheets, edit). */
+    suspend fun jobCardLineOptions(jobCardId: String): JobCardLineOptions = call(JobCardLineOptions.serializer(), authenticated = true) {
+        http.get("api/v1/options/job-card-lines") {
+            withSession()
+            parameter("jobCardId", jobCardId)
+        }
+    }
+
+    /** The line picker for Create Job Card: the chosen branch's catalogue, for this vehicle (job_sheets, create). */
+    suspend fun createJobCardLineOptions(vehicleId: String): JobCardLineOptions = call(JobCardLineOptions.serializer(), authenticated = true) {
+        http.get("api/v1/options/job-card-lines") {
+            withSession()
+            parameter("vehicleId", vehicleId)
         }
     }
 

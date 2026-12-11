@@ -31,6 +31,7 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmCheckbox
 import com.carvolf.carvolfbms.app.ghostm.components.GmConfirmDialog
 import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
 import com.carvolf.carvolfbms.app.ghostm.components.GmErrorState
+import com.carvolf.carvolfbms.app.ghostm.components.GmIconButton
 import com.carvolf.carvolfbms.app.ghostm.components.GmInset
 import com.carvolf.carvolfbms.app.ghostm.components.GmKeyValue
 import com.carvolf.carvolfbms.app.ghostm.components.GmLoadingState
@@ -40,12 +41,16 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
 import com.carvolf.carvolfbms.app.ui.PartBadge
+import com.carvolf.carvolfbms.app.ui.StatusBadge
+import com.carvolf.carvolfbms.app.ui.Statuses
 import com.carvolf.carvolfbms.app.ui.WorkOrderBadge
 import com.carvolf.carvolfbms.app.ui.formatDateTime
 import com.carvolf.carvolfbms.app.ui.formatNumber
 import com.carvolf.carvolfbms.app.ui.formatQuantity
 import com.carvolf.carvolfbms.shared.api.JobCardDetail
 import com.carvolf.carvolfbms.shared.api.JobCardStep
+import com.carvolf.carvolfbms.shared.api.InspectionPoint
+import com.carvolf.carvolfbms.shared.api.JobLine
 import com.carvolf.carvolfbms.shared.api.JobTask
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
@@ -56,6 +61,10 @@ fun JobCardScreen(id: String, onBack: () -> Unit, viewModel: JobCardViewModel = 
     val toasts = remember { SnackbarHostState() }
     LaunchedEffect(viewModel) { viewModel.messages.collect { toasts.showSnackbar(it) } }
     var confirmComplete by rememberSaveable { mutableStateOf(false) }
+    // What a Remove asked about: line or point, its id and its name. Removing waits for the confirm dialog.
+    var confirmRemove by rememberSaveable { mutableStateOf<List<String>?>(null) }
+    val lineOptions by viewModel.lineOptions.collectAsStateWithLifecycle()
+    val photos = rememberPhotoPicker(onPhoto = viewModel::setPhoto, onError = viewModel::photoProblem)
     val detail = state.detail
 
     GmPage(
@@ -66,8 +75,44 @@ fun JobCardScreen(id: String, onBack: () -> Unit, viewModel: JobCardViewModel = 
         when {
             detail == null && state.loading -> GmLoadingState()
             detail == null -> GmErrorState(state.error ?: "This job card couldn't be opened.", onRetry = viewModel::load)
-            else -> Details(detail, busy = state.busy, onTask = viewModel::setTask)
+            else -> Details(
+                detail,
+                busy = state.busy,
+                servicesEnabled = lineOptions.data?.servicesEnabled ?: true,
+                onTask = viewModel::setTask,
+                onAdd = viewModel::open,
+                onRemoveLine = { line -> confirmRemove = listOf(LINE, line.id, line.description) },
+                onRemovePoint = { point -> confirmRemove = listOf(POINT, point.id, point.title) },
+            )
         }
+    }
+
+    state.sheet?.let { sheet ->
+        when (sheet.sheet) {
+            JobCardSheet.Request -> RequestSheet(sheet, viewModel::addRequest, viewModel::clearFieldError, viewModel::close)
+            JobCardSheet.Service -> ServiceSheet(sheet, lineOptions, viewModel::loadLineOptions, viewModel::addLine, viewModel::clearFieldError, viewModel::close)
+            JobCardSheet.Part -> PartSheet(sheet, lineOptions, viewModel::loadLineOptions, viewModel::addLine, viewModel::clearFieldError, viewModel::close)
+            JobCardSheet.Charge -> ChargeSheet(sheet, viewModel::addLine, viewModel::clearFieldError, viewModel::close)
+            JobCardSheet.InspectionPoint -> InspectionPointSheet(
+                sheet, hasPhoto = state.photo != null, photos = photos, onRemovePhoto = { viewModel.setPhoto(null) },
+                onAdd = viewModel::addInspectionPoint, onTyped = viewModel::clearFieldError, onDismiss = viewModel::close,
+            )
+        }
+    }
+
+    confirmRemove?.let { (kind, id, name) ->
+        val line = kind == LINE
+        GmConfirmDialog(
+            title = "Remove $name?",
+            description = if (line) "It comes off ${detail?.number ?: "the job card"}. A reserved part goes back to stock." else "The inspection point and its photo are deleted.",
+            confirmLabel = "Remove",
+            destructive = true,
+            onConfirm = {
+                confirmRemove = null
+                if (line) viewModel.removeLine(id) else viewModel.removeInspectionPoint(id)
+            },
+            onDismiss = { confirmRemove = null },
+        )
     }
 
     if (confirmComplete && detail != null) {
@@ -97,8 +142,21 @@ private fun StepBar(d: JobCardDetail, busy: Boolean, onStep: (JobCardStep) -> Un
     }
 }
 
+private const val LINE = "line"
+private const val POINT = "point"
+
 @Composable
-private fun Details(d: JobCardDetail, busy: Boolean, onTask: (String, String) -> Unit) {
+private fun Details(
+    d: JobCardDetail,
+    busy: Boolean,
+    servicesEnabled: Boolean,
+    onTask: (String, String) -> Unit,
+    onAdd: (JobCardSheet) -> Unit,
+    onRemoveLine: (JobLine) -> Unit,
+    onRemovePoint: (InspectionPoint) -> Unit,
+) {
+    val canEdit = d.actions.editLines && !busy
+    val canInspect = d.actions.inspect && !busy
     val phone = LocalUriHandler.current
     val colors = GmTheme.colors
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(GmSpacing.page), verticalArrangement = Arrangement.spacedBy(GmSpacing.section)) {
@@ -131,11 +189,12 @@ private fun Details(d: JobCardDetail, busy: Boolean, onTask: (String, String) ->
         d.job.complaint?.takeIf { it.isNotBlank() }?.let { complaint -> card("Customer Complaint") { GmInset { Text(complaint, style = GmType.body, color = colors.textPrimary) } } }
         d.instructions?.takeIf { it.isNotBlank() }?.let { text -> card("Instructions") { Text(text, style = GmType.body, color = colors.textPrimary) } }
 
-        card("Requested Service") {
+        card("Requested Service", action = if (d.actions.editLines) ({ AddButton("Add Request", enabled = canEdit) { onAdd(JobCardSheet.Request) } }) else null) {
             if (d.tasks.isEmpty()) Text("No requested service on this job card.", style = GmType.body, color = colors.textMuted)
             d.tasks.forEach { TaskRow(it, enabled = d.actions.updateTasks && !busy, onTask) }
         }
-        if (d.lines.isNotEmpty()) card("Services and Parts") {
+        if (d.lines.isNotEmpty() || d.actions.editLines) card("Services and Parts") {
+            if (d.lines.isEmpty()) Text("No services, parts or charges yet.", style = GmType.body, color = colors.textMuted)
             d.lines.forEachIndexed { index, line ->
                 if (index > 0) GmDivider()
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
@@ -148,16 +207,33 @@ private fun Details(d: JobCardDetail, busy: Boolean, onTask: (String, String) ->
                         )
                     }
                     line.availability?.let { PartBadge(it) }
+                    if (d.actions.editLines) GmIconButton(GmIcons.Trash, "Remove ${line.description}", onClick = { onRemoveLine(line) }, size = ButtonSize.Small, enabled = canEdit)
                 }
             }
+            if (d.actions.editLines) Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.control)) {
+                val fill = Modifier.weight(1f)
+                if (servicesEnabled) GmButton("Service", onClick = { onAdd(JobCardSheet.Service) }, variant = ButtonVariant.Outline, leadingIcon = GmIcons.Plus, enabled = canEdit, modifier = fill)
+                GmButton("Part", onClick = { onAdd(JobCardSheet.Part) }, variant = ButtonVariant.Outline, leadingIcon = GmIcons.Plus, enabled = canEdit, modifier = fill)
+                GmButton("Charge", onClick = { onAdd(JobCardSheet.Charge) }, variant = ButtonVariant.Outline, leadingIcon = GmIcons.Plus, enabled = canEdit, modifier = fill)
+            }
         }
-        if (d.inspectionPoints.isNotEmpty()) card("Inspection Points") {
+        if (d.inspectionPoints.isNotEmpty() || d.actions.inspect) card(
+            "Inspection Points",
+            action = if (d.actions.inspect) ({ AddButton("Add Point", enabled = canInspect) { onAdd(JobCardSheet.InspectionPoint) } }) else null,
+        ) {
+            if (d.inspectionPoints.isEmpty()) Text("No inspection points yet. Add what you checked, with a photo of any defect.", style = GmType.body, color = colors.textMuted)
             d.inspectionPoints.forEachIndexed { index, p ->
                 if (index > 0) GmDivider()
-                Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.xxs)) {
-                    Text(listOfNotNull(p.title, p.result?.replaceFirstChar { it.uppercase() }).joinToString(" · "), style = GmType.body, color = colors.textPrimary)
-                    p.note?.takeIf { it.isNotBlank() }?.let { Text(it, style = GmType.bodySmall, color = colors.textSecondary) }
-                    Text(listOfNotNull(p.author, formatDateTime(p.createdAt)).joinToString(" · "), style = GmType.bodySmall, color = colors.textMuted)
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GmSpacing.xxs)) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
+                            Text(p.title, style = GmType.body, color = colors.textPrimary, modifier = Modifier.weight(1f, fill = false))
+                            p.result?.let { StatusBadge(Statuses.inspectionResult, it) }
+                        }
+                        p.note?.takeIf { it.isNotBlank() }?.let { Text(it, style = GmType.bodySmall, color = colors.textSecondary) }
+                        Text(listOfNotNull(p.author, formatDateTime(p.createdAt), p.photoUrl?.let { "Photo" }).joinToString(" · "), style = GmType.bodySmall, color = colors.textMuted)
+                    }
+                    if (d.actions.inspect) GmIconButton(GmIcons.Trash, "Remove ${p.title}", onClick = { onRemovePoint(p) }, size = ButtonSize.Small, enabled = canInspect)
                 }
             }
         }
@@ -186,6 +262,15 @@ private fun TaskRow(task: JobTask, enabled: Boolean, onTask: (String, String) ->
     }
 }
 
-private fun LazyListScope.card(title: String, content: @Composable () -> Unit) {
-    item(key = title) { GmCard(title = title) { content() } }
+private fun LazyListScope.card(title: String, action: (@Composable () -> Unit)? = null, content: @Composable () -> Unit) {
+    item(key = title) {
+        GmCard(title = title, headerAction = action?.let { a -> { a() } }) {
+            Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.md)) { content() }
+        }
+    }
+}
+
+@Composable
+private fun AddButton(label: String, enabled: Boolean, onClick: () -> Unit) {
+    GmButton(label, onClick = onClick, variant = ButtonVariant.Ghost, size = ButtonSize.Small, leadingIcon = GmIcons.Plus, enabled = enabled)
 }
