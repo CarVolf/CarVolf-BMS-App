@@ -11,7 +11,7 @@ CarVolf BMS, the staff app for CarVolf garages. Kotlin Multiplatform with Compos
 |---|---|
 | `shared` | API client (Ktor), models, session and sign-in logic. No UI. |
 | `composeApp` | Screens and view models for Android and iOS (Compose Multiplatform, Koin, type-safe navigation). |
-| `androidApp` | `MainActivity`, `SplashActivity`, encrypted session storage, build types. |
+| `androidApp` | `MainActivity` (the only activity; it shows the splash), encrypted session storage, build types. |
 
 - **Package and application ID: `com.carvolf.carvolfbms`** everywhere (debug: `com.carvolf.carvolfbms.debug`). Never
   rename it, never reintroduce `carvolfgarage`.
@@ -38,7 +38,7 @@ All three must pass before a change is done. Add or update tests in `shared/src/
 To see a screen on a phone or emulator without signing in (debug builds only):
 
 ```bash
-adb shell am start -n com.carvolf.carvolfbms.debug/com.carvolf.carvolfbms.android.SplashActivity --es screen 14.2
+adb shell am start -n com.carvolf.carvolfbms.debug/com.carvolf.carvolfbms.android.MainActivity --es screen 14.2
 ```
 
 Look at what you changed on a device before calling UI work done; a passing build doesn't show layout bugs.

@@ -93,7 +93,7 @@ The sign-in screen has **Explore Demo**, which opens the app without a session; 
 module, hidden ones included. To open one screen directly:
 
 ```bash
-adb shell am start -n com.carvolf.carvolfbms.debug/com.carvolf.carvolfbms.android.SplashActivity --es screen 14.2
+adb shell am start -n com.carvolf.carvolfbms.debug/com.carvolf.carvolfbms.android.MainActivity --es screen 14.2
 ```
 
 Release builds have neither.
