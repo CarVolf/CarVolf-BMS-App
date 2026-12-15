@@ -328,6 +328,11 @@ class ApiClient(
             }
         }
 
+    /** Adds a part (inventory, create); any opening stock goes to the chosen branch. */
+    suspend fun createPart(body: CreatePartBody): Saved<CreatedPart> = saved(CreatedPart.serializer()) {
+        http.post("api/v1/parts") { jsonBody(body) }
+    }
+
     suspend fun parts(query: String? = null, stock: StockFilter? = null, category: String? = null, page: Int = 1, size: Int = 50): PartsPage =
         call(PartsPage.serializer(), authenticated = true) {
             http.get("api/v1/parts") {

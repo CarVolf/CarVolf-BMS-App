@@ -211,3 +211,36 @@ enum class StockFilter(val key: String, val label: String) {
     LowStock("low_stock", "Low Stock"),
     OutOfStock("out_of_stock", "Out of Stock"),
 }
+
+/**
+ * POST /api/v1/parts: the web's Add Part form, cut to what the phone asks. Amounts are rupees and quantities as
+ * typed (the server checks them); [taxRate] is in basis points; a blank [partNumber] is numbered by the server.
+ * Added as universal: linking the models a part fits stays on the web.
+ */
+@Serializable
+data class CreatePartBody(
+    val name: String,
+    val partNumber: String,
+    val type: String,
+    val unit: String,
+    val taxRate: String,
+    val sellingPrice: String,
+    val purchasePrice: String,
+    val openingStock: String,
+    // No defaults: the client leaves default values out of the JSON, and the server needs every field.
+    val isUniversal: Boolean,
+    val modelIds: List<String>,
+) {
+    companion object {
+        fun universal(name: String, partNumber: String, type: String, unit: String, taxRate: String, sellingPrice: String, purchasePrice: String, openingStock: String) =
+            CreatePartBody(name.trim(), partNumber.trim(), type, unit, taxRate, sellingPrice.trim(), purchasePrice.trim(), openingStock.trim(), isUniversal = true, modelIds = emptyList())
+    }
+}
+
+@Serializable
+data class CreatedPart(val id: String)
+
+/** The part types and units the web's Add Part form offers. */
+val PART_TYPES: List<Pair<String, String>> = listOf("part" to "Part", "consumable" to "Consumable", "tool" to "Tool", "other" to "Other")
+val PART_UNITS: List<String> = listOf("nos", "litre", "can", "set", "pair")
+
