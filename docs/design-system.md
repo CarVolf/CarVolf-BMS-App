@@ -120,8 +120,8 @@ Z-order needs no tokens in Compose: dialogs, sheets, menus and toasts are window
 | `GmIconButton` | `size-icon*` | `icon`, `contentDescription` (required), `variant`, `size` |
 | `GmButtonRow` | dialog footer | Buttons right-aligned, primary last |
 | `GmFormField` | `.cn-field` | `label`, `required`, `optional`, `description`, `helper`, `error`, and the control |
-| `GmTextField` | `.cn-input`, `.cn-textarea`, `.cn-input-group` | `state: TextFieldState`, `kind` (Text, Name, Email, Phone, Number, Decimal, Code, Search), `lines` (>1 = textarea), `prefix`, `suffix`, `leadingIcon`, `trailing`, `readOnly`, `inputTransformation` (`DigitsOnly(max)`, `UpperCase`), `size` |
-| `GmPasswordField` | `.cn-input` + show/hide | `state`, Show/Hide button built in |
+| `GmTextField` | `.cn-input`, `.cn-textarea`, `.cn-input-group` | `state: TextFieldState`, `kind` (Text, Name, Email, Phone, Number, Decimal, Code, Search), `lines` (>1 = textarea), `prefix`, `suffix`, `leadingIcon` (defaults by `kind` on single-line fields: Name → User, Email → Mail, Phone → Phone, Search → Search; none for Text, Number, Decimal, Code; pass `null` to hide), `trailing`, `readOnly`, `inputTransformation` (`DigitsOnly(max)`, `UpperCase`), `size`. Every input box (text, password, search, select, date) has 8dp (`sm`) inside on the left and right. |
+| `GmPasswordField` | `.cn-input` + show/hide | `state`, Lock icon and Show/Hide button built in |
 | `GmSearchField` | input group | magnifier, clear button, Search key |
 | `GmSelectField` | `.cn-select-*` | `options: List<GmOption>`, `selected`, `onSelect`; popup list with a check on the current value |
 | `GmDateField` | date picker | `LocalDate`, shown as "12 Jan 2027" |
