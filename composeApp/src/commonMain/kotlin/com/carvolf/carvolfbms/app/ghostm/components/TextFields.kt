@@ -61,18 +61,21 @@ import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
 
 enum class FieldSize(internal val height: Dp) { Medium(GmControlSize.md), Large(GmControlSize.lg) }
 
-/** What the keyboard offers. Each sets the keyboard type, capitalisation and autocorrect for that kind of value. */
-enum class FieldKind(internal val keyboard: KeyboardOptions) {
+/**
+ * What the keyboard offers. Each sets the keyboard type, capitalisation and autocorrect for that kind of value, and
+ * the leading icon a single-line field shows by default (none where no icon fits every use, such as plain text).
+ */
+enum class FieldKind(internal val keyboard: KeyboardOptions, internal val icon: ImageVector? = null) {
     Text(KeyboardOptions(capitalization = KeyboardCapitalization.Words)),
-    Name(KeyboardOptions(capitalization = KeyboardCapitalization.Words, autoCorrectEnabled = false)),
-    Email(KeyboardOptions(keyboardType = KeyboardType.Email, autoCorrectEnabled = false)),
+    Name(KeyboardOptions(capitalization = KeyboardCapitalization.Words, autoCorrectEnabled = false), GmIcons.User),
+    Email(KeyboardOptions(keyboardType = KeyboardType.Email, autoCorrectEnabled = false), GmIcons.Mail),
     /** Indian mobile numbers: pair with prefix = "+91". */
-    Phone(KeyboardOptions(keyboardType = KeyboardType.Phone)),
+    Phone(KeyboardOptions(keyboardType = KeyboardType.Phone), GmIcons.Phone),
     Number(KeyboardOptions(keyboardType = KeyboardType.Number)),
     Decimal(KeyboardOptions(keyboardType = KeyboardType.Decimal)),
     /** Registration, part and Job ID codes: capitals, no autocorrect. */
     Code(KeyboardOptions(capitalization = KeyboardCapitalization.Characters, autoCorrectEnabled = false)),
-    Search(KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Search, autoCorrectEnabled = false)),
+    Search(KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Search, autoCorrectEnabled = false), GmIcons.Search),
 }
 
 /**
@@ -103,7 +106,7 @@ fun GmTextField(
     lines: Int = 1,
     prefix: String? = null,
     suffix: String? = null,
-    leadingIcon: ImageVector? = null,
+    leadingIcon: ImageVector? = if (lines == 1) kind.icon else null,
     trailing: (@Composable () -> Unit)? = null,
     size: FieldSize = FieldSize.Large,
     fieldModifier: Modifier = Modifier,
@@ -183,7 +186,7 @@ fun GmPasswordField(
             decorator = TextFieldDecorator { inner ->
                 FieldBox(
                     focused = focused, error = error != null, enabled = enabled, readOnly = false, size = FieldSize.Large, multiline = false,
-                    leadingIcon = null, prefix = null, suffix = null,
+                    leadingIcon = GmIcons.Lock, prefix = null, suffix = null,
                     trailing = {
                         GmIconButton(
                             if (visible) GmIcons.EyeOff else GmIcons.Eye,
@@ -256,7 +259,7 @@ internal fun FieldBox(
             .heightIn(min = size.height)
             .background(fill, GmRadius.controlShape)
             .border(width, stroke, GmRadius.controlShape)
-            .padding(start = if (leadingIcon != null) GmSpacing.sm else GmSpacing.sm, end = if (trailing != null) GmSpacing.xs else GmSpacing.md)
+            .padding(horizontal = GmSpacing.sm) // 8dp inside every input, left and right, whatever sits at either end
             .padding(vertical = if (multiline) GmSpacing.sm else GmSpacing.none),
         verticalAlignment = if (multiline) Alignment.Top else Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm),

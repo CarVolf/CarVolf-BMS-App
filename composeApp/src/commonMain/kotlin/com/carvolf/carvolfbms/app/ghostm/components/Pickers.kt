@@ -161,7 +161,7 @@ private fun PickerTrigger(
         FieldBox(
             focused = focused, error = error != null, enabled = enabled, readOnly = false, size = size, multiline = false,
             leadingIcon = null, prefix = null, suffix = null,
-            trailing = { Icon(icon, contentDescription = null, tint = GmTheme.colors.textMuted, modifier = Modifier.padding(end = GmSpacing.sm).size(GmIconSize.sm)) },
+            trailing = { Icon(icon, contentDescription = null, tint = GmTheme.colors.textMuted, modifier = Modifier.size(GmIconSize.sm)) },
             placeholder = if (text == null) placeholder else null,
             inner = { if (text != null) Text(text, style = GmType.body, color = if (enabled) GmTheme.colors.textPrimary else GmTheme.colors.disabledText, maxLines = 1) },
         )
