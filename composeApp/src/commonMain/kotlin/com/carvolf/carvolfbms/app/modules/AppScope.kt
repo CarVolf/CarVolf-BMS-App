@@ -72,6 +72,8 @@ object AppScope {
     fun canCreateEstimate(access: Access): Boolean = access.can(ESTIMATES) && access.can(ESTIMATES, Right.Create)
 
     /** Create Counter Sale: invoices create, plus view for its catalogue (the web's /invoices/new). */
+    fun canCreatePart(access: Access): Boolean = access.can(INVENTORY.key) && access.can(INVENTORY.key, Right.Create)
+
     fun canCreateInvoice(access: Access): Boolean = access.can(INVOICES) && access.can(INVOICES, Right.Create)
 
     /** Whether [access] lets this person use the GP Scanner and release vehicles at the gate. */
