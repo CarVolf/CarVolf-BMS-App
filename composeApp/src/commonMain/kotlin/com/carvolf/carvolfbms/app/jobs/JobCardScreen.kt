@@ -16,8 +16,7 @@ import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Phone
 import androidx.compose.material3.BottomAppBar
-import com.carvolf.carvolfbms.app.design.components.ButtonWithIconPadding
-import com.carvolf.carvolfbms.app.design.components.Button
+import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
@@ -25,11 +24,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import com.carvolf.carvolfbms.app.design.components.OutlinedButton
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import com.carvolf.carvolfbms.app.design.components.TextButton
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -197,7 +196,7 @@ private fun Details(
             KeyValueRow("Job ID", d.job.jobNumber, mono = true)
             KeyValueRow("Customer", d.customer.name)
             KeyValueRow("Phone", d.customer.phone, mono = true, trailing = {
-                OutlinedButton(onClick = { phone.openUri("tel:${d.customer.phone}") }, contentPadding = ButtonWithIconPadding) {
+                OutlinedButton(onClick = { phone.openUri("tel:${d.customer.phone}") }, contentPadding = ButtonDefaults.ButtonWithIconContentPadding) {
                     Icon(Icons.Outlined.Phone, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                     Spacer(Modifier.size(ButtonDefaults.IconSpacing))
                     Text("Call")
@@ -309,7 +308,7 @@ private fun AddButton(label: String, enabled: Boolean, onClick: () -> Unit) {
 
 @Composable
 private fun AddLineButton(label: String, enabled: Boolean, modifier: Modifier, onClick: () -> Unit) {
-    OutlinedButton(onClick = onClick, enabled = enabled, modifier = modifier, contentPadding = ButtonWithIconPadding) {
+    OutlinedButton(onClick = onClick, enabled = enabled, modifier = modifier, contentPadding = ButtonDefaults.ButtonWithIconContentPadding) {
         Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
         Spacer(Modifier.size(ButtonDefaults.IconSpacing))
         Text(label)

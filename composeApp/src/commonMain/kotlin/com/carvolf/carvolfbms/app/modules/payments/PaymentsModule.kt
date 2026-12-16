@@ -41,10 +41,9 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
-import com.carvolf.carvolfbms.app.design.components.ButtonWithIconPadding
-import com.carvolf.carvolfbms.app.design.components.OutlinedButton
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import com.carvolf.carvolfbms.app.design.components.TextButton
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -276,7 +275,7 @@ private fun OutstandingsTab(
                 footer = {
                     Spacer(Modifier.weight(1f))
                     if (collect != null) {
-                        OutlinedButton(onClick = collect, contentPadding = ButtonWithIconPadding) {
+                        OutlinedButton(onClick = collect, contentPadding = ButtonDefaults.ButtonWithIconContentPadding) {
                             Icon(Icons.Outlined.CurrencyRupee, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                             Spacer(Modifier.size(ButtonDefaults.IconSpacing))
                             Text("Collect")

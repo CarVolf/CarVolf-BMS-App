@@ -47,9 +47,9 @@ import com.carvolf.carvolfbms.app.design.components.NavBasket
 import com.carvolf.carvolfbms.app.design.components.NavBasketFilled
 import com.carvolf.carvolfbms.app.design.components.NavProfile
 import com.carvolf.carvolfbms.app.design.components.NavProfileFilled
-import com.carvolf.carvolfbms.app.design.components.OutlinedButton
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import com.carvolf.carvolfbms.app.design.components.TextButton
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -286,7 +286,7 @@ private fun AppHeader(
 }
 
 /**
- * The signed-in app: the tabs [access] allows along the bottom ([NavigationBar]). Each tab draws its own title bar;
+ * The signed-in app: the tabs [access] allows along the bottom ([AppNavigationBar]). Each tab draws its own title bar;
  * screens opened from a tab (a job card, a module's other screens, Gate Pass and Settings from Profile, the GP
  * Scanner) cover the bar with their own Back bar. [access] is null only in demo mode, which shows the module tabs
  * with sample data and lists every other module's screens under Profile.
