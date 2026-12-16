@@ -32,7 +32,7 @@ Domain mappings that use the system stay outside it: `app/ui/Status.kt` (job and
 2. **No raw values in screens.** Colours come from `GmTheme.colors`, text styles from `GmType`, sizes from `GmSpacing` / `GmRadius` / `GmControlSize` / `GmIconSize`. Use `GmSpacing.sm` (8dp) for all screen-level margins and padding; semantic screen-padding tokens also resolve to 8dp. Only GhostM components may use different internal insets when their component spec requires them. No hex or raw dp padding in a feature file.
 3. **Blue for one thing.** One `Primary` button per screen or section; everything else `Outline` or `Ghost`.
 4. **Borders first.** Cards and bars have hairlines, not shadows. Shadows only on menus, dialogs and sheets.
-5. **Never fully rounded.** Radio buttons are the only circles; avatars, badges, switches and chips are 6dp rectangles.
+5. **Never fully rounded.** Radio buttons and the bottom navigation's raised current-tab circle are the only circles; avatars, badges, switches and chips are 6dp rectangles.
 6. **Colour is never the only signal.** Every status badge has a label; every alert has an icon and words.
 7. **Status labels and tones come from `Status.kt`**, which mirrors the web's `status.ts`. Never pick a tone inline.
 8. **Logo only through `BrandLogo`.**

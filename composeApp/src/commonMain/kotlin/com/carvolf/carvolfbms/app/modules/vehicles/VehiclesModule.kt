@@ -28,6 +28,7 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmCard
 import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
 import com.carvolf.carvolfbms.app.ghostm.components.GmEmptyState
 import com.carvolf.carvolfbms.app.ghostm.components.GmFab
+import com.carvolf.carvolfbms.app.ghostm.components.GmFormSheet
 import com.carvolf.carvolfbms.app.ghostm.components.GmFieldGroup
 import com.carvolf.carvolfbms.app.ghostm.components.GmFilterChip
 import com.carvolf.carvolfbms.app.ghostm.components.GmIconButton
@@ -59,7 +60,7 @@ val VehiclesModule = Module(
     listOf(
         ScreenDef("05.1", "Vehicle List") { VehicleListScreen() },
         ScreenDef("05.2", "Vehicle Details") { VehicleDetailsScreen() },
-        ScreenDef("05.3", "Add Vehicle") { AddVehicleScreen() },
+        ScreenDef("05.3", "Add Vehicle") { VehicleListScreen(startAdding = true) },
     ),
 )
 
@@ -84,11 +85,13 @@ private fun Vehicle.facts() = listOf("Last Service" to lastService, "Fuel Type" 
 private val VEHICLE_FILTERS = listOf("active", "inactive")
 
 @Composable
-private fun VehicleListScreen() {
+private fun VehicleListScreen(startAdding: Boolean = false) {
     val nav = LocalModuleNav.current
     val search = rememberTextFieldState()
     var filter by rememberSaveable { mutableStateOf<String?>(null) }
-    GmPage(floatingActionButton = { GmFab("Add vehicle", onClick = { nav.open("05.3") }) }, topBar = {
+    var adding by rememberSaveable { mutableStateOf(startAdding) }
+    if (adding) AddVehicleSheet(onDismiss = { adding = false })
+    GmPage(floatingActionButton = { GmFab("Add vehicle", onClick = { adding = true }) }, topBar = {
         GmTopBar("Vehicles", onBack = nav::back, actions = {
             GmIconButton(GmIcons.SlidersHorizontal, "Filters", onClick = {})
         })
@@ -184,8 +187,7 @@ private val MILEAGE_RANGES = listOf("0 – 10,000", "10,000 – 30,000", "30,000
 private val OWNERS = listOf("Sufiyan Jin", "Anjali Gupta", "Amit Sharma", "Rahul Verma", "Priya Nair").map { GmOption(it, it) }
 
 @Composable
-private fun AddVehicleScreen() {
-    val nav = LocalModuleNav.current
+private fun AddVehicleSheet(onDismiss: () -> Unit) {
     val vin = rememberTextFieldState()
     val registration = rememberTextFieldState()
     var owner by rememberSaveable { mutableStateOf<String?>(null) }
@@ -195,9 +197,12 @@ private fun AddVehicleScreen() {
     var fuel by rememberSaveable { mutableStateOf<String?>(null) }
     var mileage by rememberSaveable { mutableStateOf<String?>(null) }
     val variants = VARIANTS[model].orEmpty().map { GmOption(it, it) }
-    GmPage(
-        topBar = { GmTopBar("Add Vehicle", onBack = nav::back) },
-        bottomBar = { GmActionBar { GmButton("Save Vehicle", onClick = nav::back, size = ButtonSize.Large, modifier = Modifier.weight(1f)) } },
+    val entered = vin.text.isNotBlank() || registration.text.isNotBlank() || owner != null || model != null
+    GmFormSheet(
+        "Add Vehicle",
+        onDismiss = onDismiss,
+        unsaved = if (entered) "vehicle" else null,
+        actions = { GmButton("Save Vehicle", onClick = onDismiss, size = ButtonSize.Large, modifier = Modifier.weight(1f)) },
     ) {
         GmPageColumn(maxWidth = GmLayout.formMaxWidth) {
             GmFieldGroup {

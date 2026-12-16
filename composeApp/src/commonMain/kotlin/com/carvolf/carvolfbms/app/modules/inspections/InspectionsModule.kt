@@ -24,6 +24,7 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmCard
 import com.carvolf.carvolfbms.app.ghostm.components.GmDateField
 import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
 import com.carvolf.carvolfbms.app.ghostm.components.GmFab
+import com.carvolf.carvolfbms.app.ghostm.components.GmFormSheet
 import com.carvolf.carvolfbms.app.ghostm.components.GmFieldGroup
 import com.carvolf.carvolfbms.app.ghostm.components.GmIconText
 import com.carvolf.carvolfbms.app.ghostm.components.GmInset
@@ -62,7 +63,7 @@ val InspectionsModule = Module(
         ScreenDef("08.1", "Inspection Dashboard") { InspectionDashboardScreen() },
         ScreenDef("08.2", "Inspection Checklist") { InspectionChecklistScreen() },
         ScreenDef("08.3", "Inspection Report") { InspectionReportScreen() },
-        ScreenDef("08.4", "Inspection Create Form") { InspectionCreateScreen() },
+        ScreenDef("08.4", "Inspection Create Form") { InspectionDashboardScreen(startCreating = true) },
     ),
 )
 
@@ -93,10 +94,12 @@ private val evaluations = listOf(
 )
 
 @Composable
-private fun InspectionDashboardScreen() {
+private fun InspectionDashboardScreen(startCreating: Boolean = false) {
     val nav = LocalModuleNav.current
     val search = rememberTextFieldState()
-    GmPage(floatingActionButton = { GmFab("New inspection", onClick = { nav.open("08.4") }) }, topBar = {
+    var creating by rememberSaveable { mutableStateOf(startCreating) }
+    if (creating) InspectionCreateSheet(onDismiss = { creating = false }, onStart = { creating = false; nav.open("08.2") })
+    GmPage(floatingActionButton = { GmFab("New inspection", onClick = { creating = true }) }, topBar = {
         GmTopBar("Inspections", onBack = nav::back, subtitle = "Auto-evaluation and vehicle health records")
     }) {
         GmPageColumn(fabClearance = true) {
@@ -240,8 +243,7 @@ private val PRIORITIES = InspectionPriority.keys.map { GmOption(it, InspectionPr
 private val TIMES = listOf("9:30 am", "11:30 am", "2:00 pm", "4:30 pm").map { GmOption(it, it) }
 
 @Composable
-private fun InspectionCreateScreen() {
-    val nav = LocalModuleNav.current
+private fun InspectionCreateSheet(onDismiss: () -> Unit, onStart: () -> Unit) {
     val notes = rememberTextFieldState()
     var vehicle by rememberSaveable { mutableStateOf<String?>(null) }
     var type by rememberSaveable { mutableStateOf<String?>(null) }
@@ -250,9 +252,12 @@ private fun InspectionCreateScreen() {
     var template by rememberSaveable { mutableStateOf<String?>(null) }
     var date by remember { mutableStateOf<LocalDate?>(LocalDate(2026, 8, 26)) }
     var time by rememberSaveable { mutableStateOf<String?>("11:30 am") }
-    GmPage(
-        topBar = { GmTopBar("New Inspection", onBack = nav::back, subtitle = "Allocate template and service personnel") },
-        bottomBar = { GmActionBar { GmButton("Start Inspection", onClick = { nav.open("08.2") }, size = ButtonSize.Large, modifier = Modifier.weight(1f)) } },
+    GmFormSheet(
+        "New Inspection",
+        onDismiss = onDismiss,
+        subtitle = "Allocate template and service personnel",
+        unsaved = if (vehicle != null || type != null || inspector != null || notes.text.isNotBlank()) "inspection" else null,
+        actions = { GmButton("Start Inspection", onClick = onStart, size = ButtonSize.Large, modifier = Modifier.weight(1f)) },
     ) {
         GmPageColumn(maxWidth = GmLayout.formMaxWidth) {
             GmFieldGroup {
