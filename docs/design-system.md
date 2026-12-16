@@ -132,7 +132,7 @@ Z-order needs no tokens in Compose: dialogs, sheets, menus and toasts are window
 | `GmAppBar` | phone header in `app-shell.tsx` | not used by the app now (bottom navigation instead). Matte bar: menu button (`onMenu`), white wordmark, `actions` (`GmAppBarButton`); pads for the status bar |
 | `GmNavDrawer` | `mobile-nav.tsx` sheet + `sidebar-nav.tsx` | not used by the app now. Side menu around the content: `state`, `groups: List<GmMenuGroup>` of `GmMenuEntry(key, label, icon)`, `selectedKey`, `onSelect`, `context` (garage · branch), `gesturesEnabled`, `footer`; Back closes it |
 | `GmMenuRow` | `nav-link.tsx` | a 40dp menu row, blue fill when `selected`; for a drawer `footer` |
-| `GmBottomNav` | `bottom-nav.tsx` | `GmNavItem(label, icon)`. The app's top-level navigation (two to five tabs) |
+| `GmBottomNav` | `bottom-nav.tsx` | `GmNavItem(label, icon)`. The app's top-level navigation (two to five tabs). Floating pill bar; the current tab's icon rises into a circle wrapped by a notch in the bar, which slides to the picked tab (design: Navigation Bar.svg). Its round ends are the one exception to "nothing fully rounded" |
 | `GmMenu`, `GmMenuItem`, `GmOverflowMenu` | `.cn-dropdown-menu-*` | `destructive` items, icons |
 | `GmFilterChip` | FilterChips | `selected`, `count` |
 | `GmCard` | `.cn-card` | `title`, `description`, `headerAction`, `footer`, `compact`, `onClick`, `contentPadding` |
