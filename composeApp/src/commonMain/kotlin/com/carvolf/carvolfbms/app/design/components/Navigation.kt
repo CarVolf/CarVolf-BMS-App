@@ -157,6 +157,9 @@ fun AppTabs(
                     selected = index == selected,
                     onClick = { onSelect(index) },
                     text = { TabLabel(tab) },
+                    // Material 3 tabs: the current one in primary, the others in onSurfaceVariant.
+                    selectedContentColor = MaterialTheme.colorScheme.primary,
+                    unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }

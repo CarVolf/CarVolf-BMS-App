@@ -78,7 +78,7 @@ fun GatePassListScreen(
     Column(Modifier.fillMaxSize()) {
         ScreenTopBar("Gate Pass", onBack = onBack, actions = {
             if (canScan) {
-                Button(onClick = onScan, contentPadding = ButtonDefaults.ButtonWithIconContentPadding) {
+                Button(onClick = onScan, modifier = Modifier.padding(end = Spacing.sm), contentPadding = ButtonDefaults.ButtonWithIconContentPadding) {
                     Icon(Icons.Outlined.QrCodeScanner, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                     Spacer(Modifier.size(ButtonDefaults.IconSpacing))
                     Text("Scan")
