@@ -6,8 +6,17 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -18,19 +27,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
-import com.carvolf.carvolfbms.app.ghostm.GmIcons
-import com.carvolf.carvolfbms.app.ghostm.GmTheme
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
-import com.carvolf.carvolfbms.app.ghostm.components.GmAlert
-import com.carvolf.carvolfbms.app.ghostm.components.GmButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmIconTile
-import com.carvolf.carvolfbms.app.ghostm.components.GmPage
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmControlSize
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmLayout
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
-import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
+import androidx.compose.ui.unit.dp
+import com.carvolf.carvolfbms.app.design.components.AppScreen
+import com.carvolf.carvolfbms.app.design.components.IconTile
+import com.carvolf.carvolfbms.app.design.components.InlineAlert
+import com.carvolf.carvolfbms.app.design.theme.Spacing
+import com.carvolf.carvolfbms.app.design.theme.Tone
+import com.carvolf.carvolfbms.app.design.theme.Widths
 import kotlinx.coroutines.launch
 
 /**
@@ -40,7 +43,6 @@ import kotlinx.coroutines.launch
  */
 @Composable
 fun UnlockScreen(lock: BiometricLock, onUsePassword: () -> Unit) {
-    val colors = GmTheme.colors
     val scope = rememberCoroutineScope()
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
@@ -62,24 +64,37 @@ fun UnlockScreen(lock: BiometricLock, onUsePassword: () -> Unit) {
 
     LaunchedEffect(Unit) { unlock() }
 
-    GmPage {
-        Box(Modifier.fillMaxSize().padding(it).padding(GmSpacing.page), contentAlignment = Alignment.Center) {
+    AppScreen {
+        Box(Modifier.fillMaxSize().padding(it).padding(Spacing.screen), contentAlignment = Alignment.Center) {
             Column(
-                Modifier.widthIn(max = GmLayout.formMaxWidth).fillMaxWidth(),
+                Modifier.widthIn(max = Widths.form).fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(GmSpacing.lg),
+                verticalArrangement = Arrangement.spacedBy(Spacing.md),
             ) {
-                GmIconTile(GmIcons.Lock, size = GmControlSize.lg)
-                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
-                    Text("CarVolf BMS is Locked", style = GmType.h3, color = colors.textPrimary, textAlign = TextAlign.Center)
+                IconTile(Icons.Outlined.Lock, size = 48.dp)
+                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                    Text(
+                        "CarVolf BMS is Locked",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        textAlign = TextAlign.Center,
+                    )
                     Text(
                         "Use your fingerprint or phone PIN to open it.",
-                        style = GmType.body, color = colors.textSecondary, textAlign = TextAlign.Center,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        textAlign = TextAlign.Center,
                     )
                 }
-                error?.let { GmAlert(it, tone = Tone.Error) }
-                GmButton("Unlock", onClick = ::unlock, size = ButtonSize.Large, loading = busy, fullWidth = true)
-                GmButton("Use Password Instead", onClick = onUsePassword, variant = ButtonVariant.Ghost, enabled = !busy, fullWidth = true)
+                error?.let { InlineAlert(it, tone = Tone.Error) }
+                Button(onClick = ::unlock, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
+                    if (busy) {
+                        CircularProgressIndicator(Modifier.size(ButtonDefaults.IconSize), strokeWidth = 2.dp, color = LocalContentColor.current)
+                    } else {
+                        Text("Unlock")
+                    }
+                }
+                TextButton(onClick = onUsePassword, enabled = !busy, modifier = Modifier.fillMaxWidth()) { Text("Use Password Instead") }
             }
         }
     }

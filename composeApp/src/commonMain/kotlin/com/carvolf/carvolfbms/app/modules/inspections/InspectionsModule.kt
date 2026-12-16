@@ -1,10 +1,36 @@
 package com.carvolf.carvolfbms.app.modules.inspections
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.AssignmentTurnedIn
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.ErrorOutline
+import androidx.compose.material.icons.outlined.PhotoCamera
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.WarningAmber
+import androidx.compose.material3.BottomAppBar
+import androidx.compose.material3.Button
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -14,38 +40,26 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.carvolf.carvolfbms.app.ghostm.GmIcons
-import com.carvolf.carvolfbms.app.ghostm.GmTheme
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
-import com.carvolf.carvolfbms.app.ghostm.components.GmActionBar
-import com.carvolf.carvolfbms.app.ghostm.components.GmButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmDateField
-import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
-import com.carvolf.carvolfbms.app.ghostm.components.GmFab
-import com.carvolf.carvolfbms.app.ghostm.components.GmFieldGroup
-import com.carvolf.carvolfbms.app.ghostm.components.GmIconText
-import com.carvolf.carvolfbms.app.ghostm.components.GmInset
-import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
-import com.carvolf.carvolfbms.app.ghostm.components.GmOption
-import com.carvolf.carvolfbms.app.ghostm.components.GmPage
-import com.carvolf.carvolfbms.app.ghostm.components.GmPageColumn
-import com.carvolf.carvolfbms.app.ghostm.components.GmProgressBar
-import com.carvolf.carvolfbms.app.ghostm.components.GmSearchField
-import com.carvolf.carvolfbms.app.ghostm.components.GmSection
-import com.carvolf.carvolfbms.app.ghostm.components.GmSelectField
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatGrid
-import com.carvolf.carvolfbms.app.ghostm.components.GmTab
-import com.carvolf.carvolfbms.app.ghostm.components.GmTabs
-import com.carvolf.carvolfbms.app.ghostm.components.GmTextField
-import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
-import com.carvolf.carvolfbms.app.ghostm.components.TabStyle
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmLayout
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
-import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import com.carvolf.carvolfbms.app.design.components.AppScreen
+import com.carvolf.carvolfbms.app.design.components.AppTabs
+import com.carvolf.carvolfbms.app.design.components.DateField
+import com.carvolf.carvolfbms.app.design.components.FieldKind
+import com.carvolf.carvolfbms.app.design.components.IconText
+import com.carvolf.carvolfbms.app.design.components.Option
+import com.carvolf.carvolfbms.app.design.components.PageSection
+import com.carvolf.carvolfbms.app.design.components.ScreenColumn
+import com.carvolf.carvolfbms.app.design.components.ScreenTopBar
+import com.carvolf.carvolfbms.app.design.components.SectionCard
+import com.carvolf.carvolfbms.app.design.components.SelectField
+import com.carvolf.carvolfbms.app.design.components.StatCard
+import com.carvolf.carvolfbms.app.design.components.StatGrid
+import com.carvolf.carvolfbms.app.design.components.TabItem
+import com.carvolf.carvolfbms.app.design.theme.Spacing
+import com.carvolf.carvolfbms.app.design.theme.Tone
+import com.carvolf.carvolfbms.app.design.theme.Widths
+import com.carvolf.carvolfbms.app.design.theme.carVolf
 import com.carvolf.carvolfbms.app.modules.LocalModuleNav
 import com.carvolf.carvolfbms.app.modules.Module
 import com.carvolf.carvolfbms.app.modules.ScreenDef
@@ -57,7 +71,7 @@ import kotlinx.datetime.LocalDate
 
 // Design: CRM Reference / "08 — Inspections (Mobile)". Sample data until the inspections API exists.
 val InspectionsModule = Module(
-    "08", "Inspections", GmIcons.ClipboardCheck,
+    "08", "Inspections", Icons.Outlined.AssignmentTurnedIn,
     listOf(
         ScreenDef("08.1", "Inspection Dashboard") { InspectionDashboardScreen() },
         ScreenDef("08.2", "Inspection Checklist") { InspectionChecklistScreen() },
@@ -96,31 +110,47 @@ private val evaluations = listOf(
 private fun InspectionDashboardScreen() {
     val nav = LocalModuleNav.current
     val search = rememberTextFieldState()
-    GmPage(floatingActionButton = { GmFab("New inspection", onClick = { nav.open("08.4") }) }, topBar = {
-        GmTopBar("Inspections", onBack = nav::back, subtitle = "Auto-evaluation and vehicle health records")
+    AppScreen(floatingActionButton = {
+        FloatingActionButton(onClick = { nav.open("08.4") }) { Icon(Icons.Outlined.Add, contentDescription = "New inspection") }
+    }, topBar = {
+        ScreenTopBar("Inspections", onBack = nav::back, subtitle = "Auto-evaluation and vehicle health records")
     }) {
-        GmPageColumn(fabClearance = true) {
-            GmStatGrid(content = listOf(
-                { m -> GmStatCard("Pending", "08", m, hint = "Need Allocation", hintTone = Tone.Warning) },
-                { m -> GmStatCard("In Progress", "03", m, hint = "Active on floor", hintTone = Tone.Info) },
-                { m -> GmStatCard("Completed", "12", m, hint = "Submit today", hintTone = Tone.Success) },
+        ScreenColumn(fabClearance = true) {
+            StatGrid(content = listOf(
+                { m -> StatCard("Pending", "08", m, hint = "Need Allocation", hintTone = Tone.Warning) },
+                { m -> StatCard("In Progress", "03", m, hint = "Active on floor", hintTone = Tone.Info) },
+                { m -> StatCard("Completed", "12", m, hint = "Submit today", hintTone = Tone.Success) },
             ))
-            GmSearchField(search, "Search by CVID, customer or vehicle")
-            GmCard(title = "Active Evaluations", contentPadding = false) {
+            OutlinedTextField(
+                state = search,
+                modifier = Modifier.fillMaxWidth(),
+                placeholder = { Text("Search by CVID, customer or vehicle") },
+                leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
+                trailingIcon = if (search.text.isNotEmpty()) ({ IconButton(onClick = { search.clearText() }) { Icon(Icons.Outlined.Close, "Clear search") } }) else null,
+                keyboardOptions = FieldKind.Search.keyboardOptions,
+                lineLimits = TextFieldLineLimits.SingleLine,
+            )
+            SectionCard(title = "Active Evaluations", contentPadding = false) {
                 evaluations.forEachIndexed { i, e ->
-                    if (i > 0) GmDivider()
-                    GmListRow(
-                        e.vehicle,
-                        description = "${e.plate} · Customer: ${e.customer}",
-                        meta = "${e.cvid} · Type: ${e.type}",
-                        titleTrailing = {
-                            Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
-                                StatusBadge(EvaluationStatus, e.status)
-                                StatusBadge(InspectionPriority, e.priority)
+                    if (i > 0) HorizontalDivider()
+                    ListItem(
+                        headlineContent = {
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                                Text(e.vehicle, modifier = Modifier.weight(1f))
+                                Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                                    StatusBadge(EvaluationStatus, e.status)
+                                    StatusBadge(InspectionPriority, e.priority)
+                                }
                             }
                         },
-                        trailing = { GmButton("View", onClick = { nav.open("08.3") }, variant = ButtonVariant.Outline, size = ButtonSize.Small) },
-                        onClick = { nav.open("08.2") },
+                        supportingContent = {
+                            Column {
+                                Text("${e.plate} · Customer: ${e.customer}")
+                                Text("${e.cvid} · Type: ${e.type}", style = MaterialTheme.typography.bodySmall)
+                            }
+                        },
+                        trailingContent = { OutlinedButton(onClick = { nav.open("08.3") }) { Text("View") } },
+                        modifier = Modifier.clickable(onClick = { nav.open("08.2") }),
                     )
                 }
             }
@@ -139,34 +169,37 @@ private val checkItems = listOf(
     CheckItem("Roof & Windshield", "Multiple small hail dents.", "issue", 1),
 )
 
-private val CHECK_SECTIONS = listOf("Exterior", "Tyres & Wheels", "Brakes", "Engine & Mechanical", "Suspension & Steering").map { GmTab(it) }
+private val CHECK_SECTIONS = listOf("Exterior", "Tyres & Wheels", "Brakes", "Engine & Mechanical", "Suspension & Steering").map { TabItem(it) }
 
 @Composable
 private fun InspectionChecklistScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
     var section by rememberSaveable { mutableIntStateOf(0) }
-    GmPage(
-        topBar = { GmTopBar("Checklist", onBack = nav::back, subtitle = "Hyundai Creta · MH-12-CD-5678") },
+    AppScreen(
+        topBar = { ScreenTopBar("Checklist", onBack = nav::back, subtitle = "Hyundai Creta · MH-12-CD-5678") },
         bottomBar = {
-            GmActionBar { GmButton("Complete & Submit Checklist", onClick = { nav.open("08.3") }, size = ButtonSize.Large, modifier = Modifier.weight(1f)) }
+            BottomAppBar {
+                Button(onClick = { nav.open("08.3") }, modifier = Modifier.weight(1f)) { Text("Complete & Submit Checklist") }
+            }
         },
     ) {
-        GmPageColumn {
-            Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
+        ScreenColumn {
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Overall Progress", style = GmType.body, color = colors.textMuted, modifier = Modifier.weight(1f))
-                    Text("9 of 42 completed (21%)", style = GmType.label, color = colors.textPrimary)
+                    Text("Overall Progress", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+                    Text("9 of 42 completed (21%)", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurface)
                 }
-                GmProgressBar(9f / 42f, contentDescription = "9 of 42 checks completed, 21%")
+                LinearProgressIndicator(progress = { 9f / 42f }, modifier = Modifier.fillMaxWidth().semantics { contentDescription = "9 of 42 checks completed, 21%" })
             }
-            GmTabs(CHECK_SECTIONS, section, { section = it })
+            AppTabs(CHECK_SECTIONS, section, { section = it })
             checkItems.forEach { item ->
-                GmCard(title = item.title, headerAction = { StatusBadge(Statuses.inspectionResult, item.result) }) {
-                    GmInset { Text(item.note, style = GmType.body, color = colors.textSecondary) }
+                SectionCard(title = item.title, headerAction = { StatusBadge(Statuses.inspectionResult, item.result) }) {
+                    Surface(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.small, color = MaterialTheme.colorScheme.surfaceVariant) {
+                        Text(item.note, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(Spacing.md))
+                    }
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        GmIconText(GmIcons.Camera, "Photos attached (${item.photos})", Modifier.weight(1f))
-                        GmButton("Edit Details", onClick = {}, variant = ButtonVariant.Link, size = ButtonSize.Small)
+                        IconText(Icons.Outlined.PhotoCamera, "Photos attached (${item.photos})", Modifier.weight(1f))
+                        TextButton(onClick = {}) { Text("Edit Details") }
                     }
                 }
             }
@@ -188,39 +221,48 @@ private val defects = listOf(
 @Composable
 private fun InspectionReportScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
-    GmPage(
-        topBar = { GmTopBar("Evaluation Report", onBack = nav::back, subtitle = "CVID-INS-2024-0234") },
+    AppScreen(
+        topBar = { ScreenTopBar("Evaluation Report", onBack = nav::back, subtitle = "CVID-INS-2024-0234") },
         bottomBar = {
-            GmActionBar {
-                GmButton("Share Report", onClick = {}, variant = ButtonVariant.Outline, size = ButtonSize.Large, modifier = Modifier.weight(1f))
-                GmButton("Create Estimate", onClick = { nav.open("09.3") }, size = ButtonSize.Large, modifier = Modifier.weight(1f))
+            BottomAppBar {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.sm), verticalAlignment = Alignment.CenterVertically) {
+                    OutlinedButton(onClick = {}, modifier = Modifier.weight(1f)) { Text("Share Report") }
+                    Button(onClick = { nav.open("09.3") }, modifier = Modifier.weight(1f)) { Text("Create Estimate") }
+                }
             }
         },
     ) {
-        GmPageColumn {
-            GmCard {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.lg)) {
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
-                        Text("Hyundai Creta", style = GmType.h3, color = colors.textPrimary)
-                        Text("MH-12-CD-5678 · Suresh Kumar (Inspector)", style = GmType.bodySmall, color = colors.textMuted)
+        ScreenColumn {
+            SectionCard {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                        Text("Hyundai Creta", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
+                        Text("MH-12-CD-5678 · Suresh Kumar (Inspector)", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
-                        Text("7.2 / 10", style = GmType.h3, color = colors.successText)
-                        Text("Health Score", style = GmType.bodySmall, color = colors.textMuted)
+                    Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                        Text("7.2 / 10", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.carVolf.successText)
+                        Text("Health Score", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
             }
-            GmStatGrid(content = listOf(
-                { m -> GmStatCard("Total Checked", "32", m) },
-                { m -> GmStatCard("Issues Logged", "04", m, icon = GmIcons.TriangleAlert) },
-                { m -> GmStatCard("Critical Flaws", "02", m, icon = GmIcons.CircleAlert) },
+            StatGrid(content = listOf(
+                { m -> StatCard("Total Checked", "32", m) },
+                { m -> StatCard("Issues Logged", "04", m, icon = Icons.Outlined.WarningAmber) },
+                { m -> StatCard("Critical Flaws", "02", m, icon = Icons.Outlined.ErrorOutline) },
             ))
-            GmSection("Detailed Defect Log") {
-                GmCard(contentPadding = false) {
+            PageSection("Detailed Defect Log") {
+                SectionCard(contentPadding = false) {
                     defects.forEachIndexed { i, d ->
-                        if (i > 0) GmDivider()
-                        GmListRow(d.title, description = d.detail, titleTrailing = { StatusBadge(Statuses.severityTag, d.severity) })
+                        if (i > 0) HorizontalDivider()
+                        ListItem(
+                            headlineContent = {
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                                    Text(d.title, modifier = Modifier.weight(1f))
+                                    StatusBadge(Statuses.severityTag, d.severity)
+                                }
+                            },
+                            supportingContent = { Text(d.detail) },
+                        )
                     }
                 }
             }
@@ -232,12 +274,12 @@ private fun InspectionReportScreen() {
 
 private val VEHICLES = listOf(
     "Vikram Singh · Mahindra Thar (DL-01-AB-1234)", "Sarah Khan · Hyundai Creta (MH-12-CD-5678)", "Rajesh Singh · Maruti Swift (MH-02-AB-1234)",
-).map { GmOption(it, it) }
-private val TYPES = listOf("Full 42-Point Audit", "Pre-Service", "Quality Check", "Pre-Delivery").map { GmOption(it, it) }
-private val INSPECTORS = listOf("Arjun Sharma (Lead Quality Evaluator)", "Suresh Kumar (Inspector)", "Rohan Patil (Technician)").map { GmOption(it, it) }
-private val TEMPLATES = listOf("Standard Pre-Service", "Full 42-Point", "Body & Paint").map { GmOption(it, it) }
-private val PRIORITIES = InspectionPriority.keys.map { GmOption(it, InspectionPriority.label(it)) }
-private val TIMES = listOf("9:30 am", "11:30 am", "2:00 pm", "4:30 pm").map { GmOption(it, it) }
+).map { Option(it, it) }
+private val TYPES = listOf("Full 42-Point Audit", "Pre-Service", "Quality Check", "Pre-Delivery").map { Option(it, it) }
+private val INSPECTORS = listOf("Arjun Sharma (Lead Quality Evaluator)", "Suresh Kumar (Inspector)", "Rohan Patil (Technician)").map { Option(it, it) }
+private val TEMPLATES = listOf("Standard Pre-Service", "Full 42-Point", "Body & Paint").map { Option(it, it) }
+private val PRIORITIES = InspectionPriority.keys.map { Option(it, InspectionPriority.label(it)) }
+private val TIMES = listOf("9:30 am", "11:30 am", "2:00 pm", "4:30 pm").map { Option(it, it) }
 
 @Composable
 private fun InspectionCreateScreen() {
@@ -250,20 +292,31 @@ private fun InspectionCreateScreen() {
     var template by rememberSaveable { mutableStateOf<String?>(null) }
     var date by remember { mutableStateOf<LocalDate?>(LocalDate(2026, 8, 26)) }
     var time by rememberSaveable { mutableStateOf<String?>("11:30 am") }
-    GmPage(
-        topBar = { GmTopBar("New Inspection", onBack = nav::back, subtitle = "Allocate template and service personnel") },
-        bottomBar = { GmActionBar { GmButton("Start Inspection", onClick = { nav.open("08.2") }, size = ButtonSize.Large, modifier = Modifier.weight(1f)) } },
+    AppScreen(
+        topBar = { ScreenTopBar("New Inspection", onBack = nav::back, subtitle = "Allocate template and service personnel") },
+        bottomBar = {
+            BottomAppBar {
+                Button(onClick = { nav.open("08.2") }, modifier = Modifier.weight(1f)) { Text("Start Inspection") }
+            }
+        },
     ) {
-        GmPageColumn(maxWidth = GmLayout.formMaxWidth) {
-            GmFieldGroup {
-                GmSelectField(VEHICLES, vehicle, { vehicle = it }, label = "Customer & Vehicle")
-                GmSelectField(TYPES, type, { type = it }, label = "Inspection Type")
-                GmSelectField(INSPECTORS, inspector, { inspector = it }, label = "Assign Inspector")
-                GmSelectField(PRIORITIES, priority, { priority = it }, label = "Priority Level")
-                GmSelectField(TEMPLATES, template, { template = it }, label = "Checklist Template")
-                GmDateField(date, { date = it }, label = "Scheduled Date")
-                GmSelectField(TIMES, time, { time = it }, label = "Scheduled Time")
-                GmTextField(notes, "Summary Notes", placeholder = "Check customer reported steering vibrations above 80 km/h", lines = 4)
+        ScreenColumn(maxWidth = Widths.form) {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.field)) {
+                SelectField(VEHICLES, vehicle, { vehicle = it }, label = "Customer & Vehicle")
+                SelectField(TYPES, type, { type = it }, label = "Inspection Type")
+                SelectField(INSPECTORS, inspector, { inspector = it }, label = "Assign Inspector")
+                SelectField(PRIORITIES, priority, { priority = it }, label = "Priority Level")
+                SelectField(TEMPLATES, template, { template = it }, label = "Checklist Template")
+                DateField(date, { date = it }, label = "Scheduled Date")
+                SelectField(TIMES, time, { time = it }, label = "Scheduled Time")
+                OutlinedTextField(
+                    state = notes,
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text("Summary Notes") },
+                    placeholder = { Text("Check customer reported steering vibrations above 80 km/h") },
+                    keyboardOptions = FieldKind.Text.keyboardOptions,
+                    lineLimits = TextFieldLineLimits.MultiLine(minHeightInLines = 4),
+                )
             }
         }
     }

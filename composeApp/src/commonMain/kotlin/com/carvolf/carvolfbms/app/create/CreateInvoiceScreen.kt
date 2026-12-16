@@ -1,45 +1,56 @@
 package com.carvolf.carvolfbms.app.create
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.BottomAppBar
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.carvolf.carvolfbms.app.ghostm.GmTheme
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
-import com.carvolf.carvolfbms.app.ghostm.components.FieldKind
-import com.carvolf.carvolfbms.app.ghostm.components.GmActionBar
-import com.carvolf.carvolfbms.app.ghostm.components.GmAlert
-import com.carvolf.carvolfbms.app.ghostm.components.GmButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmCheckbox
-import com.carvolf.carvolfbms.app.ghostm.components.GmDateField
-import com.carvolf.carvolfbms.app.ghostm.components.GmDialog
-import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
-import com.carvolf.carvolfbms.app.ghostm.components.GmErrorState
-import com.carvolf.carvolfbms.app.ghostm.components.GmFieldGroup
-import com.carvolf.carvolfbms.app.ghostm.components.GmKeyValue
-import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
-import com.carvolf.carvolfbms.app.ghostm.components.GmLoadingState
-import com.carvolf.carvolfbms.app.ghostm.components.GmOption
-import com.carvolf.carvolfbms.app.ghostm.components.GmPage
-import com.carvolf.carvolfbms.app.ghostm.components.GmPageColumn
-import com.carvolf.carvolfbms.app.ghostm.components.GmSearchField
-import com.carvolf.carvolfbms.app.ghostm.components.GmSection
-import com.carvolf.carvolfbms.app.ghostm.components.GmSelectField
-import com.carvolf.carvolfbms.app.ghostm.components.GmSpinner
-import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
-import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
+import com.carvolf.carvolfbms.app.design.components.AppScreen
+import com.carvolf.carvolfbms.app.design.components.CheckboxRow
+import com.carvolf.carvolfbms.app.design.components.DateField
+import com.carvolf.carvolfbms.app.design.components.ErrorState
+import com.carvolf.carvolfbms.app.design.components.FieldKind
+import com.carvolf.carvolfbms.app.design.components.InlineAlert
+import com.carvolf.carvolfbms.app.design.components.KeyValueRow
+import com.carvolf.carvolfbms.app.design.components.LoadingState
+import com.carvolf.carvolfbms.app.design.components.Option
+import com.carvolf.carvolfbms.app.design.components.PageSection
+import com.carvolf.carvolfbms.app.design.components.ScreenColumn
+import com.carvolf.carvolfbms.app.design.components.ScreenTopBar
+import com.carvolf.carvolfbms.app.design.components.SectionCard
+import com.carvolf.carvolfbms.app.design.components.SelectField
+import com.carvolf.carvolfbms.app.design.theme.Spacing
+import com.carvolf.carvolfbms.app.design.theme.Tone
 import com.carvolf.carvolfbms.shared.api.CustomerOption
 import com.carvolf.carvolfbms.shared.api.InvoiceFormOptions
 import com.carvolf.carvolfbms.shared.create.subtotalPaise
@@ -53,54 +64,70 @@ fun CreateInvoiceScreen(onBack: () -> Unit, viewModel: CreateInvoiceViewModel = 
     val options by viewModel.options.collectAsStateWithLifecycle()
     val loaded = options.data
 
-    GmPage(
-        topBar = { GmTopBar("New Counter Sale", onBack = onBack) },
+    AppScreen(
+        topBar = { ScreenTopBar("New Counter Sale", onBack = onBack) },
         bottomBar = {
-            if (loaded != null) GmActionBar {
-                val fill = Modifier.weight(1f)
-                if (loaded.canIssue) {
-                    GmButton("Save Draft", onClick = { viewModel.save(issue = false) }, variant = ButtonVariant.Outline, size = ButtonSize.Large, enabled = !state.saving, modifier = fill)
-                    GmButton("Save & Issue", onClick = { viewModel.save(issue = true) }, size = ButtonSize.Large, loading = state.saving, modifier = fill)
-                } else {
-                    GmButton("Save Draft", onClick = { viewModel.save(issue = false) }, size = ButtonSize.Large, loading = state.saving, modifier = fill)
+            if (loaded != null) BottomAppBar {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                    val fill = Modifier.weight(1f)
+                    if (loaded.canIssue) {
+                        OutlinedButton(onClick = { viewModel.save(issue = false) }, enabled = !state.saving, modifier = fill) { Text("Save Draft") }
+                        SaveButton("Save & Issue", saving = state.saving, onClick = { viewModel.save(issue = true) }, modifier = fill)
+                    } else {
+                        SaveButton("Save Draft", saving = state.saving, onClick = { viewModel.save(issue = false) }, modifier = fill)
+                    }
                 }
             }
         },
     ) {
         when {
-            loaded == null && options.loading -> GmLoadingState()
-            loaded == null -> GmErrorState(options.error ?: "Create Counter Sale couldn't be opened.", onRetry = viewModel::loadOptions)
+            loaded == null && options.loading -> LoadingState()
+            loaded == null -> ErrorState(options.error ?: "Create Counter Sale couldn't be opened.", onRetry = viewModel::loadOptions)
             else -> Form(state, loaded, viewModel)
         }
     }
 
     state.saved?.let { message ->
-        GmDialog("Counter sale saved", onDismiss = onBack, description = message, buttons = { GmButton("Done", onClick = onBack) })
+        AlertDialog(
+            onDismissRequest = onBack,
+            title = { Text("Counter sale saved") },
+            text = { Text(message) },
+            confirmButton = { Button(onClick = onBack) { Text("Done") } },
+        )
+    }
+}
+
+/** The bar's main action: a spinner in place of [label] while [saving]. */
+@Composable
+private fun SaveButton(label: String, saving: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Button(onClick = onClick, enabled = !saving, modifier = modifier) {
+        if (saving) CircularProgressIndicator(Modifier.size(ButtonDefaults.IconSize), strokeWidth = 2.dp, color = LocalContentColor.current)
+        else Text(label)
     }
 }
 
 @Composable
 private fun Form(state: InvoiceCreateState, options: InvoiceFormOptions, viewModel: CreateInvoiceViewModel) {
     val errors = state.fieldErrors
-    GmPageColumn {
-        state.error?.let { GmAlert(it, tone = Tone.Error) }
-        GmSection("Customer") {
+    ScreenColumn {
+        state.error?.let { InlineAlert(it, tone = Tone.Error) }
+        PageSection("Customer") {
             val c = state.customer
             when {
-                state.loadingCustomer -> GmSpinner()
+                state.loadingCustomer -> CircularProgressIndicator()
                 c != null -> {
-                    GmCard(compact = true) {
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
-                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
-                                Text(c.name, style = GmType.bodyLarge, color = GmTheme.colors.textPrimary)
-                                Text("${c.code} · ${c.phone}", style = GmType.body, color = GmTheme.colors.textMuted)
+                    SectionCard(compact = true) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                                Text(c.name, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
+                                Text("${c.code} · ${c.phone}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
-                            GmButton("Change", onClick = { viewModel.pick(null) }, variant = ButtonVariant.Ghost)
+                            TextButton(onClick = { viewModel.pick(null) }) { Text("Change") }
                         }
                     }
-                    GmFieldGroup {
-                        if (c.vehicles.isNotEmpty()) GmSelectField(
-                            listOf(GmOption("", "No vehicle")) + c.vehicles.map { GmOption(it.id, it.label) },
+                    FieldGroup {
+                        if (c.vehicles.isNotEmpty()) SelectField(
+                            listOf(Option("", "No vehicle")) + c.vehicles.map { Option(it.id, it.label) },
                             state.vehicleId, { v -> viewModel.edit { it.copy(vehicleId = v) } }, label = "Vehicle", error = errors["vehicleId"],
                         )
                         BoundTextField(
@@ -112,7 +139,7 @@ private fun Form(state: InvoiceCreateState, options: InvoiceFormOptions, viewMod
                 else -> CustomerSearch(state, onQuery = viewModel::search, onPick = viewModel::pick, error = errors["customerId"])
             }
         }
-        GmSection("Lines") {
+        PageSection("Lines") {
             LinesEditor(
                 lines = state.lines,
                 services = options.services,
@@ -127,15 +154,15 @@ private fun Form(state: InvoiceCreateState, options: InvoiceFormOptions, viewMod
                 error = errors["lines"],
             )
         }
-        GmSection("Billing") {
-            GmFieldGroup {
-                GmSelectField(
-                    options.states.map { GmOption(it.id, it.name) },
+        PageSection("Billing") {
+            FieldGroup {
+                SelectField(
+                    options.states.map { Option(it.id, it.name) },
                     state.placeOfSupplyId.ifEmpty { null }, { v -> viewModel.edit { it.copy(placeOfSupplyId = v) } },
                     label = "Place of supply", required = true, error = errors["placeOfSupplyStateId"],
                 )
-                GmCheckbox(state.withGst, { v -> viewModel.edit { it.copy(withGst = v) } }, label = "Charge GST", description = "Without GST every line is charged at 0%.")
-                GmDateField(state.dueDate, { v -> viewModel.edit { it.copy(dueDate = v) } }, label = "Due date", error = errors["dueDate"])
+                CheckboxRow(state.withGst, { v -> viewModel.edit { it.copy(withGst = v) } }, label = "Charge GST", description = "Without GST every line is charged at 0%.")
+                DateField(state.dueDate, { v -> viewModel.edit { it.copy(dueDate = v) } }, label = "Due date", error = errors["dueDate"])
                 BoundTextField(state.notes, { v -> viewModel.edit { it.copy(notes = v) } }, label = "Notes", optional = true, lines = 3, error = errors["notes"])
                 state.terms?.let { terms ->
                     BoundTextField(terms, { v -> viewModel.edit { it.copy(terms = v) } }, label = "Terms", id = "terms", optional = true, lines = 3, error = errors["terms"])
@@ -143,29 +170,49 @@ private fun Form(state: InvoiceCreateState, options: InvoiceFormOptions, viewMod
             }
         }
         subtotalPaise(state.lines)?.takeIf { state.lines.isNotEmpty() }?.let {
-            GmKeyValue("Subtotal before GST", formatRupees(it))
+            KeyValueRow("Subtotal before GST", formatRupees(it))
         }
-        Text("The invoice number is given when it's issued. GST and totals are worked out when you save.", style = GmType.caption, color = GmTheme.colors.textMuted)
+        Text("The invoice number is given when it's issued. GST and totals are worked out when you save.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
+}
+
+/** Form fields, [Spacing.field] apart. */
+@Composable
+private fun FieldGroup(content: @Composable () -> Unit) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.field)) { content() }
 }
 
 @Composable
 private fun CustomerSearch(state: InvoiceCreateState, onQuery: (String) -> Unit, onPick: (CustomerOption) -> Unit, error: String?) {
     val query = rememberTextFieldState(state.query)
     LaunchedEffect(query) { snapshotFlow { query.text.toString() }.collect(onQuery) }
-    Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-        GmSearchField(query, placeholder = "Name, mobile or customer code")
-        if (error != null) Text(error, style = GmType.caption, color = GmTheme.colors.errorText)
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+        OutlinedTextField(
+            state = query,
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text("Name, mobile or customer code") },
+            leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
+            trailingIcon = if (query.text.isNotEmpty()) ({
+                IconButton(onClick = { query.clearText() }) { Icon(Icons.Outlined.Close, contentDescription = "Clear search") }
+            }) else null,
+            keyboardOptions = FieldKind.Search.keyboardOptions,
+            lineLimits = TextFieldLineLimits.SingleLine,
+        )
+        if (error != null) Text(error, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
         val results = state.results
         when {
-            state.searching -> GmSpinner()
-            state.searchError != null -> GmAlert(state.searchError, tone = Tone.Error)
-            results == null -> Text("Type at least two characters.", style = GmType.caption, color = GmTheme.colors.textMuted)
-            results.isEmpty() -> Text("No customer matches. Add the customer on the web, then search again.", style = GmType.body, color = GmTheme.colors.textMuted)
-            else -> GmCard(contentPadding = false) {
+            state.searching -> CircularProgressIndicator()
+            state.searchError != null -> InlineAlert(state.searchError, tone = Tone.Error)
+            results == null -> Text("Type at least two characters.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            results.isEmpty() -> Text("No customer matches. Add the customer on the web, then search again.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            else -> SectionCard(contentPadding = false) {
                 results.forEachIndexed { i, c ->
-                    if (i > 0) GmDivider()
-                    GmListRow(title = c.name, description = "${c.code} · ${c.phone}", onClick = { onPick(c) })
+                    if (i > 0) HorizontalDivider()
+                    ListItem(
+                        headlineContent = { Text(c.name) },
+                        supportingContent = { Text("${c.code} · ${c.phone}") },
+                        modifier = Modifier.clickable { onPick(c) },
+                    )
                 }
             }
         }

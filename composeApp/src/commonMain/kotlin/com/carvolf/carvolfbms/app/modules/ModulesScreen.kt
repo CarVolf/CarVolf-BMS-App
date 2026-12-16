@@ -1,19 +1,28 @@
 package com.carvolf.carvolfbms.app.modules
 
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.ChevronRight
+import androidx.compose.material.icons.outlined.Inbox
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
-import com.carvolf.carvolfbms.app.ghostm.GmIcons
-import com.carvolf.carvolfbms.app.ghostm.components.GmAlert
-import com.carvolf.carvolfbms.app.ghostm.components.GmCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
-import com.carvolf.carvolfbms.app.ghostm.components.GmEmptyState
-import com.carvolf.carvolfbms.app.ghostm.components.GmIconTile
-import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
-import com.carvolf.carvolfbms.app.ghostm.components.GmPage
-import com.carvolf.carvolfbms.app.ghostm.components.GmPageColumn
-import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
-import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
+import androidx.compose.ui.Modifier
+import com.carvolf.carvolfbms.app.design.components.AppScreen
+import com.carvolf.carvolfbms.app.design.components.EmptyState
+import com.carvolf.carvolfbms.app.design.components.IconTile
+import com.carvolf.carvolfbms.app.design.components.InlineAlert
+import com.carvolf.carvolfbms.app.design.components.ScreenColumn
+import com.carvolf.carvolfbms.app.design.components.ScreenTopBar
+import com.carvolf.carvolfbms.app.design.components.SectionCard
+import com.carvolf.carvolfbms.app.design.theme.Spacing
+import com.carvolf.carvolfbms.app.design.theme.Tone
 
 /**
  * Every module's sample screens, for debug builds' demo mode (no session): the shipped modules first, then the
@@ -21,9 +30,9 @@ import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
  */
 @Composable
 fun AllScreensScreen(onOpen: (String) -> Unit, onBack: () -> Unit) {
-    GmPage(topBar = { GmTopBar("All Screens", onBack = onBack) }) {
-        GmPageColumn {
-            GmAlert(
+    AppScreen(topBar = { ScreenTopBar("All Screens", onBack = onBack) }) {
+        ScreenColumn {
+            InlineAlert(
                 tone = Tone.Info,
                 title = "Demo mode",
                 message = "Every screen here shows sample data. Modules marked \"not in this release\" are hidden from staff.",
@@ -37,12 +46,16 @@ fun AllScreensScreen(onOpen: (String) -> Unit, onBack: () -> Unit) {
 /** One module's screens as a list, e.g. the Settings section. [onBack] null when it is a section itself. */
 @Composable
 fun ModuleScreensScreen(module: ScopedModule, onOpen: (String) -> Unit, onBack: (() -> Unit)? = null) {
-    GmPage(topBar = { GmTopBar(module.title, onBack = onBack) }) {
-        GmPageColumn {
-            GmCard(contentPadding = false) {
+    AppScreen(topBar = { ScreenTopBar(module.title, onBack = onBack) }) {
+        ScreenColumn {
+            SectionCard(contentPadding = false) {
                 module.screens.forEachIndexed { i, screen ->
-                    if (i > 0) GmDivider(inset = true)
-                    GmListRow(title = screen.title, showChevron = true, onClick = { onOpen(screen.id) })
+                    if (i > 0) HorizontalDivider(Modifier.padding(start = Spacing.md))
+                    ListItem(
+                        headlineContent = { Text(screen.title) },
+                        trailingContent = { Icon(Icons.Outlined.ChevronRight, contentDescription = null) },
+                        modifier = Modifier.clickable(onClick = { onOpen(screen.id) }),
+                    )
                 }
             }
         }
@@ -51,10 +64,15 @@ fun ModuleScreensScreen(module: ScopedModule, onOpen: (String) -> Unit, onBack: 
 
 @Composable
 private fun ModuleCard(number: String, title: String, module: Module, screens: List<ScreenDef>, onOpen: (String) -> Unit) {
-    GmCard(title = "$number · $title", contentPadding = false, headerAction = { GmIconTile(module.icon) }) {
+    SectionCard(title = "$number · $title", contentPadding = false, headerAction = { IconTile(module.icon) }) {
         screens.forEachIndexed { i, screen ->
-            if (i > 0) GmDivider(inset = true)
-            GmListRow(title = screen.title, meta = screen.id, showChevron = true, onClick = { onOpen(screen.id) })
+            if (i > 0) HorizontalDivider(Modifier.padding(start = Spacing.md))
+            ListItem(
+                headlineContent = { Text(screen.title) },
+                supportingContent = { Text(screen.id) },
+                trailingContent = { Icon(Icons.Outlined.ChevronRight, contentDescription = null) },
+                modifier = Modifier.clickable(onClick = { onOpen(screen.id) }),
+            )
         }
     }
 }
@@ -85,14 +103,14 @@ fun ModuleScreenHost(
     }
     val back = onBack.takeUnless { isTab }
     if (screen == null) {
-        GmPage(topBar = { GmTopBar("Not Found", onBack = back) }) {
-            GmEmptyState(icon = GmIcons.Inbox, title = "No screen $id", message = "This screen isn't in the app yet.")
+        AppScreen(topBar = { ScreenTopBar("Not Found", onBack = back) }) {
+            EmptyState(icon = Icons.Outlined.Inbox, title = "No screen $id", message = "This screen isn't in the app yet.")
         }
         return
     }
     if (!canOpen(id)) {
-        GmPage(topBar = { GmTopBar(screen.title, onBack = back) }) {
-            GmEmptyState(icon = GmIcons.Lock, title = "Not available", message = "This screen isn't in this version of the app, or your role doesn't include it.")
+        AppScreen(topBar = { ScreenTopBar(screen.title, onBack = back) }) {
+            EmptyState(icon = Icons.Outlined.Lock, title = "Not available", message = "This screen isn't in this version of the app, or your role doesn't include it.")
         }
         return
     }

@@ -1,36 +1,40 @@
 package com.carvolf.carvolfbms.app.account
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.Row
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.ChevronRight
+import androidx.compose.material.icons.outlined.GridView
+import androidx.compose.material.icons.outlined.QrCodeScanner
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.carvolf.carvolfbms.app.ghostm.GmIcons
-import com.carvolf.carvolfbms.app.ghostm.GmTheme
-import com.carvolf.carvolfbms.app.ghostm.components.AvatarSize
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
-import com.carvolf.carvolfbms.app.ghostm.components.GmAlert
-import com.carvolf.carvolfbms.app.ghostm.components.GmAvatar
-import com.carvolf.carvolfbms.app.ghostm.components.GmButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
-import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
-import com.carvolf.carvolfbms.app.ghostm.components.GmSpinner
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
-import com.carvolf.carvolfbms.app.ghostm.components.GmOption
-import com.carvolf.carvolfbms.app.ghostm.components.GmPageColumn
-import com.carvolf.carvolfbms.app.ghostm.components.GmRadioGroup
-import com.carvolf.carvolfbms.app.ghostm.components.GmSwitch
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
-import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
+import com.carvolf.carvolfbms.app.design.components.Avatar
+import com.carvolf.carvolfbms.app.design.components.AvatarSize
+import com.carvolf.carvolfbms.app.design.components.InlineAlert
+import com.carvolf.carvolfbms.app.design.components.Option
+import com.carvolf.carvolfbms.app.design.components.RadioGroup
+import com.carvolf.carvolfbms.app.design.components.ScreenColumn
+import com.carvolf.carvolfbms.app.design.components.SectionCard
+import com.carvolf.carvolfbms.app.design.components.SwitchRow
+import com.carvolf.carvolfbms.app.design.theme.Spacing
+import com.carvolf.carvolfbms.app.design.theme.Tone
 import com.carvolf.carvolfbms.shared.api.Me
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -49,91 +53,96 @@ fun AccountScreen(
     viewModel: AccountViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val colors = GmTheme.colors
-    GmPageColumn {
-        if (onExitDemo != null) GmAlert(
+    ScreenColumn {
+        if (onExitDemo != null) InlineAlert(
             tone = Tone.Info,
             title = "Demo mode",
             message = "You're not signed in. Dashboard, Payments and Inventory show sample data; garage workflows need a session.",
-            action = { GmButton("Exit Demo", onClick = onExitDemo, variant = ButtonVariant.Outline) },
+            action = { OutlinedButton(onClick = onExitDemo) { Text("Exit Demo") } },
         )
-        if (noModules) GmAlert(
+        if (noModules) InlineAlert(
             "Your role doesn't include any of the app's sections. Ask your garage admin for access.",
             tone = Tone.Warning,
         )
         when (val s = state) {
-            AccountState.Loading -> GmCard { Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { GmSpinner() } }
-            is AccountState.Failed -> GmAlert(s.message, tone = Tone.Error, action = {
-                GmButton("Try Again", onClick = viewModel::load, variant = ButtonVariant.Outline, size = ButtonSize.Small)
+            AccountState.Loading -> SectionCard { Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { CircularProgressIndicator() } }
+            is AccountState.Failed -> InlineAlert(s.message, tone = Tone.Error, action = {
+                OutlinedButton(onClick = viewModel::load) { Text("Try Again") }
             })
             is AccountState.Ready -> Ready(s.me, viewModel)
         }
 
-        if (onOpenGatePass != null || onOpenSettings != null) GmCard(title = "More", contentPadding = false) {
-            if (onOpenGatePass != null) GmListRow("Gate Pass", description = "Vehicles waiting to leave, GP Scanner", leading = {
-                Icon(GmIcons.ScanLine, contentDescription = null, tint = colors.textMuted)
-            }, showChevron = true, onClick = onOpenGatePass)
-            if (onOpenGatePass != null && onOpenSettings != null) GmDivider(inset = true)
-            if (onOpenSettings != null) GmListRow("Settings", description = "Appearance, sign-in security, app info", leading = {
-                Icon(GmIcons.Settings, contentDescription = null, tint = colors.textMuted)
-            }, showChevron = true, onClick = onOpenSettings)
+        if (onOpenGatePass != null || onOpenSettings != null) SectionCard(title = "More", contentPadding = false) {
+            if (onOpenGatePass != null) LinkRow("Gate Pass", "Vehicles waiting to leave, GP Scanner", Icons.Outlined.QrCodeScanner, onOpenGatePass)
+            if (onOpenGatePass != null && onOpenSettings != null) HorizontalDivider(Modifier.padding(start = Spacing.md))
+            if (onOpenSettings != null) LinkRow("Settings", "Appearance, sign-in security, app info", Icons.Outlined.Settings, onOpenSettings)
         }
 
-        if (onOpenAllScreens != null) GmCard(title = "Demo", description = "Shown in debug builds only.", contentPadding = false) {
-            GmListRow("All Screens", description = "Every module's sample screens", leading = {
-                Icon(GmIcons.LayoutGrid, contentDescription = null, tint = colors.textMuted)
-            }, showChevron = true, onClick = onOpenAllScreens)
+        if (onOpenAllScreens != null) SectionCard(title = "Demo", description = "Shown in debug builds only.", contentPadding = false) {
+            LinkRow("All Screens", "Every module's sample screens", Icons.Outlined.GridView, onOpenAllScreens)
         }
 
     }
 }
 
+/** A row that opens another screen: icon, title, one line of description and a chevron. */
+@Composable
+private fun LinkRow(title: String, description: String, icon: ImageVector, onClick: () -> Unit) {
+    ListItem(
+        headlineContent = { Text(title) },
+        supportingContent = { Text(description) },
+        leadingContent = { Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
+        trailingContent = { Icon(Icons.Outlined.ChevronRight, contentDescription = null) },
+        modifier = Modifier.clickable(onClick = onClick),
+    )
+}
+
 @Composable
 private fun Ready(me: Me, viewModel: AccountViewModel) {
-    val colors = GmTheme.colors
+    val colorScheme = MaterialTheme.colorScheme
     val name = me.staff?.name ?: me.user.name
-    Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.section)) {
-        GmCard {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
-                GmAvatar(name, size = AvatarSize.Large)
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GmSpacing.xxs)) {
-                    Text(name, style = GmType.h4, color = colors.textPrimary)
-                    Text(listOfNotNull(me.staff?.roleName, me.garage?.name, me.branch?.name).joinToString(" · "), style = GmType.body, color = colors.textMuted)
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.section)) {
+        SectionCard {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                Avatar(name, size = AvatarSize.Large)
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
+                    Text(name, style = MaterialTheme.typography.titleMedium, color = colorScheme.onSurface)
+                    Text(listOfNotNull(me.staff?.roleName, me.garage?.name, me.branch?.name).joinToString(" · "), style = MaterialTheme.typography.bodyMedium, color = colorScheme.onSurfaceVariant)
                 }
             }
         }
 
         if (me.garage == null) {
-            GmAlert("This account isn't active staff of any garage. Ask the garage owner to add you.", tone = Tone.Warning)
+            InlineAlert("This account isn't active staff of any garage. Ask the garage owner to add you.", tone = Tone.Warning)
         }
 
         if (viewModel.biometricAvailable) {
             val enabled by viewModel.biometricEnabled.collectAsStateWithLifecycle()
             val message by viewModel.biometricMessage.collectAsStateWithLifecycle()
-            GmCard(title = "Security") {
-                Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
-                    GmSwitch(
+            SectionCard(title = "Security") {
+                Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                    SwitchRow(
                         checked = enabled,
                         onCheckedChange = viewModel::setBiometric,
                         label = "Unlock with Fingerprint",
                         description = "Ask for your fingerprint or phone PIN each time the app opens. Your password isn't stored.",
                     )
-                    message?.let { GmAlert(it, tone = Tone.Error) }
+                    message?.let { InlineAlert(it, tone = Tone.Error) }
                 }
             }
         }
 
-        if (me.memberships.size > 1) GmCard(title = "Garage") {
-            GmRadioGroup(
-                options = me.memberships.map { GmOption(it.garageId, it.garageName) },
+        if (me.memberships.size > 1) SectionCard(title = "Garage") {
+            RadioGroup(
+                options = me.memberships.map { Option(it.garageId, it.garageName) },
                 selected = me.garage?.id,
                 onSelect = viewModel::switchGarage,
                 label = null,
             )
         }
-        if (me.branches.size > 1) GmCard(title = "Branch") {
-            GmRadioGroup(
-                options = me.branches.map { GmOption(it.id, it.name) },
+        if (me.branches.size > 1) SectionCard(title = "Branch") {
+            RadioGroup(
+                options = me.branches.map { Option(it.id, it.name) },
                 selected = me.branch?.id,
                 onSelect = viewModel::switchBranch,
                 label = null,

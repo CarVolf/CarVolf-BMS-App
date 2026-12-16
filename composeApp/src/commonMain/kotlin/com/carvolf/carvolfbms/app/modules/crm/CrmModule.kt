@@ -4,7 +4,28 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Chat
+import androidx.compose.material.icons.automirrored.outlined.TrendingUp
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Campaign
+import androidx.compose.material.icons.outlined.ChatBubbleOutline
+import androidx.compose.material.icons.outlined.CurrencyRupee
+import androidx.compose.material.icons.outlined.Email
+import androidx.compose.material.icons.outlined.Group
+import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.StarOutline
+import androidx.compose.material3.BottomAppBar
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -13,31 +34,23 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.carvolf.carvolfbms.app.ghostm.GmIcons
-import com.carvolf.carvolfbms.app.ghostm.GmTheme
-import com.carvolf.carvolfbms.app.ghostm.components.AvatarSize
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
-import com.carvolf.carvolfbms.app.ghostm.components.GmActionBar
-import com.carvolf.carvolfbms.app.ghostm.components.GmAvatar
-import com.carvolf.carvolfbms.app.ghostm.components.GmButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
-import com.carvolf.carvolfbms.app.ghostm.components.GmIconButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmIconTile
-import com.carvolf.carvolfbms.app.ghostm.components.GmKeyValue
-import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
-import com.carvolf.carvolfbms.app.ghostm.components.GmPage
-import com.carvolf.carvolfbms.app.ghostm.components.GmPageColumn
-import com.carvolf.carvolfbms.app.ghostm.components.GmSection
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatGrid
-import com.carvolf.carvolfbms.app.ghostm.components.GmTab
-import com.carvolf.carvolfbms.app.ghostm.components.GmTabs
-import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
-import com.carvolf.carvolfbms.app.ghostm.components.TabStyle
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
-import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
+import androidx.compose.ui.text.style.TextOverflow
+import com.carvolf.carvolfbms.app.design.components.AppScreen
+import com.carvolf.carvolfbms.app.design.components.AppTabs
+import com.carvolf.carvolfbms.app.design.components.Avatar
+import com.carvolf.carvolfbms.app.design.components.AvatarSize
+import com.carvolf.carvolfbms.app.design.components.IconTile
+import com.carvolf.carvolfbms.app.design.components.KeyValueRow
+import com.carvolf.carvolfbms.app.design.components.PageSection
+import com.carvolf.carvolfbms.app.design.components.ScreenColumn
+import com.carvolf.carvolfbms.app.design.components.ScreenTopBar
+import com.carvolf.carvolfbms.app.design.components.SectionCard
+import com.carvolf.carvolfbms.app.design.components.StatCard
+import com.carvolf.carvolfbms.app.design.components.StatGrid
+import com.carvolf.carvolfbms.app.design.components.TabItem
+import com.carvolf.carvolfbms.app.design.theme.Spacing
+import com.carvolf.carvolfbms.app.design.theme.Tone
+import com.carvolf.carvolfbms.app.design.theme.tabular
 import com.carvolf.carvolfbms.app.modules.LocalModuleNav
 import com.carvolf.carvolfbms.app.modules.Module
 import com.carvolf.carvolfbms.app.modules.ScreenDef
@@ -48,7 +61,7 @@ import com.carvolf.carvolfbms.app.ui.tone
 
 // Design: CRM Reference / "18 — CRM & Engagement (Mobile)". Sample data mirrors the design copy.
 val CrmModule = Module(
-    "18", "CRM & Engagement", GmIcons.Megaphone,
+    "18", "CRM & Engagement", Icons.Outlined.Campaign,
     listOf(
         ScreenDef("18.1", "Service Reminders") { ServiceRemindersScreen() },
         ScreenDef("18.2", "Loyalty & Referral") { LoyaltyReferralScreen() },
@@ -65,8 +78,8 @@ private val CampaignStatus = localStatusGroup(
 /** Header actions in this section: notifications and the signed-in user's avatar. */
 @Composable
 private fun RowScope.HeaderActions() {
-    GmIconButton(GmIcons.Bell, "Notifications", onClick = {})
-    GmAvatar("A", size = AvatarSize.Medium, modifier = Modifier.padding(end = GmSpacing.sm))
+    IconButton(onClick = {}) { Icon(Icons.Outlined.Notifications, contentDescription = "Notifications") }
+    Avatar("A", size = AvatarSize.Medium, modifier = Modifier.padding(end = Spacing.sm))
 }
 
 /* ---------- 18.1 Service Reminders ---------- */
@@ -82,34 +95,31 @@ private val reminders = listOf(
 private fun ServiceRemindersScreen() {
     val nav = LocalModuleNav.current
     var tab by rememberSaveable { mutableIntStateOf(0) }
-    GmPage(topBar = {
-        GmTopBar("Reminders & Warranty", onBack = nav::back, subtitle = "Service milestones & warranty policies", actions = { HeaderActions() })
+    AppScreen(topBar = {
+        ScreenTopBar("Reminders & Warranty", onBack = nav::back, subtitle = "Service milestones & warranty policies", actions = { HeaderActions() })
     }) {
-        GmPageColumn {
-            GmTabs(listOf(GmTab("Reminders"), GmTab("Warranty Tracker")), tab, { tab = it }, style = TabStyle.Segmented)
+        ScreenColumn {
+            AppTabs(listOf(TabItem("Reminders"), TabItem("Warranty Tracker")), tab, { tab = it }, segmented = true)
             // The design stacks both sections under "Reminders"; "Warranty Tracker" narrows to warranties.
             if (tab == 0) {
-                GmCard(title = "Upcoming Reminders", description = "3 reminders", contentPadding = false) {
+                SectionCard(title = "Upcoming Reminders", description = "3 reminders", contentPadding = false) {
                     reminders.forEachIndexed { i, r ->
-                        if (i > 0) GmDivider()
-                        GmListRow(
-                            r.name,
-                            description = r.vehicle,
-                            meta = "${r.service} · Due ${r.due}",
-                            metaIsError = r.status == "expired",
-                            leading = { GmAvatar(r.name, size = AvatarSize.Large) },
-                            titleTrailing = { StatusBadge(Statuses.reminderStatus, r.status) },
+                        if (i > 0) HorizontalDivider()
+                        ListItem(
+                            headlineContent = { TitleWithBadge(r.name) { StatusBadge(Statuses.reminderStatus, r.status) } },
+                            supportingContent = { DescriptionAndMeta(r.vehicle, "${r.service} · Due ${r.due}", metaIsError = r.status == "expired") },
+                            leadingContent = { Avatar(r.name, size = AvatarSize.Large) },
                         )
                     }
                 }
             }
-            GmSection("Active Warranties", description = "2 warranties") {
-                GmCard(
+            PageSection("Active Warranties", description = "2 warranties") {
+                SectionCard(
                     title = "BMW 3 Series",
-                    headerAction = { StatusBadge(Statuses.activeState, "active", Modifier.padding(end = GmSpacing.sm)) },
+                    headerAction = { StatusBadge(Statuses.activeState, "active", Modifier.padding(end = Spacing.sm)) },
                 ) {
-                    GmKeyValue("Warranty Type", "Extended Powertrain")
-                    GmKeyValue("Expiry Date", "28 Oct 2026")
+                    KeyValueRow("Warranty Type", "Extended Powertrain")
+                    KeyValueRow("Expiry Date", "28 Oct 2026")
                 }
             }
         }
@@ -128,43 +138,42 @@ private val referrers = listOf(
 @Composable
 private fun LoyaltyReferralScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
-    GmPage(topBar = {
-        GmTopBar("Loyalty & Referrals", onBack = nav::back, subtitle = "Rewards tiers and word-of-mouth growth", actions = { HeaderActions() })
+    AppScreen(topBar = {
+        ScreenTopBar("Loyalty & Referrals", onBack = nav::back, subtitle = "Rewards tiers and word-of-mouth growth", actions = { HeaderActions() })
     }) {
-        GmPageColumn {
-            GmStatGrid(content = listOf(
-                { m -> GmStatCard("Points Issued", "45,200 Pts", m, hint = "+22.1% MoM", hintTone = Tone.Success, icon = GmIcons.Star) },
-                { m -> GmStatCard("Referral Revenue", "₹2.85L", m, hint = "+15.3% MoM", hintTone = Tone.Success, icon = GmIcons.IndianRupee) },
+        ScreenColumn {
+            StatGrid(content = listOf(
+                { m -> StatCard("Points Issued", "45,200 Pts", m, hint = "+22.1% MoM", hintTone = Tone.Success, icon = Icons.Outlined.StarOutline) },
+                { m -> StatCard("Referral Revenue", "₹2.85L", m, hint = "+15.3% MoM", hintTone = Tone.Success, icon = Icons.Outlined.CurrencyRupee) },
             ))
-            GmCard(title = "Top Referrers Leaderboard", contentPadding = false) {
+            SectionCard(title = "Top Referrers Leaderboard", contentPadding = false) {
                 referrers.forEachIndexed { i, r ->
-                    if (i > 0) GmDivider()
-                    GmListRow(
-                        r.name,
-                        description = r.detail,
-                        leading = {
-                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
-                                Text(r.rank, style = GmType.label, color = colors.textPrimary)
-                                GmAvatar(r.name, size = AvatarSize.Large)
+                    if (i > 0) HorizontalDivider()
+                    ListItem(
+                        headlineContent = { Text(r.name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        supportingContent = { Text(r.detail, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        leadingContent = {
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                                Text(r.rank, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurface)
+                                Avatar(r.name, size = AvatarSize.Large)
                             }
                         },
-                        trailing = {
-                            Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
-                                Text(r.points, style = GmType.numeric, color = colors.textPrimary)
-                                Text("Earned", style = GmType.bodySmall, color = colors.textMuted)
+                        trailingContent = {
+                            Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                                Text(r.points, style = MaterialTheme.typography.bodyMedium.tabular(), color = MaterialTheme.colorScheme.onSurface)
+                                Text("Earned", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         },
                     )
                 }
             }
-            GmSection("Active Loyalty Promos") {
-                GmCard(
+            PageSection("Active Loyalty Promos") {
+                SectionCard(
                     title = "Double Points Weekend",
                     description = "Earn 2x points on all general service bookings from Friday to Sunday.",
-                    headerAction = { StatusBadge(Statuses.activeState, "active", Modifier.padding(end = GmSpacing.sm)) },
+                    headerAction = { StatusBadge(Statuses.activeState, "active", Modifier.padding(end = Spacing.sm)) },
                 ) {
-                    Text("Expires in 3 days", style = GmType.bodySmall, color = colors.textMuted)
+                    Text("Expires in 3 days", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
@@ -185,42 +194,67 @@ private val campaigns = listOf(
 )
 
 private fun channelIcon(channel: String) = when (channel) {
-    "Email" -> GmIcons.Mail
-    "SMS" -> GmIcons.MessageSquareText
-    else -> GmIcons.MessageCircle
+    "Email" -> Icons.Outlined.Email
+    "SMS" -> Icons.AutoMirrored.Outlined.Chat
+    else -> Icons.Outlined.ChatBubbleOutline
 }
 
 @Composable
 private fun CampaignManagementScreen() {
     val nav = LocalModuleNav.current
-    GmPage(
+    AppScreen(
         topBar = {
-            GmTopBar("Marketing Campaigns", onBack = nav::back, subtitle = "Launch and track multi-channel outreach", actions = { HeaderActions() })
+            ScreenTopBar("Marketing Campaigns", onBack = nav::back, subtitle = "Launch and track multi-channel outreach", actions = { HeaderActions() })
         },
         // No "create campaign" screen exists in the design; the button has no destination yet.
         bottomBar = {
-            GmActionBar {
-                GmButton("Create Campaign", onClick = {}, size = ButtonSize.Large, leadingIcon = GmIcons.Plus, modifier = Modifier.weight(1f))
+            BottomAppBar {
+                Button(onClick = {}, modifier = Modifier.weight(1f), contentPadding = ButtonDefaults.ButtonWithIconContentPadding) {
+                    Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                    Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+                    Text("Create Campaign")
+                }
             }
         },
     ) {
-        GmPageColumn {
-            GmStatGrid(content = listOf(
-                { m -> GmStatCard("Total Reach", "62,500 Users", m, icon = GmIcons.Users) },
-                { m -> GmStatCard("Avg. Conversion Rate", "8.5%", m, icon = GmIcons.TrendingUp) },
+        ScreenColumn {
+            StatGrid(content = listOf(
+                { m -> StatCard("Total Reach", "62,500 Users", m, icon = Icons.Outlined.Group) },
+                { m -> StatCard("Avg. Conversion Rate", "8.5%", m, icon = Icons.AutoMirrored.Outlined.TrendingUp) },
             ))
-            GmCard(title = "Campaign Performance", description = "3 campaigns", contentPadding = false) {
+            SectionCard(title = "Campaign Performance", description = "3 campaigns", contentPadding = false) {
                 campaigns.forEachIndexed { i, cp ->
-                    if (i > 0) GmDivider()
-                    GmListRow(
-                        cp.name,
-                        description = "${cp.channel} · ${cp.audience}",
-                        meta = "${cp.statLabel}: ${cp.statValue}",
-                        leading = { GmIconTile(channelIcon(cp.channel)) },
-                        titleTrailing = { StatusBadge(CampaignStatus, cp.status) },
+                    if (i > 0) HorizontalDivider()
+                    ListItem(
+                        headlineContent = { TitleWithBadge(cp.name) { StatusBadge(CampaignStatus, cp.status) } },
+                        supportingContent = { DescriptionAndMeta("${cp.channel} · ${cp.audience}", "${cp.statLabel}: ${cp.statValue}") },
+                        leadingContent = { IconTile(channelIcon(cp.channel)) },
                     )
                 }
             }
         }
+    }
+}
+
+/** A list row's title with a status badge after it; the title takes the free width and pushes the badge to the end. */
+@Composable
+private fun TitleWithBadge(title: String, badge: @Composable () -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+        Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+        badge()
+    }
+}
+
+/** A list row's description line and, under it, its meta line (in the error colour when [metaIsError]). */
+@Composable
+private fun DescriptionAndMeta(description: String, meta: String, metaIsError: Boolean = false) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+        Text(description, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(
+            meta,
+            style = MaterialTheme.typography.bodySmall,
+            color = if (metaIsError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 2,
+        )
     }
 }

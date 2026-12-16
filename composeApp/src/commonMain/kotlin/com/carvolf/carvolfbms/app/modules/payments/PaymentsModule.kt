@@ -30,8 +30,20 @@ import com.carvolf.carvolfbms.shared.api.ReceiptRow
 import com.carvolf.carvolfbms.shared.format.formatRupees
 import com.carvolf.carvolfbms.shared.format.lakh
 import org.koin.compose.viewmodel.koinViewModel
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AccountBalanceWallet
+import androidx.compose.material.icons.outlined.CurrencyRupee
+import androidx.compose.material.icons.outlined.NotificationsActive
+import androidx.compose.material.icons.outlined.Payments
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -40,28 +52,22 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.carvolf.carvolfbms.app.ghostm.GmIcons
-import com.carvolf.carvolfbms.app.ghostm.GmTheme
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
-import com.carvolf.carvolfbms.app.ghostm.components.GmBarChart
-import com.carvolf.carvolfbms.app.ghostm.components.GmButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
-import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
-import com.carvolf.carvolfbms.app.ghostm.components.GmOption
-import com.carvolf.carvolfbms.app.ghostm.components.GmPage
-import com.carvolf.carvolfbms.app.ghostm.components.GmPageColumn
-import com.carvolf.carvolfbms.app.ghostm.components.GmProgressBar
-import com.carvolf.carvolfbms.app.ghostm.components.GmSelectField
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatGrid
-import com.carvolf.carvolfbms.app.ghostm.components.GmTab
-import com.carvolf.carvolfbms.app.ghostm.components.GmTabs
-import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmIconSize
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
+import com.carvolf.carvolfbms.app.design.components.AppScreen
+import com.carvolf.carvolfbms.app.design.components.AppTabs
+import com.carvolf.carvolfbms.app.design.components.BarChart
+import com.carvolf.carvolfbms.app.design.components.Option
+import com.carvolf.carvolfbms.app.design.components.ScreenTopBar
+import com.carvolf.carvolfbms.app.design.components.SectionCard
+import com.carvolf.carvolfbms.app.design.components.SelectField
+import com.carvolf.carvolfbms.app.design.components.StatCard
+import com.carvolf.carvolfbms.app.design.components.StatGrid
+import com.carvolf.carvolfbms.app.design.components.TabItem
+import com.carvolf.carvolfbms.app.design.theme.IconSize
+import com.carvolf.carvolfbms.app.design.theme.Spacing
+import com.carvolf.carvolfbms.app.design.theme.tabular
 import com.carvolf.carvolfbms.app.modules.LocalModuleNav
 import com.carvolf.carvolfbms.app.modules.Module
 import com.carvolf.carvolfbms.app.modules.ModuleNav
@@ -73,7 +79,7 @@ import com.carvolf.carvolfbms.app.modules.linkTo
 // wording, with the web's tables as rows. The Invoices tab waits for the billing module, as the web hides a tab the
 // person can't open. Reads GET /api/v1/payments and /payments/outstanding when signed in; sample data in the demo.
 val PaymentsModule = Module(
-    "15", "Payments", GmIcons.Banknote,
+    "15", "Payments", Icons.Outlined.Payments,
     listOf(
         ScreenDef("15.1", "Payments") { PaymentsScreen(initialTab = 0) },
         ScreenDef("15.2", "Outstandings") { PaymentsScreen(initialTab = 1) },
@@ -91,15 +97,14 @@ private fun methodLabel(key: String) = METHOD_LABELS[key] ?: key.replace('_', ' 
 private fun PaymentsScreen(initialTab: Int) {
     val nav = LocalModuleNav.current
     var tab by rememberSaveable { mutableIntStateOf(initialTab) }
-    GmPage(topBar = {
+    AppScreen(topBar = {
         Column {
-            GmTopBar(
+            ScreenTopBar(
                 TITLE,
                 subtitle = if (tab == 0) "Money received, by period and method." else "Unpaid invoices by age.",
                 onBack = nav.backAction,
-                divider = false,
             )
-            GmTabs(listOf(GmTab("Payments"), GmTab("Outstandings")), tab, { tab = it })
+            AppTabs(listOf(TabItem("Payments"), TabItem("Outstandings")), tab, { tab = it })
         }
     }) {
         if (nav.live) {
@@ -134,19 +139,20 @@ private fun PaymentsTab(
     onRetry: () -> Unit,
     onRefresh: (() -> Unit)? = null,
 ) {
-    val colors = GmTheme.colors
+    val colorScheme = MaterialTheme.colorScheme
+    val typography = MaterialTheme.typography
     RemotePage(payments, onRetry = onRetry, onRefresh = onRefresh) { p ->
-        GmStatGrid(content = listOf(
-            { m -> GmStatCard("Total Collected", formatRupees(p.collected.value), m, hint = "${period.label} · ${plural(p.collected.n, "receipt")}") },
-            { m -> GmStatCard("Today", formatRupees(p.today.value), m, hint = plural(p.today.n, "receipt")) },
-            { m -> GmStatCard("Collection Rate", p.rate?.let { "${formatOneDecimal(it)}%" } ?: "—", m, hint = "Paid share of ${formatRupees(p.issuedValue)} issued") },
-            { m -> GmStatCard("Pending Dues", formatRupees(p.pending.value), m, hint = plural(p.pending.n, "invoice")) },
+        StatGrid(content = listOf(
+            { m -> StatCard("Total Collected", formatRupees(p.collected.value), m, hint = "${period.label} · ${plural(p.collected.n, "receipt")}") },
+            { m -> StatCard("Today", formatRupees(p.today.value), m, hint = plural(p.today.n, "receipt")) },
+            { m -> StatCard("Collection Rate", p.rate?.let { "${formatOneDecimal(it)}%" } ?: "—", m, hint = "Paid share of ${formatRupees(p.issuedValue)} issued") },
+            { m -> StatCard("Pending Dues", formatRupees(p.pending.value), m, hint = plural(p.pending.n, "invoice")) },
         ))
-        GmSelectField(PaymentsPeriod.entries.map { GmOption(it, it.label) }, period, onPeriod, label = null)
+        SelectField(PaymentsPeriod.entries.map { Option(it, it.label) }, period, onPeriod, label = null)
 
-        if (p.trend.isNotEmpty()) GmCard(title = "Collected by Month") {
+        if (p.trend.isNotEmpty()) SectionCard(title = "Collected by Month") {
             val top = p.trend.maxBy { it.value }
-            GmBarChart(
+            BarChart(
                 values = p.trend.map { lakh(it.value) },
                 labels = p.trend.map { formatMonthShort(it.month) },
                 contentDescription = "Collected by month: highest ${formatRupees(top.value)} in ${formatMonthShort(top.month)}, " +
@@ -154,38 +160,55 @@ private fun PaymentsTab(
             )
         }
 
-        GmCard(title = "By Method") {
+        SectionCard(title = "By Method") {
             val total = p.methods.sumOf { it.value }
-            if (p.methods.isEmpty()) Text("No payments received ${period.label.lowercase()}.", style = GmType.body, color = colors.textMuted)
-            Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
+            if (p.methods.isEmpty()) Text("No payments received ${period.label.lowercase()}.", style = typography.bodyMedium, color = colorScheme.onSurfaceVariant)
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
                 p.methods.forEach { m ->
                     val share = if (total > 0) m.value.toFloat() / total else 0f
                     val percent = kotlin.math.round(share * 100).toInt()
-                    Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            Text("${methodLabel(m.method)} · ${plural(m.n, "receipt")}", style = GmType.bodySmall, color = colors.textSecondary, modifier = Modifier.weight(1f))
-                            Text("${formatRupees(m.value)} · $percent%", style = GmType.bodySmall.copy(fontFeatureSettings = "tnum"), color = colors.textPrimary)
+                            Text("${methodLabel(m.method)} · ${plural(m.n, "receipt")}", style = typography.bodySmall, color = colorScheme.onSurface, modifier = Modifier.weight(1f))
+                            Text("${formatRupees(m.value)} · $percent%", style = typography.bodySmall.tabular(), color = colorScheme.onSurface)
                         }
-                        GmProgressBar(share, contentDescription = "${methodLabel(m.method)}: $percent% of collections")
+                        val description = "${methodLabel(m.method)}: $percent% of collections"
+                        LinearProgressIndicator(
+                            progress = { share },
+                            modifier = Modifier.fillMaxWidth().semantics { contentDescription = description },
+                        )
                     }
                 }
             }
         }
 
-        GmCard(title = "Recent Transactions", contentPadding = false) {
+        SectionCard(title = "Recent Transactions", contentPadding = false) {
             if (p.recent.isEmpty()) {
                 Text(
-                    "No payments yet.", style = GmType.body, color = colors.textMuted,
-                    modifier = Modifier.padding(horizontal = GmSpacing.rowHorizontal, vertical = GmSpacing.rowVertical),
+                    "No payments yet.", style = typography.bodyMedium, color = colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = Spacing.md, vertical = Spacing.sm),
                 )
             }
             p.recent.forEachIndexed { i, r ->
-                if (i > 0) GmDivider()
-                GmListRow(
-                    r.customerName,
-                    description = listOfNotNull(r.receiptNumber, r.invoices.joinToString(", ").ifBlank { null }).joinToString(" · "),
-                    meta = listOfNotNull(methodLabel(r.method), formatDateTime(r.receivedAt)).joinToString(" · "),
-                    trailing = { Text(formatRupees(r.amount), style = GmType.numeric, color = colors.textPrimary) },
+                if (i > 0) HorizontalDivider()
+                ListItem(
+                    headlineContent = { Text(r.customerName, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    supportingContent = {
+                        Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                            Text(
+                                listOfNotNull(r.receiptNumber, r.invoices.joinToString(", ").ifBlank { null }).joinToString(" · "),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            Text(
+                                listOfNotNull(methodLabel(r.method), formatDateTime(r.receivedAt)).joinToString(" · "),
+                                style = typography.bodySmall,
+                                color = colorScheme.onSurfaceVariant,
+                                maxLines = 2,
+                            )
+                        }
+                    },
+                    trailingContent = { Text(formatRupees(r.amount), style = typography.bodyMedium.tabular(), color = colorScheme.onSurface) },
                 )
             }
         }
@@ -203,10 +226,11 @@ private fun OutstandingsTab(
     onRetry: () -> Unit,
     onRefresh: (() -> Unit)? = null,
 ) {
-    val colors = GmTheme.colors
+    val colorScheme = MaterialTheme.colorScheme
+    val typography = MaterialTheme.typography
     val ageSelect: @Composable () -> Unit = {
-        GmSelectField(
-            listOf(GmOption<AgeBucket?>(null, "Ageing: All")) + AgeBucket.entries.map { GmOption<AgeBucket?>(it, it.label) },
+        SelectField(
+            listOf(Option<AgeBucket?>(null, "Ageing: All")) + AgeBucket.entries.map { Option<AgeBucket?>(it, it.label) },
             age,
             onAge,
             label = null,
@@ -214,10 +238,10 @@ private fun OutstandingsTab(
     }
     RemotePage(outstanding, onRetry = onRetry, onRefresh = onRefresh, header = { if (outstanding.data == null) ageSelect() }) { page ->
         val buckets = page.ageing.associateBy { it.bucket }
-        GmStatGrid(content = AgeBucket.entries.map { b ->
+        StatGrid(content = AgeBucket.entries.map { b ->
             { m: Modifier ->
                 val v = buckets[b.key]
-                GmStatCard(
+                StatCard(
                     b.label,
                     formatRupees(v?.value ?: 0),
                     m,
@@ -227,51 +251,73 @@ private fun OutstandingsTab(
         })
         ageSelect()
 
-        // Inline, not GmEmptyState: that one is a full-height list and can't sit in this scrolling page.
+        // Inline, not EmptyState: that one is a full-height list and can't sit in this scrolling page.
         if (page.rows.isEmpty()) {
-            GmCard {
-                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-                    Icon(GmIcons.Wallet, contentDescription = null, tint = colors.textMuted, modifier = Modifier.size(GmIconSize.xl))
-                    Text(if (age == null) "Nothing outstanding" else "Nothing in ${age.label}", style = GmType.label, color = colors.textPrimary)
+            SectionCard {
+                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                    Icon(Icons.Outlined.AccountBalanceWallet, contentDescription = null, tint = colorScheme.onSurfaceVariant, modifier = Modifier.size(IconSize.lg))
+                    Text(if (age == null) "Nothing outstanding" else "Nothing in ${age.label}", style = typography.labelLarge, color = colorScheme.onSurface)
                     Text(
                         if (age == null) "Every issued invoice at this branch is paid." else "Choose another age, or Ageing: All.",
-                        style = GmType.bodySmall,
-                        color = colors.textMuted,
+                        style = typography.bodySmall,
+                        color = colorScheme.onSurfaceVariant,
                     )
                 }
             }
         } else page.rows.forEach { d ->
             val collect = nav.linkTo("14.2")
             val overdue = d.daysOverdue > 0
-            GmCard(
+            // The row brings its own 16dp inset, so the card adds none around it.
+            SectionCard(
                 compact = true,
                 onClick = collect,
+                contentPadding = false,
                 footer = {
                     Spacer(Modifier.weight(1f))
-                    if (collect != null) GmButton("Collect", onClick = collect, variant = ButtonVariant.Outline, size = ButtonSize.Small, leadingIcon = GmIcons.IndianRupee)
-                    GmButton("Remind", onClick = {}, variant = ButtonVariant.Ghost, size = ButtonSize.Small, leadingIcon = GmIcons.BellRing, enabled = false)
+                    if (collect != null) {
+                        OutlinedButton(onClick = collect, contentPadding = ButtonDefaults.ButtonWithIconContentPadding) {
+                            Icon(Icons.Outlined.CurrencyRupee, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                            Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+                            Text("Collect")
+                        }
+                    }
+                    TextButton(onClick = {}, enabled = false, contentPadding = ButtonDefaults.TextButtonWithIconContentPadding) {
+                        Icon(Icons.Outlined.NotificationsActive, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                        Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+                        Text("Remind")
+                    }
                 },
             ) {
                 val due = d.dueDate?.let { " · Due ${formatDate(it)}" } ?: ""
-                GmListRow(
-                    d.customerName,
-                    description = listOfNotNull(d.vehicle, d.registrationNo).joinToString(" · ").ifBlank { null },
-                    meta = listOfNotNull(d.number).joinToString("") + (if (d.number != null) " · " else "") +
-                        (if (overdue) "${plural(d.daysOverdue, "day")} overdue$due" else "Not due$due") +
-                        if (d.payLater) " · Pay Later" else "",
-                    metaIsError = overdue,
-                    trailing = { Text(formatRupees(d.due), style = GmType.numeric, color = colors.textPrimary) },
+                val description = listOfNotNull(d.vehicle, d.registrationNo).joinToString(" · ").ifBlank { null }
+                val meta = listOfNotNull(d.number).joinToString("") + (if (d.number != null) " · " else "") +
+                    (if (overdue) "${plural(d.daysOverdue, "day")} overdue$due" else "Not due$due") +
+                    if (d.payLater) " · Pay Later" else ""
+                ListItem(
+                    headlineContent = { Text(d.customerName, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    supportingContent = {
+                        Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                            if (description != null) Text(description, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(
+                                meta,
+                                style = typography.bodySmall,
+                                color = if (overdue) colorScheme.error else colorScheme.onSurfaceVariant,
+                                maxLines = 2,
+                            )
+                        }
+                    },
+                    trailingContent = { Text(formatRupees(d.due), style = typography.bodyMedium.tabular(), color = colorScheme.onSurface) },
                 )
             }
         }
         if (page.total > page.rows.size) {
-            Text("Showing ${page.rows.size} of ${formatNumber(page.total)}, oldest due first. The web lists them all.", style = GmType.bodySmall, color = colors.textMuted)
+            Text("Showing ${page.rows.size} of ${formatNumber(page.total)}, oldest due first. The web lists them all.", style = typography.bodySmall, color = colorScheme.onSurfaceVariant)
         }
 
         Text(
             "WhatsApp reminders arrive in a later release. Ageing counts days past each invoice's due date.",
-            style = GmType.bodySmall,
-            color = colors.textMuted,
+            style = typography.bodySmall,
+            color = colorScheme.onSurfaceVariant,
         )
     }
 }

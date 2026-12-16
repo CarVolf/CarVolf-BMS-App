@@ -104,7 +104,7 @@ fun ScreenColumn(
 }
 
 /** Room under the last item of a screen with a floating action button (56dp FAB + 16dp margins on each side). */
-private val FabClearance = 88.dp
+val FabClearance = 88.dp
 
 /* Tables: a real table from 600dp wide; on phones the same data stacks into rows, one per item, so nothing
  * scrolls sideways. */

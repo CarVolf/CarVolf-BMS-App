@@ -11,7 +11,26 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.CalendarMonth
+import androidx.compose.material.icons.outlined.CalendarToday
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.ChevronLeft
+import androidx.compose.material.icons.outlined.ChevronRight
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.Tune
+import androidx.compose.material3.BottomAppBar
+import androidx.compose.material3.Button
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MenuDefaults
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -25,34 +44,23 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import com.carvolf.carvolfbms.app.ghostm.GmIcons
-import com.carvolf.carvolfbms.app.ghostm.GmTheme
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
-import com.carvolf.carvolfbms.app.ghostm.components.GmActionBar
-import com.carvolf.carvolfbms.app.ghostm.components.GmButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmConfirmDialog
-import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
-import com.carvolf.carvolfbms.app.ghostm.components.GmEmptyState
-import com.carvolf.carvolfbms.app.ghostm.components.GmIconButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmIconText
-import com.carvolf.carvolfbms.app.ghostm.components.GmKeyValue
-import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
-import com.carvolf.carvolfbms.app.ghostm.components.GmMenuItem
-import com.carvolf.carvolfbms.app.ghostm.components.GmOverflowMenu
-import com.carvolf.carvolfbms.app.ghostm.components.GmPage
-import com.carvolf.carvolfbms.app.ghostm.components.GmPageColumn
-import com.carvolf.carvolfbms.app.ghostm.components.GmTab
-import com.carvolf.carvolfbms.app.ghostm.components.GmTabs
-import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
-import com.carvolf.carvolfbms.app.ghostm.components.TabStyle
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmControlSize
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmIconSize
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmRadius
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
-import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
+import androidx.compose.ui.unit.dp
+import com.carvolf.carvolfbms.app.design.components.AppScreen
+import com.carvolf.carvolfbms.app.design.components.AppTabs
+import com.carvolf.carvolfbms.app.design.components.ConfirmDialog
+import com.carvolf.carvolfbms.app.design.components.EmptyState
+import com.carvolf.carvolfbms.app.design.components.IconText
+import com.carvolf.carvolfbms.app.design.components.KeyValueRow
+import com.carvolf.carvolfbms.app.design.components.OverflowMenu
+import com.carvolf.carvolfbms.app.design.components.ScreenColumn
+import com.carvolf.carvolfbms.app.design.components.ScreenTopBar
+import com.carvolf.carvolfbms.app.design.components.SectionCard
+import com.carvolf.carvolfbms.app.design.components.TabItem
+import com.carvolf.carvolfbms.app.design.theme.IconSize
+import com.carvolf.carvolfbms.app.design.theme.Spacing
+import com.carvolf.carvolfbms.app.design.theme.Tone
+import com.carvolf.carvolfbms.app.design.theme.carVolf
+import com.carvolf.carvolfbms.app.design.theme.mono
 import com.carvolf.carvolfbms.app.modules.LocalModuleNav
 import com.carvolf.carvolfbms.app.modules.Module
 import com.carvolf.carvolfbms.app.modules.ScreenDef
@@ -62,7 +70,7 @@ import com.carvolf.carvolfbms.app.ui.tone
 
 // Design: CRM Reference / "06 — Appointments (Mobile)". Sample data until the appointments API exists.
 val AppointmentsModule = Module(
-    "06", "Appointments", GmIcons.CalendarDays,
+    "06", "Appointments", Icons.Outlined.CalendarMonth,
     listOf(
         ScreenDef("06.1", "Appointment Calendar") { AppointmentCalendarScreen() },
         ScreenDef("06.2", "Booking List") { BookingListScreen() },
@@ -93,23 +101,31 @@ private val todaySlots = listOf(
 @Composable
 private fun AppointmentCalendarScreen() {
     val nav = LocalModuleNav.current
-    GmPage(topBar = {
-        GmTopBar("Appointments", onBack = nav::back, actions = {
-            GmIconButton(GmIcons.Calendar, "All bookings", onClick = { nav.open("06.2") })
+    AppScreen(topBar = {
+        ScreenTopBar("Appointments", onBack = nav::back, actions = {
+            IconButton(onClick = { nav.open("06.2") }) { Icon(Icons.Outlined.CalendarToday, contentDescription = "All bookings") }
         })
     }) {
-        GmPageColumn {
+        ScreenColumn {
             MonthCalendar(initialYear = 2026, initialMonth = 7, initialDay = 28)
-            GmCard(title = "Today's Schedule", contentPadding = false) {
+            SectionCard(title = "Today's Schedule", contentPadding = false) {
                 todaySlots.forEachIndexed { i, s ->
-                    if (i > 0) GmDivider()
-                    GmListRow(
-                        s.customer,
-                        description = s.service,
-                        meta = "${s.time} · ${s.bay}",
-                        titleTrailing = { StatusBadge(BookingStatus, s.status) },
-                        showChevron = true,
-                        onClick = { nav.open("06.3") },
+                    if (i > 0) HorizontalDivider()
+                    ListItem(
+                        headlineContent = {
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                                Text(s.customer, maxLines = 1, modifier = Modifier.weight(1f))
+                                StatusBadge(BookingStatus, s.status)
+                            }
+                        },
+                        supportingContent = {
+                            Column {
+                                Text(s.service, maxLines = 1)
+                                Text("${s.time} · ${s.bay}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
+                            }
+                        },
+                        trailingContent = { Icon(Icons.Outlined.ChevronRight, contentDescription = null) },
+                        modifier = Modifier.clickable { nav.open("06.3") },
                     )
                 }
             }
@@ -132,11 +148,10 @@ private fun weekday(y: Int, m: Int, d: Int): Int {
 
 /**
  * Inline month grid: header with previous/next, a Sunday-first 7-column day grid, the chosen day filled.
- * GhostM has no inline calendar yet (GmDateField opens a picker); composed here from tokens.
+ * Material 3 has no inline month grid to match the design (DateField opens a picker); composed here from theme values.
  */
 @Composable
 private fun MonthCalendar(initialYear: Int, initialMonth: Int, initialDay: Int) {
-    val colors = GmTheme.colors
     var year by rememberSaveable { mutableIntStateOf(initialYear) }
     var month by rememberSaveable { mutableIntStateOf(initialMonth) }
     var selected by rememberSaveable { mutableIntStateOf(dayKey(initialYear, initialMonth, initialDay)) }
@@ -146,18 +161,18 @@ private fun MonthCalendar(initialYear: Int, initialMonth: Int, initialDay: Int) 
         year = idx / 12; month = idx % 12 + 1
     }
 
-    GmCard(compact = true) {
+    SectionCard(compact = true) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            GmIconButton(GmIcons.ChevronLeft, "Previous month", onClick = { shift(-1) }, variant = ButtonVariant.Outline)
+            OutlinedIconButton(onClick = { shift(-1) }) { Icon(Icons.Outlined.ChevronLeft, contentDescription = "Previous month") }
             Text(
-                "${monthNames[month - 1]} $year", style = GmType.h4, color = colors.textPrimary,
+                "${monthNames[month - 1]} $year", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Center, modifier = Modifier.weight(1f),
             )
-            GmIconButton(GmIcons.ChevronRight, "Next month", onClick = { shift(1) }, variant = ButtonVariant.Outline)
+            OutlinedIconButton(onClick = { shift(1) }) { Icon(Icons.Outlined.ChevronRight, contentDescription = "Next month") }
         }
         Row(Modifier.fillMaxWidth()) {
             listOf("S", "M", "T", "W", "T", "F", "S").forEach {
-                Text(it, Modifier.weight(1f), style = GmType.bodySmall, color = colors.textMuted, textAlign = TextAlign.Center)
+                Text(it, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
             }
         }
         val lead = weekday(year, month, 1)
@@ -179,8 +194,8 @@ private fun MonthCalendar(initialYear: Int, initialMonth: Int, initialDay: Int) 
                         }
                         val on = inMonth && selected == dayKey(year, month, cell)
                         Box(
-                            Modifier.weight(1f).height(GmControlSize.lg)
-                                .then(if (on) Modifier.background(colors.textPrimary, GmRadius.controlShape) else Modifier)
+                            Modifier.weight(1f).height(48.dp)
+                                .then(if (on) Modifier.background(MaterialTheme.colorScheme.onSurface, MaterialTheme.shapes.small) else Modifier)
                                 .then(
                                     if (inMonth) Modifier.semantics { this.selected = on }
                                         .clickable(role = Role.Button) { selected = dayKey(year, month, cell) }
@@ -189,8 +204,8 @@ private fun MonthCalendar(initialYear: Int, initialMonth: Int, initialDay: Int) 
                             contentAlignment = Alignment.Center,
                         ) {
                             Text(
-                                "$label", style = GmType.body,
-                                color = when { on -> colors.surface; inMonth -> colors.textPrimary; else -> colors.textPlaceholder },
+                                "$label", style = MaterialTheme.typography.bodyMedium,
+                                color = when { on -> MaterialTheme.colorScheme.surface; inMonth -> MaterialTheme.colorScheme.onSurface; else -> MaterialTheme.colorScheme.onSurfaceVariant },
                             )
                         }
                     }
@@ -216,18 +231,18 @@ private val bookings = listOf(
 private fun BookingListScreen() {
     val nav = LocalModuleNav.current
     var tab by rememberSaveable { mutableIntStateOf(0) }
-    GmPage(topBar = {
-        GmTopBar("Booking Management", onBack = nav::back, actions = {
-            GmIconButton(GmIcons.CalendarDays, "Calendar", onClick = { nav.open("06.1") })
-            GmIconButton(GmIcons.SlidersHorizontal, "Filters", onClick = {})
+    AppScreen(topBar = {
+        ScreenTopBar("Booking Management", onBack = nav::back, actions = {
+            IconButton(onClick = { nav.open("06.1") }) { Icon(Icons.Outlined.CalendarMonth, contentDescription = "Calendar") }
+            IconButton(onClick = {}) { Icon(Icons.Outlined.Tune, contentDescription = "Filters") }
         })
     }) {
         // Tabs stay put; below them either the scrolling list or, full height, the empty state.
         Column(Modifier.fillMaxSize()) {
-            GmTabs(
-                listOf(GmTab("Upcoming"), GmTab("Completed"), GmTab("Cancelled")), tab, { tab = it },
-                style = TabStyle.Segmented,
-                modifier = Modifier.padding(start = GmSpacing.page, end = GmSpacing.page, top = GmSpacing.page),
+            AppTabs(
+                listOf(TabItem("Upcoming"), TabItem("Completed"), TabItem("Cancelled")), tab, { tab = it },
+                segmented = true,
+                modifier = Modifier.padding(start = Spacing.screen, end = Spacing.screen, top = Spacing.screen),
             )
             val shown = when (tab) {
                 1 -> bookings.filter { it.status == "completed" }
@@ -236,18 +251,26 @@ private fun BookingListScreen() {
                 else -> bookings.filter { it.status != "completed" }
             }
             if (shown.isEmpty()) {
-                GmEmptyState("No bookings here.", title = "No Bookings")
-            } else GmPageColumn {
-                GmCard(contentPadding = false) {
+                EmptyState("No bookings here.", title = "No Bookings")
+            } else ScreenColumn {
+                SectionCard(contentPadding = false) {
                     shown.forEachIndexed { i, b ->
-                        if (i > 0) GmDivider()
-                        GmListRow(
-                            b.customer,
-                            description = b.vehicleService,
-                            meta = "${b.id} · ${b.slot} · Tech: ${b.tech}",
-                            titleTrailing = { StatusBadge(BookingStatus, b.status) },
-                            showChevron = true,
-                            onClick = { nav.open("06.3") },
+                        if (i > 0) HorizontalDivider()
+                        ListItem(
+                            headlineContent = {
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                                    Text(b.customer, maxLines = 1, modifier = Modifier.weight(1f))
+                                    StatusBadge(BookingStatus, b.status)
+                                }
+                            },
+                            supportingContent = {
+                                Column {
+                                    Text(b.vehicleService, maxLines = 1)
+                                    Text("${b.id} · ${b.slot} · Tech: ${b.tech}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
+                                }
+                            },
+                            trailingContent = { Icon(Icons.Outlined.ChevronRight, contentDescription = null) },
+                            modifier = Modifier.clickable { nav.open("06.3") },
                         )
                     }
                 }
@@ -261,10 +284,9 @@ private fun BookingListScreen() {
 @Composable
 private fun BookingDetailsScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
     var confirmCancel by rememberSaveable { mutableStateOf(false) }
     if (confirmCancel) {
-        GmConfirmDialog(
+        ConfirmDialog(
             title = "Cancel This Booking?",
             description = "The customer's slot is released. This can't be undone.",
             confirmLabel = "Cancel Booking",
@@ -274,48 +296,58 @@ private fun BookingDetailsScreen() {
             onDismiss = { confirmCancel = false },
         )
     }
-    GmPage(
-        // Destructive actions sit behind a confirmation, off the action bar (GhostM).
+    AppScreen(
+        // Destructive actions sit behind a confirmation, off the action bar.
         topBar = {
-            GmTopBar("Booking Details", onBack = nav::back, actions = {
-                GmOverflowMenu("More actions") { close ->
-                    GmMenuItem("Cancel Booking", onClick = { close(); confirmCancel = true }, leadingIcon = GmIcons.X, destructive = true)
+            ScreenTopBar("Booking Details", onBack = nav::back, actions = {
+                OverflowMenu("More actions") { close ->
+                    DropdownMenuItem(
+                        text = { Text("Cancel Booking") },
+                        onClick = { close(); confirmCancel = true },
+                        leadingIcon = { Icon(Icons.Outlined.Close, contentDescription = null) },
+                        colors = MenuDefaults.itemColors(
+                            textColor = MaterialTheme.colorScheme.error,
+                            leadingIconColor = MaterialTheme.colorScheme.error,
+                        ),
+                    )
                 }
             })
         },
         bottomBar = {
-            GmActionBar {
-                GmButton("Reschedule", onClick = { nav.open("06.1") }, variant = ButtonVariant.Outline, size = ButtonSize.Large, modifier = Modifier.weight(1f))
-                GmButton("Check In", onClick = { nav.open("07.3") }, size = ButtonSize.Large, modifier = Modifier.weight(1f))
+            BottomAppBar {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.sm), verticalAlignment = Alignment.CenterVertically) {
+                    OutlinedButton(onClick = { nav.open("06.1") }, modifier = Modifier.weight(1f)) { Text("Reschedule") }
+                    Button(onClick = { nav.open("07.3") }, modifier = Modifier.weight(1f)) { Text("Check In") }
+                }
             }
         },
     ) {
-        GmPageColumn {
-            GmCard {
+        ScreenColumn {
+            SectionCard {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("BK-2024-0892", style = GmType.codeLarge, color = colors.textPrimary, modifier = Modifier.weight(1f))
+                    Text("BK-2024-0892", style = MaterialTheme.typography.titleMedium.mono(), color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
                     StatusBadge(BookingStatus, "confirmed")
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.lg)) {
-                    GmIconText(GmIcons.Calendar, "18 Oct 2024")
-                    GmIconText(GmIcons.Clock, "10:30 am")
+                Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                    IconText(Icons.Outlined.CalendarToday, "18 Oct 2024")
+                    IconText(Icons.Outlined.Schedule, "10:30 am")
                 }
             }
-            GmCard(title = "Customer Info") {
-                GmKeyValue("Name", "Anjali Gupta")
-                GmKeyValue("Phone", "+91 98765 43210")
-                GmKeyValue("Email", "anjali@gmail.com")
+            SectionCard(title = "Customer Info") {
+                KeyValueRow("Name", "Anjali Gupta")
+                KeyValueRow("Phone", "+91 98765 43210")
+                KeyValueRow("Email", "anjali@gmail.com")
             }
-            GmCard(title = "Vehicle Details") {
-                GmKeyValue("Model", "Hyundai Creta")
-                GmKeyValue("Reg No", "MH-12-CD-5678", mono = true)
-                GmKeyValue("Fuel / Colour", "Diesel · Phantom Black")
+            SectionCard(title = "Vehicle Details") {
+                KeyValueRow("Model", "Hyundai Creta")
+                KeyValueRow("Reg No", "MH-12-CD-5678", mono = true)
+                KeyValueRow("Fuel / Colour", "Diesel · Phantom Black")
             }
-            GmCard(title = "Service Checklist") {
+            SectionCard(title = "Service Checklist") {
                 listOf("Engine Oil & Filter Change (1 hr)", "Brake Discs Inspection (1 hr)", "A/C Gas Refill (1 hr)").forEach {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-                        Icon(GmIcons.Check, contentDescription = null, tint = colors.success, modifier = Modifier.size(GmIconSize.sm))
-                        Text(it, style = GmType.body, color = colors.textPrimary)
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                        Icon(Icons.Outlined.Check, contentDescription = null, tint = MaterialTheme.carVolf.success, modifier = Modifier.size(IconSize.sm))
+                        Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
                     }
                 }
             }

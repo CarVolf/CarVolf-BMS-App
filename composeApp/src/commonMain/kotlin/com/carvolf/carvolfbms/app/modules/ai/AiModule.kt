@@ -5,10 +5,33 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ShowChart
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.AutoAwesome
+import androidx.compose.material.icons.outlined.CurrencyRupee
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Memory
+import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.Psychology
+import androidx.compose.material.icons.outlined.VerifiedUser
+import androidx.compose.material.icons.outlined.WarningAmber
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -17,36 +40,28 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import com.carvolf.carvolfbms.app.ghostm.GmIcons
-import com.carvolf.carvolfbms.app.ghostm.GmTheme
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
-import com.carvolf.carvolfbms.app.ghostm.components.GmAlert
-import com.carvolf.carvolfbms.app.ghostm.components.GmBarChart
-import com.carvolf.carvolfbms.app.ghostm.components.GmButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
-import com.carvolf.carvolfbms.app.ghostm.components.GmFieldGroup
-import com.carvolf.carvolfbms.app.ghostm.components.GmFilterChip
-import com.carvolf.carvolfbms.app.ghostm.components.GmIconButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmIconText
-import com.carvolf.carvolfbms.app.ghostm.components.GmIconTile
-import com.carvolf.carvolfbms.app.ghostm.components.GmKeyValue
-import com.carvolf.carvolfbms.app.ghostm.components.GmOption
-import com.carvolf.carvolfbms.app.ghostm.components.GmPage
-import com.carvolf.carvolfbms.app.ghostm.components.GmPageColumn
-import com.carvolf.carvolfbms.app.ghostm.components.GmPlate
-import com.carvolf.carvolfbms.app.ghostm.components.GmProgressRing
-import com.carvolf.carvolfbms.app.ghostm.components.GmSection
-import com.carvolf.carvolfbms.app.ghostm.components.GmSelectField
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatGrid
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatusBadge
-import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmControlSize
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
-import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
+import androidx.compose.ui.unit.dp
+import com.carvolf.carvolfbms.app.design.components.AppScreen
+import com.carvolf.carvolfbms.app.design.components.BarChart
+import com.carvolf.carvolfbms.app.design.components.IconText
+import com.carvolf.carvolfbms.app.design.components.IconTile
+import com.carvolf.carvolfbms.app.design.components.InlineAlert
+import com.carvolf.carvolfbms.app.design.components.KeyValueRow
+import com.carvolf.carvolfbms.app.design.components.NumberPlate
+import com.carvolf.carvolfbms.app.design.components.Option
+import com.carvolf.carvolfbms.app.design.components.PageSection
+import com.carvolf.carvolfbms.app.design.components.ProgressRing
+import com.carvolf.carvolfbms.app.design.components.ScreenColumn
+import com.carvolf.carvolfbms.app.design.components.ScreenTopBar
+import com.carvolf.carvolfbms.app.design.components.SectionCard
+import com.carvolf.carvolfbms.app.design.components.SelectField
+import com.carvolf.carvolfbms.app.design.components.StatCard
+import com.carvolf.carvolfbms.app.design.components.StatGrid
+import com.carvolf.carvolfbms.app.design.components.StatusBadge as ToneStatusBadge
+import com.carvolf.carvolfbms.app.design.theme.Spacing
+import com.carvolf.carvolfbms.app.design.theme.Tone
+import com.carvolf.carvolfbms.app.design.theme.carVolf
+import com.carvolf.carvolfbms.app.design.theme.tabular
 import com.carvolf.carvolfbms.app.modules.LocalModuleNav
 import com.carvolf.carvolfbms.app.modules.Module
 import com.carvolf.carvolfbms.app.modules.ScreenDef
@@ -57,7 +72,7 @@ import com.carvolf.carvolfbms.app.ui.tone
 
 // Design: CRM Reference / "25 — AI & Automation (Mobile)". Sample data until the AI services exist.
 val AiModule = Module(
-    "25", "AI & Automation", GmIcons.Brain,
+    "25", "AI & Automation", Icons.Outlined.Psychology,
     listOf(
         ScreenDef("25.1", "AI Dashboard") { AiDashboardScreen() },
         ScreenDef("25.2", "Predictive Maintenance") { PredictiveMaintenanceScreen() },
@@ -101,9 +116,9 @@ private fun AiScreen(
     title: String, description: String, onBack: (() -> Unit)?,
     actions: @Composable RowScope.() -> Unit = {}, content: @Composable ColumnScope.() -> Unit,
 ) {
-    GmPage(topBar = { GmTopBar(title, onBack = onBack, actions = actions) }) {
-        GmPageColumn {
-            Text(description, style = GmType.body, color = GmTheme.colors.textMuted)
+    AppScreen(topBar = { ScreenTopBar(title, onBack = onBack, actions = actions) }) {
+        ScreenColumn {
+            Text(description, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             content()
         }
     }
@@ -117,41 +132,40 @@ private data class Insight(
 )
 
 private val insights = listOf(
-    Insight("Critical Anomaly", GmIcons.TriangleAlert, Tone.Error, "Just now", "Predicted front brake pad replacement needed within 1,200 km — Honda City (MH-02-AB-1234)", "Confidence: 96%", "review", "25.2"),
-    Insight("Optimization", GmIcons.Sparkles, Tone.Success, "12m ago", "Auto-scheduled 4 low-priority service appointments for tomorrow's open morning slot", "Confidence: 92%", "applied", "25.6"),
-    Insight("Cost Directive", GmIcons.IndianRupee, Tone.Warning, "1h ago", "Flagged unusual labor time (4.2 hrs vs 1.8 hrs standard) on clutch plate overhaul estimate", "Confidence: 88%", "flagged", "25.3"),
+    Insight("Critical Anomaly", Icons.Outlined.WarningAmber, Tone.Error, "Just now", "Predicted front brake pad replacement needed within 1,200 km — Honda City (MH-02-AB-1234)", "Confidence: 96%", "review", "25.2"),
+    Insight("Optimization", Icons.Outlined.AutoAwesome, Tone.Success, "12m ago", "Auto-scheduled 4 low-priority service appointments for tomorrow's open morning slot", "Confidence: 92%", "applied", "25.6"),
+    Insight("Cost Directive", Icons.Outlined.CurrencyRupee, Tone.Warning, "1h ago", "Flagged unusual labor time (4.2 hrs vs 1.8 hrs standard) on clutch plate overhaul estimate", "Confidence: 88%", "flagged", "25.3"),
 )
 
 @Composable
 private fun AiDashboardScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
     AiScreen(
         "AI Operations Hub", "Enterprise machine learning models & automated workshop actions", onBack = null,
-        actions = { GmIconButton(GmIcons.Bell, "Smart alerts", onClick = { nav.open("25.5") }) },
+        actions = { IconButton(onClick = { nav.open("25.5") }) { Icon(Icons.Outlined.Notifications, contentDescription = "Smart alerts") } },
     ) {
-        GmStatGrid(content = listOf(
-            { m -> GmStatCard("Active Monitors", "1,247", m, hint = "Stable", icon = GmIcons.Cpu) },
-            { m -> GmStatCard("Predictions Generated", "56", m, hint = "+12%", hintTone = Tone.Success, icon = GmIcons.ChartLine) },
-            { m -> GmStatCard("Prevented Breakdowns", "12", m, hint = "-30% Downtime", hintTone = Tone.Success, icon = GmIcons.ShieldCheck) },
+        StatGrid(content = listOf(
+            { m -> StatCard("Active Monitors", "1,247", m, hint = "Stable", icon = Icons.Outlined.Memory) },
+            { m -> StatCard("Predictions Generated", "56", m, hint = "+12%", hintTone = Tone.Success, icon = Icons.AutoMirrored.Outlined.ShowChart) },
+            { m -> StatCard("Prevented Breakdowns", "12", m, hint = "-30% Downtime", hintTone = Tone.Success, icon = Icons.Outlined.VerifiedUser) },
         ))
-        GmCard(title = "Smart Recommendation", headerAction = { StatusBadge(ImpactLevel, "high", Modifier.padding(end = GmSpacing.sm)) }, onClick = { nav.open("25.6") }) {
+        SectionCard(title = "Smart Recommendation", headerAction = { StatusBadge(ImpactLevel, "high", Modifier.padding(end = Spacing.sm)) }, onClick = { nav.open("25.6") }) {
             Text(
                 "Workshop revenue is projected to rise by 14.2% next month. Tight suspension parts inventory is detected — reorder cycle recommended.",
-                style = GmType.body, color = colors.textPrimary,
+                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface,
             )
         }
-        GmSection("Live Insights Feed") {
+        PageSection("Live Insights Feed") {
             insights.forEach { i ->
-                GmCard(onClick = { nav.open(i.target) }) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-                        GmIconTile(i.icon, tone = i.tone, size = GmControlSize.sm)
-                        Text(i.kind, style = GmType.label, color = colors.textPrimary, modifier = Modifier.weight(1f))
-                        Text(i.time, style = GmType.bodySmall, color = colors.textMuted)
+                SectionCard(onClick = { nav.open(i.target) }) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                        IconTile(i.icon, tone = i.tone, size = 32.dp)
+                        Text(i.kind, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
+                        Text(i.time, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    Text(i.text, style = GmType.body, color = colors.textSecondary)
+                    Text(i.text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(i.confidence, style = GmType.bodySmall, color = colors.textMuted, modifier = Modifier.weight(1f))
+                        Text(i.confidence, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
                         StatusBadge(InsightState, i.state)
                     }
                 }
@@ -174,28 +188,27 @@ private val predictions = listOf(
 @Composable
 private fun PredictiveMaintenanceScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
     AiScreen("Predictive Diagnostics", "Telematics and history-based breakdown prediction analytics", onBack = nav::back) {
-        GmCard {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.lg)) {
-                GmProgressRing(0.669f, contentDescription = "66.9% diagnostics accuracy", label = "66.9%")
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
-                    Text("Diagnostics Accuracy", style = GmType.h4, color = colors.textPrimary)
-                    Text("High confidence telemetry models aligned across 1.2k monitored vehicles.", style = GmType.body, color = colors.textMuted)
+        SectionCard {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                ProgressRing(0.669f, contentDescription = "66.9% diagnostics accuracy", label = "66.9%")
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                    Text("Diagnostics Accuracy", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
+                    Text("High confidence telemetry models aligned across 1.2k monitored vehicles.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
-        GmSection("Vehicles Requiring Prompt Attention") {
+        PageSection("Vehicles Requiring Prompt Attention") {
             predictions.forEach { p ->
-                GmCard(
+                SectionCard(
                     title = p.vehicle,
-                    headerAction = { StatusBadge(RiskLevel, p.risk, Modifier.padding(end = GmSpacing.sm)) },
-                    footer = { GmButton("Get Estimate", onClick = { nav.open("25.3") }, variant = ButtonVariant.Outline) },
+                    headerAction = { StatusBadge(RiskLevel, p.risk, Modifier.padding(end = Spacing.sm)) },
+                    footer = { OutlinedButton(onClick = { nav.open("25.3") }) { Text("Get Estimate") } },
                 ) {
-                    GmPlate(p.plate)
-                    GmKeyValue("Predicted Issue", p.issue)
-                    GmKeyValue("Confidence Rate", p.confidence, numeric = true)
-                    GmKeyValue("Estimated Cost", p.cost, numeric = true)
+                    NumberPlate(p.plate)
+                    KeyValueRow("Predicted Issue", p.issue)
+                    KeyValueRow("Confidence Rate", p.confidence, numeric = true)
+                    KeyValueRow("Estimated Cost", p.cost, numeric = true)
                 }
             }
         }
@@ -206,37 +219,40 @@ private fun PredictiveMaintenanceScreen() {
 
 private val ESTIMATE_VEHICLES = listOf(
     "Honda City (MH-02-AB-1234)", "Maruti Swift (MH-04-CD-5678)", "BMW 3 Series (MH-12-EF-9012)", "Hyundai i20 (MH-43-XY-3456)",
-).map { GmOption(it, it) }
+).map { Option(it, it) }
 private val ESTIMATE_SERVICES = listOf(
     "Front Brake Pad Replacement", "Clutch Plate Overhaul", "Suspension Bushing Replacement", "Transmission Fluid Flush",
-).map { GmOption(it, it) }
+).map { Option(it, it) }
 
 @Composable
 private fun AiCostEstimationScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
     var vehicle by rememberSaveable { mutableStateOf<String?>(null) }
     var service by rememberSaveable { mutableStateOf<String?>(null) }
     AiScreen("AI Cost Estimation", "Generative cost suite based on garage feedback loops", onBack = nav::back) {
-        GmCard(title = "Configure Estimate") {
-            GmFieldGroup {
-                GmSelectField(ESTIMATE_VEHICLES, vehicle, { vehicle = it }, label = "Select Vehicle")
-                GmSelectField(ESTIMATE_SERVICES, service, { service = it }, label = "Service")
+        SectionCard(title = "Configure Estimate") {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.field)) {
+                SelectField(ESTIMATE_VEHICLES, vehicle, { vehicle = it }, label = "Select Vehicle")
+                SelectField(ESTIMATE_SERVICES, service, { service = it }, label = "Service")
             }
-            GmButton("Generate AI Estimate", onClick = {}, size = ButtonSize.Large, leadingIcon = GmIcons.Sparkles, fullWidth = true)
-        }
-        GmCard(title = "AI Generated Estimate Breakdown", headerAction = { GmStatusBadge("Optimized", Statuses.markerTone, Modifier.padding(end = GmSpacing.sm)) }) {
-            Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.xxs)) {
-                Text("₹4,500", style = GmType.h1, color = colors.textPrimary)
-                Text("Estimated Total", style = GmType.bodySmall, color = colors.textMuted)
+            Button(onClick = {}, modifier = Modifier.fillMaxWidth(), contentPadding = ButtonDefaults.ButtonWithIconContentPadding) {
+                Icon(Icons.Outlined.AutoAwesome, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+                Text("Generate AI Estimate")
             }
-            GmKeyValue("Spare Parts Cost", "₹3,200", numeric = true)
-            GmKeyValue("Estimated Labor (1.8 Hrs)", "₹1,300", numeric = true)
-            GmDivider()
-            GmKeyValue("Historical Manual Price", "₹5,100 (Avg)", numeric = true)
-            GmAlert("AI saves ₹600 by optimizing active bay scheduling", tone = Tone.Success)
         }
-        GmButton("View Recommended Parts", onClick = { nav.open("25.4") }, variant = ButtonVariant.Outline, fullWidth = true)
+        SectionCard(title = "AI Generated Estimate Breakdown", headerAction = { ToneStatusBadge("Optimized", Statuses.markerTone, Modifier.padding(end = Spacing.sm)) }) {
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
+                Text("₹4,500", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.onSurface)
+                Text("Estimated Total", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            KeyValueRow("Spare Parts Cost", "₹3,200", numeric = true)
+            KeyValueRow("Estimated Labor (1.8 Hrs)", "₹1,300", numeric = true)
+            HorizontalDivider()
+            KeyValueRow("Historical Manual Price", "₹5,100 (Avg)", numeric = true)
+            InlineAlert("AI saves ₹600 by optimizing active bay scheduling", tone = Tone.Success)
+        }
+        OutlinedButton(onClick = { nav.open("25.4") }, modifier = Modifier.fillMaxWidth()) { Text("View Recommended Parts") }
     }
 }
 
@@ -254,28 +270,34 @@ private val partRecs = listOf(
 @Composable
 private fun PartsRecommendationScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
     AiScreen("AI Parts Suggestion", "Machine learning optimization of spare parts compatibility & stock", onBack = nav::back) {
-        GmCard(title = "Honda City Diagnostics Job", compact = true) {
-            GmKeyValue("Work Order", "WO-2024-0142", mono = true)
+        SectionCard(title = "Honda City Diagnostics Job", compact = true) {
+            KeyValueRow("Work Order", "WO-2024-0142", mono = true)
         }
-        GmSection("AI-Recommended Spare Parts Queue") {
+        PageSection("AI-Recommended Spare Parts Queue") {
             partRecs.forEach { p ->
                 val inStock = p.stock != "out_of_stock"
-                GmCard(
+                SectionCard(
                     title = p.name,
                     description = p.note,
-                    headerAction = { StatusBadge(PartFit, p.fit, Modifier.padding(end = GmSpacing.sm)) },
+                    headerAction = { StatusBadge(PartFit, p.fit, Modifier.padding(end = Spacing.sm)) },
                     footer = {
-                        if (inStock) GmButton("Add to Job Card", onClick = {}, variant = ButtonVariant.Outline, leadingIcon = GmIcons.Plus)
-                        else GmButton("Request Procurement", onClick = {}, variant = ButtonVariant.Ghost)
+                        if (inStock) {
+                            OutlinedButton(onClick = {}, contentPadding = ButtonDefaults.ButtonWithIconContentPadding) {
+                                Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                                Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+                                Text("Add to Job Card")
+                            }
+                        } else {
+                            TextButton(onClick = {}) { Text("Request Procurement") }
+                        }
                     },
                 ) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                         StatusBadge(Statuses.stockStatus, p.stock)
-                        if (p.left != null) Text("${p.left} left", style = GmType.bodySmall, color = colors.textMuted)
+                        if (p.left != null) Text("${p.left} left", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    GmKeyValue("Price", p.price, numeric = true)
+                    KeyValueRow("Price", p.price, numeric = true)
                 }
             }
         }
@@ -289,15 +311,15 @@ private data class SmartAlert(val category: String, val icon: ImageVector, val s
 
 private val smartAlerts = listOf(
     SmartAlert(
-        "Critical Failure Anomaly", GmIcons.TriangleAlert, "critical", "Bay 3 Equipment Wear Risk",
+        "Critical Failure Anomaly", Icons.Outlined.WarningAmber, "critical", "Bay 3 Equipment Wear Risk",
         "Estimated hydraulic pump failure within 48 hours based on pressure telemetry cycles.", "Schedule Repair",
     ),
     SmartAlert(
-        "Optimization Block", GmIcons.Info, "warning", "Unusual Estimate Labor Cycle",
+        "Optimization Block", Icons.Outlined.Info, "warning", "Unusual Estimate Labor Cycle",
         "Flagged abnormal 5.5 hours clutch plate replacement for standard 2.2 hour job profile.", "Review Estimate",
     ),
     SmartAlert(
-        "Inventory Running Tight", GmIcons.ChartLine, "info", "Spare Paint Stock Limit",
+        "Inventory Running Tight", Icons.AutoMirrored.Outlined.ShowChart, "info", "Spare Paint Stock Limit",
         "Predictive burn rate triggers early reorder threshold to secure bulk vendor discount.", "Reorder Now",
     ),
 )
@@ -305,26 +327,29 @@ private val smartAlerts = listOf(
 @Composable
 private fun SmartAlertsScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
     var filter by rememberSaveable { mutableStateOf<String?>(null) }
     AiScreen("AI Smart Alerts", "Automated event notifications, anomalies, and active workshop triggers", onBack = nav::back) {
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-            GmFilterChip("All Alerts", selected = filter == null, onClick = { filter = null }, count = smartAlerts.size)
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+            FilterChip(selected = filter == null, onClick = { filter = null }, label = { Text("All Alerts (${smartAlerts.size})") })
             listOf("critical", "warning", "info").forEach { key ->
-                GmFilterChip(Statuses.severityTag.label(key), selected = filter == key, onClick = { filter = key }, count = smartAlerts.count { it.severity == key })
+                FilterChip(
+                    selected = filter == key,
+                    onClick = { filter = key },
+                    label = { Text("${Statuses.severityTag.label(key)} (${smartAlerts.count { it.severity == key }})") },
+                )
             }
         }
         smartAlerts.filter { filter == null || it.severity == filter }.forEach { a ->
-            GmCard(
+            SectionCard(
                 title = a.title,
-                headerAction = { StatusBadge(Statuses.severityTag, a.severity, Modifier.padding(end = GmSpacing.sm)) },
+                headerAction = { StatusBadge(Statuses.severityTag, a.severity, Modifier.padding(end = Spacing.sm)) },
                 footer = {
-                    GmButton("Dismiss", onClick = {}, variant = ButtonVariant.Ghost)
-                    GmButton(a.action, onClick = {}, variant = ButtonVariant.Outline)
+                    TextButton(onClick = {}) { Text("Dismiss") }
+                    OutlinedButton(onClick = {}) { Text(a.action) }
                 },
             ) {
-                GmIconText(a.icon, a.category)
-                Text(a.body, style = GmType.body, color = colors.textSecondary)
+                IconText(a.icon, a.category)
+                Text(a.body, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
             }
         }
     }
@@ -348,27 +373,26 @@ private val directives = listOf(
 @Composable
 private fun BusinessInsightsScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
     AiScreen("AI Business Insights", "Generative business forecasting & prescriptive directives", onBack = nav::back) {
-        GmCard(
+        SectionCard(
             title = "Monthly Revenue Forecast",
-            headerAction = { Text("+14.2%", style = GmType.numeric, color = colors.successText, modifier = Modifier.padding(end = GmSpacing.sm)) },
+            headerAction = { Text("+14.2%", style = MaterialTheme.typography.bodyMedium.tabular(), color = MaterialTheme.carVolf.successText, modifier = Modifier.padding(end = Spacing.sm)) },
         ) {
-            GmBarChart(
+            BarChart(
                 listOf(40f, 56f, 70f, 92f), listOf("W1", "W2", "W3", "W4 (AI)"),
                 contentDescription = "Weekly revenue forecast: week 1 40, week 2 56, week 3 70, week 4 AI forecast 92, up 14.2%",
                 highlight = 3,
             )
         }
-        GmSection("Prescriptive AI Directives") {
+        PageSection("Prescriptive AI Directives") {
             directives.forEach { d ->
-                GmCard(
+                SectionCard(
                     title = d.title,
                     description = d.priority,
-                    headerAction = { StatusBadge(ImpactLevel, d.impact, Modifier.padding(end = GmSpacing.sm)) },
-                    footer = { GmButton(d.action, onClick = {}, variant = ButtonVariant.Outline) },
+                    headerAction = { StatusBadge(ImpactLevel, d.impact, Modifier.padding(end = Spacing.sm)) },
+                    footer = { OutlinedButton(onClick = {}) { Text(d.action) } },
                 ) {
-                    Text(d.body, style = GmType.body, color = colors.textSecondary)
+                    Text(d.body, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
                 }
             }
         }

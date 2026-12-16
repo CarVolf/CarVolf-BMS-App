@@ -34,15 +34,6 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import com.carvolf.carvolfbms.app.ghostm.components.GmBarChart
-import com.carvolf.carvolfbms.app.ghostm.components.GmChartSegment
-import com.carvolf.carvolfbms.app.ghostm.components.GmDonutChart
-import com.carvolf.carvolfbms.app.ghostm.components.GmInset
-import com.carvolf.carvolfbms.app.ghostm.components.GmKeyValue
-import com.carvolf.carvolfbms.app.ghostm.components.GmOption
-import com.carvolf.carvolfbms.app.ghostm.components.GmSelectField
-import com.carvolf.carvolfbms.app.ghostm.components.GmTab
-import com.carvolf.carvolfbms.app.ghostm.components.GmTabs
 import com.carvolf.carvolfbms.app.modules.ModuleNav
 import com.carvolf.carvolfbms.app.modules.backAction
 import androidx.compose.foundation.layout.Column
@@ -58,30 +49,46 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import com.carvolf.carvolfbms.app.ghostm.GmIcons
-import com.carvolf.carvolfbms.app.ghostm.GmTheme
-import com.carvolf.carvolfbms.app.ghostm.components.AvatarSize
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
-import com.carvolf.carvolfbms.app.ghostm.components.GmAvatar
-import com.carvolf.carvolfbms.app.ghostm.components.GmButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
-import com.carvolf.carvolfbms.app.ghostm.components.GmIconTile
-import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
-import com.carvolf.carvolfbms.app.ghostm.components.GmMeter
-import com.carvolf.carvolfbms.app.ghostm.components.GmPage
-import com.carvolf.carvolfbms.app.ghostm.components.GmPageColumn
-import com.carvolf.carvolfbms.app.ghostm.components.GmPlate
-import com.carvolf.carvolfbms.app.ghostm.components.GmProgressRing
-import com.carvolf.carvolfbms.app.ghostm.components.GmSection
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatGrid
-import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmIconSize
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
-import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.NoteAdd
+import androidx.compose.material.icons.automirrored.outlined.ShowChart
+import androidx.compose.material.icons.outlined.AddCircleOutline
+import androidx.compose.material.icons.outlined.Build
+import androidx.compose.material.icons.outlined.Group
+import androidx.compose.material.icons.outlined.PersonAdd
+import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.StarOutline
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.TextButton
+import com.carvolf.carvolfbms.app.design.components.AppScreen
+import com.carvolf.carvolfbms.app.design.components.AppTabs
+import com.carvolf.carvolfbms.app.design.components.Avatar
+import com.carvolf.carvolfbms.app.design.components.AvatarSize
+import com.carvolf.carvolfbms.app.design.components.BarChart
+import com.carvolf.carvolfbms.app.design.components.ChartSegment
+import com.carvolf.carvolfbms.app.design.components.DonutChart
+import com.carvolf.carvolfbms.app.design.components.KeyValueRow
+import com.carvolf.carvolfbms.app.design.components.Meter
+import com.carvolf.carvolfbms.app.design.components.Option
+import com.carvolf.carvolfbms.app.design.components.PageSection
+import com.carvolf.carvolfbms.app.design.components.ProgressRing
+import com.carvolf.carvolfbms.app.design.components.ScreenColumn
+import com.carvolf.carvolfbms.app.design.components.ScreenTopBar
+import com.carvolf.carvolfbms.app.design.components.SectionCard
+import com.carvolf.carvolfbms.app.design.components.SelectField
+import com.carvolf.carvolfbms.app.design.components.StatCard
+import com.carvolf.carvolfbms.app.design.components.StatGrid
+import com.carvolf.carvolfbms.app.design.components.TabItem
+import com.carvolf.carvolfbms.app.design.theme.IconSize
+import com.carvolf.carvolfbms.app.design.theme.Spacing
+import com.carvolf.carvolfbms.app.design.theme.carVolf
+import com.carvolf.carvolfbms.app.design.theme.tabular
 import com.carvolf.carvolfbms.app.modules.LocalModuleNav
 import com.carvolf.carvolfbms.app.modules.linkTo
 import com.carvolf.carvolfbms.app.modules.Module
@@ -90,7 +97,7 @@ import com.carvolf.carvolfbms.app.modules.ScreenDef
 // Design: the web's Overview (/overview) on a phone; 02.2 and 02.3 from CRM Reference / "02 — Dashboard (Mobile)".
 // 02.1 reads GET /api/v1/overview when signed in (sample data in the demo); 02.2 and 02.3 are still sample data.
 val DashboardModule = Module(
-    "02", "Dashboard", GmIcons.ChartLine,
+    "02", "Dashboard", Icons.AutoMirrored.Outlined.ShowChart,
     listOf(
         ScreenDef("02.1", "Overview") { DashboardOverviewScreen() },
         ScreenDef("02.2", "Staff Analytics") { StaffAnalyticsScreen() },
@@ -103,23 +110,22 @@ private data class Ranked(val name: String, val detail: String, val rating: Stri
 
 @Composable
 private fun RankedList(title: String, items: List<Ranked>) {
-    val colors = GmTheme.colors
-    GmCard(title = title, contentPadding = false) {
+    SectionCard(title = title, contentPadding = false) {
         items.forEachIndexed { i, r ->
-            if (i > 0) GmDivider()
-            GmListRow(
-                r.name,
-                description = r.detail,
-                leading = {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
-                        Text("#${i + 1}", style = GmType.label, color = colors.textMuted)
-                        GmAvatar(r.name, size = AvatarSize.Large)
+            if (i > 0) HorizontalDivider()
+            ListItem(
+                headlineContent = { Text(r.name) },
+                supportingContent = { Text(r.detail) },
+                leadingContent = {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                        Text("#${i + 1}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Avatar(r.name, size = AvatarSize.Large)
                     }
                 },
-                trailing = {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
-                        Icon(GmIcons.Star, contentDescription = "Rating", tint = colors.warning, modifier = Modifier.size(GmIconSize.sm))
-                        Text(r.rating, style = GmType.numeric, color = colors.textPrimary)
+                trailingContent = {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                        Icon(Icons.Outlined.StarOutline, contentDescription = "Rating", tint = MaterialTheme.carVolf.warning, modifier = Modifier.size(IconSize.sm))
+                        Text(r.rating, style = MaterialTheme.typography.bodyMedium.tabular(), color = MaterialTheme.colorScheme.onSurface)
                     }
                 },
             )
@@ -131,9 +137,9 @@ private fun RankedList(title: String, items: List<Ranked>) {
 
 /** The web's Quick Operations, each shown only when its screen is open to this person. */
 private val quickOperations = listOf(
-    Triple("New Check-In", GmIcons.CirclePlus, "06.1"),
-    Triple("Add Customer & Vehicle", GmIcons.UserPlus, "04.1"),
-    Triple("Create Estimate", GmIcons.FilePlus, "09.3"),
+    Triple("New Check-In", Icons.Outlined.AddCircleOutline, "06.1"),
+    Triple("Add Customer & Vehicle", Icons.Outlined.PersonAdd, "04.1"),
+    Triple("Create Estimate", Icons.AutoMirrored.Outlined.NoteAdd, "09.3"),
 )
 
 /** "issued this month", "issued in the last 7 days"…, as the web's PERIOD_PHRASE. */
@@ -172,14 +178,14 @@ private fun OverviewPage(
     onRefresh: (() -> Unit)? = null,
 ) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
-    GmPage(topBar = {
-        GmTabs(listOf(GmTab("Overview"), GmTab("Engineer Performance")), tab, { tab = it })
+    AppScreen(topBar = {
+        AppTabs(listOf(TabItem("Overview"), TabItem("Engineer Performance")), tab, { tab = it })
     }) {
         RemotePage(
             overview,
             onRetry = onRetry,
             onRefresh = onRefresh,
-            header = { GmSelectField(OverviewPeriod.entries.map { GmOption(it, it.label) }, period, onPeriod, label = null) },
+            header = { SelectField(OverviewPeriod.entries.map { Option(it, it.label) }, period, onPeriod, label = null) },
         ) { o ->
             if (tab == 0) OverviewTab(nav, o, period) else EngineerPerformanceTab(o.engineers, period)
         }
@@ -189,38 +195,41 @@ private fun OverviewPage(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun OverviewTab(nav: ModuleNav, o: Overview, period: OverviewPeriod) {
-    val colors = GmTheme.colors
     val phrase = PERIOD_PHRASE.getValue(period)
     val h = o.headline
-    Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-        GmStatGrid(content = listOf(
-            { m -> GmStatCard("Total Revenue", formatRupees(h.revenue.value), m, hint = "${plural(h.revenue.invoices, "invoice")} issued $phrase") },
-            { m -> GmStatCard("Active Jobs", formatNumber(h.activeJobs.value), m, hint = "${formatNumber(h.activeJobs.awaitingParts)} awaiting parts") },
-            { m -> GmStatCard("Vehicles in Workshop", formatNumber(h.workshop.value), m, hint = "${formatNumber(h.workshop.ready)} ready for delivery") },
-            { m -> GmStatCard("Pending Payments", formatRupees(h.pending.value), m, hint = "${plural(h.pending.invoices, "invoice")} · ${formatNumber(h.pending.overdue)} overdue") },
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+        StatGrid(content = listOf(
+            { m -> StatCard("Total Revenue", formatRupees(h.revenue.value), m, hint = "${plural(h.revenue.invoices, "invoice")} issued $phrase") },
+            { m -> StatCard("Active Jobs", formatNumber(h.activeJobs.value), m, hint = "${formatNumber(h.activeJobs.awaitingParts)} awaiting parts") },
+            { m -> StatCard("Vehicles in Workshop", formatNumber(h.workshop.value), m, hint = "${formatNumber(h.workshop.ready)} ready for delivery") },
+            { m -> StatCard("Pending Payments", formatRupees(h.pending.value), m, hint = "${plural(h.pending.invoices, "invoice")} · ${formatNumber(h.pending.overdue)} overdue") },
         ))
         val r = o.rating
-        GmStatCard(
+        StatCard(
             "Customer Rating",
             r.garage?.let { "${formatOneDecimal(it)} / 5" } ?: "—",
             Modifier.fillMaxWidth(),
             hint = if (r.count == 0) "No ratings $phrase" else "${plural(r.count, "rating")} $phrase" + (r.service?.let { " · Service ${formatOneDecimal(it)}" } ?: ""),
-            icon = GmIcons.Star,
+            icon = Icons.Outlined.StarOutline,
         )
     }
 
     val operations = quickOperations.filter { nav.canOpen(it.third) }
-    if (operations.isNotEmpty()) GmCard(title = "Quick Operations") {
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm), verticalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
+    if (operations.isNotEmpty()) SectionCard(title = "Quick Operations") {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
             operations.forEach { (label, icon, id) ->
-                GmButton(label, onClick = { nav.open(id) }, variant = ButtonVariant.Outline, size = ButtonSize.Small, leadingIcon = icon)
+                OutlinedButton(onClick = { nav.open(id) }, contentPadding = ButtonDefaults.ButtonWithIconContentPadding) {
+                    Icon(icon, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                    Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+                    Text(label)
+                }
             }
         }
     }
 
-    if (o.revenue.isNotEmpty()) GmCard(title = "Revenue Trend · Last 6 Months") {
+    if (o.revenue.isNotEmpty()) SectionCard(title = "Revenue Trend · Last 6 Months") {
         val top = o.revenue.maxBy { it.invoiced }
-        GmBarChart(
+        BarChart(
             values = o.revenue.map { lakh(it.invoiced) },
             labels = o.revenue.map { formatMonthShort(it.month) },
             contentDescription = "Invoiced by month: highest ${formatRupees(top.invoiced)} in ${formatMonthShort(top.month)}, " +
@@ -228,88 +237,106 @@ private fun OverviewTab(nav: ModuleNav, o: Overview, period: OverviewPeriod) {
         )
     }
 
-    GmCard(title = "Workshop Status") {
+    SectionCard(title = "Workshop Status") {
         val stages = o.headline.workshop.byStage.filter { it.n > 0 }
         if (stages.isEmpty()) {
-            Text("No vehicles in the workshop.", style = GmType.body, color = colors.textMuted)
-        } else Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.lg)) {
+            Text("No vehicles in the workshop.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        } else Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
+            val cv = MaterialTheme.carVolf
             val stageColor = mapOf(
-                "checked_in" to colors.neutral, "inspection" to colors.info, "estimate" to colors.warning,
-                "in_service" to colors.chart1, "quality_check" to colors.pending, "ready_for_delivery" to colors.success,
+                "checked_in" to cv.neutral, "inspection" to cv.info, "estimate" to cv.warning,
+                "in_service" to cv.chart1, "quality_check" to cv.pending, "ready_for_delivery" to cv.success,
             )
-            GmDonutChart(
-                segments = stages.map { GmChartSegment(Statuses.jobStage.label(it.stage), it.n.toFloat(), stageColor[it.stage], formatNumber(it.n)) },
+            DonutChart(
+                segments = stages.map { ChartSegment(Statuses.jobStage.label(it.stage), it.n.toFloat(), stageColor[it.stage], formatNumber(it.n)) },
                 contentDescription = "Workshop status: ${plural(h.workshop.value, "vehicle")}. " +
                     stages.joinToString(", ") { "${it.n} ${Statuses.jobStage.label(it.stage).lowercase()}" },
                 center = formatNumber(h.workshop.value),
             )
-            GmInset {
-                Row(Modifier.fillMaxWidth()) {
-                    GmKeyValue("Vehicles in Workshop", formatNumber(h.workshop.value), Modifier.weight(1f), numeric = true)
-                    GmKeyValue("Ready for Delivery", formatNumber(h.workshop.ready), Modifier.weight(1f), numeric = true)
+            Surface(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.small, color = MaterialTheme.colorScheme.surfaceVariant) {
+                Row(Modifier.fillMaxWidth().padding(Spacing.md)) {
+                    KeyValueRow("Vehicles in Workshop", formatNumber(h.workshop.value), Modifier.weight(1f), numeric = true)
+                    KeyValueRow("Ready for Delivery", formatNumber(h.workshop.ready), Modifier.weight(1f), numeric = true)
                 }
             }
         }
     }
 
     o.pending?.let { pending ->
-        GmCard(
+        SectionCard(
             title = "Pending Payments",
             contentPadding = false,
             headerAction = nav.linkTo("15.2")?.let { viewAll ->
-                { GmButton("View All", onClick = viewAll, variant = ButtonVariant.Ghost, size = ButtonSize.Small) }
+                { TextButton(onClick = viewAll) { Text("View All") } }
             },
         ) {
             if (pending.isEmpty()) InlineNote("Nothing due at this branch.")
             pending.forEachIndexed { i, p ->
-                if (i > 0) GmDivider()
-                GmListRow(
-                    p.customerName,
-                    description = p.number,
-                    meta = if (p.daysOverdue > 0) "${plural(p.daysOverdue, "day")} overdue" else p.dueDate?.let { "Due ${formatDate(it)}" },
-                    metaIsError = p.daysOverdue > 0,
-                    trailing = { Text(formatRupees(p.due), style = GmType.numeric, color = colors.textPrimary) },
+                if (i > 0) HorizontalDivider()
+                val meta = if (p.daysOverdue > 0) "${plural(p.daysOverdue, "day")} overdue" else p.dueDate?.let { "Due ${formatDate(it)}" }
+                ListItem(
+                    headlineContent = { Text(p.customerName) },
+                    supportingContent = {
+                        Column {
+                            p.number?.let { Text(it) }
+                            if (meta != null) {
+                                Text(
+                                    meta,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = if (p.daysOverdue > 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        }
+                    },
+                    trailingContent = { Text(formatRupees(p.due), style = MaterialTheme.typography.bodyMedium.tabular(), color = MaterialTheme.colorScheme.onSurface) },
                 )
             }
         }
     }
 
     o.activity?.let { activity ->
-        GmCard(title = "Recent Activity", contentPadding = false) {
+        SectionCard(title = "Recent Activity", contentPadding = false) {
             if (activity.isEmpty()) InlineNote("No activity yet.")
             activity.forEachIndexed { i, a ->
-                if (i > 0) GmDivider()
-                GmListRow(a.summary, description = a.actor, trailing = { Text(formatAgo(a.createdAt), style = GmType.bodySmall, color = colors.textMuted) })
+                if (i > 0) HorizontalDivider()
+                ListItem(
+                    headlineContent = { Text(a.summary) },
+                    supportingContent = a.actor?.let { actor -> { Text(actor) } },
+                    trailingContent = { Text(formatAgo(a.createdAt), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                )
             }
         }
     }
 }
 
-/** A one-line message inside a list card (not GmEmptyState: the page around it scrolls). */
+/** A one-line message inside a list card (not EmptyState: the page around it scrolls). */
 @Composable
 private fun InlineNote(text: String) {
     Text(
-        text, style = GmType.body, color = GmTheme.colors.textMuted,
-        modifier = Modifier.padding(horizontal = GmSpacing.rowHorizontal, vertical = GmSpacing.rowVertical),
+        text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(horizontal = Spacing.md, vertical = Spacing.sm),
     )
 }
 
 @Composable
 private fun EngineerPerformanceTab(engineers: List<EngineerRow>, period: OverviewPeriod) {
-    val colors = GmTheme.colors
-    GmCard(contentPadding = false) {
+    SectionCard(contentPadding = false) {
         if (engineers.isEmpty()) InlineNote("No engineers at this branch yet.")
         engineers.sortedByDescending { it.completed }.forEachIndexed { i, e ->
-            if (i > 0) GmDivider()
-            GmListRow(
-                e.name,
-                description = "Active ${e.active} · Avg. Turnaround ${formatTurnaround(e.turnaroundMinutes)}",
-                meta = "Rework Rate ${formatRework(e.qcFails, e.qcAttempts)}",
-                leading = { GmAvatar(e.name) },
-                trailing = {
+            if (i > 0) HorizontalDivider()
+            ListItem(
+                headlineContent = { Text(e.name) },
+                supportingContent = {
+                    Column {
+                        Text("Active ${e.active} · Avg. Turnaround ${formatTurnaround(e.turnaroundMinutes)}")
+                        Text("Rework Rate ${formatRework(e.qcFails, e.qcAttempts)}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                },
+                leadingContent = { Avatar(e.name) },
+                trailingContent = {
                     Column(horizontalAlignment = Alignment.End) {
-                        Text(formatNumber(e.completed), style = GmType.numeric, color = colors.textPrimary)
-                        Text("Jobs Completed", style = GmType.bodySmall, color = colors.textMuted)
+                        Text(formatNumber(e.completed), style = MaterialTheme.typography.bodyMedium.tabular(), color = MaterialTheme.colorScheme.onSurface)
+                        Text("Jobs Completed", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 },
             )
@@ -319,8 +346,8 @@ private fun EngineerPerformanceTab(engineers: List<EngineerRow>, period: Overvie
         "Jobs Completed counts Job Cards completed ${PERIOD_PHRASE.getValue(period)}. Avg. Turnaround runs from work started to " +
             "work marked complete, before QC. Rework Rate is failed QC attempts out of all QC attempts ${PERIOD_PHRASE.getValue(period)}. " +
             "Active is open job cards now.",
-        style = GmType.bodySmall,
-        color = colors.textMuted,
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
 }
 
@@ -371,17 +398,17 @@ private val topTechs = listOf(
 @Composable
 private fun StaffAnalyticsScreen() {
     val nav = LocalModuleNav.current
-    GmPage(topBar = { GmTopBar("Staff Analytics", onBack = nav::back) }) {
-        GmPageColumn {
-            GmSection("Staff Efficiency", description = "Active output and diagnostic turnaround ratings") {
-                GmStatGrid(content = listOf(
-                    { m -> GmStatCard("Engineers on Floor", "12 Active", m, icon = GmIcons.Users) },
-                    { m -> GmStatCard("Avg. Completed / Day", "4.2 Jobs", m, icon = GmIcons.Wrench) },
-                    { m -> GmStatCard("On-Time Turnaround", "89.6%", m, icon = GmIcons.Clock) },
+    AppScreen(topBar = { ScreenTopBar("Staff Analytics", onBack = nav::back) }) {
+        ScreenColumn {
+            PageSection("Staff Efficiency", description = "Active output and diagnostic turnaround ratings") {
+                StatGrid(content = listOf(
+                    { m -> StatCard("Engineers on Floor", "12 Active", m, icon = Icons.Outlined.Group) },
+                    { m -> StatCard("Avg. Completed / Day", "4.2 Jobs", m, icon = Icons.Outlined.Build) },
+                    { m -> StatCard("On-Time Turnaround", "89.6%", m, icon = Icons.Outlined.Schedule) },
                 ))
             }
-            GmCard(title = "Turnaround Rates by Technician") {
-                turnaround.forEach { (name, f) -> GmMeter(name, "${(f * 100).toInt()}%", f) }
+            SectionCard(title = "Turnaround Rates by Technician") {
+                turnaround.forEach { (name, f) -> Meter(name, "${(f * 100).toInt()}%", f) }
             }
             RankedList("Top 3 Performers", topTechs)
         }
@@ -401,23 +428,22 @@ private val branches = listOf(
 @Composable
 private fun BranchAnalyticsScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
-    GmPage(topBar = { GmTopBar("Branch Analytics", onBack = nav::back) }) {
-        GmPageColumn {
-            GmSection("Comparative Performance", description = "Revenue and service output metrics across 5 branches") {
-                GmCard(title = "Monthly Revenue Comparison") {
-                    GmMeter("Jaipur Branch", "₹24.50L", 1f)
-                    GmMeter("Mumbai Branch", "₹18.20L", 0.74f)
-                    GmMeter("Delhi Branch", "₹14.20L", 0.58f)
+    AppScreen(topBar = { ScreenTopBar("Branch Analytics", onBack = nav::back) }) {
+        ScreenColumn {
+            PageSection("Comparative Performance", description = "Revenue and service output metrics across 5 branches") {
+                SectionCard(title = "Monthly Revenue Comparison") {
+                    Meter("Jaipur Branch", "₹24.50L", 1f)
+                    Meter("Mumbai Branch", "₹18.20L", 0.74f)
+                    Meter("Delhi Branch", "₹14.20L", 0.58f)
                 }
             }
-            GmCard(title = "Hub Utilization Capacity") {
+            SectionCard(title = "Hub Utilization Capacity") {
                 Row(Modifier.fillMaxWidth()) {
                     utilization.forEach { (label, f) ->
                         val percent = "${(f * 100).toInt()}%"
-                        Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-                            GmProgressRing(f, contentDescription = "$label $percent", label = percent)
-                            Text(label, style = GmType.bodySmall, color = colors.textPrimary)
+                        Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                            ProgressRing(f, contentDescription = "$label $percent", label = percent)
+                            Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface)
                         }
                     }
                 }
