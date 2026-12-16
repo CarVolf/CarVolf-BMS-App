@@ -63,12 +63,10 @@ private val BubbleRise = 24.5.dp
 private val BubbleSize = 54.dp
 private val IconTop = 19.dp
 private val SidePadding = 8.dp
-/** The bar floats this far from the screen's sides and from the phone's navigation bar. */
-private val FloatMargin = 16.dp
 
 /**
  * The app's bottom navigation, from the CarVolf navigation bar design: a bar with 12dp corners in the surface colour,
- * floating [FloatMargin] from the screen's sides and the phone's navigation bar, with a soft shadow. The selected
+ * full width and sitting flush on the phone's navigation area (filled in the same colour), with a soft shadow. The selected
  * destination rises into a round primary bubble with a soft glow that floats in a notch in the bar, its filled icon
  * in onPrimary; the notch and bubble slide to the tab you choose. Only the selected destination shows its label, in
  * primary, under its place in the bar; the others show their line icon alone. The bar draws above the phone's navigation bar, with that space below it.
@@ -82,7 +80,7 @@ fun AppNavigationBar(
 ) {
     val colors = MaterialTheme.colorScheme
     val muted = colors.onSurfaceVariant.copy(alpha = 0.72f)
-    Column(modifier.fillMaxWidth().padding(horizontal = FloatMargin)) {
+    Column(modifier.fillMaxWidth()) {
         BoxWithConstraints(Modifier.fillMaxWidth().height(BubbleRise + BarHeight)) {
             val count = destinations.size.coerceAtLeast(1)
             val slot = (maxWidth - SidePadding * 2) / count
@@ -155,8 +153,8 @@ fun AppNavigationBar(
                 }
             }
         }
-        Spacer(Modifier.height(FloatMargin))
-        Spacer(Modifier.fillMaxWidth().windowInsetsBottomHeight(WindowInsets.navigationBars))
+        // The phone's navigation area below, in the bar's colour, so the bar sits flush on it.
+        Spacer(Modifier.fillMaxWidth().background(colors.surface).windowInsetsBottomHeight(WindowInsets.navigationBars))
     }
 }
 
@@ -168,7 +166,9 @@ fun AppNavigationBar(
 private fun barShape(width: Float, height: Float, center: Float, density: Density): Path = with(density) {
     val top = height - BarHeight.toPx()
     val radius = BarCorner.toPx()
-    val pill = Path().apply { addRoundRect(RoundRect(0f, top, width, height, CornerRadius(radius, radius))) }
+    // Rounded at the top only: the bottom edge meets the phone's navigation area.
+    val corner = CornerRadius(radius, radius)
+    val pill = Path().apply { addRoundRect(RoundRect(0f, top, width, height, topLeftCornerRadius = corner, topRightCornerRadius = corner, bottomRightCornerRadius = CornerRadius.Zero, bottomLeftCornerRadius = CornerRadius.Zero)) }
     fun x(dx: Float) = center + dx.dp.toPx()
     fun y(dy: Float) = top + dy.dp.toPx()
     val notch = Path().apply {
