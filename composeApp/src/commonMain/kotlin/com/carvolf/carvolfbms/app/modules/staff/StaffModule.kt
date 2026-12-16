@@ -1,15 +1,42 @@
 package com.carvolf.carvolfbms.app.modules.staff
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Badge
+import androidx.compose.material.icons.outlined.ChevronRight
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.StarOutline
+import androidx.compose.material.icons.outlined.Tune
+import androidx.compose.material3.BottomAppBar
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -18,34 +45,25 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.carvolf.carvolfbms.app.ghostm.GmIcons
-import com.carvolf.carvolfbms.app.ghostm.GmTheme
-import com.carvolf.carvolfbms.app.ghostm.components.AvatarSize
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
-import com.carvolf.carvolfbms.app.ghostm.components.GmActionBar
-import com.carvolf.carvolfbms.app.ghostm.components.GmAvatar
-import com.carvolf.carvolfbms.app.ghostm.components.GmButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
-import com.carvolf.carvolfbms.app.ghostm.components.GmEmptyState
-import com.carvolf.carvolfbms.app.ghostm.components.GmFilterChip
-import com.carvolf.carvolfbms.app.ghostm.components.GmIconButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmInset
-import com.carvolf.carvolfbms.app.ghostm.components.GmKeyValue
-import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
-import com.carvolf.carvolfbms.app.ghostm.components.GmOption
-import com.carvolf.carvolfbms.app.ghostm.components.GmPage
-import com.carvolf.carvolfbms.app.ghostm.components.GmPageColumn
-import com.carvolf.carvolfbms.app.ghostm.components.GmSearchField
-import com.carvolf.carvolfbms.app.ghostm.components.GmSection
-import com.carvolf.carvolfbms.app.ghostm.components.GmSelectField
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatusBadge
-import com.carvolf.carvolfbms.app.ghostm.components.GmSwitch
-import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmIconSize
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
-import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
+import androidx.compose.ui.text.style.TextOverflow
+import com.carvolf.carvolfbms.app.design.components.AppScreen
+import com.carvolf.carvolfbms.app.design.components.Avatar
+import com.carvolf.carvolfbms.app.design.components.AvatarSize
+import com.carvolf.carvolfbms.app.design.components.EmptyState
+import com.carvolf.carvolfbms.app.design.components.FieldKind
+import com.carvolf.carvolfbms.app.design.components.KeyValueRow
+import com.carvolf.carvolfbms.app.design.components.Option
+import com.carvolf.carvolfbms.app.design.components.PageSection
+import com.carvolf.carvolfbms.app.design.components.ScreenColumn
+import com.carvolf.carvolfbms.app.design.components.ScreenTopBar
+import com.carvolf.carvolfbms.app.design.components.SectionCard
+import com.carvolf.carvolfbms.app.design.components.SelectField
+import com.carvolf.carvolfbms.app.design.components.StatusBadge as ToneBadge
+import com.carvolf.carvolfbms.app.design.components.SwitchRow
+import com.carvolf.carvolfbms.app.design.theme.IconSize
+import com.carvolf.carvolfbms.app.design.theme.Spacing
+import com.carvolf.carvolfbms.app.design.theme.Tone
+import com.carvolf.carvolfbms.app.design.theme.carVolf
 import com.carvolf.carvolfbms.app.modules.LocalModuleNav
 import com.carvolf.carvolfbms.app.modules.Module
 import com.carvolf.carvolfbms.app.modules.ScreenDef
@@ -56,7 +74,7 @@ import com.carvolf.carvolfbms.app.ui.tone
 
 // Design: CRM Reference / "19 — Staff & HR (Mobile)". Sample data until the staff API exists.
 val StaffModule = Module(
-    "19", "Staff & HR", GmIcons.IdCard,
+    "19", "Staff & HR", Icons.Outlined.Badge,
     listOf(
         ScreenDef("19.1", "Staff Directory") { StaffDirectoryScreen() },
         ScreenDef("19.2", "Staff Performance") { StaffPerformanceScreen() },
@@ -88,43 +106,63 @@ private fun StaffDirectoryScreen() {
     val nav = LocalModuleNav.current
     val search = rememberTextFieldState()
     var filter by rememberSaveable { mutableStateOf<String?>(null) }
-    GmPage(
+    AppScreen(
         topBar = {
-            GmTopBar("Staff Directory", onBack = nav::back, subtitle = "Manage workshop personnel and assignments", actions = {
-                GmIconButton(GmIcons.SlidersHorizontal, "Filters", onClick = {})
-                GmIconButton(GmIcons.Bell, "Notifications", onClick = {})
+            ScreenTopBar("Staff Directory", onBack = nav::back, subtitle = "Manage workshop personnel and assignments", actions = {
+                IconButton(onClick = {}) { Icon(Icons.Outlined.Tune, contentDescription = "Filters") }
+                IconButton(onClick = {}) { Icon(Icons.Outlined.Notifications, contentDescription = "Notifications") }
             })
         },
         // No "add staff" screen exists in the design yet; the button has no destination.
-        bottomBar = { GmActionBar { GmButton("Add Staff", onClick = {}, size = ButtonSize.Large, leadingIcon = GmIcons.Plus, modifier = Modifier.weight(1f)) } },
+        bottomBar = { ActionBar { AddButton("Add Staff", onClick = {}, modifier = Modifier.weight(1f)) } },
     ) {
         // Search and filters stay put; below them either the scrolling list or, full height, the empty state.
         Column(Modifier.fillMaxSize()) {
-            Column(Modifier.padding(start = GmSpacing.page, end = GmSpacing.page, top = GmSpacing.page), verticalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
-                GmSearchField(search, "Search technicians")
-                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-                    GmFilterChip("All Staff", selected = filter == null, onClick = { filter = null }, count = staff.size)
+            Column(Modifier.padding(start = Spacing.screen, end = Spacing.screen, top = Spacing.screen), verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                OutlinedTextField(
+                    state = search,
+                    modifier = Modifier.fillMaxWidth(),
+                    placeholder = { Text("Search technicians") },
+                    leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
+                    trailingIcon = if (search.text.isNotEmpty()) ({ IconButton(onClick = { search.clearText() }) { Icon(Icons.Outlined.Close, contentDescription = "Clear search") } }) else null,
+                    keyboardOptions = FieldKind.Search.keyboardOptions,
+                    lineLimits = TextFieldLineLimits.SingleLine,
+                )
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                    FilterChip(selected = filter == null, onClick = { filter = null }, label = { Text("All Staff (${staff.size})") })
                     DUTY_KEYS.forEach { key ->
-                        GmFilterChip(Statuses.attendanceDay.label(key), selected = filter == key, onClick = { filter = key }, count = staff.count { it.duty == key })
+                        FilterChip(
+                            selected = filter == key,
+                            onClick = { filter = key },
+                            label = { Text("${Statuses.attendanceDay.label(key)} (${staff.count { it.duty == key }})") },
+                        )
                     }
                 }
             }
             val query = search.text.toString().trim()
             val shown = staff.filter { (filter == null || it.duty == filter) && (query.isEmpty() || it.name.contains(query, ignoreCase = true)) }
             if (shown.isEmpty()) {
-                GmEmptyState("No staff match this search or filter.", title = "No Staff")
-            } else GmPageColumn {
-                GmCard(title = "Workshop Personnel", description = "4 members", contentPadding = false) {
+                EmptyState("No staff match this search or filter.", title = "No Staff")
+            } else ScreenColumn {
+                SectionCard(title = "Workshop Personnel", description = "4 members", contentPadding = false) {
                     shown.forEachIndexed { i, s ->
-                        if (i > 0) GmDivider()
-                        GmListRow(
-                            s.name,
-                            description = s.role,
-                            meta = "${s.phone} · ID ${s.id}",
-                            leading = { GmAvatar(s.name, size = AvatarSize.Large) },
-                            titleTrailing = { StatusBadge(Statuses.attendanceDay, s.duty) },
-                            showChevron = true,
-                            onClick = { nav.open("19.2") },
+                        if (i > 0) HorizontalDivider()
+                        ListItem(
+                            headlineContent = {
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                                    Text(s.name, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                                    StatusBadge(Statuses.attendanceDay, s.duty)
+                                }
+                            },
+                            supportingContent = {
+                                Column {
+                                    Text(s.role, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    Text("${s.phone} · ID ${s.id}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
+                                }
+                            },
+                            leadingContent = { Avatar(s.name, size = AvatarSize.Large) },
+                            trailingContent = { Icon(Icons.Outlined.ChevronRight, contentDescription = null) },
+                            modifier = Modifier.clickable { nav.open("19.2") },
                         )
                     }
                 }
@@ -142,41 +180,42 @@ private val performance = listOf(
     Perf("Vikram Singh", "Efficiency: 90%", "38 Jobs", "4.8", "₹2.90L"),
 )
 
-private val PERIODS = listOf("July 2026", "June 2026", "May 2026").map { GmOption(it, it) }
+private val PERIODS = listOf("July 2026", "June 2026", "May 2026").map { Option(it, it) }
 
 @Composable
 private fun StaffPerformanceScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
     var period by rememberSaveable { mutableStateOf("July 2026") }
-    GmPage(topBar = {
-        GmTopBar("Staff Performance", onBack = nav::back, subtitle = "Evaluate productivity and turnaround ratings", actions = {
-            GmIconButton(GmIcons.Bell, "Notifications", onClick = {})
+    AppScreen(topBar = {
+        ScreenTopBar("Staff Performance", onBack = nav::back, subtitle = "Evaluate productivity and turnaround ratings", actions = {
+            IconButton(onClick = {}) { Icon(Icons.Outlined.Notifications, contentDescription = "Notifications") }
         })
     }) {
-        GmPageColumn {
-            GmSelectField(PERIODS, period, { period = it }, label = "Time Period")
-            GmCard(title = "Podium Finishers", contentPadding = false) {
-                GmListRow(
-                    "Sufiyan Jin", description = "94% Score",
-                    leading = { GmAvatar("Sufiyan Jin", size = AvatarSize.Large) },
-                    trailing = { GmStatusBadge("Gold #1", Statuses.markerTone) },
+        ScreenColumn {
+            SelectField(PERIODS, period, { period = it }, label = "Time Period")
+            SectionCard(title = "Podium Finishers", contentPadding = false) {
+                ListItem(
+                    headlineContent = { Text("Sufiyan Jin") },
+                    supportingContent = { Text("94% Score") },
+                    leadingContent = { Avatar("Sufiyan Jin", size = AvatarSize.Large) },
+                    trailingContent = { ToneBadge("Gold #1", Statuses.markerTone) },
                 )
-                GmDivider()
-                GmListRow(
-                    "Sarah Khan", description = "91% Score",
-                    leading = { GmAvatar("Sarah Khan", size = AvatarSize.Large) },
-                    trailing = { GmStatusBadge("Silver #2", Statuses.markerTone) },
+                HorizontalDivider()
+                ListItem(
+                    headlineContent = { Text("Sarah Khan") },
+                    supportingContent = { Text("91% Score") },
+                    leadingContent = { Avatar("Sarah Khan", size = AvatarSize.Large) },
+                    trailingContent = { ToneBadge("Silver #2", Statuses.markerTone) },
                 )
             }
-            GmSection("Technician Performance") {
+            PageSection("Technician Performance") {
                 performance.forEach { p ->
-                    GmCard(title = p.name, description = p.efficiency) {
-                        GmKeyValue("Jobs Completed", p.jobs, numeric = true)
-                        GmKeyValue("Avg Rating", p.rating, numeric = true, trailing = {
-                            Icon(GmIcons.Star, contentDescription = null, tint = colors.warning, modifier = Modifier.size(GmIconSize.sm))
+                    SectionCard(title = p.name, description = p.efficiency) {
+                        KeyValueRow("Jobs Completed", p.jobs, numeric = true)
+                        KeyValueRow("Avg Rating", p.rating, numeric = true, trailing = {
+                            Icon(Icons.Outlined.StarOutline, contentDescription = null, tint = MaterialTheme.carVolf.warning, modifier = Modifier.size(IconSize.sm))
                         })
-                        GmKeyValue("Revenue", p.revenue, numeric = true)
+                        KeyValueRow("Revenue", p.revenue, numeric = true)
                     }
                 }
             }
@@ -202,16 +241,16 @@ private val roles = listOf(
 @Composable
 private fun RolesPermissionsScreen() {
     val nav = LocalModuleNav.current
-    GmPage(
+    AppScreen(
         topBar = {
-            GmTopBar("Roles & Permissions", onBack = nav::back, subtitle = "Access control limits for employee profiles", actions = {
-                GmIconButton(GmIcons.Bell, "Notifications", onClick = {})
+            ScreenTopBar("Roles & Permissions", onBack = nav::back, subtitle = "Access control limits for employee profiles", actions = {
+                IconButton(onClick = {}) { Icon(Icons.Outlined.Notifications, contentDescription = "Notifications") }
             })
         },
-        bottomBar = { GmActionBar { GmButton("Create New Role", onClick = {}, size = ButtonSize.Large, leadingIcon = GmIcons.Plus, modifier = Modifier.weight(1f)) } },
+        bottomBar = { ActionBar { AddButton("Create New Role", onClick = {}, modifier = Modifier.weight(1f)) } },
     ) {
-        GmPageColumn {
-            GmSection("System Roles", description = "3 roles") {
+        ScreenColumn {
+            PageSection("System Roles", description = "3 roles") {
                 roles.forEach { RoleCard(it) }
             }
         }
@@ -220,24 +259,44 @@ private fun RolesPermissionsScreen() {
 
 @Composable
 private fun RoleCard(r: SysRole) {
-    val colors = GmTheme.colors
     var enabled by rememberSaveable(r.name) { mutableStateOf(true) }
-    GmCard(title = r.name, description = r.description) {
-        GmSwitch(enabled, { enabled = it }, label = "Role Enabled")
+    SectionCard(title = r.name, description = r.description) {
+        SwitchRow(enabled, { enabled = it }, label = "Role Enabled")
         if (r.matrix.isNotEmpty()) {
-            GmInset {
+            Column(
+                Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.small).padding(Spacing.md),
+                verticalArrangement = Arrangement.spacedBy(Spacing.xs),
+            ) {
                 r.matrix.forEach { (perm, granted) ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(perm, style = GmType.body, color = colors.textPrimary, modifier = Modifier.weight(1f))
+                        Text(perm, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
                         StatusBadge(PermissionStatus, if (granted) "granted" else "restricted")
                     }
                 }
             }
         }
-        GmDivider()
+        HorizontalDivider()
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(r.members, style = GmType.bodySmall, color = colors.textMuted, modifier = Modifier.weight(1f))
-            Text(r.scope, style = GmType.label, color = colors.textPrimary)
+            Text(r.members, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+            Text(r.scope, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurface)
         }
+    }
+}
+
+/** The screen's main action, with a plus icon. */
+@Composable
+private fun AddButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Button(onClick = onClick, modifier = modifier, contentPadding = ButtonDefaults.ButtonWithIconContentPadding) {
+        Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+        Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+        Text(text)
+    }
+}
+
+/** A sticky bar of actions under the screen, above the navigation bar. */
+@Composable
+private fun ActionBar(content: @Composable RowScope.() -> Unit) {
+    BottomAppBar {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.sm), verticalAlignment = Alignment.CenterVertically, content = content)
     }
 }

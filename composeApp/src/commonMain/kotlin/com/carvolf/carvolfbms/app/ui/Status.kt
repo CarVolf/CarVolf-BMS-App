@@ -2,8 +2,8 @@ package com.carvolf.carvolfbms.app.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatusBadge
-import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
+import com.carvolf.carvolfbms.app.design.components.StatusBadge as ToneStatusBadge
+import com.carvolf.carvolfbms.app.design.theme.Tone
 
 /*
  * Domain status → label and tone, copied from the web's apps/garage/src/config/status.ts so a status reads
@@ -164,7 +164,7 @@ object Statuses {
 /** A status from [group] as a badge: the label always shows, so colour is never the only signal. */
 @Composable
 fun StatusBadge(group: StatusGroup, key: String, modifier: Modifier = Modifier) {
-    GmStatusBadge(group.label(key), group.tone(key), modifier)
+    ToneStatusBadge(group.label(key), group.tone(key), modifier)
 }
 
 private fun String.humanised() = replace('_', ' ').split(' ').joinToString(" ") { w -> w.replaceFirstChar { it.uppercase() } }

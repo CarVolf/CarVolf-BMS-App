@@ -3,6 +3,16 @@ package com.carvolf.carvolfbms.app.modules.workorders
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Build
+import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material3.BottomAppBar
+import androidx.compose.material3.Button
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.setValue
@@ -11,28 +21,20 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.carvolf.carvolfbms.app.ghostm.GmIcons
-import com.carvolf.carvolfbms.app.ghostm.GmTheme
-import com.carvolf.carvolfbms.app.ghostm.components.AvatarSize
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
-import com.carvolf.carvolfbms.app.ghostm.components.GmActionBar
-import com.carvolf.carvolfbms.app.ghostm.components.GmAvatar
-import com.carvolf.carvolfbms.app.ghostm.components.GmButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmCheckbox
-import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
-import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
-import com.carvolf.carvolfbms.app.ghostm.components.GmPage
-import com.carvolf.carvolfbms.app.ghostm.components.GmPageColumn
-import com.carvolf.carvolfbms.app.ghostm.components.GmServiceCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmSection
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatGrid
-import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
-import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
+import com.carvolf.carvolfbms.app.design.components.AppScreen
+import com.carvolf.carvolfbms.app.design.components.Avatar
+import com.carvolf.carvolfbms.app.design.components.AvatarSize
+import com.carvolf.carvolfbms.app.design.components.CheckboxRow
+import com.carvolf.carvolfbms.app.design.components.PageSection
+import com.carvolf.carvolfbms.app.design.components.ScreenColumn
+import com.carvolf.carvolfbms.app.design.components.ScreenTopBar
+import com.carvolf.carvolfbms.app.design.components.SectionCard
+import com.carvolf.carvolfbms.app.design.components.ServiceCard
+import com.carvolf.carvolfbms.app.design.components.StatCard
+import com.carvolf.carvolfbms.app.design.components.StatGrid
+import com.carvolf.carvolfbms.app.design.theme.Spacing
+import com.carvolf.carvolfbms.app.design.theme.Tone
+import com.carvolf.carvolfbms.app.design.theme.tabular
 import com.carvolf.carvolfbms.app.modules.LocalModuleNav
 import com.carvolf.carvolfbms.app.modules.Module
 import com.carvolf.carvolfbms.app.modules.ScreenDef
@@ -43,7 +45,7 @@ import com.carvolf.carvolfbms.app.ui.tone
 
 // Design: CRM Reference / "10 — Work Orders (Mobile)". Sample data until the work orders API exists.
 val WorkOrdersModule = Module(
-    "10", "Work Orders", GmIcons.Wrench,
+    "10", "Work Orders", Icons.Outlined.Build,
     listOf(
         ScreenDef("10.1", "Work Order Dashboard") { WorkOrderDashboardScreen() },
         ScreenDef("10.2", "Work Order Details") { WorkOrderDetailsScreen() },
@@ -85,15 +87,15 @@ private val activeJobs = listOf(
 @Composable
 private fun WorkOrderDashboardScreen() {
     val nav = LocalModuleNav.current
-    GmPage(topBar = { GmTopBar("Work Orders", onBack = nav::back) }) {
-        GmPageColumn {
+    AppScreen(topBar = { ScreenTopBar("Work Orders", onBack = nav::back) }) {
+        ScreenColumn {
             // The design puts the three counts in one row.
-            GmStatGrid(columns = 3, content = listOf(
-                { m -> GmStatCard(Statuses.workOrderStatus.label("in_progress"), "12", m) },
-                { m -> GmStatCard(Statuses.workOrderStatus.label("completed"), "9", m) },
-                { m -> GmStatCard(Statuses.workOrderStatus.label("paused"), "1", m) },
+            StatGrid(columns = 3, content = listOf(
+                { m -> StatCard(Statuses.workOrderStatus.label("in_progress"), "12", m) },
+                { m -> StatCard(Statuses.workOrderStatus.label("completed"), "9", m) },
+                { m -> StatCard(Statuses.workOrderStatus.label("paused"), "1", m) },
             ))
-            GmSection("Active Jobs") {
+            PageSection("Active Jobs") {
                 activeJobs.forEach { wo -> WorkOrderCard(wo, onClick = { nav.open("10.2") }) }
             }
         }
@@ -101,7 +103,7 @@ private fun WorkOrderDashboardScreen() {
 }
 
 @Composable
-private fun WorkOrderCard(wo: WorkOrder, onClick: () -> Unit) = GmServiceCard(
+private fun WorkOrderCard(wo: WorkOrder, onClick: () -> Unit) = ServiceCard(
     wo.number, wo.service,
     registration = wo.registration,
     status = { StatusBadge(Statuses.workOrderStatus, wo.status) },
@@ -125,40 +127,44 @@ private val tasks = listOf(
 @Composable
 private fun WorkOrderDetailsScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
-    GmPage(
-        topBar = { GmTopBar("WO-2024-0342", onBack = nav::back, subtitle = "Hyundai Creta · Bay 2", monoTitle = true) },
+    AppScreen(
+        topBar = { ScreenTopBar("WO-2024-0342", onBack = nav::back, subtitle = "Hyundai Creta · Bay 2", monoTitle = true) },
         bottomBar = {
-            GmActionBar {
-                GmButton("Log Extra Parts", onClick = {}, variant = ButtonVariant.Outline, size = ButtonSize.Large, modifier = Modifier.weight(1f))
-                GmButton("Complete Work Order", onClick = {}, size = ButtonSize.Large, modifier = Modifier.weight(1f))
+            BottomAppBar {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.sm), verticalAlignment = Alignment.CenterVertically) {
+                    OutlinedButton(onClick = {}, modifier = Modifier.weight(1f)) { Text("Log Extra Parts") }
+                    Button(onClick = {}, modifier = Modifier.weight(1f)) { Text("Complete Work Order") }
+                }
             }
         },
     ) {
-        GmPageColumn {
-            GmStatGrid(content = listOf(
-                { m -> GmStatCard("Elapsed Time", "3h 45m", m, icon = GmIcons.Clock) },
-                { m -> GmStatCard("Est. Remaining", "0h 15m", m, icon = GmIcons.Clock) },
+        ScreenColumn {
+            StatGrid(content = listOf(
+                { m -> StatCard("Elapsed Time", "3h 45m", m, icon = Icons.Outlined.Schedule) },
+                { m -> StatCard("Est. Remaining", "0h 15m", m, icon = Icons.Outlined.Schedule) },
             ))
-            GmCard {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
-                    GmAvatar("Vikram Singh", size = AvatarSize.Large)
-                    Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
-                        Text("Vikram Singh", style = GmType.h4, color = colors.textPrimary)
-                        Text("Assigned Technician · Bay 2", style = GmType.bodySmall, color = colors.textMuted)
+            SectionCard {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                    Avatar("Vikram Singh", size = AvatarSize.Large)
+                    Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                        Text("Vikram Singh", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
+                        Text("Assigned Technician · Bay 2", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
             }
-            GmCard(title = "Tasks Checklist (50%)") {
+            SectionCard(title = "Tasks Checklist (50%)") {
                 tasks.forEachIndexed { i, t ->
-                    if (i > 0) GmDivider()
+                    if (i > 0) HorizontalDivider()
                     TaskRow(t)
                 }
             }
-            GmCard(title = "Allocated Spare Parts", contentPadding = false) {
+            SectionCard(title = "Allocated Spare Parts", contentPadding = false) {
                 listOf("Front Brake Pads Set (OEM)" to "Qty 1", "Fully Synth Engine Oil 4L" to "Qty 1").forEachIndexed { i, (part, qty) ->
-                    if (i > 0) GmDivider()
-                    GmListRow(part, titleStyle = GmType.body, trailing = { Text(qty, style = GmType.numeric, color = colors.textSecondary) })
+                    if (i > 0) HorizontalDivider()
+                    ListItem(
+                        headlineContent = { Text(part) },
+                        trailingContent = { Text(qty, style = MaterialTheme.typography.bodyMedium.tabular(), color = MaterialTheme.colorScheme.onSurface) },
+                    )
                 }
             }
         }
@@ -168,8 +174,8 @@ private fun WorkOrderDetailsScreen() {
 @Composable
 private fun TaskRow(t: WoTask) {
     var done by rememberSaveable(t.title) { mutableStateOf(t.done) }
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-        GmCheckbox(done, { done = it }, t.title, Modifier.weight(1f))
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+        CheckboxRow(done, { done = it }, t.title, Modifier.weight(1f))
         if (!done && t.status != null) StatusBadge(TaskStatus, t.status)
     }
 }

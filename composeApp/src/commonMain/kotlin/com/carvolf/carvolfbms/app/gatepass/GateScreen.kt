@@ -5,10 +5,26 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.text.input.KeyboardActionHandler
+import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material3.BottomAppBar
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -18,31 +34,23 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.carvolf.carvolfbms.app.ghostm.GmIcons
-import com.carvolf.carvolfbms.app.ghostm.GmTheme
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
-import com.carvolf.carvolfbms.app.ghostm.components.DigitsOnly
-import com.carvolf.carvolfbms.app.ghostm.components.FieldKind
-import com.carvolf.carvolfbms.app.ghostm.components.GmActionBar
-import com.carvolf.carvolfbms.app.ghostm.components.GmAlert
-import com.carvolf.carvolfbms.app.ghostm.components.GmButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmKeyValue
-import com.carvolf.carvolfbms.app.ghostm.components.GmPage
-import com.carvolf.carvolfbms.app.ghostm.components.GmPageColumn
-import com.carvolf.carvolfbms.app.ghostm.components.GmPlate
-import com.carvolf.carvolfbms.app.ghostm.components.GmSpinner
-import com.carvolf.carvolfbms.app.ghostm.components.GmTextField
-import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
-import com.carvolf.carvolfbms.app.ghostm.components.UpperCase
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmLayout
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmRadius
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmStroke
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
-import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
+import com.carvolf.carvolfbms.app.design.components.AppScreen
+import com.carvolf.carvolfbms.app.design.components.DigitsOnly
+import com.carvolf.carvolfbms.app.design.components.FieldKind
+import com.carvolf.carvolfbms.app.design.components.InlineAlert
+import com.carvolf.carvolfbms.app.design.components.KeyValueRow
+import com.carvolf.carvolfbms.app.design.components.NumberPlate
+import com.carvolf.carvolfbms.app.design.components.ScreenColumn
+import com.carvolf.carvolfbms.app.design.components.ScreenTopBar
+import com.carvolf.carvolfbms.app.design.components.SectionCard
+import com.carvolf.carvolfbms.app.design.components.UpperCase
+import com.carvolf.carvolfbms.app.design.theme.Spacing
+import com.carvolf.carvolfbms.app.design.theme.Tone
+import com.carvolf.carvolfbms.app.design.theme.Widths
+import com.carvolf.carvolfbms.app.design.theme.mono
 import com.carvolf.carvolfbms.app.ui.formatDateTime
 import com.carvolf.carvolfbms.shared.api.GateOutcome
 import com.carvolf.carvolfbms.shared.api.GatePassLookup
@@ -65,23 +73,26 @@ fun GateScreen(
     val pass = state.pass
     val outcome = state.outcome
 
-    GmPage(
-        topBar = { GmTopBar("GP Scanner", onBack = onBack) },
+    AppScreen(
+        topBar = { ScreenTopBar("GP Scanner", onBack = onBack) },
         bottomBar = {
             when {
-                outcome != null -> GmActionBar {
+                outcome != null -> ActionBar {
                     val fill = Modifier.weight(1f)
-                    if (!outcome.released) GmButton("Back", onClick = viewModel::dismissOutcome, variant = ButtonVariant.Outline, size = ButtonSize.Large, modifier = fill)
-                    GmButton("Next Vehicle", onClick = viewModel::nextVehicle, size = ButtonSize.Large, modifier = fill)
+                    if (!outcome.released) OutlinedButton(onClick = viewModel::dismissOutcome, modifier = fill) { Text("Back") }
+                    Button(onClick = viewModel::nextVehicle, modifier = fill) { Text("Next Vehicle") }
                 }
-                pass != null -> GmActionBar {
+                pass != null -> ActionBar {
                     val fill = Modifier.weight(1f)
                     val canRelease = pass.isActive && !(state.mode == GateMode.Otp && pass.otpLocked)
                     if (canRelease) {
-                        GmButton("Cancel", onClick = viewModel::nextVehicle, variant = ButtonVariant.Outline, size = ButtonSize.Large, enabled = !state.busy, modifier = fill)
-                        GmButton("Release Vehicle", onClick = viewModel::release, size = ButtonSize.Large, loading = state.busy, modifier = fill)
+                        OutlinedButton(onClick = viewModel::nextVehicle, enabled = !state.busy, modifier = fill) { Text("Cancel") }
+                        Button(onClick = viewModel::release, enabled = !state.busy, modifier = fill) {
+                            if (state.busy) CircularProgressIndicator(Modifier.size(ButtonDefaults.IconSize), strokeWidth = 2.dp, color = LocalContentColor.current)
+                            else Text("Release Vehicle")
+                        }
                     } else {
-                        GmButton("Next Vehicle", onClick = viewModel::nextVehicle, size = ButtonSize.Large, modifier = fill)
+                        Button(onClick = viewModel::nextVehicle, modifier = fill) { Text("Next Vehicle") }
                     }
                 }
             }
@@ -95,35 +106,58 @@ fun GateScreen(
     }
 }
 
+/** The sticky bar under the gate's steps: its buttons share the width equally, the main action last. */
+@Composable
+private fun ActionBar(content: @Composable RowScope.() -> Unit) {
+    BottomAppBar {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.sm), content = content)
+    }
+}
+
 /** Nothing on screen yet: the camera, and the pass number for release by OTP. */
 @Composable
 private fun Find(state: GateState, viewModel: GateViewModel) {
-    val colors = GmTheme.colors
-    GmPageColumn(maxWidth = GmLayout.formMaxWidth) {
-        state.notice?.let { GmAlert(it, tone = Tone.Error) }
+    val colorScheme = MaterialTheme.colorScheme
+    ScreenColumn(maxWidth = Widths.form) {
+        state.notice?.let { InlineAlert(it, tone = Tone.Error) }
         Box(
-            Modifier.fillMaxWidth().aspectRatio(1f).clip(GmRadius.cardShape)
-                .border(GmStroke.hairline, colors.border, GmRadius.cardShape),
+            Modifier.fillMaxWidth().aspectRatio(1f).clip(MaterialTheme.shapes.medium)
+                .border(Dp.Hairline, colorScheme.outlineVariant, MaterialTheme.shapes.medium),
             contentAlignment = Alignment.Center,
         ) {
             QrScanner(onScanned = viewModel::onScanned, modifier = Modifier.fillMaxSize()) { reason ->
-                GmAlert(reason, tone = Tone.Info)
+                InlineAlert(reason, tone = Tone.Info)
             }
-            if (state.busy) GmSpinner()
+            if (state.busy) CircularProgressIndicator()
         }
-        Text("Hold the QR on the printed gate pass inside the frame.", style = GmType.bodySmall, color = colors.textMuted)
-        GmCard(title = "Pass Number and OTP", description = "If the QR won't scan, find the pass by its number, then ask the receiver for the OTP.") {
-            GmTextField(
-                viewModel.number,
-                label = "Gate Pass Number",
-                kind = FieldKind.Code,
+        Text("Hold the QR on the printed gate pass inside the frame.", style = MaterialTheme.typography.bodySmall, color = colorScheme.onSurfaceVariant)
+        SectionCard(title = "Pass Number and OTP", description = "If the QR won't scan, find the pass by its number, then ask the receiver for the OTP.") {
+            OutlinedTextField(
+                state = viewModel.number,
+                modifier = Modifier.fillMaxWidth(),
+                label = { Text("Gate Pass Number") },
+                placeholder = { Text("GP-0077") },
+                supportingText = state.numberError?.let { { Text(it) } },
+                isError = state.numberError != null,
+                keyboardOptions = FieldKind.Code.keyboardOptions.copy(imeAction = ImeAction.Search),
+                onKeyboardAction = KeyboardActionHandler { viewModel.find() },
                 inputTransformation = UpperCase,
-                placeholder = "GP-0077",
-                error = state.numberError,
-                imeAction = ImeAction.Search,
-                onImeAction = viewModel::find,
+                lineLimits = TextFieldLineLimits.SingleLine,
             )
-            GmButton("Find Pass", onClick = viewModel::find, variant = ButtonVariant.Outline, leadingIcon = GmIcons.Search, loading = state.busy, fullWidth = true)
+            OutlinedButton(
+                onClick = viewModel::find,
+                modifier = Modifier.fillMaxWidth(),
+                enabled = !state.busy,
+                contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
+            ) {
+                if (state.busy) {
+                    CircularProgressIndicator(Modifier.size(ButtonDefaults.IconSize), strokeWidth = 2.dp, color = LocalContentColor.current)
+                } else {
+                    Icon(Icons.Outlined.Search, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                    Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+                    Text("Find Pass")
+                }
+            }
         }
     }
 }
@@ -158,47 +192,48 @@ internal fun formatMobile(phone: String): String {
 
 @Composable
 private fun PassDetails(pass: GatePassLookup, state: GateState, otp: TextFieldState, onRelease: () -> Unit) {
-    val colors = GmTheme.colors
-    GmPageColumn(maxWidth = GmLayout.formMaxWidth) {
-        blockedMessage(pass)?.let { GmAlert(it, tone = Tone.Error, title = "Don't Release") }
+    val colorScheme = MaterialTheme.colorScheme
+    ScreenColumn(maxWidth = Widths.form) {
+        blockedMessage(pass)?.let { InlineAlert(it, tone = Tone.Error, title = "Don't Release") }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-            GmPlate(pass.registrationNo, large = true)
-            Text(pass.number, style = GmType.code, color = colors.textMuted)
+            NumberPlate(pass.registrationNo, large = true)
+            Text(pass.number, style = MaterialTheme.typography.bodyMedium.mono(), color = colorScheme.onSurfaceVariant)
         }
-        GmCard {
-            Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-                GmKeyValue("Vehicle", listOfNotNull(pass.vehicle, pass.colour).joinToString(" · "))
-                GmKeyValue("Owner", pass.customerName)
-                GmKeyValue("Receiver", "${pass.receiverName} · ${RELATIONS[pass.relation] ?: pass.relation}")
-                GmKeyValue(
+        SectionCard {
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                KeyValueRow("Vehicle", listOfNotNull(pass.vehicle, pass.colour).joinToString(" · "))
+                KeyValueRow("Owner", pass.customerName)
+                KeyValueRow("Receiver", "${pass.receiverName} · ${RELATIONS[pass.relation] ?: pass.relation}")
+                KeyValueRow(
                     "Check ID",
                     pass.idProofType?.let { type -> (ID_PROOFS[type] ?: type) + (pass.idProofLast4?.let { " ending $it" } ?: "") } ?: "Not recorded",
                 )
-                GmKeyValue("Mobile", formatMobile(pass.receiverPhone), numeric = true)
-                GmKeyValue("Job ID", pass.jobNumber, mono = true)
+                KeyValueRow("Mobile", formatMobile(pass.receiverPhone), numeric = true)
+                KeyValueRow("Job ID", pass.jobNumber, mono = true)
             }
         }
         if (pass.isActive) {
-            Text("Match the registration plate and the receiver's ID before releasing.", style = GmType.bodySmall, color = colors.textMuted)
+            Text("Match the registration plate and the receiver's ID before releasing.", style = MaterialTheme.typography.bodySmall, color = colorScheme.onSurfaceVariant)
             if (state.mode == GateMode.Otp) {
                 if (pass.otpLocked) {
-                    GmAlert("Too many wrong OTPs for ${pass.number}. The service desk must issue a new gate pass, or scan the printed QR.", tone = Tone.Error)
+                    InlineAlert("Too many wrong OTPs for ${pass.number}. The service desk must issue a new gate pass, or scan the printed QR.", tone = Tone.Error)
                 } else {
-                    GmTextField(
-                        otp,
-                        label = "OTP from the Receiver",
-                        kind = FieldKind.Number,
+                    val helper = "${pass.otpAttemptsLeft} ${if (pass.otpAttemptsLeft == 1) "attempt" else "attempts"} left · valid until ${formatDateTime(pass.otpExpiresAt) ?: "—"}"
+                    OutlinedTextField(
+                        state = otp,
+                        modifier = Modifier.fillMaxWidth(),
+                        label = { Text("OTP from the Receiver *") },
+                        placeholder = { Text("6 digits") },
+                        supportingText = { Text(state.otpError ?: helper) },
+                        isError = state.otpError != null,
+                        keyboardOptions = FieldKind.Number.keyboardOptions.copy(imeAction = ImeAction.Done),
+                        onKeyboardAction = KeyboardActionHandler { onRelease() },
                         inputTransformation = DigitsOnly(max = 6),
-                        placeholder = "6 digits",
-                        helper = "${pass.otpAttemptsLeft} ${if (pass.otpAttemptsLeft == 1) "attempt" else "attempts"} left · valid until ${formatDateTime(pass.otpExpiresAt) ?: "—"}",
-                        error = state.otpError,
-                        required = true,
-                        imeAction = ImeAction.Done,
-                        onImeAction = onRelease,
+                        lineLimits = TextFieldLineLimits.SingleLine,
                     )
                 }
             } else {
-                GmAlert("QR verified for ${pass.number}. Release when the plate and ID match.", tone = Tone.Info)
+                InlineAlert("QR verified for ${pass.number}. Release when the plate and ID match.", tone = Tone.Info)
             }
         }
     }
@@ -206,17 +241,17 @@ private fun PassDetails(pass: GatePassLookup, state: GateState, otp: TextFieldSt
 
 @Composable
 private fun Outcome(outcome: GateOutcome, pass: GatePassLookup?) {
-    GmPageColumn(maxWidth = GmLayout.formMaxWidth) {
+    ScreenColumn(maxWidth = Widths.form) {
         if (outcome.released) {
             val vehicle = pass?.registrationNo ?: outcome.jobNumber
-            GmAlert(
+            InlineAlert(
                 "$vehicle · ${outcome.number} verified by ${if (outcome.method == "otp") "OTP" else "QR scan"}. The visit is closed.",
                 tone = Tone.Success,
                 title = "Vehicle Released",
             )
         } else {
-            GmAlert(outcome.message ?: "The vehicle wasn't released. Send the customer to the service desk.", tone = Tone.Error, title = "Not Released")
+            InlineAlert(outcome.message ?: "The vehicle wasn't released. Send the customer to the service desk.", tone = Tone.Error, title = "Not Released")
         }
-        pass?.let { GmPlate(it.registrationNo, large = true) }
+        pass?.let { NumberPlate(it.registrationNo, large = true) }
     }
 }

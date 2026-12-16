@@ -1,10 +1,37 @@
 package com.carvolf.carvolfbms.app.modules.estimates
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.ChevronRight
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.CurrencyRupee
+import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Tune
+import androidx.compose.material3.BottomAppBar
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -13,35 +40,25 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.carvolf.carvolfbms.app.ghostm.GmIcons
-import com.carvolf.carvolfbms.app.ghostm.GmTheme
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
-import com.carvolf.carvolfbms.app.ghostm.components.DigitsOnly
-import com.carvolf.carvolfbms.app.ghostm.components.FieldKind
-import com.carvolf.carvolfbms.app.ghostm.components.GmActionBar
-import com.carvolf.carvolfbms.app.ghostm.components.GmAlert
-import com.carvolf.carvolfbms.app.ghostm.components.GmButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
-import com.carvolf.carvolfbms.app.ghostm.components.GmFab
-import com.carvolf.carvolfbms.app.ghostm.components.GmFieldGroup
-import com.carvolf.carvolfbms.app.ghostm.components.GmIconButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmKeyValue
-import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
-import com.carvolf.carvolfbms.app.ghostm.components.GmOption
-import com.carvolf.carvolfbms.app.ghostm.components.GmPage
-import com.carvolf.carvolfbms.app.ghostm.components.GmPageColumn
-import com.carvolf.carvolfbms.app.ghostm.components.GmSearchField
-import com.carvolf.carvolfbms.app.ghostm.components.GmSelectField
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatGrid
-import com.carvolf.carvolfbms.app.ghostm.components.GmTextField
-import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmLayout
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
-import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import com.carvolf.carvolfbms.app.design.components.AppScreen
+import com.carvolf.carvolfbms.app.design.components.DigitsOnly
+import com.carvolf.carvolfbms.app.design.components.FieldKind
+import com.carvolf.carvolfbms.app.design.components.InlineAlert
+import com.carvolf.carvolfbms.app.design.components.KeyValueRow
+import com.carvolf.carvolfbms.app.design.components.Option
+import com.carvolf.carvolfbms.app.design.components.ScreenColumn
+import com.carvolf.carvolfbms.app.design.components.ScreenTopBar
+import com.carvolf.carvolfbms.app.design.components.SectionCard
+import com.carvolf.carvolfbms.app.design.components.SelectField
+import com.carvolf.carvolfbms.app.design.components.StatCard
+import com.carvolf.carvolfbms.app.design.components.StatGrid
+import com.carvolf.carvolfbms.app.design.theme.Spacing
+import com.carvolf.carvolfbms.app.design.theme.Tone
+import com.carvolf.carvolfbms.app.design.theme.Widths
+import com.carvolf.carvolfbms.app.design.theme.mono
+import com.carvolf.carvolfbms.app.design.theme.tabular
 import com.carvolf.carvolfbms.app.modules.LocalModuleNav
 import com.carvolf.carvolfbms.app.modules.Module
 import com.carvolf.carvolfbms.app.modules.ScreenDef
@@ -50,7 +67,7 @@ import com.carvolf.carvolfbms.app.ui.Statuses
 
 // Design: CRM Reference / "09 — Estimates (Mobile)". Sample data mirrors the design copy.
 val EstimatesModule = Module(
-    "09", "Estimates", GmIcons.FileText,
+    "09", "Estimates", Icons.Outlined.Description,
     listOf(
         ScreenDef("09.1", "Estimate Dashboard") { EstimateDashboardScreen() },
         ScreenDef("09.2", "Estimate Details") { EstimateDetailsScreen() },
@@ -61,10 +78,9 @@ val EstimatesModule = Module(
 /** A total under a divider: label on the left, the figure larger on the right. */
 @Composable
 private fun TotalRow(label: String, value: String) {
-    val colors = GmTheme.colors
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(label, style = GmType.label, color = colors.textPrimary, modifier = Modifier.weight(1f))
-        Text(value, style = GmType.h3, color = colors.textPrimary)
+        Text(label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
+        Text(value, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
     }
 }
 
@@ -82,41 +98,64 @@ private val estimates = listOf(
 @Composable
 private fun EstimateDashboardScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
     val search = rememberTextFieldState()
-    GmPage(floatingActionButton = { GmFab("New estimate", onClick = { nav.open("09.3") }) }, topBar = {
-        GmTopBar("Estimates", onBack = nav::back, subtitle = "Manage and track customer quotes")
+    AppScreen(floatingActionButton = {
+        FloatingActionButton(onClick = { nav.open("09.3") }) { Icon(Icons.Outlined.Add, contentDescription = "New estimate") }
+    }, topBar = {
+        ScreenTopBar("Estimates", onBack = nav::back, subtitle = "Manage and track customer quotes")
     }) {
-        GmPageColumn(fabClearance = true) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-                GmSearchField(search, "Search estimates…", Modifier.weight(1f))
-                GmIconButton(GmIcons.SlidersHorizontal, "Filters", onClick = {})
+        ScreenColumn(fabClearance = true) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                val searchHint = "Search estimates…"
+                OutlinedTextField(
+                    state = search,
+                    modifier = Modifier.weight(1f).semantics { contentDescription = searchHint },
+                    placeholder = { Text(searchHint) },
+                    leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
+                    trailingIcon = if (search.text.isNotEmpty()) ({
+                        IconButton(onClick = { search.clearText() }) { Icon(Icons.Outlined.Close, contentDescription = "Clear search") }
+                    }) else null,
+                    keyboardOptions = FieldKind.Search.keyboardOptions,
+                    lineLimits = TextFieldLineLimits.SingleLine,
+                )
+                IconButton(onClick = {}) { Icon(Icons.Outlined.Tune, contentDescription = "Filters") }
             }
-            GmStatGrid(content = listOf(
-                { m -> GmStatCard("Pending", "12", m, icon = GmIcons.Clock) },
-                { m -> GmStatCard("Approved", "38", m, icon = GmIcons.CircleCheck) },
-                { m -> GmStatCard("Total Value", "₹14.2L", m, icon = GmIcons.IndianRupee) },
+            StatGrid(content = listOf(
+                { m -> StatCard("Pending", "12", m, icon = Icons.Outlined.Schedule) },
+                { m -> StatCard("Approved", "38", m, icon = Icons.Outlined.CheckCircle) },
+                { m -> StatCard("Total Value", "₹14.2L", m, icon = Icons.Outlined.CurrencyRupee) },
             ))
             val query = search.text.toString().trim()
             val shown = estimates.filter {
                 query.isEmpty() || it.id.contains(query, ignoreCase = true) || it.customer.contains(query, ignoreCase = true)
             }
-            GmCard(title = "All Estimates", contentPadding = false) {
+            SectionCard(title = "All Estimates", contentPadding = false) {
                 if (shown.isEmpty()) {
-                    Text("No estimates match this search.", style = GmType.body, color = colors.textMuted,
-                        modifier = Modifier.padding(horizontal = GmSpacing.rowHorizontal, vertical = GmSpacing.rowVertical))
+                    Text("No estimates match this search.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = Spacing.md, vertical = Spacing.sm))
                 }
                 shown.forEachIndexed { i, e ->
-                    if (i > 0) GmDivider()
-                    GmListRow(
-                        e.id,
-                        titleStyle = GmType.code,
-                        description = e.customer,
-                        meta = "${e.vehicle} · ${e.date}",
-                        titleTrailing = { StatusBadge(Statuses.estimateStatus, e.status) },
-                        trailing = { Text(e.total, style = GmType.numeric, color = colors.textPrimary) },
-                        showChevron = true,
-                        onClick = { nav.open("09.2") },
+                    if (i > 0) HorizontalDivider()
+                    ListItem(
+                        headlineContent = {
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                                Text(e.id, style = MaterialTheme.typography.bodyLarge.mono(), maxLines = 1, modifier = Modifier.weight(1f))
+                                StatusBadge(Statuses.estimateStatus, e.status)
+                            }
+                        },
+                        supportingContent = {
+                            Column {
+                                Text(e.customer, maxLines = 1)
+                                Text("${e.vehicle} · ${e.date}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
+                            }
+                        },
+                        trailingContent = {
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                                Text(e.total, style = MaterialTheme.typography.bodyMedium.tabular(), color = MaterialTheme.colorScheme.onSurface)
+                                Icon(Icons.Outlined.ChevronRight, contentDescription = null)
+                            }
+                        },
+                        modifier = Modifier.clickable { nav.open("09.2") },
                     )
                 }
             }
@@ -137,36 +176,41 @@ private val lineItems = listOf(
 @Composable
 private fun EstimateDetailsScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
-    GmPage(
-        topBar = { GmTopBar("EST-2024-0189", onBack = nav::back, subtitle = "Hyundai Creta · Anjali Gupta", monoTitle = true) },
+    AppScreen(
+        topBar = { ScreenTopBar("EST-2024-0189", onBack = nav::back, subtitle = "Hyundai Creta · Anjali Gupta", monoTitle = true) },
         bottomBar = {
-            GmActionBar {
-                GmButton("Edit Estimate", onClick = { nav.open("09.3") }, variant = ButtonVariant.Outline, size = ButtonSize.Large, modifier = Modifier.weight(1f))
-                GmButton("Convert to WO", onClick = { nav.open("10.2") }, size = ButtonSize.Large, modifier = Modifier.weight(1f))
+            BottomAppBar {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.sm), verticalAlignment = Alignment.CenterVertically) {
+                    OutlinedButton(onClick = { nav.open("09.3") }, modifier = Modifier.weight(1f)) { Text("Edit Estimate") }
+                    Button(onClick = { nav.open("10.2") }, modifier = Modifier.weight(1f)) { Text("Convert to WO") }
+                }
             }
         },
     ) {
-        GmPageColumn {
-            GmAlert("Sent on 15 Oct 2024 at 11:20 am.", tone = Tone.Warning, title = "Awaiting Customer Approval")
-            GmCard(title = "Customer & Vehicle") {
-                GmKeyValue("Owner", "Anjali Gupta")
-                GmKeyValue("Phone", "+91 98765 43210")
-                GmKeyValue("Model", "Hyundai Creta 1.5")
-                GmKeyValue("Reg. No.", "MH-12-CD-5678", mono = true)
+        ScreenColumn {
+            InlineAlert("Sent on 15 Oct 2024 at 11:20 am.", tone = Tone.Warning, title = "Awaiting Customer Approval")
+            SectionCard(title = "Customer & Vehicle") {
+                KeyValueRow("Owner", "Anjali Gupta")
+                KeyValueRow("Phone", "+91 98765 43210")
+                KeyValueRow("Model", "Hyundai Creta 1.5")
+                KeyValueRow("Reg. No.", "MH-12-CD-5678", mono = true)
             }
-            GmCard(title = "Estimate Line Items", contentPadding = false) {
+            SectionCard(title = "Estimate Line Items", contentPadding = false) {
                 lineItems.forEachIndexed { i, item ->
-                    if (i > 0) GmDivider()
-                    GmListRow(item.name, description = item.kind, trailing = { Text(item.amount, style = GmType.numeric, color = colors.textPrimary) })
+                    if (i > 0) HorizontalDivider()
+                    ListItem(
+                        headlineContent = { Text(item.name, maxLines = 1) },
+                        supportingContent = { Text(item.kind, maxLines = 1) },
+                        trailingContent = { Text(item.amount, style = MaterialTheme.typography.bodyMedium.tabular(), color = MaterialTheme.colorScheme.onSurface) },
+                    )
                 }
             }
-            GmCard(title = "Cost Summary") {
-                GmKeyValue("Labour Subtotal", "₹4,200", numeric = true)
-                GmKeyValue("Parts Subtotal", "₹8,250", numeric = true)
-                GmKeyValue("Discount (10%)", "−₹1,245", numeric = true)
-                GmKeyValue("GST (18%)", "₹2,017", numeric = true)
-                GmDivider()
+            SectionCard(title = "Cost Summary") {
+                KeyValueRow("Labour Subtotal", "₹4,200", numeric = true)
+                KeyValueRow("Parts Subtotal", "₹8,250", numeric = true)
+                KeyValueRow("Discount (10%)", "−₹1,245", numeric = true)
+                KeyValueRow("GST (18%)", "₹2,017", numeric = true)
+                HorizontalDivider()
                 TotalRow("Grand Total", "₹13,222")
             }
         }
@@ -175,8 +219,8 @@ private fun EstimateDetailsScreen() {
 
 /* ---------- 09.3 Estimate Create Form ---------- */
 
-private val CUSTOMERS = listOf("Anjali Gupta (+91 98765 43210)", "Vikram Singh (+91 98110 22345)", "Rajesh Singh (+91 99870 33421)").map { GmOption(it, it) }
-private val VEHICLES = listOf("Hyundai Creta (MH-12-CD-5678)", "Maruti Swift (MH-02-AB-1234)").map { GmOption(it, it) }
+private val CUSTOMERS = listOf("Anjali Gupta (+91 98765 43210)", "Vikram Singh (+91 98110 22345)", "Rajesh Singh (+91 99870 33421)").map { Option(it, it) }
+private val VEHICLES = listOf("Hyundai Creta (MH-12-CD-5678)", "Maruti Swift (MH-02-AB-1234)").map { Option(it, it) }
 
 @Composable
 private fun EstimateCreateScreen() {
@@ -188,36 +232,77 @@ private fun EstimateCreateScreen() {
     val discount = rememberTextFieldState("10")
     var customer by rememberSaveable { mutableStateOf<String?>(CUSTOMERS.first().value) }
     var vehicle by rememberSaveable { mutableStateOf<String?>(VEHICLES.first().value) }
-    GmPage(
-        topBar = { GmTopBar("New Estimate", onBack = nav::back, subtitle = "Create a new quote for customer approval") },
+    AppScreen(
+        topBar = { ScreenTopBar("New Estimate", onBack = nav::back, subtitle = "Create a new quote for customer approval") },
         bottomBar = {
-            GmActionBar {
-                GmButton("Save Draft", onClick = nav::back, variant = ButtonVariant.Outline, size = ButtonSize.Large, modifier = Modifier.weight(1f))
-                GmButton("Send to Customer", onClick = nav::back, size = ButtonSize.Large, modifier = Modifier.weight(1f))
+            BottomAppBar {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.sm), verticalAlignment = Alignment.CenterVertically) {
+                    OutlinedButton(onClick = nav::back, modifier = Modifier.weight(1f)) { Text("Save Draft") }
+                    Button(onClick = nav::back, modifier = Modifier.weight(1f)) { Text("Send to Customer") }
+                }
             }
         },
     ) {
-        GmPageColumn(maxWidth = GmLayout.formMaxWidth) {
-            GmFieldGroup {
-                GmSelectField(CUSTOMERS, customer, { customer = it }, label = "Customer", required = true)
-                GmSelectField(VEHICLES, vehicle, { vehicle = it }, label = "Vehicle", required = true)
+        ScreenColumn(maxWidth = Widths.form) {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.field)) {
+                SelectField(CUSTOMERS, customer, { customer = it }, label = "Customer", required = true)
+                SelectField(VEHICLES, vehicle, { vehicle = it }, label = "Vehicle", required = true)
             }
-            GmCard(title = "Add Service / Part") {
-                GmFieldGroup {
-                    GmTextField(itemName, "Item Name", placeholder = "Service or part")
-                    Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
-                        GmTextField(rate, "Rate", kind = FieldKind.Number, prefix = "₹", inputTransformation = DigitsOnly(),
-                            modifier = Modifier.weight(1f))
-                        GmTextField(quantity, "Qty / Hours", kind = FieldKind.Number, inputTransformation = DigitsOnly(max = 3),
-                            modifier = Modifier.weight(1f))
+            SectionCard(title = "Add Service / Part") {
+                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.field)) {
+                    OutlinedTextField(
+                        state = itemName,
+                        modifier = Modifier.fillMaxWidth(),
+                        label = { Text("Item Name") },
+                        placeholder = { Text("Service or part") },
+                        keyboardOptions = FieldKind.Text.keyboardOptions,
+                        lineLimits = TextFieldLineLimits.SingleLine,
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                        OutlinedTextField(
+                            state = rate,
+                            modifier = Modifier.weight(1f),
+                            label = { Text("Rate") },
+                            prefix = { Text("₹") },
+                            keyboardOptions = FieldKind.Number.keyboardOptions,
+                            inputTransformation = DigitsOnly(),
+                            lineLimits = TextFieldLineLimits.SingleLine,
+                        )
+                        OutlinedTextField(
+                            state = quantity,
+                            modifier = Modifier.weight(1f),
+                            label = { Text("Qty / Hours") },
+                            keyboardOptions = FieldKind.Number.keyboardOptions,
+                            inputTransformation = DigitsOnly(max = 3),
+                            lineLimits = TextFieldLineLimits.SingleLine,
+                        )
                     }
                 }
-                GmButton("Add Item to List", onClick = {}, variant = ButtonVariant.Outline, leadingIcon = GmIcons.Plus, fullWidth = true)
+                OutlinedButton(onClick = {}, modifier = Modifier.fillMaxWidth(), contentPadding = ButtonDefaults.ButtonWithIconContentPadding) {
+                    Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                    Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+                    Text("Add Item to List")
+                }
             }
-            GmTextField(notes, "Customer Notes", placeholder = "Brake pads feel worn down, please check front rotor discs too…", lines = 4)
-            GmCard {
-                GmTextField(discount, "Apply Discount", kind = FieldKind.Number, suffix = "%", inputTransformation = DigitsOnly(max = 2))
-                GmDivider()
+            OutlinedTextField(
+                state = notes,
+                modifier = Modifier.fillMaxWidth(),
+                label = { Text("Customer Notes") },
+                placeholder = { Text("Brake pads feel worn down, please check front rotor discs too…") },
+                keyboardOptions = FieldKind.Text.keyboardOptions,
+                lineLimits = TextFieldLineLimits.MultiLine(minHeightInLines = 4),
+            )
+            SectionCard {
+                OutlinedTextField(
+                    state = discount,
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text("Apply Discount") },
+                    suffix = { Text("%") },
+                    keyboardOptions = FieldKind.Number.keyboardOptions,
+                    inputTransformation = DigitsOnly(max = 2),
+                    lineLimits = TextFieldLineLimits.SingleLine,
+                )
+                HorizontalDivider()
                 TotalRow("Total Preview", "₹13,222")
             }
         }

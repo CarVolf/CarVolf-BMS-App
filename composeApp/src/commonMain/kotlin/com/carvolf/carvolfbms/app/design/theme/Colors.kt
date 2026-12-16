@@ -1,4 +1,4 @@
-package com.carvolf.carvolfbms.app.ghostm.tokens
+package com.carvolf.carvolfbms.app.design.theme
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -9,11 +9,12 @@ import androidx.compose.ui.graphics.Color
  * BMS-CarVolf packages/design-tokens/colors.css (Ghost-UI palette, light and [data-theme="dark"]).
  * Change a value there first, then here, so the web and the app never drift.
  *
- * Screens and components read these through GmTheme.colors; nothing outside this file writes a hex value
+ * Material components read them through MaterialTheme.colorScheme (see Theme.kt); everything Material has no
+ * role for (status tones, plates, charts, the side menu) through MaterialTheme.carVolf. Nothing outside this file writes a hex value
  * (the logo vector and the Android splash resources are the only other places colours appear).
  */
 @Immutable
-data class GmColors(
+data class CarVolfColors(
     // Brand: blue marks one thing per screen, the primary action, the current selection and links.
     val primary: Color,
     val primaryHover: Color,
@@ -72,7 +73,7 @@ data class GmColors(
     val chart5: Color,
     val chartMuted: Color,
 
-    // Side menu (GmAppBar, GmNavDrawer): matte black in both themes, carrying the white wordmark, as the web's
+    // Side menu (the app bar and navigation drawer): matte black in both themes, carrying the white wordmark, as the web's
     // sidebar (globals.css `--sidebar-*`). The current item is the brand blue in both themes.
     val sidebar: Color,
     val sidebarHover: Color,
@@ -87,7 +88,7 @@ data class GmColors(
     val isDark: Boolean,
 )
 
-val LightColors = GmColors(
+val LightColors = CarVolfColors(
     primary = Color(0xFF1C70D4), primaryHover = Color(0xFF1862BC), primaryActive = Color(0xFF14529E),
     primarySubtle = Color(0xFFE8F1FC), onPrimary = Color(0xFFFFFFFF),
     brandSecondary = Color(0xFFFF1619), brandSecondaryHover = Color(0xFFE00F12), brandSecondaryActive = Color(0xFFBF0C0F),
@@ -106,14 +107,14 @@ val LightColors = GmColors(
     disabledBackground = Color(0xFFEBEBF0), disabledText = Color(0xFFA1A1AA),
     plateBackground = Color(0xFFFFFFFF), plateText = Color(0xFF09090B), plateBorder = Color(0xFF09090B),
     chart1 = Color(0xFF1C70D4), chart2 = Color(0xFF00A965), chart3 = Color(0xFFD1A04A), chart4 = Color(0xFFFF1619),
-    chart5 = Color(0xFF808089), chartMuted = GmPalette.blue200,
+    chart5 = Color(0xFF808089), chartMuted = CarVolfPalette.blue200,
     sidebar = Color(0xFF363636), sidebarHover = Color(0xFF424242),
     sidebarText = Color(0xFFC3CBD6), sidebarTextStrong = Color(0xFFF6F8F9), sidebarLabel = Color(0xFFA6B3C2),
-    sidebarIcon = Color(0xFF8D9EB2), sidebarDivider = Color(0x408D9EB2), sidebarActive = GmPalette.blue500, onSidebarActive = Color(0xFFFFFFFF),
+    sidebarIcon = Color(0xFF8D9EB2), sidebarDivider = Color(0x408D9EB2), sidebarActive = CarVolfPalette.blue500, onSidebarActive = Color(0xFFFFFFFF),
     isDark = false,
 )
 
-val DarkColors = GmColors(
+val DarkColors = CarVolfColors(
     primary = Color(0xFF4C93EA), primaryHover = Color(0xFF6AA6EF), primaryActive = Color(0xFF8BBAF3),
     primarySubtle = Color(0xFF14284A), onPrimary = Color(0xFF0A1526),
     // No dark value for the pressed state on the web: it keeps the light one.
@@ -133,18 +134,18 @@ val DarkColors = GmColors(
     disabledBackground = Color(0xFF26272C), disabledText = Color(0xFF5B5C63),
     plateBackground = Color(0xFFFFFFFF), plateText = Color(0xFF09090B), plateBorder = Color(0xFF09090B),
     chart1 = Color(0xFF4C93EA), chart2 = Color(0xFF2CC98A), chart3 = Color(0xFFE0B466), chart4 = Color(0xFFFF4A4D),
-    chart5 = Color(0xFFA1A1AA), chartMuted = GmPalette.blue800,
+    chart5 = Color(0xFFA1A1AA), chartMuted = CarVolfPalette.blue800,
     sidebar = Color(0xFF1A1A1A), sidebarHover = Color(0xFF2A2A2A),
     sidebarText = Color(0xFFC3CBD6), sidebarTextStrong = Color(0xFFF6F8F9), sidebarLabel = Color(0xFFA6B3C2),
-    sidebarIcon = Color(0xFF8D9EB2), sidebarDivider = Color(0x408D9EB2), sidebarActive = GmPalette.blue500, onSidebarActive = Color(0xFFFFFFFF),
+    sidebarIcon = Color(0xFF8D9EB2), sidebarDivider = Color(0x408D9EB2), sidebarActive = CarVolfPalette.blue500, onSidebarActive = Color(0xFFFFFFFF),
     isDark = true,
 )
 
 /**
- * The raw blue and gray scales (the same in both themes). Screens use the semantic [GmColors] above;
+ * The raw blue and gray scales (the same in both themes). Screens use the semantic [CarVolfColors] above;
  * reach for a scale step only where no semantic colour fits, such as a chart or an illustration.
  */
-object GmPalette {
+object CarVolfPalette {
     val blue50 = Color(0xFFF2F7FF)
     val blue100 = Color(0xFFE8F1FC)
     val blue200 = Color(0xFFCBDEFF)
@@ -173,14 +174,14 @@ object GmPalette {
     val grays = listOf(gray0, gray50, gray100, gray200, gray300, gray400, gray500, gray600, gray700, gray800, gray850, gray900)
 }
 
-internal val LocalGmColors = staticCompositionLocalOf { LightColors }
+internal val LocalCarVolfColors = staticCompositionLocalOf { LightColors }
 
 /** Status tones, the same six the web uses (src/components/carvolf/status-badge.tsx). */
 enum class Tone { Neutral, Info, Pending, Warning, Success, Error }
 
 data class ToneColors(val color: Color, val subtle: Color, val text: Color)
 
-fun GmColors.tone(tone: Tone): ToneColors = when (tone) {
+fun CarVolfColors.tone(tone: Tone): ToneColors = when (tone) {
     Tone.Neutral -> ToneColors(neutral, neutralSubtle, neutralText)
     Tone.Info -> ToneColors(info, infoSubtle, infoText)
     Tone.Pending -> ToneColors(pending, pendingSubtle, pendingText)

@@ -1,13 +1,35 @@
 package com.carvolf.carvolfbms.app.create
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -15,22 +37,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.carvolf.carvolfbms.app.ghostm.GmIcons
-import com.carvolf.carvolfbms.app.ghostm.GmTheme
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
-import com.carvolf.carvolfbms.app.ghostm.components.FieldKind
-import com.carvolf.carvolfbms.app.ghostm.components.GmBottomSheet
-import com.carvolf.carvolfbms.app.ghostm.components.GmButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
-import com.carvolf.carvolfbms.app.ghostm.components.GmIconButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
-import com.carvolf.carvolfbms.app.ghostm.components.GmOption
-import com.carvolf.carvolfbms.app.ghostm.components.GmSearchField
-import com.carvolf.carvolfbms.app.ghostm.components.GmSelectField
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import com.carvolf.carvolfbms.app.design.components.FieldKind
+import com.carvolf.carvolfbms.app.design.components.Option
+import com.carvolf.carvolfbms.app.design.components.SectionCard
+import com.carvolf.carvolfbms.app.design.components.SelectField
+import com.carvolf.carvolfbms.app.design.theme.Spacing
 import com.carvolf.carvolfbms.app.ui.formatQuantity
 import com.carvolf.carvolfbms.shared.api.CataloguePart
 import com.carvolf.carvolfbms.shared.api.CatalogueService
@@ -63,20 +76,20 @@ internal fun LinesEditor(
     allowServices: Boolean = true,
 ) {
     var picking by rememberSaveable { mutableStateOf<Picking?>(null) }
-    Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
         if (lines.isEmpty()) Text(
             "Add the services, parts and charges.",
-            style = GmType.body,
-            color = if (error != null) GmTheme.colors.errorText else GmTheme.colors.textMuted,
+            style = MaterialTheme.typography.bodyMedium,
+            color = if (error != null) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        if (error != null && lines.isNotEmpty()) Text(error, style = GmType.caption, color = GmTheme.colors.errorText)
+        if (error != null && lines.isNotEmpty()) Text(error, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
         lines.forEach { line ->
             LineCard(line, withQuantity(line.kind), errors[line.key], onChange = onChange, onRemove = { onRemove(line.key) })
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.control)) {
-            if (allowServices) GmButton("Service", onClick = { picking = Picking.Service }, variant = ButtonVariant.Outline, leadingIcon = GmIcons.Plus, modifier = Modifier.weight(1f))
-            GmButton("Part", onClick = { picking = Picking.Part }, variant = ButtonVariant.Outline, leadingIcon = GmIcons.Plus, modifier = Modifier.weight(1f))
-            GmButton("Charge", onClick = onAddCharge, variant = ButtonVariant.Outline, leadingIcon = GmIcons.Plus, modifier = Modifier.weight(1f))
+        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+            if (allowServices) AddButton("Service", onClick = { picking = Picking.Service }, modifier = Modifier.weight(1f))
+            AddButton("Part", onClick = { picking = Picking.Part }, modifier = Modifier.weight(1f))
+            AddButton("Charge", onClick = onAddCharge, modifier = Modifier.weight(1f))
         }
     }
     when (picking) {
@@ -100,35 +113,47 @@ internal fun LinesEditor(
     }
 }
 
+/** An outlined "+ [label]" button for adding a line. */
+@Composable
+private fun AddButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    OutlinedButton(onClick = onClick, modifier = modifier, contentPadding = ButtonDefaults.ButtonWithIconContentPadding) {
+        Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+        Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+        Text(label)
+    }
+}
+
 @Composable
 private fun LineCard(line: DraftLine, withQuantity: Boolean, error: String?, onChange: (DraftLine) -> Unit, onRemove: () -> Unit) {
-    GmCard(
+    SectionCard(
         compact = true,
         title = when (line.kind) {
             LineKind.Service -> if (line.fromCatalogue) "Service" else "Service (typed)"
             LineKind.Part -> if (line.fromCatalogue) "Part" else "Outside part"
             LineKind.Labour, LineKind.Other -> "Charge"
         },
-        headerAction = { GmIconButton(GmIcons.Trash, "Remove ${line.description.ifBlank { "line" }}", onClick = onRemove, size = ButtonSize.Small) },
+        headerAction = {
+            IconButton(onClick = onRemove) { Icon(Icons.Outlined.Delete, contentDescription = "Remove ${line.description.ifBlank { "line" }}") }
+        },
     ) {
-        Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
             if (line.kind == LineKind.Labour || line.kind == LineKind.Other) {
-                GmSelectField(
-                    options = listOf(GmOption(LineKind.Labour, LineKind.Labour.label), GmOption(LineKind.Other, LineKind.Other.label)),
+                SelectField(
+                    options = listOf(Option(LineKind.Labour, LineKind.Labour.label), Option(LineKind.Other, LineKind.Other.label)),
                     selected = line.kind,
                     onSelect = { onChange(line.copy(kind = it)) },
                     label = "Type",
                 )
             }
             if (line.fromCatalogue) {
-                Text(line.description, style = GmType.bodyLarge, color = GmTheme.colors.textPrimary)
+                Text(line.description, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
             } else {
                 BoundTextField(
                     line.description, { onChange(line.copy(description = it)) }, label = "Description", id = "${line.key}-d",
                     placeholder = if (line.kind == LineKind.Part) "Part name" else "e.g. Wheel alignment",
                 )
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.control), verticalAlignment = Alignment.Top) {
+            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), verticalAlignment = Alignment.Top) {
                 if (withQuantity) BoundTextField(
                     line.quantity, { onChange(line.copy(quantity = it)) }, label = "Qty", id = "${line.key}-q",
                     kind = FieldKind.Decimal, inputTransformation = DecimalOnly, modifier = Modifier.weight(0.8f),
@@ -137,9 +162,9 @@ private fun LineCard(line: DraftLine, withQuantity: Boolean, error: String?, onC
                     line.unitPrice, { onChange(line.copy(unitPrice = it)) }, label = "Price", id = "${line.key}-p",
                     kind = FieldKind.Decimal, inputTransformation = DecimalOnly, prefix = "₹", modifier = Modifier.weight(1.2f),
                 )
-                GmSelectField(GST_OPTIONS, line.taxRate, { onChange(line.copy(taxRate = it)) }, label = "GST", modifier = Modifier.weight(1f))
+                SelectField(GST_OPTIONS, line.taxRate, { onChange(line.copy(taxRate = it)) }, label = "GST", modifier = Modifier.weight(1f))
             }
-            if (error != null) Text(error, style = GmType.caption, color = GmTheme.colors.errorText)
+            if (error != null) Text(error, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
         }
     }
 }
@@ -147,24 +172,45 @@ private fun LineCard(line: DraftLine, withQuantity: Boolean, error: String?, onC
 private data class CatalogueItem(val id: String, val name: String, val detail: String)
 
 /** Search the catalogue and pick one item, or choose to type the line by hand (onPick(null)). */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun CataloguePicker(title: String, items: List<CatalogueItem>, typeLabel: String, onPick: (String?) -> Unit, onDismiss: () -> Unit) {
     val query = rememberTextFieldState()
-    GmBottomSheet(title, onDismiss = onDismiss) {
-        GmSearchField(query, placeholder = "Search by name or number")
-        val q = query.text.toString().trim()
-        val shown = items.filter { q.isEmpty() || it.name.contains(q, ignoreCase = true) || it.detail.contains(q, ignoreCase = true) }.take(50)
-        if (shown.isEmpty()) {
-            Text(if (items.isEmpty()) "Nothing in the catalogue yet." else "No match for \"$q\".", style = GmType.body, color = GmTheme.colors.textMuted)
-        } else {
-            // Takes what the sheet has left, so the Type button below stays on screen.
-            LazyColumn(Modifier.fillMaxWidth().weight(1f, fill = false)) {
-                items(shown, key = { it.id }) {
-                    GmListRow(title = it.name, description = it.detail, onClick = { onPick(it.id) })
-                    GmDivider()
+    ModalBottomSheet(onDismissRequest = onDismiss) {
+        Column(
+            Modifier.padding(horizontal = Spacing.md).padding(bottom = Spacing.lg),
+            verticalArrangement = Arrangement.spacedBy(Spacing.sm),
+        ) {
+            Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+            OutlinedTextField(
+                state = query,
+                modifier = Modifier.fillMaxWidth(),
+                placeholder = { Text("Search by name or number") },
+                leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
+                trailingIcon = if (query.text.isNotEmpty()) ({
+                    IconButton(onClick = { query.clearText() }) { Icon(Icons.Outlined.Close, contentDescription = "Clear search") }
+                }) else null,
+                keyboardOptions = FieldKind.Search.keyboardOptions,
+                lineLimits = TextFieldLineLimits.SingleLine,
+            )
+            val q = query.text.toString().trim()
+            val shown = items.filter { q.isEmpty() || it.name.contains(q, ignoreCase = true) || it.detail.contains(q, ignoreCase = true) }.take(50)
+            if (shown.isEmpty()) {
+                Text(if (items.isEmpty()) "Nothing in the catalogue yet." else "No match for \"$q\".", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            } else {
+                // Takes what the sheet has left, so the Type button below stays on screen.
+                LazyColumn(Modifier.fillMaxWidth().weight(1f, fill = false)) {
+                    items(shown, key = { it.id }) {
+                        ListItem(
+                            headlineContent = { Text(it.name) },
+                            supportingContent = { Text(it.detail) },
+                            modifier = Modifier.clickable { onPick(it.id) },
+                        )
+                        HorizontalDivider()
+                    }
                 }
             }
+            TextButton(onClick = { onPick(null) }, modifier = Modifier.fillMaxWidth()) { Text(typeLabel) }
         }
-        GmButton(typeLabel, onClick = { onPick(null) }, variant = ButtonVariant.Ghost, fullWidth = true)
     }
 }
