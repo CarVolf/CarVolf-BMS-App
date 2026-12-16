@@ -21,18 +21,9 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Inventory2
-import androidx.compose.material.icons.filled.CurrencyRupee
-import androidx.compose.material.icons.filled.Build
-import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Build
-import androidx.compose.material.icons.outlined.CurrencyRupee
-import androidx.compose.material.icons.outlined.Dashboard
 import androidx.compose.material.icons.outlined.ErrorOutline
-import androidx.compose.material.icons.outlined.Inventory2
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.CircularProgressIndicator
@@ -46,6 +37,16 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
 import com.carvolf.carvolfbms.app.design.components.AppNavigationBar
 import com.carvolf.carvolfbms.app.design.components.NavBarItem
+import com.carvolf.carvolfbms.app.design.components.NavHome
+import com.carvolf.carvolfbms.app.design.components.NavHomeFilled
+import com.carvolf.carvolfbms.app.design.components.NavClipboard
+import com.carvolf.carvolfbms.app.design.components.NavClipboardFilled
+import com.carvolf.carvolfbms.app.design.components.NavWallet
+import com.carvolf.carvolfbms.app.design.components.NavWalletFilled
+import com.carvolf.carvolfbms.app.design.components.NavBasket
+import com.carvolf.carvolfbms.app.design.components.NavBasketFilled
+import com.carvolf.carvolfbms.app.design.components.NavProfile
+import com.carvolf.carvolfbms.app.design.components.NavProfileFilled
 import com.carvolf.carvolfbms.app.design.components.OutlinedButton
 import androidx.compose.material3.Text
 import com.carvolf.carvolfbms.app.design.components.TextButton
@@ -131,19 +132,18 @@ import org.koin.compose.koinInject
  */
 private class Section(val item: NavBarItem, val route: Any, val module: ScopedModule? = null)
 
-private val DASHBOARD = Section(NavBarItem("Dashboard", Icons.Outlined.Dashboard, Icons.Filled.Dashboard), DashboardRoute, AppScope.DASHBOARD)
-private val JOBS = Section(NavBarItem("Job Cards", Icons.Outlined.Build, Icons.Filled.Build), JobsRoute)
-private val PAYMENTS = Section(NavBarItem("Payments", Icons.Outlined.CurrencyRupee, Icons.Filled.CurrencyRupee), PaymentsRoute, AppScope.PAYMENTS)
-private val INVENTORY_SECTION = Section(NavBarItem("Inventory", Icons.Outlined.Inventory2, Icons.Filled.Inventory2), InventoryRoute, AppScope.INVENTORY)
-private val PROFILE = Section(NavBarItem("Profile", Icons.Outlined.Person, Icons.Filled.Person), AccountRoute)
+private val DASHBOARD = Section(NavBarItem("Dashboard", NavHome, NavHomeFilled), DashboardRoute, AppScope.DASHBOARD)
+private val JOBS = Section(NavBarItem("Job Cards", NavClipboard, NavClipboardFilled), JobsRoute)
+private val PAYMENTS = Section(NavBarItem("Payments", NavWallet, NavWalletFilled), PaymentsRoute, AppScope.PAYMENTS)
+private val INVENTORY_SECTION = Section(NavBarItem("Inventory", NavBasket, NavBasketFilled), InventoryRoute, AppScope.INVENTORY)
+private val PROFILE = Section(NavBarItem("Profile", NavProfile, NavProfileFilled), AccountRoute)
 
 /**
  * Bottom-navigation tabs [access] allows, in order; every tab with sample data in demo mode (null access), which
  * has no session for Job Cards to read. Profile is never gated. Gate Pass and Settings open from Profile.
  */
 private fun tabsFor(access: Access?): List<Section> =
-    // Job Cards sits in the middle: it is the raised button of the navigation bar.
-    listOf(DASHBOARD, PAYMENTS, JOBS, INVENTORY_SECTION, PROFILE).filter { tab ->
+    listOf(DASHBOARD, JOBS, PAYMENTS, INVENTORY_SECTION, PROFILE).filter { tab ->
         when {
             tab === PROFILE -> true
             access == null -> tab !== JOBS
@@ -351,7 +351,6 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
             if (current >= 0) AppNavigationBar(
                 destinations = tabs.map { it.item },
                 selectedIndex = current,
-                raisedIndex = tabs.indexOf(JOBS).takeIf { it >= 0 },
                 onSelect = { index ->
                     nav.navigate(tabs[index].route) {
                         popUpTo(nav.graph.findStartDestination().id) { saveState = true }

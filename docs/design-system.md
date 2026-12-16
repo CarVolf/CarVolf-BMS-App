@@ -2,7 +2,8 @@
 
 The app is built with **official Material 3**: Jetpack Compose Material 3 (`androidx.compose.material3`), published for
 Kotlin Multiplatform by JetBrains as `org.jetbrains.compose.material3`, so the same components run on Android and iOS.
-Icons are the official **Material icons** (`org.jetbrains.compose.material:material-icons-extended`, Outlined style).
+Icons are the official **Material icons** (`org.jetbrains.compose.material:material-icons-extended`, Outlined style),
+except in the bottom navigation bar, which uses the navigation bar design's own Iconsax line icons (`NavIcons.kt`).
 
 CarVolf's own: the **colours** (light and dark, from the web's `packages/design-tokens/colors.css` in BMS-CarVolf), the
 **typeface** (SJ Pro, the web's), **buttons and text fields at the design system's size** (Figma "Button-CVG" and
@@ -60,6 +61,7 @@ Domain mappings stay outside: `app/ui/Status.kt` (status → label and tone, mir
 10. **Colour is never the only signal:** every status badge has a label; every alert has an icon and words.
 11. **`EmptyState` is a full-height block:** never inside a scrolling column. **Logo only through `BrandLogo`.**
 12. **Icons:** `Icons.Outlined.*` (and `Icons.AutoMirrored.Outlined.*` for arrows, logout, charts that point a way).
+    The one exception is the bottom navigation bar, whose icons come from its design (`design/components/NavIcons.kt`).
     Icon-only buttons always have a `contentDescription`.
 
 ## Colour
@@ -118,7 +120,7 @@ don't change.
 | `VehicleCard`, `CustomerCard`, `ServiceCard` | `OutlinedCard` | Record cards in lists |
 | `BrandLogo` | vector | The wordmark |
 | `Button`, `OutlinedButton`, `FilledTonalButton`, `TextButton` | Material's buttons | Same names and parameters as Material; defaults set to 48dp, 8dp corners, 16dp side padding (`ButtonWithIconPadding` with a leading icon) |
-| `AppNavigationBar(destinations, selectedIndex, onSelect, raisedIndex)` + `NavBarItem(label, icon, selectedIcon)` | `Surface`, `Icon`, `Text` | The bottom bar: a bump over one raised round primary button (Job Cards); the selected tab shows its filled icon and label in primary, the others an outlined grey icon |
+| `AppNavigationBar(destinations, selectedIndex, onSelect)` + `NavBarItem(label, icon, selectedIcon)` | `Canvas`, `Icon`, `Text` | The bottom bar, from the CarVolf navigation bar design: a 75dp pill; the selected tab rises into a 54dp bubble in a notch, its filled icon in primary, and the notch slides to the tab you choose; every tab shows its label, primary when selected. Icons are the design's (`NavIcons.kt`) |
 | `FieldKind` (`.keyboardOptions`, `.icon`) | – | Keyboard and leading icon per kind of text field (below) |
 
 ## Forms
@@ -140,8 +142,8 @@ don't change.
 
 Designed and checked at 360dp (phone), 600dp (small tablet: the gate and QC) and 840dp+. `AppScreen` caps content at
 840dp, forms at 560dp, dialogs at 480dp. `DataTable` is a table from 600dp and stacked rows below. `StatGrid` is two
-columns below 600dp, four from 600dp. Navigation is `AppNavigationBar` with up to five destinations (Dashboard, Payments,
-Job Cards in the raised middle button, Inventory, Profile); Gate Pass and Settings open from Profile with their own Back bar.
+columns below 600dp, four from 600dp. Navigation is `AppNavigationBar` with up to five destinations (Dashboard, Job Cards,
+Payments, Inventory, Profile); Gate Pass and Settings open from Profile with their own Back bar.
 
 ## Accessibility
 
