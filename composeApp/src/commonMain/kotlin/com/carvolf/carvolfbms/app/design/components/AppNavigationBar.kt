@@ -35,6 +35,9 @@ import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathOperation
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.draw.shadow
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
@@ -56,12 +59,15 @@ private val BarHeight = 75.dp
 private val BubbleRise = 24.5.dp
 private val BubbleSize = 54.dp
 private val IconTop = 19.dp
-private val SidePadding = 16.dp
+private val SidePadding = 8.dp
+/** The bar floats this far from the screen's sides and from the phone's navigation bar. */
+private val FloatMargin = 16.dp
 
 /**
- * The app's bottom navigation, from the CarVolf navigation bar design: a pill-shaped bar in the surface colour.
- * The selected destination rises into a round bubble that floats in a notch in the bar, its filled icon in
- * primary; the notch and bubble slide to the tab you choose. Every destination shows its label under its place
+ * The app's bottom navigation, from the CarVolf navigation bar design: a pill-shaped bar in the surface colour,
+ * floating [FloatMargin] from the screen's sides and the phone's navigation bar, with a soft shadow. The selected
+ * destination rises into a round primary bubble with a soft glow that floats in a notch in the bar, its filled icon
+ * in onPrimary; the notch and bubble slide to the tab you choose. Every destination shows its label under its place
  * in the bar, primary when selected. The bar draws above the phone's navigation bar, with that space below it.
  */
 @Composable
@@ -73,8 +79,8 @@ fun AppNavigationBar(
 ) {
     val colors = MaterialTheme.colorScheme
     val muted = colors.onSurfaceVariant.copy(alpha = 0.72f)
-    val edge = colors.outlineVariant
-    Column(modifier.fillMaxWidth()) {
+    val shadow = colors.scrim
+    Column(modifier.fillMaxWidth().padding(horizontal = FloatMargin)) {
         BoxWithConstraints(Modifier.fillMaxWidth().height(BubbleRise + BarHeight)) {
             val count = destinations.size.coerceAtLeast(1)
             val slot = (maxWidth - SidePadding * 2) / count
@@ -83,8 +89,12 @@ fun AppNavigationBar(
             val density = LocalDensity.current
             Canvas(Modifier.matchParentSize()) {
                 val bar = barShape(size.width, size.height, with(density) { center.toPx() }, density)
+                // A soft shadow under the bar: Android 11 can't cast one from a notched shape, so it's drawn as
+                // widening, fading strokes a little below the bar, then the bar on top.
+                translate(top = 2.dp.toPx()) {
+                    for (step in 1..4) drawPath(bar, shadow.copy(alpha = 0.05f), style = Stroke(width = (step * 3).dp.toPx()))
+                }
                 drawPath(bar, colors.surface)
-                drawPath(bar, edge, style = Stroke(width = 1.dp.toPx()))
             }
             // The bubble: the bar's colour, floating in the notch, with the selected tab's filled icon.
             if (selectedIndex in destinations.indices) {
@@ -92,10 +102,11 @@ fun AppNavigationBar(
                     Modifier
                         .offset(x = center - BubbleSize / 2)
                         .size(BubbleSize)
-                        .background(colors.surface, androidx.compose.foundation.shape.CircleShape),
+                        .shadow(12.dp, CircleShape, ambientColor = colors.primary, spotColor = colors.primary)
+                        .background(colors.primary, CircleShape),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(destinations[selectedIndex].selectedIcon, contentDescription = null, tint = colors.primary, modifier = Modifier.size(24.dp))
+                    Icon(destinations[selectedIndex].selectedIcon, contentDescription = null, tint = colors.onPrimary, modifier = Modifier.size(24.dp))
                 }
             }
             Row(
@@ -139,6 +150,7 @@ fun AppNavigationBar(
                 }
             }
         }
+        Spacer(Modifier.height(FloatMargin))
         Spacer(Modifier.fillMaxWidth().windowInsetsBottomHeight(WindowInsets.navigationBars))
     }
 }

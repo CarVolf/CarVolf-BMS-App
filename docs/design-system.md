@@ -120,7 +120,7 @@ don't change.
 | `VehicleCard`, `CustomerCard`, `ServiceCard` | `OutlinedCard` | Record cards in lists |
 | `BrandLogo` | vector | The wordmark |
 | `Button`, `OutlinedButton`, `FilledTonalButton`, `TextButton` | Material's buttons | Same names and parameters as Material; defaults set to 48dp, 8dp corners, 16dp side padding (`ButtonWithIconPadding` with a leading icon) |
-| `AppNavigationBar(destinations, selectedIndex, onSelect)` + `NavBarItem(label, icon, selectedIcon)` | `Canvas`, `Icon`, `Text` | The bottom bar, from the CarVolf navigation bar design: a 75dp pill; the selected tab rises into a 54dp bubble in a notch, its filled icon in primary, and the notch slides to the tab you choose; every tab shows its label, primary when selected. Icons are the design's (`NavIcons.kt`) |
+| `AppNavigationBar(destinations, selectedIndex, onSelect)` + `NavBarItem(label, icon, selectedIcon)` | `Canvas`, `Icon`, `Text` | The bottom bar, from the CarVolf navigation bar design: a 75dp pill floating 16dp from the sides and the phone's navigation bar, with a soft shadow; the selected tab rises into a 54dp primary bubble with a soft glow in a notch, its filled icon in white, and the notch slides to the tab you choose; every tab shows its label, primary when selected. Icons are the design's (`NavIcons.kt`) |
 | `FieldKind` (`.keyboardOptions`, `.icon`) | – | Keyboard and leading icon per kind of text field (below) |
 
 ## Forms
