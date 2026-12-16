@@ -19,8 +19,7 @@ import androidx.compose.material.icons.outlined.Group
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.StarOutline
 import androidx.compose.material3.BottomAppBar
-import com.carvolf.carvolfbms.app.design.components.ButtonWithIconPadding
-import com.carvolf.carvolfbms.app.design.components.Button
+import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -210,7 +209,7 @@ private fun CampaignManagementScreen() {
         // No "create campaign" screen exists in the design; the button has no destination yet.
         bottomBar = {
             BottomAppBar {
-                Button(onClick = {}, modifier = Modifier.weight(1f), contentPadding = ButtonWithIconPadding) {
+                Button(onClick = {}, modifier = Modifier.weight(1f), contentPadding = ButtonDefaults.ButtonWithIconContentPadding) {
                     Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                     Spacer(Modifier.size(ButtonDefaults.IconSpacing))
                     Text("Create Campaign")

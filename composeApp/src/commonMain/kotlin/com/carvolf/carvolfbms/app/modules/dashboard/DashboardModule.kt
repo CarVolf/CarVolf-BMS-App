@@ -63,10 +63,9 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
-import com.carvolf.carvolfbms.app.design.components.ButtonWithIconPadding
-import com.carvolf.carvolfbms.app.design.components.OutlinedButton
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
-import com.carvolf.carvolfbms.app.design.components.TextButton
+import androidx.compose.material3.TextButton
 import com.carvolf.carvolfbms.app.design.components.AppScreen
 import com.carvolf.carvolfbms.app.design.components.AppTabs
 import com.carvolf.carvolfbms.app.design.components.Avatar
@@ -219,7 +218,7 @@ private fun OverviewTab(nav: ModuleNav, o: Overview, period: OverviewPeriod) {
     if (operations.isNotEmpty()) SectionCard(title = "Quick Operations") {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
             operations.forEach { (label, icon, id) ->
-                OutlinedButton(onClick = { nav.open(id) }, contentPadding = ButtonWithIconPadding) {
+                OutlinedButton(onClick = { nav.open(id) }, contentPadding = ButtonDefaults.ButtonWithIconContentPadding) {
                     Icon(icon, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                     Spacer(Modifier.size(ButtonDefaults.IconSpacing))
                     Text(label)

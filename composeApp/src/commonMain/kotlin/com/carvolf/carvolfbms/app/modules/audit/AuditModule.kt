@@ -17,11 +17,10 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
-import com.carvolf.carvolfbms.app.design.components.ButtonWithIconPadding
-import com.carvolf.carvolfbms.app.design.components.OutlinedButton
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import com.carvolf.carvolfbms.app.design.components.TextButton
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -184,7 +183,7 @@ private fun ChangeHistoryScreen() {
                     headerAction = { StatusBadge(ch.field, Statuses.markerTone, Modifier.padding(end = Spacing.sm)) },
                     footer = {
                         IconText(Icons.Outlined.VerifiedUser, "State backup secure", Modifier.weight(1f))
-                        OutlinedButton(onClick = { confirmRevert = true }, contentPadding = ButtonWithIconPadding) {
+                        OutlinedButton(onClick = { confirmRevert = true }, contentPadding = ButtonDefaults.ButtonWithIconContentPadding) {
                             Icon(Icons.Outlined.History, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                             Spacer(Modifier.size(ButtonDefaults.IconSpacing))
                             Text("Revert")

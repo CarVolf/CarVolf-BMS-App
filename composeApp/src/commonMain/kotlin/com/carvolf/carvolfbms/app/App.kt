@@ -44,11 +44,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
-import com.carvolf.carvolfbms.app.design.components.AppNavigationBar
-import com.carvolf.carvolfbms.app.design.components.NavBarItem
-import com.carvolf.carvolfbms.app.design.components.OutlinedButton
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import com.carvolf.carvolfbms.app.design.components.TextButton
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -129,6 +129,9 @@ import org.koin.compose.koinInject
  * A top-level section: its bottom-navigation item, route, and the module screen it shows (null for the sections
  * with screens of their own).
  */
+/** A bottom-navigation destination: [icon] when not selected, [selectedIcon] (the filled version) when selected. */
+private class NavBarItem(val label: String, val icon: ImageVector, val selectedIcon: ImageVector)
+
 private class Section(val item: NavBarItem, val route: Any, val module: ScopedModule? = null)
 
 private val DASHBOARD = Section(NavBarItem("Dashboard", Icons.Outlined.Dashboard, Icons.Filled.Dashboard), DashboardRoute, AppScope.DASHBOARD)
@@ -348,18 +351,24 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
             )
         },
         bottomBar = {
-            if (current >= 0) AppNavigationBar(
-                destinations = tabs.map { it.item },
-                selectedIndex = current,
-                raisedIndex = tabs.indexOf(JOBS).takeIf { it >= 0 },
-                onSelect = { index ->
-                    nav.navigate(tabs[index].route) {
-                        popUpTo(nav.graph.findStartDestination().id) { saveState = true }
-                        launchSingleTop = true
-                        restoreState = true
-                    }
-                },
-            )
+            if (current >= 0) NavigationBar {
+                tabs.forEachIndexed { index, tab ->
+                    val selected = index == current
+                    NavigationBarItem(
+                        selected = selected,
+                        onClick = {
+                            nav.navigate(tab.route) {
+                                popUpTo(nav.graph.findStartDestination().id) { saveState = true }
+                                launchSingleTop = true
+                                restoreState = true
+                            }
+                        },
+                        // Material 3: the filled icon for the current destination, the outlined one for the rest.
+                        icon = { Icon(if (selected) tab.item.selectedIcon else tab.item.icon, contentDescription = null) },
+                        label = { Text(tab.item.label) },
+                    )
+                }
+            }
         },
     ) {
         if (startScreen != null) {

@@ -5,10 +5,9 @@ Kotlin Multiplatform by JetBrains as `org.jetbrains.compose.material3`, so the s
 Icons are the official **Material icons** (`org.jetbrains.compose.material:material-icons-extended`, Outlined style).
 
 CarVolf's own: the **colours** (light and dark, from the web's `packages/design-tokens/colors.css` in BMS-CarVolf), the
-**typeface** (SJ Pro, the web's), **buttons and text fields at the design system's size** (Figma "Button-CVG" and
-"Input-CVG": 8dp corners, buttons 48dp tall with 16dp side padding) and the **bottom navigation bar** (the CarVolf
-navigation bar design). Everything else (the type scale, other shapes and component sizes) is Material 3's default.
-Don't restyle a Material component beyond this.
+**typeface** (SJ Pro, the web's). Everything else (the type scale, shapes, component sizes and paddings) is Material
+3's default: buttons are Material's 40dp fully rounded buttons, text fields Material's 4dp-cornered outlined fields and
+the bottom bar Material's `NavigationBar`. Don't restyle a Material component.
 
 Reference: <https://m3.material.io> (guidelines) and the
 [Compose Material 3 API](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary).
@@ -28,7 +27,7 @@ Domain mappings stay outside: `app/ui/Status.kt` (status → label and tone, mir
 ## Rules
 
 1. **Use Material 3 components directly** in screens: `Button`, `OutlinedButton`, `FilledTonalButton`, `TextButton`
-   (imported from `design/components/Buttons.kt`: Material's own buttons with the design system's size and corners),
+   (from `androidx.compose.material3`; a leading icon uses `contentPadding = ButtonDefaults.ButtonWithIconContentPadding`),
    `IconButton`, `FloatingActionButton` / `ExtendedFloatingActionButton`, `Card` / `OutlinedCard`, `ListItem`,
    `HorizontalDivider`, `OutlinedTextField(state = …)`, `OutlinedSecureTextField`, `FilterChip`, `Checkbox`, `Switch`,
    `RadioButton`, `PrimaryTabRow` / `PrimaryScrollableTabRow` + `Tab`, `SingleChoiceSegmentedButtonRow`,
@@ -117,8 +116,6 @@ don't change.
 | `DataTable(items, columns, key, onRowClick, compactRow)` + `TableColumn`, `CellAlign` | `Row`s | Real table from 600dp, stacked rows on phones |
 | `VehicleCard`, `CustomerCard`, `ServiceCard` | `OutlinedCard` | Record cards in lists |
 | `BrandLogo` | vector | The wordmark |
-| `Button`, `OutlinedButton`, `FilledTonalButton`, `TextButton` | Material's buttons | Same names and parameters as Material; defaults set to 48dp, 8dp corners, 16dp side padding (`ButtonWithIconPadding` with a leading icon) |
-| `AppNavigationBar(destinations, selectedIndex, onSelect, raisedIndex)` + `NavBarItem(label, icon, selectedIcon)` | `Surface`, `Icon`, `Text` | The bottom bar: a bump over one raised round primary button (Job Cards); the selected tab shows its filled icon and label in primary, the others an outlined grey icon |
 | `FieldKind` (`.keyboardOptions`, `.icon`) | – | Keyboard and leading icon per kind of text field (below) |
 
 ## Forms
@@ -140,8 +137,8 @@ don't change.
 
 Designed and checked at 360dp (phone), 600dp (small tablet: the gate and QC) and 840dp+. `AppScreen` caps content at
 840dp, forms at 560dp, dialogs at 480dp. `DataTable` is a table from 600dp and stacked rows below. `StatGrid` is two
-columns below 600dp, four from 600dp. Navigation is `AppNavigationBar` with up to five destinations (Dashboard, Payments,
-Job Cards in the raised middle button, Inventory, Profile); Gate Pass and Settings open from Profile with their own Back bar.
+columns below 600dp, four from 600dp. Navigation is Material's `NavigationBar` with up to five destinations (Dashboard,
+Payments, Job Cards, Inventory, Profile; the current one shows its filled icon, the others outlined); Gate Pass and Settings open from Profile with their own Back bar.
 
 ## Accessibility
 

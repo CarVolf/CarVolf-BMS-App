@@ -14,8 +14,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material.icons.outlined.LocalShipping
 import androidx.compose.material.icons.outlined.QrCodeScanner
-import com.carvolf.carvolfbms.app.design.components.ButtonWithIconPadding
-import com.carvolf.carvolfbms.app.design.components.Button
+import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -79,7 +78,7 @@ fun GatePassListScreen(
     Column(Modifier.fillMaxSize()) {
         ScreenTopBar("Gate Pass", onBack = onBack, actions = {
             if (canScan) {
-                Button(onClick = onScan, modifier = Modifier.padding(end = Spacing.sm), contentPadding = ButtonWithIconPadding) {
+                Button(onClick = onScan, modifier = Modifier.padding(end = Spacing.sm), contentPadding = ButtonDefaults.ButtonWithIconContentPadding) {
                     Icon(Icons.Outlined.QrCodeScanner, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                     Spacer(Modifier.size(ButtonDefaults.IconSpacing))
                     Text("Scan")
