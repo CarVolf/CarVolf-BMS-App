@@ -24,7 +24,8 @@ import androidx.compose.material.icons.outlined.Phone
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.BottomAppBar
-import androidx.compose.material3.Button
+import com.carvolf.carvolfbms.app.design.components.ButtonWithIconPadding
+import com.carvolf.carvolfbms.app.design.components.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FloatingActionButton
@@ -33,10 +34,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import com.carvolf.carvolfbms.app.design.components.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.carvolf.carvolfbms.app.design.components.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
@@ -158,7 +159,7 @@ private fun CustomerItem(cu: Customer, onClick: (() -> Unit)? = null) = Customer
 /** An outlined bottom-bar button with a leading icon. The designs give these no destination yet. */
 @Composable
 private fun IconLabelButton(label: String, icon: ImageVector, modifier: Modifier) {
-    OutlinedButton(onClick = {}, modifier = modifier, contentPadding = ButtonDefaults.ButtonWithIconContentPadding) {
+    OutlinedButton(onClick = {}, modifier = modifier, contentPadding = ButtonWithIconPadding) {
         Icon(icon, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
         Spacer(Modifier.size(ButtonDefaults.IconSpacing))
         Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis)

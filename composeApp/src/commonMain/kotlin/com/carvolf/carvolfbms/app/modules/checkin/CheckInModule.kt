@@ -24,14 +24,15 @@ import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.BottomAppBar
-import androidx.compose.material3.Button
+import com.carvolf.carvolfbms.app.design.components.ButtonWithIconPadding
+import com.carvolf.carvolfbms.app.design.components.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import com.carvolf.carvolfbms.app.design.components.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -125,7 +126,7 @@ private fun DriverDashboardScreen() {
                         headerAction = { StatusBadge(AssignmentStatus, a.status, Modifier.padding(end = Spacing.sm)) },
                         footer = {
                             Text("Scheduled: ${a.time}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
-                            OutlinedButton(onClick = {}, contentPadding = ButtonDefaults.ButtonWithIconContentPadding) {
+                            OutlinedButton(onClick = {}, contentPadding = ButtonWithIconPadding) {
                                 Icon(Icons.Outlined.Place, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                                 Spacer(Modifier.size(ButtonDefaults.IconSpacing))
                                 Text("Directions")

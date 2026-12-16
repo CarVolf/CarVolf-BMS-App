@@ -18,17 +18,18 @@ import androidx.compose.material.icons.outlined.Speed
 import androidx.compose.material.icons.outlined.VerifiedUser
 import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.BottomAppBar
-import androidx.compose.material3.Button
+import com.carvolf.carvolfbms.app.design.components.ButtonWithIconPadding
+import com.carvolf.carvolfbms.app.design.components.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import com.carvolf.carvolfbms.app.design.components.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.carvolf.carvolfbms.app.design.components.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -143,7 +144,7 @@ private fun RepairRequestCard(r: RepairRequest) {
         },
         footer = if (decision == "pending") ({
             TextButton(onClick = { decision = "rejected" }) { Text("Decline") }
-            OutlinedButton(onClick = { decision = "approved" }, contentPadding = ButtonDefaults.ButtonWithIconContentPadding) {
+            OutlinedButton(onClick = { decision = "approved" }, contentPadding = ButtonWithIconPadding) {
                 Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                 Spacer(Modifier.size(ButtonDefaults.IconSpacing))
                 Text("Approve")
@@ -235,7 +236,7 @@ private fun QcChecklistScreen() {
                     supportingContent = { Text("Uploaded", maxLines = 1) },
                     leadingContent = { IconTile(Icons.Outlined.CheckCircle, tone = Tone.Success) },
                 )
-                OutlinedButton(onClick = {}, modifier = Modifier.fillMaxWidth(), contentPadding = ButtonDefaults.ButtonWithIconContentPadding) {
+                OutlinedButton(onClick = {}, modifier = Modifier.fillMaxWidth(), contentPadding = ButtonWithIconPadding) {
                     Icon(Icons.Outlined.PhotoCamera, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                     Spacer(Modifier.size(ButtonDefaults.IconSpacing))
                     Text("Upload Photo")
@@ -365,12 +366,12 @@ private fun VehicleHandoverScreen() {
             }
             SectionCard(title = "Handover Photographic Evidence") {
                 Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
-                    OutlinedButton(onClick = {}, modifier = Modifier.weight(1f), contentPadding = ButtonDefaults.ButtonWithIconContentPadding) {
+                    OutlinedButton(onClick = {}, modifier = Modifier.weight(1f), contentPadding = ButtonWithIconPadding) {
                         Icon(Icons.Outlined.PhotoCamera, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                         Spacer(Modifier.size(ButtonDefaults.IconSpacing))
                         Text("Front View")
                     }
-                    OutlinedButton(onClick = {}, modifier = Modifier.weight(1f), contentPadding = ButtonDefaults.ButtonWithIconContentPadding) {
+                    OutlinedButton(onClick = {}, modifier = Modifier.weight(1f), contentPadding = ButtonWithIconPadding) {
                         Icon(Icons.Outlined.PhotoCamera, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                         Spacer(Modifier.size(ButtonDefaults.IconSpacing))
                         Text("Rear View")

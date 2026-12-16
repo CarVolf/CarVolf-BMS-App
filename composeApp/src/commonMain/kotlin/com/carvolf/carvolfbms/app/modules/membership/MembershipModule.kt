@@ -16,9 +16,10 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import com.carvolf.carvolfbms.app.design.components.ButtonWithIconPadding
+import com.carvolf.carvolfbms.app.design.components.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.carvolf.carvolfbms.app.design.components.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -115,7 +116,7 @@ private fun MembershipPlansScreen() {
                     onClick = { nav.open("17.3") },
                     footer = {
                         TextButton(onClick = {}) { Text("Deactivate") }
-                        OutlinedButton(onClick = {}, contentPadding = ButtonDefaults.ButtonWithIconContentPadding) {
+                        OutlinedButton(onClick = {}, contentPadding = ButtonWithIconPadding) {
                             Icon(Icons.Outlined.Edit, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                             Spacer(Modifier.size(ButtonDefaults.IconSpacing))
                             Text("Edit")

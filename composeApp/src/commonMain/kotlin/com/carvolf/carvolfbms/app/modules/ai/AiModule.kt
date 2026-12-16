@@ -22,16 +22,17 @@ import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Psychology
 import androidx.compose.material.icons.outlined.VerifiedUser
 import androidx.compose.material.icons.outlined.WarningAmber
-import androidx.compose.material3.Button
+import com.carvolf.carvolfbms.app.design.components.ButtonWithIconPadding
+import com.carvolf.carvolfbms.app.design.components.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import com.carvolf.carvolfbms.app.design.components.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.carvolf.carvolfbms.app.design.components.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -235,7 +236,7 @@ private fun AiCostEstimationScreen() {
                 SelectField(ESTIMATE_VEHICLES, vehicle, { vehicle = it }, label = "Select Vehicle")
                 SelectField(ESTIMATE_SERVICES, service, { service = it }, label = "Service")
             }
-            Button(onClick = {}, modifier = Modifier.fillMaxWidth(), contentPadding = ButtonDefaults.ButtonWithIconContentPadding) {
+            Button(onClick = {}, modifier = Modifier.fillMaxWidth(), contentPadding = ButtonWithIconPadding) {
                 Icon(Icons.Outlined.AutoAwesome, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                 Spacer(Modifier.size(ButtonDefaults.IconSpacing))
                 Text("Generate AI Estimate")
@@ -283,7 +284,7 @@ private fun PartsRecommendationScreen() {
                     headerAction = { StatusBadge(PartFit, p.fit, Modifier.padding(end = Spacing.sm)) },
                     footer = {
                         if (inStock) {
-                            OutlinedButton(onClick = {}, contentPadding = ButtonDefaults.ButtonWithIconContentPadding) {
+                            OutlinedButton(onClick = {}, contentPadding = ButtonWithIconPadding) {
                                 Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                                 Spacer(Modifier.size(ButtonDefaults.IconSpacing))
                                 Text("Add to Job Card")

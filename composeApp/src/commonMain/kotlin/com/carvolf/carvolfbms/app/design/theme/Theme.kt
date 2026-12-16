@@ -1,6 +1,7 @@
 package com.carvolf.carvolfbms.app.design.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
@@ -11,6 +12,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 import com.carvolf.carvolfbms.shared.brand.BrandColor
 
 /**
@@ -26,7 +28,7 @@ fun CarVolfTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () 
     val colors = if (dark) DarkColors else LightColors
     val typography = carVolfTypography(sjProFamily())
     CompositionLocalProvider(LocalCarVolfColors provides colors) {
-        MaterialTheme(colorScheme = colors.toColorScheme(), typography = typography, shapes = Shapes(), content = content)
+        MaterialTheme(colorScheme = colors.toColorScheme(), typography = typography, shapes = CarVolfShapes, content = content)
     }
 }
 
@@ -44,6 +46,12 @@ fun CarVolfBrandTheme(brandColor: String?, content: @Composable () -> Unit) {
         MaterialTheme(colorScheme = colors.toColorScheme(), typography = MaterialTheme.typography, shapes = MaterialTheme.shapes, content = content)
     }
 }
+
+/**
+ * Material 3's shapes with the design system's 8dp corners on text fields (extraSmall), so inputs match the
+ * buttons (design/components/Buttons.kt) instead of Material's squarer 4dp.
+ */
+internal val CarVolfShapes = Shapes(extraSmall = RoundedCornerShape(8.dp))
 
 /** CarVolf colours Material 3 has no role for: `MaterialTheme.carVolf.success`, `.plateBackground`, `.chart1`… */
 val MaterialTheme.carVolf: CarVolfColors

@@ -21,6 +21,11 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Inventory2
+import androidx.compose.material.icons.filled.CurrencyRupee
+import androidx.compose.material.icons.filled.Build
+import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Build
@@ -39,11 +44,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.OutlinedButton
+import com.carvolf.carvolfbms.app.design.components.AppNavigationBar
+import com.carvolf.carvolfbms.app.design.components.NavBarItem
+import com.carvolf.carvolfbms.app.design.components.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.carvolf.carvolfbms.app.design.components.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -124,23 +129,21 @@ import org.koin.compose.koinInject
  * A top-level section: its bottom-navigation item, route, and the module screen it shows (null for the sections
  * with screens of their own).
  */
-/** One bottom-navigation destination. */
-private data class NavItem(val label: String, val icon: ImageVector)
+private class Section(val item: NavBarItem, val route: Any, val module: ScopedModule? = null)
 
-private class Section(val item: NavItem, val route: Any, val module: ScopedModule? = null)
-
-private val DASHBOARD = Section(NavItem("Dashboard", Icons.Outlined.Dashboard), DashboardRoute, AppScope.DASHBOARD)
-private val JOBS = Section(NavItem("Job Cards", Icons.Outlined.Build), JobsRoute)
-private val PAYMENTS = Section(NavItem("Payments", Icons.Outlined.CurrencyRupee), PaymentsRoute, AppScope.PAYMENTS)
-private val INVENTORY_SECTION = Section(NavItem("Inventory", Icons.Outlined.Inventory2), InventoryRoute, AppScope.INVENTORY)
-private val PROFILE = Section(NavItem("Profile", Icons.Outlined.Person), AccountRoute)
+private val DASHBOARD = Section(NavBarItem("Dashboard", Icons.Outlined.Dashboard, Icons.Filled.Dashboard), DashboardRoute, AppScope.DASHBOARD)
+private val JOBS = Section(NavBarItem("Job Cards", Icons.Outlined.Build, Icons.Filled.Build), JobsRoute)
+private val PAYMENTS = Section(NavBarItem("Payments", Icons.Outlined.CurrencyRupee, Icons.Filled.CurrencyRupee), PaymentsRoute, AppScope.PAYMENTS)
+private val INVENTORY_SECTION = Section(NavBarItem("Inventory", Icons.Outlined.Inventory2, Icons.Filled.Inventory2), InventoryRoute, AppScope.INVENTORY)
+private val PROFILE = Section(NavBarItem("Profile", Icons.Outlined.Person, Icons.Filled.Person), AccountRoute)
 
 /**
  * Bottom-navigation tabs [access] allows, in order; every tab with sample data in demo mode (null access), which
  * has no session for Job Cards to read. Profile is never gated. Gate Pass and Settings open from Profile.
  */
 private fun tabsFor(access: Access?): List<Section> =
-    listOf(DASHBOARD, JOBS, PAYMENTS, INVENTORY_SECTION, PROFILE).filter { tab ->
+    // Job Cards sits in the middle: it is the raised button of the navigation bar.
+    listOf(DASHBOARD, PAYMENTS, JOBS, INVENTORY_SECTION, PROFILE).filter { tab ->
         when {
             tab === PROFILE -> true
             access == null -> tab !== JOBS
@@ -345,22 +348,18 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
             )
         },
         bottomBar = {
-            if (current >= 0) NavigationBar {
-                tabs.forEachIndexed { index, tab ->
-                    NavigationBarItem(
-                        selected = index == current,
-                        onClick = {
-                            nav.navigate(tabs[index].route) {
-                                popUpTo(nav.graph.findStartDestination().id) { saveState = true }
-                                launchSingleTop = true
-                                restoreState = true
-                            }
-                        },
-                        icon = { Icon(tab.item.icon, contentDescription = null) },
-                        label = { Text(tab.item.label) },
-                    )
-                }
-            }
+            if (current >= 0) AppNavigationBar(
+                destinations = tabs.map { it.item },
+                selectedIndex = current,
+                raisedIndex = tabs.indexOf(JOBS).takeIf { it >= 0 },
+                onSelect = { index ->
+                    nav.navigate(tabs[index].route) {
+                        popUpTo(nav.graph.findStartDestination().id) { saveState = true }
+                        launchSingleTop = true
+                        restoreState = true
+                    }
+                },
+            )
         },
     ) {
         if (startScreen != null) {
