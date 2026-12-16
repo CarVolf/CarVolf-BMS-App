@@ -23,11 +23,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Build
-import androidx.compose.material.icons.outlined.CurrencyRupee
-import androidx.compose.material.icons.outlined.Dashboard
 import androidx.compose.material.icons.outlined.ErrorOutline
-import androidx.compose.material.icons.outlined.Inventory2
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.CircularProgressIndicator
@@ -39,8 +35,18 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
+import com.carvolf.carvolfbms.app.design.components.AppNavigationBar
+import com.carvolf.carvolfbms.app.design.components.NavBarItem
+import com.carvolf.carvolfbms.app.design.components.NavHome
+import com.carvolf.carvolfbms.app.design.components.NavHomeFilled
+import com.carvolf.carvolfbms.app.design.components.NavClipboard
+import com.carvolf.carvolfbms.app.design.components.NavClipboardFilled
+import com.carvolf.carvolfbms.app.design.components.NavWallet
+import com.carvolf.carvolfbms.app.design.components.NavWalletFilled
+import com.carvolf.carvolfbms.app.design.components.NavBasket
+import com.carvolf.carvolfbms.app.design.components.NavBasketFilled
+import com.carvolf.carvolfbms.app.design.components.NavProfile
+import com.carvolf.carvolfbms.app.design.components.NavProfileFilled
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -124,16 +130,13 @@ import org.koin.compose.koinInject
  * A top-level section: its bottom-navigation item, route, and the module screen it shows (null for the sections
  * with screens of their own).
  */
-/** One bottom-navigation destination. */
-private data class NavItem(val label: String, val icon: ImageVector)
+private class Section(val item: NavBarItem, val route: Any, val module: ScopedModule? = null)
 
-private class Section(val item: NavItem, val route: Any, val module: ScopedModule? = null)
-
-private val DASHBOARD = Section(NavItem("Dashboard", Icons.Outlined.Dashboard), DashboardRoute, AppScope.DASHBOARD)
-private val JOBS = Section(NavItem("Job Cards", Icons.Outlined.Build), JobsRoute)
-private val PAYMENTS = Section(NavItem("Payments", Icons.Outlined.CurrencyRupee), PaymentsRoute, AppScope.PAYMENTS)
-private val INVENTORY_SECTION = Section(NavItem("Inventory", Icons.Outlined.Inventory2), InventoryRoute, AppScope.INVENTORY)
-private val PROFILE = Section(NavItem("Profile", Icons.Outlined.Person), AccountRoute)
+private val DASHBOARD = Section(NavBarItem("Dashboard", NavHome, NavHomeFilled), DashboardRoute, AppScope.DASHBOARD)
+private val JOBS = Section(NavBarItem("Job Cards", NavClipboard, NavClipboardFilled), JobsRoute)
+private val PAYMENTS = Section(NavBarItem("Payments", NavWallet, NavWalletFilled), PaymentsRoute, AppScope.PAYMENTS)
+private val INVENTORY_SECTION = Section(NavBarItem("Inventory", NavBasket, NavBasketFilled), InventoryRoute, AppScope.INVENTORY)
+private val PROFILE = Section(NavBarItem("Profile", NavProfile, NavProfileFilled), AccountRoute)
 
 /**
  * Bottom-navigation tabs [access] allows, in order; every tab with sample data in demo mode (null access), which
@@ -283,7 +286,7 @@ private fun AppHeader(
 }
 
 /**
- * The signed-in app: the tabs [access] allows along the bottom ([NavigationBar]). Each tab draws its own title bar;
+ * The signed-in app: the tabs [access] allows along the bottom ([AppNavigationBar]). Each tab draws its own title bar;
  * screens opened from a tab (a job card, a module's other screens, Gate Pass and Settings from Profile, the GP
  * Scanner) cover the bar with their own Back bar. [access] is null only in demo mode, which shows the module tabs
  * with sample data and lists every other module's screens under Profile.
@@ -326,6 +329,8 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
 
     AppScreen(
         systemBarInsets = false,
+        // The navigation bar floats: pages run behind it, transparent around it.
+        drawBehindBottomBar = current >= 0,
         topBar = {
             AppHeader(
                 userName = userName,
@@ -345,22 +350,17 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
             )
         },
         bottomBar = {
-            if (current >= 0) NavigationBar {
-                tabs.forEachIndexed { index, tab ->
-                    NavigationBarItem(
-                        selected = index == current,
-                        onClick = {
-                            nav.navigate(tabs[index].route) {
-                                popUpTo(nav.graph.findStartDestination().id) { saveState = true }
-                                launchSingleTop = true
-                                restoreState = true
-                            }
-                        },
-                        icon = { Icon(tab.item.icon, contentDescription = null) },
-                        label = { Text(tab.item.label) },
-                    )
-                }
-            }
+            if (current >= 0) AppNavigationBar(
+                destinations = tabs.map { it.item },
+                selectedIndex = current,
+                onSelect = { index ->
+                    nav.navigate(tabs[index].route) {
+                        popUpTo(nav.graph.findStartDestination().id) { saveState = true }
+                        launchSingleTop = true
+                        restoreState = true
+                    }
+                },
+            )
         },
     ) {
         if (startScreen != null) {

@@ -2,11 +2,14 @@
 
 The app is built with **official Material 3**: Jetpack Compose Material 3 (`androidx.compose.material3`), published for
 Kotlin Multiplatform by JetBrains as `org.jetbrains.compose.material3`, so the same components run on Android and iOS.
-Icons are the official **Material icons** (`org.jetbrains.compose.material:material-icons-extended`, Outlined style).
+Icons are the official **Material icons** (`org.jetbrains.compose.material:material-icons-extended`, Outlined style),
+except in the bottom navigation bar, which uses the navigation bar design's own Iconsax line icons (`NavIcons.kt`).
 
-Only two things are CarVolf's own: the **colours** (light and dark, from the web's `packages/design-tokens/colors.css`
-in BMS-CarVolf) and the **typeface** (SJ Pro, the web's). Shapes, the type scale, component sizes and paddings are
-Material 3's defaults. Don't restyle a Material component to look like something else.
+CarVolf's own: the **colours** (light and dark, from the web's `packages/design-tokens/colors.css` in BMS-CarVolf), the
+**typeface** (SJ Pro, the web's) and the **bottom navigation bar** (`AppNavigationBar`, the CarVolf navigation bar
+design). Everything else (the type scale, shapes, component sizes and paddings) is Material 3's default: buttons are
+Material's 40dp fully rounded buttons and text fields Material's 4dp-cornered outlined fields. Don't restyle a Material
+component.
 
 Reference: <https://m3.material.io> (guidelines) and the
 [Compose Material 3 API](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary).
@@ -25,11 +28,12 @@ Domain mappings stay outside: `app/ui/Status.kt` (status → label and tone, mir
 
 ## Rules
 
-1. **Use Material 3 components directly** in screens: `Button`, `OutlinedButton`, `FilledTonalButton`, `TextButton`,
+1. **Use Material 3 components directly** in screens: `Button`, `OutlinedButton`, `FilledTonalButton`, `TextButton`
+   (from `androidx.compose.material3`; a leading icon uses `contentPadding = ButtonDefaults.ButtonWithIconContentPadding`),
    `IconButton`, `FloatingActionButton` / `ExtendedFloatingActionButton`, `Card` / `OutlinedCard`, `ListItem`,
    `HorizontalDivider`, `OutlinedTextField(state = …)`, `OutlinedSecureTextField`, `FilterChip`, `Checkbox`, `Switch`,
    `RadioButton`, `PrimaryTabRow` / `PrimaryScrollableTabRow` + `Tab`, `SingleChoiceSegmentedButtonRow`,
-   `NavigationBar`, `TopAppBar`, `DropdownMenu` + `DropdownMenuItem`, `AlertDialog`, `ModalBottomSheet`,
+   `TopAppBar`, `DropdownMenu` + `DropdownMenuItem`, `AlertDialog`, `ModalBottomSheet`,
    `SnackbarHost`, `LinearProgressIndicator`, `CircularProgressIndicator`, `PullToRefreshBox`.
 2. **Don't wrap a Material component just to rename it.** An app composable in `design/components` exists only when
    Material 3 has no component for the job (a number plate, a status badge, a chart) or when the same arrangement of
@@ -57,6 +61,7 @@ Domain mappings stay outside: `app/ui/Status.kt` (status → label and tone, mir
 10. **Colour is never the only signal:** every status badge has a label; every alert has an icon and words.
 11. **`EmptyState` is a full-height block:** never inside a scrolling column. **Logo only through `BrandLogo`.**
 12. **Icons:** `Icons.Outlined.*` (and `Icons.AutoMirrored.Outlined.*` for arrows, logout, charts that point a way).
+    The one exception is the bottom navigation bar, whose icons come from its design (`design/components/NavIcons.kt`).
     Icon-only buttons always have a `contentDescription`.
 
 ## Colour
@@ -114,6 +119,7 @@ don't change.
 | `DataTable(items, columns, key, onRowClick, compactRow)` + `TableColumn`, `CellAlign` | `Row`s | Real table from 600dp, stacked rows on phones |
 | `VehicleCard`, `CustomerCard`, `ServiceCard` | `OutlinedCard` | Record cards in lists |
 | `BrandLogo` | vector | The wordmark |
+| `AppNavigationBar(destinations, selectedIndex, onSelect)` + `NavBarItem(label, icon, selectedIcon)` | `Canvas`, `Icon`, `Text` | The bottom bar, from the CarVolf navigation bar design: a full-width 75dp bar with 12dp top corners sitting flush on the phone's navigation area (filled in the bar's colour), pages scrolling behind its bump, with a soft 6% shadow; the selected tab rises into a 54dp primary bubble with a soft glow in a notch, its filled icon in white, and the notch slides to the tab you choose; only the selected tab shows its label, the others their line icon. Screens drawn behind it keep `LocalBottomBarClearance` clear at their end. Icons are the design's (`NavIcons.kt`) |
 | `FieldKind` (`.keyboardOptions`, `.icon`) | – | Keyboard and leading icon per kind of text field (below) |
 
 ## Forms
@@ -135,8 +141,8 @@ don't change.
 
 Designed and checked at 360dp (phone), 600dp (small tablet: the gate and QC) and 840dp+. `AppScreen` caps content at
 840dp, forms at 560dp, dialogs at 480dp. `DataTable` is a table from 600dp and stacked rows below. `StatGrid` is two
-columns below 600dp, four from 600dp. Navigation is a `NavigationBar` with up to five destinations (Dashboard, Job
-Cards, Payments, Inventory, Profile); Gate Pass and Settings open from Profile with their own Back bar.
+columns below 600dp, four from 600dp. Navigation is `AppNavigationBar` with up to five destinations (Dashboard, Job Cards,
+Payments, Inventory, Profile); Gate Pass and Settings open from Profile with their own Back bar.
 
 ## Accessibility
 
