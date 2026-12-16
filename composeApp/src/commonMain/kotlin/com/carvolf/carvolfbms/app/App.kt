@@ -44,9 +44,9 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.carvolf.carvolfbms.app.account.AccountScreen
-import com.carvolf.carvolfbms.app.create.CreateEstimateScreen
-import com.carvolf.carvolfbms.app.create.CreateInvoiceScreen
-import com.carvolf.carvolfbms.app.create.CreateJobCardScreen
+import com.carvolf.carvolfbms.app.create.CreateEstimateSheet
+import com.carvolf.carvolfbms.app.create.CreateInvoiceSheet
+import com.carvolf.carvolfbms.app.create.CreateJobCardSheet
 import com.carvolf.carvolfbms.app.ghostm.GhostMTheme
 import com.carvolf.carvolfbms.app.ghostm.GmBrandTheme
 import com.carvolf.carvolfbms.app.ghostm.GmIcons
@@ -100,9 +100,9 @@ import org.koin.compose.koinInject
 @Serializable data object GatePassRoute
 @Serializable data class GateRoute(val number: String = "")
 @Serializable data class ModuleScreenRoute(val id: String)
-@Serializable data object NewJobCardRoute
-@Serializable data object NewEstimateRoute
-@Serializable data object NewInvoiceRoute
+
+/** What a create sheet is making; it opens over the current screen ([Main]), not as a screen of its own. */
+private enum class Creating { JobCard, Estimate, Invoice }
 
 /**
  * A top-level section: its bottom-navigation item, route, and the module screen it shows (null for the sections
@@ -282,6 +282,7 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
     val newJobCard = access != null && AppScope.canCreateJobCard(access)
     val newEstimate = access != null && AppScope.canCreateEstimate(access)
     val newInvoice = access != null && AppScope.canCreateInvoice(access)
+    var creating by rememberSaveable { mutableStateOf<Creating?>(null) }
     val scope = rememberCoroutineScope()
     val auth = koinInject<AuthRepository>()
     val me by auth.current.collectAsStateWithLifecycle()
@@ -316,9 +317,9 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
                 onLogout = { profileMenu = false; confirmLogout = true },
                 logoutLabel = if (me != null) "Sign Out" else "Exit Demo",
                 creates = listOfNotNull(
-                    if (newJobCard) "New Job Card" to { nav.navigate(NewJobCardRoute) } else null,
-                    if (newEstimate) "New Estimate" to { nav.navigate(NewEstimateRoute) } else null,
-                    if (newInvoice) "New Counter Sale" to { nav.navigate(NewInvoiceRoute) } else null,
+                    if (newJobCard) "New Job Card" to { creating = Creating.JobCard } else null,
+                    if (newEstimate) "New Estimate" to { creating = Creating.Estimate } else null,
+                    if (newInvoice) "New Counter Sale" to { creating = Creating.Invoice } else null,
                 ),
             )
         },
@@ -356,7 +357,7 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
                 if (INVENTORY_SECTION in tabs) composable<InventoryRoute> { moduleTab(INVENTORY_SECTION) }
                 if (JOBS in tabs) {
                     composable<JobsRoute> {
-                        JobCardsScreen(onOpen = { nav.navigate(JobCardRoute(it)) }, onCreate = if (newJobCard) ({ nav.navigate(NewJobCardRoute) }) else null)
+                        JobCardsScreen(onOpen = { nav.navigate(JobCardRoute(it)) }, onCreate = if (newJobCard) ({ creating = Creating.JobCard }) else null)
                     }
                     composable<JobCardRoute> { JobCardScreen(id = it.toRoute<JobCardRoute>().id, onBack = back) }
                 }
@@ -372,14 +373,6 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
                     GateScreen(onBack = back, startNumber = it.toRoute<GateRoute>().number)
                 }
                 if (settings) composable<SettingsRoute> { AppSettingsScreen(onBack = back) }
-                if (newJobCard) composable<NewJobCardRoute> {
-                    CreateJobCardScreen(onBack = back, onCreated = { id, _ ->
-                        // The new job card replaces the form, so Back returns to where New was pressed.
-                        if (JOBS in tabs) nav.navigate(JobCardRoute(id)) { popUpTo<NewJobCardRoute> { inclusive = true } } else back()
-                    })
-                }
-                if (newEstimate) composable<NewEstimateRoute> { CreateEstimateScreen(onBack = back) }
-                if (newInvoice) composable<NewInvoiceRoute> { CreateInvoiceScreen(onBack = back) }
                 composable<AccountRoute> {
                     GmPage(topBar = { GmTopBar(PROFILE.item.label) }, systemBarInsets = false) {
                         AccountScreen(
@@ -396,6 +389,17 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
                     ModuleScreenHost(id = it.toRoute<ModuleScreenRoute>().id, onOpen = openScreen, onBack = back, canOpen = canOpen, live = access != null)
                 }
             }
+        }
+        // Create flows open as sheets over the screen they were started from.
+        val closeSheet = { creating = null }
+        when (creating) {
+            Creating.JobCard -> if (newJobCard) CreateJobCardSheet(onDismiss = closeSheet, onCreated = { id, _ ->
+                closeSheet()
+                if (JOBS in tabs) nav.navigate(JobCardRoute(id))
+            })
+            Creating.Estimate -> if (newEstimate) CreateEstimateSheet(onDismiss = closeSheet)
+            Creating.Invoice -> if (newInvoice) CreateInvoiceSheet(onDismiss = closeSheet)
+            null -> Unit
         }
     }
 }

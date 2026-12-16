@@ -15,7 +15,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.carvolf.carvolfbms.app.ghostm.components.GmAlert
-import com.carvolf.carvolfbms.app.ghostm.components.GmBottomSheet
+import com.carvolf.carvolfbms.app.ghostm.components.GmFormSheet
 import com.carvolf.carvolfbms.app.ghostm.components.FieldKind
 import com.carvolf.carvolfbms.app.create.BoundTextField
 import com.carvolf.carvolfbms.app.create.DecimalOnly
@@ -25,7 +25,6 @@ import com.carvolf.carvolfbms.shared.api.CreatePartBody
 import com.carvolf.carvolfbms.shared.api.PART_TYPES
 import com.carvolf.carvolfbms.shared.api.PART_UNITS
 import com.carvolf.carvolfbms.shared.api.rights
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.remember
 import com.carvolf.carvolfbms.app.ghostm.components.GmErrorState
@@ -313,8 +312,20 @@ private fun AddPartSheet(form: AddPartState, branch: String?, onSave: (CreatePar
     var taxRate by rememberSaveable { mutableStateOf("1800") }
     var opening by rememberSaveable { mutableStateOf("") }
     val errors = form.fieldErrors
-    GmBottomSheet("Add Part", onDismiss = onDismiss) {
-        Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
+    val dirty = listOf(name, number, selling, purchase, opening).any { it.isNotBlank() }
+    GmFormSheet(
+        "Add Part",
+        onDismiss = onDismiss,
+        unsaved = if (dirty) "part" else null,
+        actions = {
+            GmButton(
+                "Add Part",
+                onClick = { onSave(CreatePartBody.universal(name, number, type, unit, taxRate, selling, purchase, opening)) },
+                size = ButtonSize.Large, loading = form.saving, modifier = Modifier.weight(1f),
+            )
+        },
+    ) {
+        GmPageColumn {
             form.error?.let { GmAlert(it, tone = Tone.Error) }
             BoundTextField(name, { name = it; onTyped("name") }, label = "Part name", required = true, placeholder = "e.g. Cabin air filter", error = errors["name"])
             BoundTextField(
@@ -347,11 +358,6 @@ private fun AddPartSheet(form: AddPartState, branch: String?, onSave: (CreatePar
                 style = GmType.caption, color = GmTheme.colors.textMuted,
             )
         }
-        GmButton(
-            "Add Part",
-            onClick = { onSave(CreatePartBody.universal(name, number, type, unit, taxRate, selling, purchase, opening)) },
-            size = ButtonSize.Large, loading = form.saving, fullWidth = true,
-        )
     }
 }
 

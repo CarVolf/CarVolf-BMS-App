@@ -38,6 +38,8 @@ Domain mappings that use the system stay outside it: `app/ui/Status.kt` (job and
 8. **Logo only through `BrandLogo`.**
 9. **Before adding a component**, check the showcase and this file. If one is close, add a parameter. A new component goes in `components/`, takes data and callbacks (no view models, no API types), and is added to the showcase in the same change.
 10. **No one-off abstractions.** A component exists because two screens need it.
+11. **Icons are Lucide, always.** Only `GmIcons` (Lucide path data); never `Icons.*` from Material or a drawable. A missing icon is copied from lucide.dev into `GmIcons`.
+12. **Creating opens a sheet.** Every create or add flow (job card, estimate, counter sale, part, lead, vehicle…) is a `GmFormSheet` over the screen it was started from, never a screen of its own. Short pickers and one-field forms are a `GmBottomSheet`. A create sheet's view models are scoped to it (`CreateSheetScope`), so each New starts empty.
 
 ## Tokens
 
@@ -154,7 +156,8 @@ Z-order needs no tokens in Compose: dialogs, sheets, menus and toasts are window
 | `GmAlert` | `.cn-alert` | `tone`, `title`, `action`; errors and warnings are announced |
 | `GmEmptyState`, `GmErrorState`, `GmLoadingState` | `.cn-empty` | one sentence and the one next action; scrollable so pull to refresh works |
 | `GmDialog`, `GmConfirmDialog` | `.cn-dialog-*`, alert dialog | title names the object; `destructive` |
-| `GmBottomSheet` | Sheet | phone form of the web's drawer |
+| `GmBottomSheet` | Sheet | phone form of the web's drawer; short pickers and one-field forms |
+| `GmFormSheet` | Sheet (form) | every create flow: nearly full height, header with `title`/`subtitle`, Close and optional `onBack` (a step), scrolling content, `actions` pinned above the keyboard. Not dragged closed; while `unsaved` is set ("job card"), closing asks "Discard this job card?" first |
 | `GmToastHost` | `.cn-toast` | through `GmPage(toasts = …)` |
 | `GmPage`, `GmPageColumn`, `GmActionBar` | page layout | top bar, bottom bar, toasts; content capped at 840dp and centred |
 | `BrandLogo` | `<Logo>` | follows light/dark |

@@ -21,6 +21,8 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -50,6 +52,7 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmAvatar
 import com.carvolf.carvolfbms.app.ghostm.components.GmAvatarGroup
 import com.carvolf.carvolfbms.app.ghostm.components.GmBarChart
 import com.carvolf.carvolfbms.app.ghostm.components.GmBottomSheet
+import com.carvolf.carvolfbms.app.ghostm.components.GmFormSheet
 import com.carvolf.carvolfbms.app.ghostm.components.GmButton
 import com.carvolf.carvolfbms.app.ghostm.components.GmButtonRow
 import com.carvolf.carvolfbms.app.ghostm.components.GmCard
@@ -562,6 +565,7 @@ private fun Feedback(toasts: SnackbarHostState) {
     var dialog by rememberSaveable { mutableStateOf(false) }
     var destructive by rememberSaveable { mutableStateOf(false) }
     var sheet by rememberSaveable { mutableStateOf(false) }
+    var formSheet by rememberSaveable { mutableStateOf(false) }
     GmSection("Alerts", description = "Inline messages. Form errors stay under their field.") {
         GmAlert("Odometer reading is lower than at the last visit.", tone = Tone.Warning, title = "Check the Odometer")
         GmAlert("Estimate approved by the customer.", tone = Tone.Success)
@@ -582,6 +586,7 @@ private fun Feedback(toasts: SnackbarHostState) {
             GmButton("Open Confirmation", onClick = { dialog = true }, variant = ButtonVariant.Outline, fullWidth = true)
             GmButton("Open Destructive Confirmation", onClick = { destructive = true }, variant = ButtonVariant.Outline, fullWidth = true)
             GmButton("Open Bottom Sheet", onClick = { sheet = true }, variant = ButtonVariant.Outline, fullWidth = true)
+            GmButton("Open Form Sheet", onClick = { formSheet = true }, variant = ButtonVariant.Outline, fullWidth = true)
             GmButton("Show Toast", onClick = { scope.launch { toasts.showSnackbar("Work started on JC-0019.") } }, variant = ButtonVariant.Outline, fullWidth = true)
         }
     }
@@ -597,5 +602,20 @@ private fun Feedback(toasts: SnackbarHostState) {
         var who by remember { mutableStateOf<String?>("deepak") }
         GmRadioGroup(listOf(GmOption("deepak", "Deepak Yadav"), GmOption("ravi", "Ravi Kumar"), GmOption("test", "Test Technician")), who, { who = it }, label = null)
         GmButton("Assign", onClick = { sheet = false }, size = ButtonSize.Large, fullWidth = true)
+    }
+    if (formSheet) {
+        var name by rememberSaveable { mutableStateOf("") }
+        GmFormSheet(
+            "New Lead",
+            onDismiss = { formSheet = false },
+            unsaved = if (name.isNotBlank()) "lead" else null,
+            actions = { GmButton("Save Lead", onClick = { formSheet = false }, size = ButtonSize.Large, modifier = Modifier.weight(1f)) },
+        ) {
+            GmPageColumn {
+                val field = rememberTextFieldState()
+                LaunchedEffect(field) { snapshotFlow { field.text.toString() }.collect { name = it } }
+                GmTextField(field, label = "Customer name", required = true)
+            }
+        }
     }
 }

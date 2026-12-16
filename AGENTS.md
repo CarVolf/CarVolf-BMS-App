@@ -57,8 +57,10 @@ The short version:
    web's `status.ts`. A group the web doesn't have yet is a `localStatusGroup` and should be added to the web.
 5. Destructive actions (delete, deactivate, archive, cancel, revert, disconnect) open a `GmConfirmDialog` first.
 6. `GmEmptyState` is a full-height lazy list: never put it inside `GmPageColumn`'s scroll.
-7. Icons come from `GmIcons` (Lucide). A new component goes in `ghostm/components/`, the showcase
-   (`GhostMScreen.kt`) and `docs/design-system.md` in the same change.
+7. Icons are always Lucide, from `GmIcons`; never Material `Icons.*` or drawables. A new component goes in
+   `ghostm/components/`, the showcase (`GhostMScreen.kt`) and `docs/design-system.md` in the same change.
+8. Creating anything (job card, estimate, counter sale, part, lead, vehicle…) opens a `GmFormSheet` over the current
+   screen, never a screen or route of its own.
 
 ## Git
 

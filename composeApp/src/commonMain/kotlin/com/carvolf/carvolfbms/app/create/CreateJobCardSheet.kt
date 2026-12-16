@@ -16,9 +16,9 @@ import com.carvolf.carvolfbms.app.ghostm.GmTheme
 import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
 import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
 import com.carvolf.carvolfbms.app.ghostm.components.FieldKind
-import com.carvolf.carvolfbms.app.ghostm.components.GmActionBar
 import com.carvolf.carvolfbms.app.ghostm.components.GmAlert
 import com.carvolf.carvolfbms.app.ghostm.components.GmButton
+import com.carvolf.carvolfbms.app.ghostm.components.GmFormSheet
 import com.carvolf.carvolfbms.app.ghostm.components.GmCard
 import com.carvolf.carvolfbms.app.ghostm.components.GmConfirmDialog
 import com.carvolf.carvolfbms.app.ghostm.components.GmDateField
@@ -28,14 +28,12 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmFieldGroup
 import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
 import com.carvolf.carvolfbms.app.ghostm.components.GmLoadingState
 import com.carvolf.carvolfbms.app.ghostm.components.GmOption
-import com.carvolf.carvolfbms.app.ghostm.components.GmPage
 import com.carvolf.carvolfbms.app.ghostm.components.GmPageColumn
 import com.carvolf.carvolfbms.app.ghostm.components.GmPlate
 import com.carvolf.carvolfbms.app.ghostm.components.GmSearchField
 import com.carvolf.carvolfbms.app.ghostm.components.GmSection
 import com.carvolf.carvolfbms.app.ghostm.components.GmSelectField
 import com.carvolf.carvolfbms.app.ghostm.components.GmSpinner
-import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
 import com.carvolf.carvolfbms.app.ghostm.components.DigitsOnly
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
@@ -52,24 +50,30 @@ import com.carvolf.carvolfbms.shared.api.VehicleOption
 import org.koin.compose.viewmodel.koinViewModel
 
 /**
- * Create Job Card, as the web's: the vehicle, the visit, then its services, parts and charges. Opens the Job ID and
- * its job card at the chosen branch; inventory parts reserve stock. [onCreated] gets the new job card's id.
+ * Create Job Card, as the web's, in a [GmFormSheet] over the screen it was started from: the vehicle, the visit,
+ * then its services, parts and charges. Opens the Job ID and its job card at the chosen branch; inventory parts
+ * reserve stock. [onCreated] gets the new job card's id.
  */
 @Composable
-fun CreateJobCardScreen(onBack: () -> Unit, onCreated: (id: String, message: String?) -> Unit, viewModel: CreateJobCardViewModel = koinViewModel()) {
+fun CreateJobCardSheet(onDismiss: () -> Unit, onCreated: (id: String, message: String?) -> Unit) {
+    CreateSheetScope { JobCardSheet(onDismiss, onCreated) }
+}
+
+@Composable
+private fun JobCardSheet(onDismiss: () -> Unit, onCreated: (id: String, message: String?) -> Unit, viewModel: CreateJobCardViewModel = koinViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val options by viewModel.options.collectAsStateWithLifecycle()
     val lineOptions by viewModel.lineOptions.collectAsStateWithLifecycle()
     LaunchedEffect(state.createdId) { state.createdId?.let { onCreated(it, state.createdMessage) } }
     val loaded = options.data
 
-    GmPage(
-        topBar = { GmTopBar("New Job Card", onBack = onBack) },
-        bottomBar = {
-            if (loaded != null) GmActionBar {
-                GmButton("Create Job Card", onClick = { viewModel.create() }, size = ButtonSize.Large, loading = state.saving, modifier = Modifier.weight(1f))
-            }
-        },
+    GmFormSheet(
+        "New Job Card",
+        onDismiss = onDismiss,
+        unsaved = with(state.form) { vehicle != null || odometer.isNotBlank() || workRequested.isNotBlank() || lines.isNotEmpty() }.let { if (it) "job card" else null },
+        actions = if (loaded != null) ({
+            GmButton("Create Job Card", onClick = { viewModel.create() }, size = ButtonSize.Large, loading = state.saving, modifier = Modifier.weight(1f))
+        }) else null,
     ) {
         when {
             loaded == null && options.loading -> GmLoadingState()
