@@ -26,11 +26,6 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.foundation.layout.calculateStartPadding
-import androidx.compose.foundation.layout.calculateEndPadding
-import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.runtime.compositionLocalOf
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -61,44 +56,25 @@ fun AppScreen(
     floatingActionButton: @Composable () -> Unit = {},
     snackbarHostState: SnackbarHostState? = null,
     systemBarInsets: Boolean = true,
-    drawBehindBottomBar: Boolean = false,
     content: @Composable (PaddingValues) -> Unit,
 ) {
-    // Room a floating bottom bar further out takes over this screen (see drawBehindBottomBar): kept clear for the
-    // floating action button, snackbars and the end of the content.
-    val clearance = LocalBottomBarClearance.current
     Scaffold(
         modifier = modifier,
         topBar = topBar,
         bottomBar = bottomBar,
-        floatingActionButton = { Box(Modifier.padding(bottom = clearance)) { floatingActionButton() } },
-        snackbarHost = { snackbarHostState?.let { SnackbarHost(it, Modifier.padding(bottom = clearance)) } },
+        floatingActionButton = floatingActionButton,
+        snackbarHost = { snackbarHostState?.let { SnackbarHost(it) } },
         containerColor = MaterialTheme.colorScheme.background,
         contentColor = MaterialTheme.colorScheme.onBackground,
         contentWindowInsets = if (systemBarInsets) WindowInsets.navigationBars.only(WindowInsetsSides.Bottom) else WindowInsets(0),
     ) { padding ->
-        val layoutDirection = LocalLayoutDirection.current
-        val bottomBarHeight = padding.calculateBottomPadding()
-        // Drawing behind the bottom bar: the content runs to the bottom of the screen, under the (floating,
-        // transparent-around) bar, and screens inside keep the bar's height clear at their end.
-        val contentPadding = if (drawBehindBottomBar) {
-            PaddingValues(start = padding.calculateStartPadding(layoutDirection), top = padding.calculateTopPadding(), end = padding.calculateEndPadding(layoutDirection))
-        } else padding
-        CompositionLocalProvider(LocalBottomBarClearance provides if (drawBehindBottomBar) bottomBarHeight else clearance) {
-            Box(Modifier.fillMaxSize().padding(contentPadding), contentAlignment = Alignment.TopCenter) {
-                Box(Modifier.widthIn(max = Widths.content).fillMaxSize()) {
-                    content(PaddingValues(start = Spacing.screen, top = Spacing.screen, end = Spacing.screen, bottom = Spacing.screen + LocalBottomBarClearance.current))
-                }
+        Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
+            Box(Modifier.widthIn(max = Widths.content).fillMaxSize()) {
+                content(PaddingValues(Spacing.screen))
             }
         }
     }
 }
-
-/**
- * The height of a floating bottom bar that the screen draws behind ([AppScreen]'s drawBehindBottomBar): scrolling
- * content adds it at its end so the last item can scroll clear of the bar. Zero elsewhere.
- */
-val LocalBottomBarClearance = compositionLocalOf { 0.dp }
 
 /**
  * A scrolling screen body: [Spacing.screen] margins, [Spacing.section] between children. For long lists use a
@@ -119,7 +95,7 @@ fun ScreenColumn(
                     start = Spacing.screen,
                     top = Spacing.screen,
                     end = Spacing.screen,
-                    bottom = (if (fabClearance) FabClearance else Spacing.screen) + LocalBottomBarClearance.current,
+                    bottom = if (fabClearance) FabClearance else Spacing.screen,
                 ),
             verticalArrangement = Arrangement.spacedBy(Spacing.section),
             content = content,

@@ -22,7 +22,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.carvolf.carvolfbms.app.design.components.FabClearance
-import com.carvolf.carvolfbms.app.design.components.LocalBottomBarClearance
 import com.carvolf.carvolfbms.app.design.components.AppTabs
 import com.carvolf.carvolfbms.app.design.components.EmptyState
 import com.carvolf.carvolfbms.app.design.components.ErrorState
@@ -68,7 +67,7 @@ fun JobCardsScreen(onOpen: (String) -> Unit, onCreate: (() -> Unit)? = null, vie
                     )
                     else -> LazyColumn(
                         Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(start = Spacing.screen, top = Spacing.screen, end = Spacing.screen, bottom = (if (onCreate != null) FabClearance else Spacing.screen) + LocalBottomBarClearance.current),
+                        contentPadding = PaddingValues(start = Spacing.screen, top = Spacing.screen, end = Spacing.screen, bottom = if (onCreate != null) FabClearance else Spacing.screen),
                         verticalArrangement = Arrangement.spacedBy(Spacing.section),
                     ) {
                         state.error?.let { item { InlineAlert(it, tone = Tone.Error) } }
@@ -79,7 +78,7 @@ fun JobCardsScreen(onOpen: (String) -> Unit, onCreate: (() -> Unit)? = null, vie
         }
         // Only with job_sheets create, as the web's Create Job Card button.
         if (onCreate != null) {
-            FloatingActionButton(onClick = onCreate, modifier = Modifier.align(Alignment.BottomEnd).padding(bottom = LocalBottomBarClearance.current).padding(Spacing.screen)) {
+            FloatingActionButton(onClick = onCreate, modifier = Modifier.align(Alignment.BottomEnd).padding(Spacing.screen)) {
                 Icon(Icons.Outlined.Add, contentDescription = "New job card")
             }
         }
