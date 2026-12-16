@@ -57,6 +57,8 @@ data class NavBarItem(val label: String, val icon: ImageVector, val selectedIcon
  * with their centre 31dp below the bar's top; labels sit under them.
  */
 private val BarHeight = 75.dp
+/** The bar's corners: 12dp, a rounded rectangle rather than a pill. */
+private val BarCorner = 12.dp
 private val BubbleRise = 24.5.dp
 private val BubbleSize = 54.dp
 private val IconTop = 19.dp
@@ -65,11 +67,11 @@ private val SidePadding = 8.dp
 private val FloatMargin = 16.dp
 
 /**
- * The app's bottom navigation, from the CarVolf navigation bar design: a pill-shaped bar in the surface colour,
+ * The app's bottom navigation, from the CarVolf navigation bar design: a bar with 12dp corners in the surface colour,
  * floating [FloatMargin] from the screen's sides and the phone's navigation bar, with a soft shadow. The selected
  * destination rises into a round primary bubble with a soft glow that floats in a notch in the bar, its filled icon
- * in onPrimary; the notch and bubble slide to the tab you choose. Every destination shows its label under its place
- * in the bar, primary when selected. The bar draws above the phone's navigation bar, with that space below it.
+ * in onPrimary; the notch and bubble slide to the tab you choose. Only the selected destination shows its label, in
+ * primary, under its place in the bar; the others show their line icon alone. The bar draws above the phone's navigation bar, with that space below it.
  */
 @Composable
 fun AppNavigationBar(
@@ -89,10 +91,10 @@ fun AppNavigationBar(
             val density = LocalDensity.current
             Canvas(Modifier.matchParentSize()) {
                 val bar = barShape(size.width, size.height, with(density) { center.toPx() }, density)
-                // A soft shadow under the bar: Android 11 can't cast one from a notched shape, so it's drawn as
+                // A soft shadow under the bar, 6% black at its darkest: Android 11 can't cast one from a notched shape, so it's drawn as
                 // widening, fading strokes a little below the bar, then the bar on top.
                 translate(top = 2.dp.toPx()) {
-                    for (step in 1..12) drawPath(bar, Color.Black.copy(alpha = 0.006f), style = Stroke(width = (step * 2).dp.toPx()))
+                    for (step in 1..6) drawPath(bar, Color.Black.copy(alpha = 0.01f), style = Stroke(width = (step * 3).dp.toPx()))
                 }
                 drawPath(bar, colors.surface)
             }
@@ -135,17 +137,20 @@ fun AppNavigationBar(
                             .padding(top = IconTop),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-                        // The selected icon lives in the bubble; its place keeps the label in line with the others.
-                        Box(Modifier.size(24.dp)) {
-                            if (!selected) Icon(destination.icon, contentDescription = null, tint = muted, modifier = Modifier.size(24.dp))
+                        if (selected) {
+                            // The selected icon lives in the bubble; only the selected tab shows its label, here.
+                            Spacer(Modifier.size(24.dp))
+                            Text(
+                                destination.label,
+                                style = MaterialTheme.typography.labelMedium,
+                                color = colors.primary,
+                                maxLines = 1,
+                                modifier = Modifier.padding(top = 4.dp),
+                            )
+                        } else {
+                            // Icon only, centred in the bar.
+                            Icon(destination.icon, contentDescription = null, tint = muted, modifier = Modifier.padding(top = 6.5.dp).size(24.dp))
                         }
-                        Text(
-                            destination.label,
-                            style = MaterialTheme.typography.labelMedium,
-                            color = if (selected) colors.primary else muted,
-                            maxLines = 1,
-                            modifier = Modifier.padding(top = 4.dp),
-                        )
                     }
                 }
             }
@@ -156,13 +161,13 @@ fun AppNavigationBar(
 }
 
 /**
- * The bar: a pill [BarHeight] tall along the bottom of the area, minus the notch around [center]. The notch is the
+ * The bar: a rounded rectangle ([BarCorner]) [BarHeight] tall along the bottom of the area, minus the notch around [center]. The notch is the
  * design's curve: 34dp deep and about 103dp wide, its shoulders easing into the bar's top. Cutting it out of the
- * pill keeps both right when the selected tab sits near a rounded end.
+ * rectangle keeps both right when the selected tab sits near a corner.
  */
 private fun barShape(width: Float, height: Float, center: Float, density: Density): Path = with(density) {
     val top = height - BarHeight.toPx()
-    val radius = BarHeight.toPx() / 2
+    val radius = BarCorner.toPx()
     val pill = Path().apply { addRoundRect(RoundRect(0f, top, width, height, CornerRadius(radius, radius))) }
     fun x(dx: Float) = center + dx.dp.toPx()
     fun y(dy: Float) = top + dy.dp.toPx()
