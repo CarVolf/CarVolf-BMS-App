@@ -1,5 +1,6 @@
 package com.carvolf.carvolfbms.app.design.components
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -21,7 +22,6 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
@@ -31,17 +31,15 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.carvolf.carvolfbms.app.design.theme.carVolf
 
@@ -52,6 +50,8 @@ data class NavBarItem(val label: String, val icon: ImageVector, val selectedIcon
 private val BarHeight = 75.dp
 private val BumpHeight = 32.dp
 private val RaisedSize = 56.dp
+/** The raised button's top, from the top of the bump (the design's 10dp). */
+private val RaisedTop = 10.dp
 private val NavIconSize = 24.dp
 
 /**
@@ -69,41 +69,40 @@ fun AppNavigationBar(
     raisedIndex: Int? = null,
 ) {
     val colors = MaterialTheme.colorScheme
-    BoxWithConstraints(modifier.fillMaxWidth()) {
-        val slot = maxWidth / destinations.size.coerceAtLeast(1)
-        val bumpCenter = raisedIndex?.let { slot * it + slot / 2 }
-        Box(Modifier.fillMaxWidth().height(BarHeight + BumpHeight)) {
-            // The bar, with its bump, casting a soft shadow upwards.
-            Surface(
-                modifier = Modifier.fillMaxWidth().fillMaxHeight(),
-                shape = BumpShape(bumpCenter),
-                color = colors.surface,
-                shadowElevation = 8.dp,
-            ) {}
+    val edge = colors.outlineVariant
+    // The bar and its bump, then the phone's own navigation-bar space below it in the same colour.
+    Column(modifier.fillMaxWidth()) {
+        BoxWithConstraints(Modifier.fillMaxWidth().height(BarHeight + BumpHeight)) {
+            val slot = maxWidth / destinations.size.coerceAtLeast(1)
+            val bumpCenter = raisedIndex?.let { slot * it + slot / 2 }
+            val density = LocalDensity.current
+            Canvas(Modifier.matchParentSize()) {
+                val top = barPath(size.width, size.height, bumpCenter?.let { with(density) { it.toPx() } }, this, closed = false)
+                val fill = barPath(size.width, size.height, bumpCenter?.let { with(density) { it.toPx() } }, this, closed = true)
+                drawPath(fill, colors.surface)
+                drawPath(top, edge, style = Stroke(width = 1.dp.toPx()))
+            }
             Row(
                 Modifier.fillMaxWidth().height(BarHeight).align(Alignment.BottomCenter).selectableGroup(),
                 verticalAlignment = Alignment.Top,
             ) {
                 destinations.forEachIndexed { index, destination ->
-                    val selected = index == selectedIndex
                     if (index == raisedIndex) {
                         Box(Modifier.weight(1f))
                     } else {
-                        SideItem(destination, selected, onClick = { onSelect(index) }, modifier = Modifier.weight(1f))
+                        SideItem(destination, index == selectedIndex, onClick = { onSelect(index) }, modifier = Modifier.weight(1f))
                     }
                 }
             }
             if (raisedIndex != null && bumpCenter != null) {
-                val destination = destinations[raisedIndex]
-                val selected = raisedIndex == selectedIndex
                 RaisedItem(
-                    destination, selected, onClick = { onSelect(raisedIndex) },
-                    modifier = Modifier.offset(x = bumpCenter - RaisedSize / 2, y = 10.dp),
+                    destinations[raisedIndex], raisedIndex == selectedIndex, onClick = { onSelect(raisedIndex) },
+                    modifier = Modifier.offset(x = bumpCenter - RaisedSize / 2, y = RaisedTop),
                 )
             }
         }
+        Spacer(Modifier.fillMaxWidth().background(colors.surface).windowInsetsBottomHeight(WindowInsets.navigationBars))
     }
-    Spacer(Modifier.fillMaxWidth().background(colors.surface).windowInsetsBottomHeight(WindowInsets.navigationBars))
 }
 
 @Composable
@@ -157,37 +156,28 @@ private fun RaisedItem(destination: NavBarItem, selected: Boolean, onClick: () -
 }
 
 /**
- * The bar's outline: a flat top [BumpHeight] below the shape's top edge, rising in a smooth bump centred on
- * [center] around the raised button (the curve of the design, 96dp wide). No bump when [center] is null.
+ * The bar's outline, from the design: a flat top [BumpHeight] below the top of the area, rising in a smooth bump
+ * (96dp wide, 32dp high) centred on [center] around the raised button. Open: just the top edge, for the hairline.
+ * Closed: the whole filled shape. No bump when [center] is null.
  */
-private class BumpShape(private val center: Dp?) : Shape {
-    override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
-        val path = Path()
-        with(density) {
-            val top = BumpHeight.toPx()
-            if (center == null) {
-                path.moveTo(0f, top)
-                path.lineTo(size.width, top)
-            } else {
-                // Design coordinates relative to the bump centre: peak at (0, 0), shoulders ending at ±48.3 on the bar top (32).
-                val cx = if (layoutDirection == LayoutDirection.Ltr) center.toPx() else size.width - center.toPx()
-                fun x(dx: Float) = cx + dx.dp.toPx()
-                fun y(dy: Float) = dy.dp.toPx()
-                path.moveTo(0f, top)
-                path.lineTo(x(-48.316f), top)
-                path.cubicTo(x(-41.179f), y(32f), x(-35.44f), y(26.422f), x(-32.27f), y(20.028f))
-                path.cubicTo(x(-26.385f), y(8.159f), x(-14.146f), 0f, x(0f), 0f)
-                path.cubicTo(x(14.146f), 0f, x(26.385f), y(8.159f), x(32.27f), y(20.028f))
-                path.cubicTo(x(35.44f), y(26.422f), x(41.179f), y(32f), x(48.316f), y(32f))
-                path.lineTo(size.width, top)
-            }
-            path.lineTo(size.width, size.height)
-            path.lineTo(0f, size.height)
-            path.close()
-        }
-        return Outline.Generic(path)
+private fun barPath(width: Float, height: Float, center: Float?, density: Density, closed: Boolean): Path = with(density) {
+    val path = Path()
+    val top = BumpHeight.toPx()
+    path.moveTo(0f, top)
+    if (center != null) {
+        fun x(dx: Float) = center + dx.dp.toPx()
+        fun y(dy: Float) = dy.dp.toPx()
+        path.lineTo(x(-48.316f), top)
+        path.cubicTo(x(-41.179f), y(32f), x(-35.44f), y(26.422f), x(-32.27f), y(20.028f))
+        path.cubicTo(x(-26.385f), y(8.159f), x(-14.146f), 0f, x(0f), 0f)
+        path.cubicTo(x(14.146f), 0f, x(26.385f), y(8.159f), x(32.27f), y(20.028f))
+        path.cubicTo(x(35.44f), y(26.422f), x(41.179f), y(32f), x(48.316f), y(32f))
     }
-
-    override fun equals(other: Any?) = other is BumpShape && other.center == center
-    override fun hashCode() = center.hashCode()
+    path.lineTo(width, top)
+    if (closed) {
+        path.lineTo(width, height)
+        path.lineTo(0f, height)
+        path.close()
+    }
+    path
 }
