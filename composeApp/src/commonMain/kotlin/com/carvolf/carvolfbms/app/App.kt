@@ -117,11 +117,13 @@ private val INVENTORY_SECTION = Section(GmNavItem("Inventory", GmIcons.Package),
 private val PROFILE = Section(GmNavItem("Profile", GmIcons.User), AccountRoute)
 
 /**
- * Bottom-navigation tabs [access] allows, in order; every tab with sample data in demo mode (null access), which
- * has no session for Job Cards to read. Profile is never gated. Gate Pass and Settings open from Profile.
+ * Bottom-navigation tabs [access] allows, in order, with Dashboard (the home screen) in the middle: Job Cards,
+ * Payments, Dashboard, Inventory, Profile. With fewer tabs Dashboard stays as near the middle as it can. Every tab
+ * with sample data in demo mode (null access), which has no session for Job Cards to read. Profile is never gated.
+ * Gate Pass and Settings open from Profile.
  */
-private fun tabsFor(access: Access?): List<Section> =
-    listOf(DASHBOARD, JOBS, PAYMENTS, INVENTORY_SECTION, PROFILE).filter { tab ->
+private fun tabsFor(access: Access?): List<Section> {
+    val allowed = listOf(JOBS, PAYMENTS, DASHBOARD, INVENTORY_SECTION, PROFILE).filter { tab ->
         when {
             tab === PROFILE -> true
             access == null -> tab !== JOBS
@@ -129,6 +131,13 @@ private fun tabsFor(access: Access?): List<Section> =
             else -> AppScope.can(tab.module!!, access)
         }
     }
+    if (DASHBOARD !in allowed) return allowed
+    val others = allowed - DASHBOARD
+    return others.take(others.size / 2) + DASHBOARD + others.drop(others.size / 2)
+}
+
+/** Where the app opens: the Dashboard when the person may see it, else the first tab (as the web's landingPath). */
+private fun homeTab(tabs: List<Section>): Section = if (DASHBOARD in tabs) DASHBOARD else tabs.first()
 
 /** Gate Pass remains permission-gated. Personal preferences are available to every signed-in user. */
 private fun canGatePass(access: Access?) = access != null && AppScope.canGatePass(access)
@@ -349,8 +358,8 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
                 .consumeWindowInsets(WindowInsets.statusBars)
                 .then(if (current < 0) Modifier.windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom)) else Modifier.consumeWindowInsets(WindowInsets.navigationBars)),
         ) {
-            // Like the web's landingPath: the first section this person can open.
-            NavHost(nav, startDestination = tabs.first().route) {
+            // Home is the Dashboard (the middle tab) when this person may see it.
+            NavHost(nav, startDestination = homeTab(tabs).route) {
                 val moduleTab: @Composable (Section) -> Unit = { tab ->
                     ModuleScreenHost(id = tab.module!!.home.id, onOpen = openScreen, onBack = back, canOpen = canOpen, isTab = true, live = access != null)
                 }

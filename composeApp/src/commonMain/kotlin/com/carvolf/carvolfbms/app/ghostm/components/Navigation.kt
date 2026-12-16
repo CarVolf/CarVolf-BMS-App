@@ -57,6 +57,8 @@ import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.text.style.TextOverflow
@@ -213,8 +215,8 @@ data class GmNavItem(val label: String, val icon: ImageVector)
  * ([GmRadius.card]), sitting flush on the phone's navigation area, which it fills in the same colour. Pages run
  * behind it ([GmPage]'s drawBehindBottomBar), so around its corners and notch you see the page. The current
  * tab's icon rises into a circle above the bar, which a notch in the bar's top edge wraps with a small gap;
- * the circle slides to the tab you pick. Labels stay in the bar, the current one
- * blue, the rest muted. Its shadow is light ([GmElevation.nav], at [NavShadowAlpha]): the hairline does most
+ * the circle slides to the tab you pick. Only the current tab shows its label, in blue, under the circle; the
+ * others show their muted icon alone, centred in the bar. Its shadow is light ([GmElevation.nav], at [NavShadowAlpha]): the hairline does most
  * of the work of setting it off the page.
  */
 
@@ -260,18 +262,18 @@ fun GmBottomNav(items: List<GmNavItem>, selectedIndex: Int, onSelect: (Int) -> U
         Row(Modifier.align(Alignment.TopStart).padding(top = NavRise).fillMaxWidth().height(NavBarHeight).selectableGroup()) {
             items.forEachIndexed { index, item ->
                 val selected = index == selectedIndex
-                Column(
-                    Modifier.weight(1f).fillMaxHeight().selectable(selected, role = Role.Tab, onClick = { onSelect(index) })
-                        .padding(bottom = GmSpacing.sm),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Bottom,
+                Box(
+                    Modifier.weight(1f).fillMaxHeight()
+                        .selectable(selected, role = Role.Tab, onClick = { onSelect(index) })
+                        .semantics { contentDescription = item.label },
+                    contentAlignment = if (selected) Alignment.BottomCenter else Alignment.Center,
                 ) {
-                    // The current icon is up in the circle; keep its room so every label sits on one line.
-                    Box(Modifier.size(GmIconSize.lg), contentAlignment = Alignment.Center) {
-                        if (!selected) Icon(item.icon, contentDescription = null, tint = colors.textMuted, modifier = Modifier.size(GmIconSize.lg))
-                    }
-                    Spacer(Modifier.height(GmSpacing.xs))
-                    Text(item.label, style = GmType.labelSmall, color = if (selected) colors.primary else colors.textMuted, maxLines = 1)
+                    // Only the current tab is labelled, under its icon (which is up in the circle); the others
+                    // show their icon alone, centred in the bar.
+                    if (selected) Text(
+                        item.label, style = GmType.labelSmall, color = colors.primary, maxLines = 1,
+                        modifier = Modifier.padding(bottom = GmSpacing.md).clearAndSetSemantics {},
+                    ) else Icon(item.icon, contentDescription = null, tint = colors.textMuted, modifier = Modifier.size(GmIconSize.lg))
                 }
             }
         }
