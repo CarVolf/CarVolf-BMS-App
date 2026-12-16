@@ -329,6 +329,8 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
 
     AppScreen(
         systemBarInsets = false,
+        // The navigation bar floats: pages run behind it, transparent around it.
+        drawBehindBottomBar = current >= 0,
         topBar = {
             AppHeader(
                 userName = userName,
