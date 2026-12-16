@@ -3,9 +3,33 @@ package com.carvolf.carvolfbms.app.modules.qc
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AssignmentTurnedIn
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.PhotoCamera
+import androidx.compose.material.icons.outlined.Speed
+import androidx.compose.material.icons.outlined.VerifiedUser
+import androidx.compose.material.icons.outlined.WarningAmber
+import androidx.compose.material3.BottomAppBar
+import com.carvolf.carvolfbms.app.design.components.ButtonWithIconPadding
+import com.carvolf.carvolfbms.app.design.components.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
+import com.carvolf.carvolfbms.app.design.components.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import com.carvolf.carvolfbms.app.design.components.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -13,36 +37,24 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.carvolf.carvolfbms.app.ghostm.GmIcons
-import com.carvolf.carvolfbms.app.ghostm.GmTheme
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
-import com.carvolf.carvolfbms.app.ghostm.components.DigitsOnly
-import com.carvolf.carvolfbms.app.ghostm.components.FieldKind
-import com.carvolf.carvolfbms.app.ghostm.components.GmActionBar
-import com.carvolf.carvolfbms.app.ghostm.components.GmAlert
-import com.carvolf.carvolfbms.app.ghostm.components.GmButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmCheckbox
-import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
-import com.carvolf.carvolfbms.app.ghostm.components.GmIconTile
-import com.carvolf.carvolfbms.app.ghostm.components.GmInset
-import com.carvolf.carvolfbms.app.ghostm.components.GmKeyValue
-import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
-import com.carvolf.carvolfbms.app.ghostm.components.GmPage
-import com.carvolf.carvolfbms.app.ghostm.components.GmPageColumn
-import com.carvolf.carvolfbms.app.ghostm.components.GmPlate
-import com.carvolf.carvolfbms.app.ghostm.components.GmSection
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatGrid
-import com.carvolf.carvolfbms.app.ghostm.components.GmTab
-import com.carvolf.carvolfbms.app.ghostm.components.GmTabs
-import com.carvolf.carvolfbms.app.ghostm.components.GmTextField
-import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
-import com.carvolf.carvolfbms.app.ghostm.components.TabStyle
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
-import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
+import com.carvolf.carvolfbms.app.design.components.AppScreen
+import com.carvolf.carvolfbms.app.design.components.AppTabs
+import com.carvolf.carvolfbms.app.design.components.CheckboxRow
+import com.carvolf.carvolfbms.app.design.components.DigitsOnly
+import com.carvolf.carvolfbms.app.design.components.FieldKind
+import com.carvolf.carvolfbms.app.design.components.IconTile
+import com.carvolf.carvolfbms.app.design.components.InlineAlert
+import com.carvolf.carvolfbms.app.design.components.KeyValueRow
+import com.carvolf.carvolfbms.app.design.components.NumberPlate
+import com.carvolf.carvolfbms.app.design.components.PageSection
+import com.carvolf.carvolfbms.app.design.components.ScreenColumn
+import com.carvolf.carvolfbms.app.design.components.ScreenTopBar
+import com.carvolf.carvolfbms.app.design.components.SectionCard
+import com.carvolf.carvolfbms.app.design.components.StatCard
+import com.carvolf.carvolfbms.app.design.components.StatGrid
+import com.carvolf.carvolfbms.app.design.components.TabItem
+import com.carvolf.carvolfbms.app.design.theme.Spacing
+import com.carvolf.carvolfbms.app.design.theme.Tone
 import com.carvolf.carvolfbms.app.modules.LocalModuleNav
 import com.carvolf.carvolfbms.app.modules.Module
 import com.carvolf.carvolfbms.app.modules.ScreenDef
@@ -53,7 +65,7 @@ import com.carvolf.carvolfbms.app.ui.tone
 
 // Design: CRM Reference / "12 — Quality Control & Delivery (Mobile)". Sample data until the QC API exists.
 val QualityControlModule = Module(
-    "12", "Quality Control & Delivery", GmIcons.ShieldCheck,
+    "12", "Quality Control & Delivery", Icons.Outlined.VerifiedUser,
     listOf(
         ScreenDef("12.1", "Repair Approval") { RepairApprovalScreen() },
         ScreenDef("12.2", "QC Dashboard") { QcDashboardScreen() },
@@ -85,7 +97,7 @@ private val DeliverySlotStatus = localStatusGroup(
 /** Small upper-case label above a block of text, e.g. "Additional Defect Found". */
 @Composable
 private fun Overline(text: String) {
-    Text(text.uppercase(), style = GmType.overline, color = GmTheme.colors.textMuted)
+    Text(text.uppercase(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 /* ---------- 12.1 Repair Approval ---------- */
@@ -110,9 +122,9 @@ private val repairRequests = listOf(
 @Composable
 private fun RepairApprovalScreen() {
     val nav = LocalModuleNav.current
-    GmPage(topBar = { GmTopBar("Additional Repair Approvals", onBack = nav::back, subtitle = "Live workshop customer approvals") }) {
-        GmPageColumn {
-            GmAlert("2 pending requests", title = "Awaiting Client Confirmation", tone = Tone.Warning)
+    AppScreen(topBar = { ScreenTopBar("Additional Repair Approvals", onBack = nav::back, subtitle = "Live workshop customer approvals") }) {
+        ScreenColumn {
+            InlineAlert("2 pending requests", title = "Awaiting Client Confirmation", tone = Tone.Warning)
             repairRequests.forEach { RepairRequestCard(it) }
         }
     }
@@ -120,28 +132,31 @@ private fun RepairApprovalScreen() {
 
 @Composable
 private fun RepairRequestCard(r: RepairRequest) {
-    val colors = GmTheme.colors
     // Key of Statuses.approvalStatus: pending until the customer approves or declines.
     var decision by rememberSaveable(r.plate) { mutableStateOf("pending") }
-    GmCard(
+    SectionCard(
         title = r.vehicle,
         headerAction = {
-            Row(Modifier.padding(end = GmSpacing.sm), horizontalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
+            Row(Modifier.padding(end = Spacing.sm), horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                 if (r.urgent && decision == "pending") StatusBadge(Statuses.priorityTag, "high")
                 StatusBadge(Statuses.approvalStatus, decision)
             }
         },
         footer = if (decision == "pending") ({
-            GmButton("Decline", onClick = { decision = "rejected" }, variant = ButtonVariant.Ghost)
-            GmButton("Approve", onClick = { decision = "approved" }, variant = ButtonVariant.Outline, leadingIcon = GmIcons.Check)
+            TextButton(onClick = { decision = "rejected" }) { Text("Decline") }
+            OutlinedButton(onClick = { decision = "approved" }, contentPadding = ButtonWithIconPadding) {
+                Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+                Text("Approve")
+            }
         }) else null,
     ) {
-        GmPlate(r.plate)
-        GmDivider()
+        NumberPlate(r.plate)
+        HorizontalDivider()
         Overline("Additional Defect Found")
-        Text(r.defect, style = GmType.body, color = colors.textPrimary)
-        GmKeyValue("Estimated Cost", r.cost, numeric = true)
-        GmKeyValue("Requested By", r.requestedBy)
+        Text(r.defect, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
+        KeyValueRow("Estimated Cost", r.cost, numeric = true)
+        KeyValueRow("Requested By", r.requestedBy)
     }
 }
 
@@ -158,24 +173,24 @@ private val qcQueue = listOf(
 @Composable
 private fun QcDashboardScreen() {
     val nav = LocalModuleNav.current
-    GmPage(topBar = { GmTopBar("Quality Control", onBack = nav::back, subtitle = "Inspection and checklist center") }) {
-        GmPageColumn {
-            GmStatGrid(content = listOf(
-                { m -> GmStatCard("Pending QC", "12", m, icon = GmIcons.ClipboardCheck) },
-                { m -> GmStatCard("Passed Today", "5", m, icon = GmIcons.CircleCheck) },
-                { m -> GmStatCard("Failed / Rework", "3", m, icon = GmIcons.TriangleAlert, onClick = { nav.open("12.4") }) },
-                { m -> GmStatCard("Avg Accuracy", "94%", m, icon = GmIcons.Gauge) },
+    AppScreen(topBar = { ScreenTopBar("Quality Control", onBack = nav::back, subtitle = "Inspection and checklist center") }) {
+        ScreenColumn {
+            StatGrid(content = listOf(
+                { m -> StatCard("Pending QC", "12", m, icon = Icons.Outlined.AssignmentTurnedIn) },
+                { m -> StatCard("Passed Today", "5", m, icon = Icons.Outlined.CheckCircle) },
+                { m -> StatCard("Failed / Rework", "3", m, icon = Icons.Outlined.WarningAmber, onClick = { nav.open("12.4") }) },
+                { m -> StatCard("Avg Accuracy", "94%", m, icon = Icons.Outlined.Speed) },
             ))
-            GmSection("Inspection Waiting Queue") {
+            PageSection("Inspection Waiting Queue") {
                 qcQueue.forEach { item ->
-                    GmCard(
+                    SectionCard(
                         title = item.vehicle,
-                        headerAction = { StatusBadge(QcQueueStatus, item.status, Modifier.padding(end = GmSpacing.sm)) },
-                        footer = { GmButton("Start Inspection", onClick = { nav.open("12.3") }, variant = ButtonVariant.Outline) },
+                        headerAction = { StatusBadge(QcQueueStatus, item.status, Modifier.padding(end = Spacing.sm)) },
+                        footer = { OutlinedButton(onClick = { nav.open("12.3") }) { Text("Start Inspection") } },
                     ) {
-                        GmPlate(item.plate)
-                        GmKeyValue("Job Completed", item.job)
-                        GmKeyValue("QC Inspector", item.inspector)
+                        NumberPlate(item.plate)
+                        KeyValueRow("Job Completed", item.job)
+                        KeyValueRow("QC Inspector", item.inspector)
                     }
                 }
             }
@@ -196,54 +211,56 @@ private val checklistItems = listOf(
 @Composable
 private fun QcChecklistScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
-    GmPage(
-        topBar = { GmTopBar("QC Checklist", onBack = nav::back, subtitle = "Honda City · MH-12-CD-5678") },
-        bottomBar = { GmActionBar { GmButton("Submit QC Report", onClick = { nav.open("12.4") }, size = ButtonSize.Large, modifier = Modifier.weight(1f)) } },
+    AppScreen(
+        topBar = { ScreenTopBar("QC Checklist", onBack = nav::back, subtitle = "Honda City · MH-12-CD-5678") },
+        bottomBar = { BottomAppBar { Button(onClick = { nav.open("12.4") }, modifier = Modifier.weight(1f)) { Text("Submit QC Report") } } },
     ) {
-        GmPageColumn {
-            GmCard(compact = true) {
-                Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
-                    Text("Anjali Gupta (Owner)", style = GmType.h4, color = colors.textPrimary)
-                    Text("Service: Periodic Maintenance + Brake Overhaul", style = GmType.bodySmall, color = colors.textMuted)
+        ScreenColumn {
+            SectionCard(compact = true) {
+                Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                    Text("Anjali Gupta (Owner)", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
+                    Text("Service: Periodic Maintenance + Brake Overhaul", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
-            GmSection("Inspection Checklist") {
-                GmCard(contentPadding = false) {
+            PageSection("Inspection Checklist") {
+                SectionCard(contentPadding = false) {
                     checklistItems.forEachIndexed { i, (name, initialPass) ->
-                        if (i > 0) GmDivider()
+                        if (i > 0) HorizontalDivider()
                         ChecklistRow(name, initialPass)
                     }
                 }
             }
-            GmCard(title = "Evidence & Notes") {
-                GmListRow(
-                    "brake_pads_old.jpg",
-                    description = "Uploaded",
-                    leading = { GmIconTile(GmIcons.CircleCheck, tone = Tone.Success) },
+            SectionCard(title = "Evidence & Notes") {
+                ListItem(
+                    headlineContent = { Text("brake_pads_old.jpg", maxLines = 1) },
+                    supportingContent = { Text("Uploaded", maxLines = 1) },
+                    leadingContent = { IconTile(Icons.Outlined.CheckCircle, tone = Tone.Success) },
                 )
-                GmButton("Upload Photo", onClick = {}, variant = ButtonVariant.Outline, leadingIcon = GmIcons.Camera, fullWidth = true)
+                OutlinedButton(onClick = {}, modifier = Modifier.fillMaxWidth(), contentPadding = ButtonWithIconPadding) {
+                    Icon(Icons.Outlined.PhotoCamera, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                    Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+                    Text("Upload Photo")
+                }
             }
         }
     }
 }
 
-private val PASS_FAIL = listOf(GmTab("Pass"), GmTab("Fail"))
+private val PASS_FAIL = listOf(TabItem("Pass"), TabItem("Fail"))
 
 /** One checklist item: its result as a badge, and a Pass / Fail switch. */
 @Composable
 private fun ChecklistRow(name: String, initialPass: Boolean) {
-    val colors = GmTheme.colors
     var pass by rememberSaveable(name) { mutableStateOf(initialPass) }
     Column(
-        Modifier.padding(horizontal = GmSpacing.rowHorizontal, vertical = GmSpacing.rowVertical),
-        verticalArrangement = Arrangement.spacedBy(GmSpacing.sm),
+        Modifier.padding(horizontal = Spacing.md, vertical = Spacing.sm),
+        verticalArrangement = Arrangement.spacedBy(Spacing.sm),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-            Text(name, style = GmType.label, color = colors.textPrimary, modifier = Modifier.weight(1f))
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+            Text(name, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
             StatusBadge(Statuses.qcResult, if (pass) "pass" else "fail")
         }
-        GmTabs(PASS_FAIL, if (pass) 0 else 1, { pass = it == 0 }, style = TabStyle.Segmented)
+        AppTabs(PASS_FAIL, if (pass) 0 else 1, { pass = it == 0 }, segmented = true)
     }
 }
 
@@ -259,22 +276,21 @@ private val reworks = listOf(
 @Composable
 private fun ReworkQueueScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
-    GmPage(topBar = { GmTopBar("Rework Queue", onBack = nav::back, subtitle = "Failed QC quality checklists") }) {
-        GmPageColumn {
-            GmAlert("2 jobs pending recertification", title = "Current Active Reworks", tone = Tone.Warning)
+    AppScreen(topBar = { ScreenTopBar("Rework Queue", onBack = nav::back, subtitle = "Failed QC quality checklists") }) {
+        ScreenColumn {
+            InlineAlert("2 jobs pending recertification", title = "Current Active Reworks", tone = Tone.Warning)
             reworks.forEach { r ->
-                GmCard(
+                SectionCard(
                     title = r.vehicle,
-                    headerAction = { StatusBadge(ReworkStatus, r.status, Modifier.padding(end = GmSpacing.sm)) },
-                    footer = { GmButton("Re-inspect Vehicle", onClick = { nav.open("12.3") }, variant = ButtonVariant.Outline) },
+                    headerAction = { StatusBadge(ReworkStatus, r.status, Modifier.padding(end = Spacing.sm)) },
+                    footer = { OutlinedButton(onClick = { nav.open("12.3") }) { Text("Re-inspect Vehicle") } },
                 ) {
-                    GmPlate(r.plate)
-                    GmDivider()
+                    NumberPlate(r.plate)
+                    HorizontalDivider()
                     Overline("QC Failure Description")
-                    Text(r.failure, style = GmType.body, color = colors.textPrimary)
-                    GmKeyValue("Assigned Tech", r.tech)
-                    GmKeyValue("Rework Deadline", r.deadline)
+                    Text(r.failure, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
+                    KeyValueRow("Assigned Tech", r.tech)
+                    KeyValueRow("Rework Deadline", r.deadline)
                 }
             }
         }
@@ -295,21 +311,21 @@ private val deliveries = listOf(
 @Composable
 private fun DeliveryQueueScreen() {
     val nav = LocalModuleNav.current
-    GmPage(topBar = { GmTopBar("Vehicle Delivery Queue", onBack = nav::back, subtitle = "Ready for client handover") }) {
-        GmPageColumn {
-            GmAlert("2 vehicles awaiting customer", title = "Ready for Gate Pass", tone = Tone.Success)
+    AppScreen(topBar = { ScreenTopBar("Vehicle Delivery Queue", onBack = nav::back, subtitle = "Ready for client handover") }) {
+        ScreenColumn {
+            InlineAlert("2 vehicles awaiting customer", title = "Ready for Gate Pass", tone = Tone.Success)
             deliveries.forEach { d ->
-                GmCard(
+                SectionCard(
                     title = d.vehicle,
-                    headerAction = { StatusBadge(DeliverySlotStatus, d.status, Modifier.padding(end = GmSpacing.sm)) },
-                    footer = { GmButton("Start Handover", onClick = { nav.open("12.6") }, variant = ButtonVariant.Outline) },
+                    headerAction = { StatusBadge(DeliverySlotStatus, d.status, Modifier.padding(end = Spacing.sm)) },
+                    footer = { OutlinedButton(onClick = { nav.open("12.6") }) { Text("Start Handover") } },
                 ) {
-                    GmPlate(d.plate)
-                    GmDivider()
-                    GmKeyValue("Customer Name", d.customer)
-                    GmKeyValue("Completed Jobs", d.jobs)
-                    GmKeyValue("Delivery Slot", d.slot)
-                    GmKeyValue("Total Invoice Amt", d.amount, numeric = true)
+                    NumberPlate(d.plate)
+                    HorizontalDivider()
+                    KeyValueRow("Customer Name", d.customer)
+                    KeyValueRow("Completed Jobs", d.jobs)
+                    KeyValueRow("Delivery Slot", d.slot)
+                    KeyValueRow("Total Invoice Amt", d.amount, numeric = true)
                 }
             }
         }
@@ -328,43 +344,59 @@ private val handoverChecks = listOf(
 @Composable
 private fun VehicleHandoverScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
     val otp = rememberTextFieldState("420916")
-    GmPage(
-        topBar = { GmTopBar("Vehicle Handover", onBack = nav::back, subtitle = "Gate release and customer handover") },
-        bottomBar = { GmActionBar { GmButton("Confirm & Release Vehicle", onClick = nav::back, size = ButtonSize.Large, modifier = Modifier.weight(1f)) } },
+    AppScreen(
+        topBar = { ScreenTopBar("Vehicle Handover", onBack = nav::back, subtitle = "Gate release and customer handover") },
+        bottomBar = { BottomAppBar { Button(onClick = nav::back, modifier = Modifier.weight(1f)) { Text("Confirm & Release Vehicle") } } },
     ) {
-        GmPageColumn {
-            GmCard {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
-                    Text("Hyundai Creta", style = GmType.h4, color = colors.textPrimary, modifier = Modifier.weight(1f))
-                    GmPlate("MH-12-CD-5678")
+        ScreenColumn {
+            SectionCard {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                    Text("Hyundai Creta", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
+                    NumberPlate("MH-12-CD-5678")
                 }
-                GmKeyValue("Customer", "Anjali Gupta")
-                GmKeyValue("Total", "₹13,222", numeric = true, trailing = { StatusBadge(Statuses.invoiceStatus, "paid") })
+                KeyValueRow("Customer", "Anjali Gupta")
+                KeyValueRow("Total", "₹13,222", numeric = true, trailing = { StatusBadge(Statuses.invoiceStatus, "paid") })
             }
-            GmCard(title = "Pre-Delivery Verification Checklist") {
+            SectionCard(title = "Pre-Delivery Verification Checklist") {
                 handoverChecks.forEach { label ->
                     var checked by rememberSaveable(label) { mutableStateOf(true) }
-                    GmCheckbox(checked, { checked = it }, label)
+                    CheckboxRow(checked, { checked = it }, label)
                 }
             }
-            GmCard(title = "Handover Photographic Evidence") {
-                Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
-                    GmButton("Front View", onClick = {}, variant = ButtonVariant.Outline, leadingIcon = GmIcons.Camera, modifier = Modifier.weight(1f))
-                    GmButton("Rear View", onClick = {}, variant = ButtonVariant.Outline, leadingIcon = GmIcons.Camera, modifier = Modifier.weight(1f))
+            SectionCard(title = "Handover Photographic Evidence") {
+                Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                    OutlinedButton(onClick = {}, modifier = Modifier.weight(1f), contentPadding = ButtonWithIconPadding) {
+                        Icon(Icons.Outlined.PhotoCamera, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                        Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+                        Text("Front View")
+                    }
+                    OutlinedButton(onClick = {}, modifier = Modifier.weight(1f), contentPadding = ButtonWithIconPadding) {
+                        Icon(Icons.Outlined.PhotoCamera, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                        Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+                        Text("Rear View")
+                    }
                 }
             }
-            GmCard(title = "Customer Digital Confirmation Signature") {
+            SectionCard(title = "Customer Digital Confirmation Signature") {
                 // Signature pad placeholder until the capture flow exists.
-                GmInset {
-                    Text("Anjali Gupta (Digitally Signed)", style = GmType.body, color = colors.textMuted,
-                        modifier = Modifier.padding(vertical = GmSpacing.sm).align(Alignment.CenterHorizontally))
+                Surface(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.small, color = MaterialTheme.colorScheme.surfaceVariant) {
+                    Column(Modifier.fillMaxWidth().padding(Spacing.md), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                        Text("Anjali Gupta (Digitally Signed)", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(vertical = Spacing.sm).align(Alignment.CenterHorizontally))
+                    }
                 }
             }
-            GmCard(title = "Verify OTP for Security Gatepass") {
-                GmTextField(otp, "Gate Pass OTP", placeholder = "6-digit code", kind = FieldKind.Number,
-                    inputTransformation = DigitsOnly(max = 6), required = true)
+            SectionCard(title = "Verify OTP for Security Gatepass") {
+                OutlinedTextField(
+                    state = otp,
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text("Gate Pass OTP *") },
+                    placeholder = { Text("6-digit code") },
+                    keyboardOptions = FieldKind.Number.keyboardOptions,
+                    inputTransformation = DigitsOnly(max = 6),
+                    lineLimits = TextFieldLineLimits.SingleLine,
+                )
             }
         }
     }

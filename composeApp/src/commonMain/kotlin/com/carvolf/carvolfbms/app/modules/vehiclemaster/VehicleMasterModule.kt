@@ -7,6 +7,16 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Business
+import androidx.compose.material.icons.outlined.DirectionsCar
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
+import com.carvolf.carvolfbms.app.design.components.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -16,27 +26,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
-import com.carvolf.carvolfbms.app.ghostm.GmIcons
-import com.carvolf.carvolfbms.app.ghostm.GmTheme
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
-import com.carvolf.carvolfbms.app.ghostm.components.FieldSize
-import com.carvolf.carvolfbms.app.ghostm.components.GmButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
-import com.carvolf.carvolfbms.app.ghostm.components.GmIconButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmIconTile
-import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
-import com.carvolf.carvolfbms.app.ghostm.components.GmOption
-import com.carvolf.carvolfbms.app.ghostm.components.GmPage
-import com.carvolf.carvolfbms.app.ghostm.components.GmPageColumn
-import com.carvolf.carvolfbms.app.ghostm.components.GmSelectField
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatusBadge
-import com.carvolf.carvolfbms.app.ghostm.components.GmTab
-import com.carvolf.carvolfbms.app.ghostm.components.GmTabs
-import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
+import com.carvolf.carvolfbms.app.design.components.AppScreen
+import com.carvolf.carvolfbms.app.design.components.AppTabs
+import com.carvolf.carvolfbms.app.design.components.IconTile
+import com.carvolf.carvolfbms.app.design.components.Option
+import com.carvolf.carvolfbms.app.design.components.ScreenColumn
+import com.carvolf.carvolfbms.app.design.components.ScreenTopBar
+import com.carvolf.carvolfbms.app.design.components.SectionCard
+import com.carvolf.carvolfbms.app.design.components.SelectField
+import com.carvolf.carvolfbms.app.design.components.StatusBadge
+import com.carvolf.carvolfbms.app.design.components.TabItem
+import com.carvolf.carvolfbms.app.design.theme.Spacing
+import com.carvolf.carvolfbms.app.design.theme.tabular
 import com.carvolf.carvolfbms.app.modules.LocalModuleNav
 import com.carvolf.carvolfbms.app.modules.Module
 import com.carvolf.carvolfbms.app.modules.ScreenDef
@@ -44,7 +45,7 @@ import com.carvolf.carvolfbms.app.ui.Statuses
 
 // Design: CRM Reference / "27 — Vehicle Master (Mobile)". Sample data until the vehicle master API exists.
 val VehicleMasterModule = Module(
-    "27", "Vehicle Master", GmIcons.Car,
+    "27", "Vehicle Master", Icons.Outlined.DirectionsCar,
     listOf(
         ScreenDef("27.1", "Manufacturers") { ManufacturersScreen() },
         ScreenDef("27.2", "Models") { ModelsScreen() },
@@ -66,26 +67,29 @@ private val oems = listOf(
 @Composable
 private fun ManufacturersScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
     MasterPage("OEM Database", selectedTab = 0) {
-        GmCard(title = "OEM Records (${oems.size})", contentPadding = false) {
+        SectionCard(title = "OEM Records (${oems.size})", contentPadding = false) {
             oems.forEachIndexed { i, o ->
-                if (i > 0) GmDivider()
-                GmListRow(
-                    o.name,
-                    description = "HQ: ${o.hq}",
-                    meta = "${o.models} Models",
-                    leading = { GmIconTile(GmIcons.Building) },
-                    trailing = {
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
-                            Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(GmSpacing.xxs)) {
-                                Text("Linked", style = GmType.bodySmall, color = colors.textMuted)
-                                Text("${o.linked}", style = GmType.numeric, color = colors.textPrimary)
-                            }
-                            GmIconButton(GmIcons.Pencil, "Edit ${o.name}", onClick = {})
+                if (i > 0) HorizontalDivider()
+                ListItem(
+                    headlineContent = { Text(o.name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    supportingContent = {
+                        Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                            Text("HQ: ${o.hq}", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text("${o.models} Models", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
                         }
                     },
-                    onClick = { nav.open("27.2") },
+                    leadingContent = { IconTile(Icons.Outlined.Business) },
+                    trailingContent = {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                            Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
+                                Text("Linked", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text("${o.linked}", style = MaterialTheme.typography.bodyMedium.tabular(), color = MaterialTheme.colorScheme.onSurface)
+                            }
+                            IconButton(onClick = {}) { Icon(Icons.Outlined.Edit, contentDescription = "Edit ${o.name}") }
+                        }
+                    },
+                    modifier = Modifier.clickable(onClick = { nav.open("27.2") }),
                 )
             }
         }
@@ -103,7 +107,7 @@ private val models = listOf(
     VehicleModel("Nexon", "Tata Motors", "Compact SUV", "2020 - 2026", 16, "Petrol, EV, Diesel"),
 )
 
-private val MANUFACTURERS = listOf("Honda", "Hyundai", "Tata Motors", "Suzuki").map { GmOption(it, it) }
+private val MANUFACTURERS = listOf("Honda", "Hyundai", "Tata Motors", "Suzuki").map { Option(it, it) }
 
 @Composable
 private fun ModelsScreen() {
@@ -111,10 +115,10 @@ private fun ModelsScreen() {
     var oem by rememberSaveable { mutableStateOf("Honda") }
     MasterPage("OEM Models", selectedTab = 1) {
         // The design's filter reads "Honda" while listing all four models; the list is shown unfiltered.
-        GmSelectField(MANUFACTURERS, oem, { oem = it }, label = "Manufacturer", size = FieldSize.Medium)
-        GmCard(title = "Linked Models List", contentPadding = false) {
+        SelectField(MANUFACTURERS, oem, { oem = it }, label = "Manufacturer")
+        SectionCard(title = "Linked Models List", contentPadding = false) {
             models.forEachIndexed { i, m ->
-                if (i > 0) GmDivider()
+                if (i > 0) HorizontalDivider()
                 SpecRow(
                     title = m.name, subtitle = "Manufacturer: ${m.oem}", tag = m.body,
                     specs = listOf("Generation Range" to m.years, "Variants Linked" to "${m.variants} active", "Available Fuels" to m.fuels),
@@ -135,21 +139,21 @@ private val variants = listOf(
     Variant("1.5L CRDi SX Plus", "Hyundai Creta", "Diesel", "1493cc, CRDi Diesel", "6-Speed Automatic"),
 )
 
-private val MODELS = listOf("All Civic", "All City", "All Creta", "All Nexon").map { GmOption(it, it) }
+private val MODELS = listOf("All Civic", "All City", "All Creta", "All Nexon").map { Option(it, it) }
 
 @Composable
 private fun VariantsScreen() {
     var model by rememberSaveable { mutableStateOf("All Civic") }
     MasterPage("Model Variants", selectedTab = 2) {
-        GmSelectField(MODELS, model, { model = it }, label = "Model", size = FieldSize.Medium)
-        GmCard(title = "Sub-Variants Specs", contentPadding = false) {
+        SelectField(MODELS, model, { model = it }, label = "Model")
+        SectionCard(title = "Sub-Variants Specs", contentPadding = false) {
             variants.forEachIndexed { i, v ->
-                if (i > 0) GmDivider()
+                if (i > 0) HorizontalDivider()
                 SpecRow(
                     title = v.name, subtitle = v.model, tag = v.fuel,
                     specs = listOf("Engine Displacement" to v.engine, "Transmission Unit" to v.transmission),
                 ) {
-                    GmButton("Edit Specs", onClick = {}, variant = ButtonVariant.Outline, size = ButtonSize.Small, fullWidth = true)
+                    OutlinedButton(onClick = {}, modifier = Modifier.fillMaxWidth()) { Text("Edit Specs") }
                 }
             }
         }
@@ -164,9 +168,9 @@ private val tabs = listOf("Manufacturers" to "27.1", "Models" to "27.2", "Varian
 @Composable
 private fun MasterPage(title: String, selectedTab: Int, content: @Composable ColumnScope.() -> Unit) {
     val nav = LocalModuleNav.current
-    GmPage(topBar = { GmTopBar(title, onBack = nav::back, subtitle = "Vehicle Master") }) {
-        GmPageColumn {
-            GmTabs(tabs.map { GmTab(it.first) }, selectedTab, { i -> if (i != selectedTab) nav.open(tabs[i].second) })
+    AppScreen(topBar = { ScreenTopBar(title, onBack = nav::back, subtitle = "Vehicle Master") }) {
+        ScreenColumn {
+            AppTabs(tabs.map { TabItem(it.first) }, selectedTab, { i -> if (i != selectedTab) nav.open(tabs[i].second) })
             content()
         }
     }
@@ -182,25 +186,26 @@ private fun SpecRow(
     onClick: (() -> Unit)? = null,
     footer: (@Composable () -> Unit)? = null,
 ) {
-    val colors = GmTheme.colors
+    val colorScheme = MaterialTheme.colorScheme
+    val typography = MaterialTheme.typography
     Column(
         Modifier.fillMaxWidth()
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
-            .padding(horizontal = GmSpacing.rowHorizontal, vertical = GmSpacing.rowVertical),
-        verticalArrangement = Arrangement.spacedBy(GmSpacing.md),
+            .padding(horizontal = Spacing.md, vertical = Spacing.sm),
+        verticalArrangement = Arrangement.spacedBy(Spacing.md),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GmSpacing.xxs)) {
-                Text(title, style = GmType.label, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(subtitle, style = GmType.bodySmall, color = colors.textMuted, maxLines = 1)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
+                Text(title, style = typography.labelLarge, color = colorScheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(subtitle, style = typography.bodySmall, color = colorScheme.onSurfaceVariant, maxLines = 1)
             }
-            GmStatusBadge(tag, Statuses.markerTone)
+            StatusBadge(tag, Statuses.markerTone)
         }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
             specs.forEach { (label, value) ->
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GmSpacing.xxs)) {
-                    Text(label, style = GmType.bodySmall, color = colors.textMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(value, style = GmType.label, color = colors.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
+                    Text(label, style = typography.bodySmall, color = colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(value, style = typography.labelLarge, color = colorScheme.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
             }
         }

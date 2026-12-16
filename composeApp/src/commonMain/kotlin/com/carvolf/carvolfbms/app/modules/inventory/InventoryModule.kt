@@ -14,9 +14,6 @@ import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.carvolf.carvolfbms.app.ghostm.components.GmAlert
-import com.carvolf.carvolfbms.app.ghostm.components.GmBottomSheet
-import com.carvolf.carvolfbms.app.ghostm.components.FieldKind
 import com.carvolf.carvolfbms.app.create.BoundTextField
 import com.carvolf.carvolfbms.app.create.DecimalOnly
 import com.carvolf.carvolfbms.app.create.GST_OPTIONS
@@ -28,9 +25,6 @@ import com.carvolf.carvolfbms.shared.api.rights
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.remember
-import com.carvolf.carvolfbms.app.ghostm.components.GmErrorState
-import com.carvolf.carvolfbms.app.ghostm.components.GmFab
-import com.carvolf.carvolfbms.app.ghostm.components.GmListSkeleton
 import com.carvolf.carvolfbms.app.modules.ModuleNav
 import com.carvolf.carvolfbms.app.ui.Remote
 import com.carvolf.carvolfbms.app.ui.formatNumber
@@ -50,31 +44,58 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.carvolf.carvolfbms.app.ghostm.GmIcons
-import com.carvolf.carvolfbms.app.ghostm.components.GmOption
-import com.carvolf.carvolfbms.app.ghostm.components.GmSelectField
-import com.carvolf.carvolfbms.app.ghostm.components.GmMenuItem
-import com.carvolf.carvolfbms.app.ghostm.components.GmOverflowMenu
-import com.carvolf.carvolfbms.app.ghostm.GmTheme
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
-import com.carvolf.carvolfbms.app.ghostm.components.GmButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
-import com.carvolf.carvolfbms.app.ghostm.components.GmEmptyState
-import com.carvolf.carvolfbms.app.ghostm.components.GmFilterChip
-import com.carvolf.carvolfbms.app.ghostm.components.GmIconButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmIconTile
-import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
-import com.carvolf.carvolfbms.app.ghostm.components.GmPage
-import com.carvolf.carvolfbms.app.ghostm.components.GmPageColumn
-import com.carvolf.carvolfbms.app.ghostm.components.GmSearchField
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatGrid
-import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
-import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.clearText
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material.icons.outlined.Inventory2
+import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Tune
+import com.carvolf.carvolfbms.app.design.components.ButtonWithIconPadding
+import com.carvolf.carvolfbms.app.design.components.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedTextField
+import com.carvolf.carvolfbms.app.design.components.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import com.carvolf.carvolfbms.app.design.components.AppScreen
+import com.carvolf.carvolfbms.app.design.components.EmptyState
+import com.carvolf.carvolfbms.app.design.components.ErrorState
+import com.carvolf.carvolfbms.app.design.components.FieldKind
+import com.carvolf.carvolfbms.app.design.components.InlineAlert
+import com.carvolf.carvolfbms.app.design.components.ListSkeleton
+import com.carvolf.carvolfbms.app.design.components.Option
+import com.carvolf.carvolfbms.app.design.components.OverflowMenu
+import com.carvolf.carvolfbms.app.design.components.ScreenColumn
+import com.carvolf.carvolfbms.app.design.components.ScreenTopBar
+import com.carvolf.carvolfbms.app.design.components.SectionCard
+import com.carvolf.carvolfbms.app.design.components.SelectField
+import com.carvolf.carvolfbms.app.design.components.StatCard
+import com.carvolf.carvolfbms.app.design.components.StatGrid
+import com.carvolf.carvolfbms.app.design.theme.Spacing
+import com.carvolf.carvolfbms.app.design.theme.Tone
+import com.carvolf.carvolfbms.app.design.theme.tabular
 import com.carvolf.carvolfbms.app.modules.LocalModuleNav
 import com.carvolf.carvolfbms.app.modules.backAction
 import com.carvolf.carvolfbms.app.modules.Module
@@ -86,7 +107,7 @@ import com.carvolf.carvolfbms.app.ui.Statuses
 // (/inventory/parts) on a phone, its table as rows: GET /api/v1/parts when signed in, sample data in the demo. 13.1 is
 // still sample data.
 val InventoryModule = Module(
-    "13", "Inventory Management", GmIcons.Package,
+    "13", "Inventory Management", Icons.Outlined.Inventory2,
     listOf(
         ScreenDef("13.1", "Inventory Dashboard") { InventoryDashboardScreen() },
         ScreenDef("13.2", "Parts Catalogue") { SparePartsCatalogScreen() },
@@ -108,25 +129,34 @@ private val stockCategories = listOf("Engine", "Brakes", "Oils")
 @Composable
 private fun InventoryDashboardScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
     val search = rememberTextFieldState()
     var category by rememberSaveable { mutableStateOf<String?>(null) }
-    GmPage(floatingActionButton = { GmFab("Add part", onClick = { nav.open("13.2") }) }, topBar = {
-        GmTopBar("Inventory", onBack = nav.backAction, actions = {
-            GmIconButton(GmIcons.Bell, "Notifications", onClick = {})
+    AppScreen(floatingActionButton = {
+        FloatingActionButton(onClick = { nav.open("13.2") }) { Icon(Icons.Outlined.Add, contentDescription = "Add part") }
+    }, topBar = {
+        ScreenTopBar("Inventory", onBack = nav.backAction, actions = {
+            IconButton(onClick = {}) { Icon(Icons.Outlined.Notifications, contentDescription = "Notifications") }
         })
     }) {
-        GmPageColumn(fabClearance = true) {
-            GmSearchField(search, "Search stock, parts, SKUs")
-            GmStatGrid(content = listOf(
-                { m -> GmStatCard("Total SKUs", "1,240", m, hint = "+4% this mo", hintTone = Tone.Success) },
-                { m -> GmStatCard("Low Stock", "14 Items", m, hint = "Action required", hintIsError = true) },
-                { m -> GmStatCard("Pending POs", "3 Orders", m, hint = "Awaiting sign", hintTone = Tone.Warning) },
+        ScreenColumn(fabClearance = true) {
+            OutlinedTextField(
+                state = search,
+                modifier = Modifier.fillMaxWidth(),
+                placeholder = { Text("Search stock, parts, SKUs") },
+                leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
+                trailingIcon = if (search.text.isNotEmpty()) ({ IconButton(onClick = { search.clearText() }) { Icon(Icons.Outlined.Close, "Clear search") } }) else null,
+                keyboardOptions = FieldKind.Search.keyboardOptions,
+                lineLimits = TextFieldLineLimits.SingleLine,
+            )
+            StatGrid(content = listOf(
+                { m -> StatCard("Total SKUs", "1,240", m, hint = "+4% this mo", hintTone = Tone.Success) },
+                { m -> StatCard("Low Stock", "14 Items", m, hint = "Action required", hintIsError = true) },
+                { m -> StatCard("Pending POs", "3 Orders", m, hint = "Awaiting sign", hintTone = Tone.Warning) },
             ))
-            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-                GmFilterChip("All Parts", selected = category == null, onClick = { category = null }, count = stock.size)
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                FilterChip(selected = category == null, onClick = { category = null }, label = { Text("All Parts (${stock.size})") })
                 stockCategories.forEach { c ->
-                    GmFilterChip(c, selected = category == c, onClick = { category = c }, count = stock.count { it.category == c })
+                    FilterChip(selected = category == c, onClick = { category = c }, label = { Text("$c (${stock.count { it.category == c }})") })
                 }
             }
             val query = search.text.toString().trim()
@@ -134,27 +164,35 @@ private fun InventoryDashboardScreen() {
                 (category == null || it.category == category) &&
                     (query.isEmpty() || it.name.contains(query, ignoreCase = true) || it.sku.contains(query, ignoreCase = true))
             }
-            GmCard(
+            SectionCard(
                 title = "Current Stock Alert Levels",
                 contentPadding = false,
-                headerAction = { GmButton("Catalog", onClick = { nav.open("13.2") }, variant = ButtonVariant.Ghost, size = ButtonSize.Small) },
+                headerAction = { TextButton(onClick = { nav.open("13.2") }) { Text("Catalog") } },
             ) {
-                // Inline message, not GmEmptyState: the summary above scrolls with the page.
+                // Inline message, not EmptyState: the summary above scrolls with the page.
                 if (shown.isEmpty()) {
                     Text(
-                        "No stock alerts in this category.", style = GmType.body, color = colors.textMuted,
-                        modifier = Modifier.padding(horizontal = GmSpacing.rowHorizontal, vertical = GmSpacing.rowVertical),
+                        "No stock alerts in this category.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = Spacing.md, vertical = Spacing.sm),
                     )
                 }
                 shown.forEachIndexed { i, item ->
-                    if (i > 0) GmDivider()
-                    GmListRow(
-                        item.name,
-                        description = "SKU: ${item.sku} · ${item.fits}",
-                        meta = item.qty,
-                        titleTrailing = { StatusBadge(Statuses.stockStatus, item.status) },
-                        trailing = { Text(item.price, style = GmType.numeric, color = colors.textPrimary) },
-                        onClick = { nav.open("13.2") },
+                    if (i > 0) HorizontalDivider()
+                    ListItem(
+                        headlineContent = {
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                                Text(item.name, modifier = Modifier.weight(1f))
+                                StatusBadge(Statuses.stockStatus, item.status)
+                            }
+                        },
+                        supportingContent = {
+                            Column {
+                                Text("SKU: ${item.sku} · ${item.fits}")
+                                Text(item.qty, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                        },
+                        trailingContent = { Text(item.price, style = MaterialTheme.typography.bodyMedium.tabular(), color = MaterialTheme.colorScheme.onSurface) },
+                        modifier = Modifier.clickable(onClick = { nav.open("13.2") }),
                     )
                 }
             }
@@ -218,31 +256,44 @@ private fun PartsCatalogue(
     onAdd: (() -> Unit)? = null,
     toasts: SnackbarHostState? = null,
 ) {
-    val colors = GmTheme.colors
-    GmPage(toasts = toasts, floatingActionButton = { if (onAdd != null) GmFab("Add part", onClick = onAdd) }, topBar = {
-        GmTopBar("Parts Catalogue", subtitle = branch?.let { "Stock shown for $it." }, onBack = nav.backAction, actions = {
+    AppScreen(snackbarHostState = toasts, floatingActionButton = {
+        if (onAdd != null) FloatingActionButton(onClick = onAdd) { Icon(Icons.Outlined.Add, contentDescription = "Add part") }
+    }, topBar = {
+        ScreenTopBar("Parts Catalogue", subtitle = branch?.let { "Stock shown for $it." }, onBack = nav.backAction, actions = {
             // Adding and adjusting parts needs the inventory write API; until then only the demo shows them.
             if (demoActions) {
-                GmButton("Add Part", onClick = {}, size = ButtonSize.Small, leadingIcon = GmIcons.Plus)
-                GmOverflowMenu("More inventory actions") { close ->
-                    GmMenuItem("Adjust Stock", onClick = close, leadingIcon = GmIcons.SlidersHorizontal)
-                    GmMenuItem("Import from CarVolf", onClick = close, leadingIcon = GmIcons.Download)
-                    GmMenuItem("Export CSV", onClick = close, leadingIcon = GmIcons.Download)
+                Button(onClick = {}, contentPadding = ButtonWithIconPadding) {
+                    Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                    Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+                    Text("Add Part")
+                }
+                OverflowMenu("More inventory actions") { close ->
+                    DropdownMenuItem(text = { Text("Adjust Stock") }, onClick = close, leadingIcon = { Icon(Icons.Outlined.Tune, contentDescription = null) })
+                    DropdownMenuItem(text = { Text("Import from CarVolf") }, onClick = close, leadingIcon = { Icon(Icons.Outlined.Download, contentDescription = null) })
+                    DropdownMenuItem(text = { Text("Export CSV") }, onClick = close, leadingIcon = { Icon(Icons.Outlined.Download, contentDescription = null) })
                 }
             }
         })
     }) {
         // Search and filters stay put; below them either the scrolling list or, full height, the empty state.
         Column(Modifier.fillMaxSize()) {
-            Column(Modifier.padding(start = GmSpacing.page, end = GmSpacing.page, top = GmSpacing.page), verticalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
-                GmSearchField(search, "Name, part number or brand")
-                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-                    GmFilterChip("Stock: All", selected = stock == null, onClick = { onStock(null) })
-                    StockFilter.entries.forEach { f -> GmFilterChip(f.label, selected = stock == f, onClick = { onStock(f) }) }
+            Column(Modifier.padding(start = Spacing.screen, end = Spacing.screen, top = Spacing.screen), verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                OutlinedTextField(
+                    state = search,
+                    modifier = Modifier.fillMaxWidth(),
+                    placeholder = { Text("Name, part number or brand") },
+                    leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
+                    trailingIcon = if (search.text.isNotEmpty()) ({ IconButton(onClick = { search.clearText() }) { Icon(Icons.Outlined.Close, "Clear search") } }) else null,
+                    keyboardOptions = FieldKind.Search.keyboardOptions,
+                    lineLimits = TextFieldLineLimits.SingleLine,
+                )
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                    FilterChip(selected = stock == null, onClick = { onStock(null) }, label = { Text("Stock: All") })
+                    StockFilter.entries.forEach { f -> FilterChip(selected = stock == f, onClick = { onStock(f) }, label = { Text(f.label) }) }
                 }
                 val categories = parts.data?.categories.orEmpty()
-                GmSelectField(
-                    listOf(GmOption<String?>(null, "Category: All")) + categories.map { GmOption<String?>(it, it) },
+                SelectField(
+                    listOf(Option<String?>(null, "Category: All")) + categories.map { Option<String?>(it, it) },
                     category,
                     onCategory,
                     label = null,
@@ -250,43 +301,51 @@ private fun PartsCatalogue(
             }
             val data = parts.data
             when {
-                data == null && parts.error != null && !parts.loading -> GmErrorState(parts.error, onRetry = onRetry, modifier = Modifier.weight(1f))
-                data == null -> GmListSkeleton()
-                data.rows.isEmpty() && parts.error == null -> GmEmptyState(
+                data == null && parts.error != null && !parts.loading -> ErrorState(parts.error, onRetry = onRetry, modifier = Modifier.weight(1f))
+                data == null -> ListSkeleton()
+                data.rows.isEmpty() && parts.error == null -> EmptyState(
                     if (stock == null && category == null && search.text.isBlank()) (if (onAdd != null) "Add a part with the + button. Parts added on the web show here too, with stock at this branch." else "Parts added on the web show here, with stock at this branch.")
                     else "Try another name, part number or brand, or clear a filter.",
                     title = if (stock == null && category == null && search.text.isBlank()) "No parts yet" else "No parts match these filters",
-                    icon = GmIcons.Package,
+                    icon = Icons.Outlined.Inventory2,
                 )
                 else -> {
                     val list: @Composable () -> Unit = {
-                        GmPageColumn(fabClearance = onAdd != null) {
-                            parts.error?.let { GmAlert(it, tone = Tone.Error) }
-                            GmCard(contentPadding = false) {
+                        ScreenColumn(fabClearance = onAdd != null) {
+                            parts.error?.let { InlineAlert(it, tone = Tone.Error) }
+                            SectionCard(contentPadding = false) {
                                 data.rows.forEachIndexed { i, p ->
-                                    if (i > 0) GmDivider()
+                                    if (i > 0) HorizontalDivider()
                                     val fits = when {
                                         p.isUniversal -> "Universal"
                                         p.models.isEmpty() -> "No models linked"
                                         p.models.size <= 2 -> "Fits ${p.models.joinToString(", ")}"
                                         else -> "Fits ${p.models.take(2).joinToString(", ")} +${p.models.size - 2}"
                                     }
-                                    GmListRow(
-                                        p.name,
-                                        description = listOfNotNull(fits, p.category, p.brand).joinToString(" · "),
-                                        meta = p.partNumber,
-                                        titleTrailing = { StatusBadge(Statuses.stockStatus, p.stockStatus) },
-                                        trailing = {
+                                    ListItem(
+                                        headlineContent = {
+                                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                                                Text(p.name, modifier = Modifier.weight(1f))
+                                                StatusBadge(Statuses.stockStatus, p.stockStatus)
+                                            }
+                                        },
+                                        supportingContent = {
+                                            Column {
+                                                Text(listOfNotNull(fits, p.category, p.brand).joinToString(" · "))
+                                                Text(p.partNumber, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                            }
+                                        },
+                                        trailingContent = {
                                             Column(horizontalAlignment = Alignment.End) {
-                                                Text(formatRupees(p.sellingPrice), style = GmType.numeric, color = colors.textPrimary)
-                                                Text("${formatQuantity(p.available)} ${p.unit}", style = GmType.bodySmall, color = colors.textMuted)
+                                                Text(formatRupees(p.sellingPrice), style = MaterialTheme.typography.bodyMedium.tabular(), color = MaterialTheme.colorScheme.onSurface)
+                                                Text("${formatQuantity(p.available)} ${p.unit}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                             }
                                         },
                                     )
                                 }
                             }
                             if (data.total > data.rows.size) {
-                                Text("Showing ${data.rows.size} of ${formatNumber(data.total)} by name. Search to find others.", style = GmType.bodySmall, color = colors.textMuted)
+                                Text("Showing ${data.rows.size} of ${formatNumber(data.total)} by name. Search to find others.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
                     }
@@ -302,6 +361,7 @@ private fun PartsCatalogue(
  * Add Part, as the web's form cut to what a phone needs: name, number, type, unit, prices, GST and opening stock.
  * The part is added as universal; linking the models it fits stays on the web.
  */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun AddPartSheet(form: AddPartState, branch: String?, onSave: (CreatePartBody) -> Unit, onTyped: (String) -> Unit, onDismiss: () -> Unit) {
     var name by rememberSaveable { mutableStateOf("") }
@@ -313,45 +373,57 @@ private fun AddPartSheet(form: AddPartState, branch: String?, onSave: (CreatePar
     var taxRate by rememberSaveable { mutableStateOf("1800") }
     var opening by rememberSaveable { mutableStateOf("") }
     val errors = form.fieldErrors
-    GmBottomSheet("Add Part", onDismiss = onDismiss) {
-        Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
-            form.error?.let { GmAlert(it, tone = Tone.Error) }
-            BoundTextField(name, { name = it; onTyped("name") }, label = "Part name", required = true, placeholder = "e.g. Cabin air filter", error = errors["name"])
-            BoundTextField(
-                number, { number = it; onTyped("partNumber") }, label = "Part number", optional = true,
-                helper = "Leave blank to number it automatically.", error = errors["partNumber"],
-            )
-            Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.control), verticalAlignment = Alignment.Top) {
-                GmSelectField(PART_TYPES.map { (k, label) -> GmOption(k, label) }, type, { type = it }, label = "Type", error = errors["type"], modifier = Modifier.weight(1f))
-                GmSelectField(PART_UNITS.map { GmOption(it, it) }, unit, { unit = it }, label = "Unit", error = errors["unit"], modifier = Modifier.weight(1f))
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.control), verticalAlignment = Alignment.Top) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+        Column(
+            Modifier.fillMaxWidth().padding(horizontal = Spacing.md).padding(bottom = Spacing.lg).semantics { paneTitle = "Add Part" },
+            verticalArrangement = Arrangement.spacedBy(Spacing.md),
+        ) {
+            Text("Add Part", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+            Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                form.error?.let { InlineAlert(it, tone = Tone.Error) }
+                BoundTextField(name, { name = it; onTyped("name") }, label = "Part name", required = true, placeholder = "e.g. Cabin air filter", error = errors["name"])
                 BoundTextField(
-                    selling, { selling = it; onTyped("sellingPrice") }, label = "Selling price", kind = FieldKind.Decimal, inputTransformation = DecimalOnly,
-                    prefix = "₹", required = true, error = errors["sellingPrice"], modifier = Modifier.weight(1f),
+                    number, { number = it; onTyped("partNumber") }, label = "Part number", optional = true,
+                    helper = "Leave blank to number it automatically.", error = errors["partNumber"],
                 )
-                BoundTextField(
-                    purchase, { purchase = it; onTyped("purchasePrice") }, label = "Purchase price", kind = FieldKind.Decimal, inputTransformation = DecimalOnly,
-                    prefix = "₹", optional = true, error = errors["purchasePrice"], modifier = Modifier.weight(1f),
+                Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), verticalAlignment = Alignment.Top) {
+                    SelectField(PART_TYPES.map { (k, label) -> Option(k, label) }, type, { type = it }, label = "Type", error = errors["type"], modifier = Modifier.weight(1f))
+                    SelectField(PART_UNITS.map { Option(it, it) }, unit, { unit = it }, label = "Unit", error = errors["unit"], modifier = Modifier.weight(1f))
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), verticalAlignment = Alignment.Top) {
+                    BoundTextField(
+                        selling, { selling = it; onTyped("sellingPrice") }, label = "Selling price", kind = FieldKind.Decimal, inputTransformation = DecimalOnly,
+                        prefix = "₹", required = true, error = errors["sellingPrice"], modifier = Modifier.weight(1f),
+                    )
+                    BoundTextField(
+                        purchase, { purchase = it; onTyped("purchasePrice") }, label = "Purchase price", kind = FieldKind.Decimal, inputTransformation = DecimalOnly,
+                        prefix = "₹", optional = true, error = errors["purchasePrice"], modifier = Modifier.weight(1f),
+                    )
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), verticalAlignment = Alignment.Top) {
+                    SelectField(GST_OPTIONS, taxRate, { taxRate = it }, label = "GST", error = errors["taxRate"], modifier = Modifier.weight(1f))
+                    BoundTextField(
+                        opening, { opening = it; onTyped("openingStock") }, label = "Opening stock", kind = FieldKind.Decimal, inputTransformation = DecimalOnly,
+                        suffix = unit, optional = true, error = errors["openingStock"], modifier = Modifier.weight(1f),
+                    )
+                }
+                Text(
+                    listOfNotNull("Added as universal: link the models it fits on the web.", branch?.let { "Opening stock goes to $it." }).joinToString(" "),
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.control), verticalAlignment = Alignment.Top) {
-                GmSelectField(GST_OPTIONS, taxRate, { taxRate = it }, label = "GST", error = errors["taxRate"], modifier = Modifier.weight(1f))
-                BoundTextField(
-                    opening, { opening = it; onTyped("openingStock") }, label = "Opening stock", kind = FieldKind.Decimal, inputTransformation = DecimalOnly,
-                    suffix = unit, optional = true, error = errors["openingStock"], modifier = Modifier.weight(1f),
-                )
+            Button(
+                onClick = { onSave(CreatePartBody.universal(name, number, type, unit, taxRate, selling, purchase, opening)) },
+                modifier = Modifier.fillMaxWidth(),
+                enabled = !form.saving,
+            ) {
+                if (form.saving) {
+                    CircularProgressIndicator(Modifier.size(ButtonDefaults.IconSize), strokeWidth = 2.dp, color = LocalContentColor.current)
+                } else {
+                    Text("Add Part")
+                }
             }
-            Text(
-                listOfNotNull("Added as universal: link the models it fits on the web.", branch?.let { "Opening stock goes to $it." }).joinToString(" "),
-                style = GmType.caption, color = GmTheme.colors.textMuted,
-            )
         }
-        GmButton(
-            "Add Part",
-            onClick = { onSave(CreatePartBody.universal(name, number, type, unit, taxRate, selling, purchase, opening)) },
-            size = ButtonSize.Large, loading = form.saving, fullWidth = true,
-        )
     }
 }
 

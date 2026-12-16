@@ -1,29 +1,39 @@
 package com.carvolf.carvolfbms.app.modules.workshop
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Build
+import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.DirectionsCar
+import androidx.compose.material.icons.outlined.GridView
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material3.BottomAppBar
+import com.carvolf.carvolfbms.app.design.components.Button
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.ListItem
+import com.carvolf.carvolfbms.app.design.components.OutlinedButton
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.carvolf.carvolfbms.app.ghostm.GmIcons
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
-import com.carvolf.carvolfbms.app.ghostm.components.GmActionBar
-import com.carvolf.carvolfbms.app.ghostm.components.GmButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
-import com.carvolf.carvolfbms.app.ghostm.components.GmIconText
-import com.carvolf.carvolfbms.app.ghostm.components.GmKeyValue
-import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
-import com.carvolf.carvolfbms.app.ghostm.components.GmMeter
-import com.carvolf.carvolfbms.app.ghostm.components.GmPage
-import com.carvolf.carvolfbms.app.ghostm.components.GmPageColumn
-import com.carvolf.carvolfbms.app.ghostm.components.GmSection
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatGrid
-import com.carvolf.carvolfbms.app.ghostm.components.GmTimeline
-import com.carvolf.carvolfbms.app.ghostm.components.GmTimelineEntry
-import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
-import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
+import androidx.compose.ui.text.style.TextOverflow
+import com.carvolf.carvolfbms.app.design.components.AppScreen
+import com.carvolf.carvolfbms.app.design.components.IconText
+import com.carvolf.carvolfbms.app.design.components.KeyValueRow
+import com.carvolf.carvolfbms.app.design.components.Meter
+import com.carvolf.carvolfbms.app.design.components.PageSection
+import com.carvolf.carvolfbms.app.design.components.ScreenColumn
+import com.carvolf.carvolfbms.app.design.components.ScreenTopBar
+import com.carvolf.carvolfbms.app.design.components.SectionCard
+import com.carvolf.carvolfbms.app.design.components.StatCard
+import com.carvolf.carvolfbms.app.design.components.StatGrid
+import com.carvolf.carvolfbms.app.design.components.Timeline
+import com.carvolf.carvolfbms.app.design.components.TimelineEntry
+import com.carvolf.carvolfbms.app.design.theme.Spacing
+import com.carvolf.carvolfbms.app.design.theme.Tone
 import com.carvolf.carvolfbms.app.modules.LocalModuleNav
 import com.carvolf.carvolfbms.app.modules.Module
 import com.carvolf.carvolfbms.app.modules.ScreenDef
@@ -33,7 +43,7 @@ import com.carvolf.carvolfbms.app.ui.tone
 
 // Design: CRM Reference / "11 — Workshop Monitor (Mobile)". Sample data until the bays API exists.
 val WorkshopModule = Module(
-    "11", "Workshop Monitor", GmIcons.Wrench,
+    "11", "Workshop Monitor", Icons.Outlined.Build,
     listOf(
         ScreenDef("11.1", "Workshop Monitor") { WorkshopMonitorScreen() },
         ScreenDef("11.2", "Vehicle Bay Status") { VehicleBayStatusScreen() },
@@ -73,23 +83,23 @@ private val bays = listOf(
 @Composable
 private fun WorkshopMonitorScreen() {
     val nav = LocalModuleNav.current
-    GmPage(topBar = { GmTopBar("Workshop Monitor", onBack = nav::back, subtitle = "Live bay space and turnaround tracking") }) {
-        GmPageColumn {
-            GmStatGrid(content = listOf(
-                { m -> GmStatCard("Total Bays", "6", m, icon = GmIcons.LayoutGrid) },
-                { m -> GmStatCard("Occupied", "3", m, icon = GmIcons.Car) },
-                { m -> GmStatCard("Available", "2", m, icon = GmIcons.CircleCheck) },
+    AppScreen(topBar = { ScreenTopBar("Workshop Monitor", onBack = nav::back, subtitle = "Live bay space and turnaround tracking") }) {
+        ScreenColumn {
+            StatGrid(content = listOf(
+                { m -> StatCard("Total Bays", "6", m, icon = Icons.Outlined.GridView) },
+                { m -> StatCard("Occupied", "3", m, icon = Icons.Outlined.DirectionsCar) },
+                { m -> StatCard("Available", "2", m, icon = Icons.Outlined.CheckCircle) },
             ))
-            GmSection("Live Bay Workspace") {
+            PageSection("Live Bay Workspace") {
                 bays.forEach { bay ->
-                    GmCard(title = bay.name, headerAction = { StatusBadge(BayStatus, bay.status, Modifier.padding(end = GmSpacing.md)) }, onClick = { nav.open("11.2") }) {
+                    SectionCard(title = bay.name, headerAction = { StatusBadge(BayStatus, bay.status, Modifier.padding(end = Spacing.sm)) }, onClick = { nav.open("11.2") }) {
                         if (bay.wo != null) {
-                            GmKeyValue("Work Order", bay.wo, mono = true)
-                            GmKeyValue("Vehicle", bay.vehicle)
-                            GmKeyValue("Technician", bay.technician)
-                            GmMeter("Turnaround Completion", "${bay.progress}%", bay.progress / 100f)
+                            KeyValueRow("Work Order", bay.wo, mono = true)
+                            KeyValueRow("Vehicle", bay.vehicle)
+                            KeyValueRow("Technician", bay.technician)
+                            Meter("Turnaround Completion", "${bay.progress}%", bay.progress / 100f)
                         } else {
-                            GmIconText(GmIcons.Info, bay.note)
+                            IconText(Icons.Outlined.Info, bay.note)
                         }
                     }
                 }
@@ -101,10 +111,10 @@ private fun WorkshopMonitorScreen() {
 /* ---------- 11.2 Vehicle Bay Status ---------- */
 
 private val jobSteps = listOf(
-    GmTimelineEntry("Check-In Diagnostics Done", "10:00 am", Tone.Success),
-    GmTimelineEntry("Brake Pad Replacement", "11:15 am", Tone.Success),
-    GmTimelineEntry("Engine Tuning & Oil Filter", "In progress", Tone.Info),
-    GmTimelineEntry("Final Wash & QC Checklist", "Pending", Tone.Neutral),
+    TimelineEntry("Check-In Diagnostics Done", "10:00 am", Tone.Success),
+    TimelineEntry("Brake Pad Replacement", "11:15 am", Tone.Success),
+    TimelineEntry("Engine Tuning & Oil Filter", "In progress", Tone.Info),
+    TimelineEntry("Final Wash & QC Checklist", "Pending", Tone.Neutral),
 )
 
 private val partsOrdered = listOf("Mobil 1 Synthetic Engine Oil" to "received", "Bosch Air Filter Element" to "ordered")
@@ -112,29 +122,38 @@ private val partsOrdered = listOf("Mobil 1 Synthetic Engine Oil" to "received", 
 @Composable
 private fun VehicleBayStatusScreen() {
     val nav = LocalModuleNav.current
-    GmPage(
-        topBar = { GmTopBar("Bay 2 Status", onBack = nav::back, subtitle = "Live workspace tracking") },
+    AppScreen(
+        topBar = { ScreenTopBar("Bay 2 Status", onBack = nav::back, subtitle = "Live workspace tracking") },
         bottomBar = {
-            GmActionBar {
-                GmButton("View Work Order", onClick = { nav.open("10.2") }, variant = ButtonVariant.Outline, size = ButtonSize.Large, modifier = Modifier.weight(1f))
-                GmButton("Update Job Progress", onClick = {}, size = ButtonSize.Large, modifier = Modifier.weight(1f))
+            BottomAppBar {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.sm), verticalAlignment = Alignment.CenterVertically) {
+                    OutlinedButton(onClick = { nav.open("10.2") }, modifier = Modifier.weight(1f)) { Text("View Work Order") }
+                    Button(onClick = {}, modifier = Modifier.weight(1f)) { Text("Update Job Progress") }
+                }
             }
         },
     ) {
-        GmPageColumn {
-            GmCard(title = "Active Job", headerAction = { StatusBadge(BayStatus, "occupied", Modifier.padding(end = GmSpacing.md)) }) {
-                GmKeyValue("Work Order", "WO-0142", mono = true)
-                GmKeyValue("Vehicle Model", "Honda City (Petrol)")
-                GmKeyValue("Reg Number", "MH-12-CD-5678", mono = true)
-                GmKeyValue("Assigned Engineer", "Amit Sharma")
+        ScreenColumn {
+            SectionCard(title = "Active Job", headerAction = { StatusBadge(BayStatus, "occupied", Modifier.padding(end = Spacing.sm)) }) {
+                KeyValueRow("Work Order", "WO-0142", mono = true)
+                KeyValueRow("Vehicle Model", "Honda City (Petrol)")
+                KeyValueRow("Reg Number", "MH-12-CD-5678", mono = true)
+                KeyValueRow("Assigned Engineer", "Amit Sharma")
             }
-            GmCard(title = "Job Timeline") {
-                GmTimeline(jobSteps)
+            SectionCard(title = "Job Timeline") {
+                Timeline(jobSteps)
             }
-            GmCard(title = "Parts Ordered", contentPadding = false) {
+            SectionCard(title = "Parts Ordered", contentPadding = false) {
                 partsOrdered.forEachIndexed { i, (part, status) ->
-                    if (i > 0) GmDivider()
-                    GmListRow(part, titleTrailing = { StatusBadge(PartOrderStatus, status) })
+                    if (i > 0) HorizontalDivider()
+                    ListItem(
+                        headlineContent = {
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                                Text(part, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                                StatusBadge(PartOrderStatus, status)
+                            }
+                        },
+                    )
                 }
             }
         }

@@ -4,11 +4,32 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Phone
+import androidx.compose.material3.BottomAppBar
+import com.carvolf.carvolfbms.app.design.components.ButtonWithIconPadding
+import com.carvolf.carvolfbms.app.design.components.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
+import com.carvolf.carvolfbms.app.design.components.OutlinedButton
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import com.carvolf.carvolfbms.app.design.components.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -19,27 +40,19 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.carvolf.carvolfbms.app.ghostm.GmIcons
-import com.carvolf.carvolfbms.app.ghostm.GmTheme
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
-import com.carvolf.carvolfbms.app.ghostm.components.GmActionBar
-import com.carvolf.carvolfbms.app.ghostm.components.GmButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmCheckbox
-import com.carvolf.carvolfbms.app.ghostm.components.GmConfirmDialog
-import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
-import com.carvolf.carvolfbms.app.ghostm.components.GmErrorState
-import com.carvolf.carvolfbms.app.ghostm.components.GmIconButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmInset
-import com.carvolf.carvolfbms.app.ghostm.components.GmKeyValue
-import com.carvolf.carvolfbms.app.ghostm.components.GmLoadingState
-import com.carvolf.carvolfbms.app.ghostm.components.GmPage
-import com.carvolf.carvolfbms.app.ghostm.components.GmPlate
-import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
+import com.carvolf.carvolfbms.app.design.components.AppScreen
+import com.carvolf.carvolfbms.app.design.components.CheckboxRow
+import com.carvolf.carvolfbms.app.design.components.ConfirmDialog
+import com.carvolf.carvolfbms.app.design.components.ErrorState
+import com.carvolf.carvolfbms.app.design.components.KeyValueRow
+import com.carvolf.carvolfbms.app.design.components.LoadingState
+import com.carvolf.carvolfbms.app.design.components.NumberPlate
+import com.carvolf.carvolfbms.app.design.components.ScreenTopBar
+import com.carvolf.carvolfbms.app.design.components.SectionCard
+import com.carvolf.carvolfbms.app.design.theme.Spacing
+import com.carvolf.carvolfbms.app.design.theme.mono
 import com.carvolf.carvolfbms.app.ui.PartBadge
 import com.carvolf.carvolfbms.app.ui.StatusBadge
 import com.carvolf.carvolfbms.app.ui.Statuses
@@ -67,14 +80,14 @@ fun JobCardScreen(id: String, onBack: () -> Unit, viewModel: JobCardViewModel = 
     val photos = rememberPhotoPicker(onPhoto = viewModel::setPhoto, onError = viewModel::photoProblem)
     val detail = state.detail
 
-    GmPage(
-        topBar = { GmTopBar(detail?.number ?: "Job Card", onBack = onBack, monoTitle = detail != null) },
+    AppScreen(
+        topBar = { ScreenTopBar(detail?.number ?: "Job Card", onBack = onBack, monoTitle = detail != null) },
         bottomBar = { if (detail != null) StepBar(detail, busy = state.busy, onStep = viewModel::step, onComplete = { confirmComplete = true }) },
-        toasts = toasts,
+        snackbarHostState = toasts,
     ) {
         when {
-            detail == null && state.loading -> GmLoadingState()
-            detail == null -> GmErrorState(state.error ?: "This job card couldn't be opened.", onRetry = viewModel::load)
+            detail == null && state.loading -> LoadingState()
+            detail == null -> ErrorState(state.error ?: "This job card couldn't be opened.", onRetry = viewModel::load)
             else -> Details(
                 detail,
                 busy = state.busy,
@@ -102,7 +115,7 @@ fun JobCardScreen(id: String, onBack: () -> Unit, viewModel: JobCardViewModel = 
 
     confirmRemove?.let { (kind, id, name) ->
         val line = kind == LINE
-        GmConfirmDialog(
+        ConfirmDialog(
             title = "Remove $name?",
             description = if (line) "It comes off ${detail?.number ?: "the job card"}. A reserved part goes back to stock." else "The inspection point and its photo are deleted.",
             confirmLabel = "Remove",
@@ -116,7 +129,7 @@ fun JobCardScreen(id: String, onBack: () -> Unit, viewModel: JobCardViewModel = 
     }
 
     if (confirmComplete && detail != null) {
-        GmConfirmDialog(
+        ConfirmDialog(
             title = if (detail.qc) "Send ${detail.number} to QC?" else "Complete ${detail.number}?",
             description = if (detail.qc) "Reserved parts are issued from stock and the job card waits for the QC inspector. Services and parts can't be changed after this."
             else "Reserved parts are issued from stock, the job card is completed and locked, and its invoice is drafted. Services and parts can't be changed after this.",
@@ -133,13 +146,21 @@ fun JobCardScreen(id: String, onBack: () -> Unit, viewModel: JobCardViewModel = 
 private fun StepBar(d: JobCardDetail, busy: Boolean, onStep: (JobCardStep) -> Unit, onComplete: () -> Unit) {
     val a = d.actions
     if (!a.start && !a.pause && !a.resume && !a.complete) return
-    GmActionBar {
-        val fill = Modifier.weight(1f)
-        if (a.pause) GmButton("Pause", onClick = { onStep(JobCardStep.Pause) }, variant = ButtonVariant.Outline, size = ButtonSize.Large, enabled = !busy, modifier = fill)
-        if (a.resume) GmButton("Resume", onClick = { onStep(JobCardStep.Resume) }, variant = ButtonVariant.Outline, size = ButtonSize.Large, enabled = !busy, modifier = fill)
-        if (a.start) GmButton("Start Work", onClick = { onStep(JobCardStep.Start) }, size = ButtonSize.Large, loading = busy, modifier = fill)
-        if (a.complete) GmButton("Work Complete", onClick = onComplete, size = ButtonSize.Large, loading = busy, modifier = fill)
+    BottomAppBar {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.sm), verticalAlignment = Alignment.CenterVertically) {
+            val fill = Modifier.weight(1f)
+            if (a.pause) OutlinedButton(onClick = { onStep(JobCardStep.Pause) }, enabled = !busy, modifier = fill) { Text("Pause") }
+            if (a.resume) OutlinedButton(onClick = { onStep(JobCardStep.Resume) }, enabled = !busy, modifier = fill) { Text("Resume") }
+            if (a.start) Button(onClick = { onStep(JobCardStep.Start) }, enabled = !busy, modifier = fill) { ButtonLabel("Start Work", loading = busy) }
+            if (a.complete) Button(onClick = onComplete, enabled = !busy, modifier = fill) { ButtonLabel("Work Complete", loading = busy) }
+        }
     }
+}
+
+/** A button's label, or a spinner in its place while the action runs. */
+@Composable
+private fun ButtonLabel(text: String, loading: Boolean) {
+    if (loading) CircularProgressIndicator(Modifier.size(ButtonDefaults.IconSize), strokeWidth = 2.dp, color = LocalContentColor.current) else Text(text)
 }
 
 private const val LINE = "line"
@@ -158,82 +179,89 @@ private fun Details(
     val canEdit = d.actions.editLines && !busy
     val canInspect = d.actions.inspect && !busy
     val phone = LocalUriHandler.current
-    val colors = GmTheme.colors
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(GmSpacing.page), verticalArrangement = Arrangement.spacedBy(GmSpacing.section)) {
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(Spacing.screen), verticalArrangement = Arrangement.spacedBy(Spacing.section)) {
         item {
-            Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-                    GmPlate(d.vehicle.registrationNo, large = true)
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                    NumberPlate(d.vehicle.registrationNo, large = true)
                     WorkOrderBadge(d.status)
                 }
                 Text(
                     listOfNotNull("${d.vehicle.make} ${d.vehicle.model}", d.vehicle.variant, d.vehicle.fuelType?.replaceFirstChar { it.uppercase() }, d.vehicle.colour, d.vehicle.year?.toString()).joinToString(" · "),
-                    style = GmType.body,
-                    color = colors.textMuted,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }
         card("Job") {
-            GmKeyValue("Job ID", d.job.jobNumber, mono = true)
-            GmKeyValue("Customer", d.customer.name)
-            GmKeyValue("Phone", d.customer.phone, mono = true, trailing = {
-                GmButton("Call", onClick = { phone.openUri("tel:${d.customer.phone}") }, variant = ButtonVariant.Outline, size = ButtonSize.Small, leadingIcon = GmIcons.Phone)
+            KeyValueRow("Job ID", d.job.jobNumber, mono = true)
+            KeyValueRow("Customer", d.customer.name)
+            KeyValueRow("Phone", d.customer.phone, mono = true, trailing = {
+                OutlinedButton(onClick = { phone.openUri("tel:${d.customer.phone}") }, contentPadding = ButtonWithIconPadding) {
+                    Icon(Icons.Outlined.Phone, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                    Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+                    Text("Call")
+                }
             })
-            d.job.odometerIn?.let { GmKeyValue("Odometer In", "${formatNumber(it)} km", numeric = true) }
-            formatDateTime(d.job.checkedInAt)?.let { GmKeyValue("Checked In", it) }
-            formatDateTime(d.expectedDeliveryAt)?.let { GmKeyValue("Expected Delivery", it) }
-            GmKeyValue("Engineer", d.engineer ?: "Not assigned")
-            d.bay?.let { GmKeyValue("Bay", it) }
-            d.job.advisor?.let { GmKeyValue("Service Advisor", it) }
+            d.job.odometerIn?.let { KeyValueRow("Odometer In", "${formatNumber(it)} km", numeric = true) }
+            formatDateTime(d.job.checkedInAt)?.let { KeyValueRow("Checked In", it) }
+            formatDateTime(d.expectedDeliveryAt)?.let { KeyValueRow("Expected Delivery", it) }
+            KeyValueRow("Engineer", d.engineer ?: "Not assigned")
+            d.bay?.let { KeyValueRow("Bay", it) }
+            d.job.advisor?.let { KeyValueRow("Service Advisor", it) }
         }
-        d.job.complaint?.takeIf { it.isNotBlank() }?.let { complaint -> card("Customer Complaint") { GmInset { Text(complaint, style = GmType.body, color = colors.textPrimary) } } }
-        d.instructions?.takeIf { it.isNotBlank() }?.let { text -> card("Instructions") { Text(text, style = GmType.body, color = colors.textPrimary) } }
+        d.job.complaint?.takeIf { it.isNotBlank() }?.let { complaint -> card("Customer Complaint") {
+            Surface(color = MaterialTheme.colorScheme.surfaceVariant, shape = MaterialTheme.shapes.small, modifier = Modifier.fillMaxWidth()) {
+                Text(complaint, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.padding(Spacing.md))
+            }
+        } }
+        d.instructions?.takeIf { it.isNotBlank() }?.let { text -> card("Instructions") { Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface) } }
 
         card("Requested Service", action = if (d.actions.editLines) ({ AddButton("Add Request", enabled = canEdit) { onAdd(JobCardSheet.Request) } }) else null) {
-            if (d.tasks.isEmpty()) Text("No requested service on this job card.", style = GmType.body, color = colors.textMuted)
+            if (d.tasks.isEmpty()) Text("No requested service on this job card.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             d.tasks.forEach { TaskRow(it, enabled = d.actions.updateTasks && !busy, onTask) }
         }
         if (d.lines.isNotEmpty() || d.actions.editLines) card("Services and Parts") {
-            if (d.lines.isEmpty()) Text("No services, parts or charges yet.", style = GmType.body, color = colors.textMuted)
+            if (d.lines.isEmpty()) Text("No services, parts or charges yet.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             d.lines.forEachIndexed { index, line ->
-                if (index > 0) GmDivider()
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GmSpacing.xxs)) {
-                        Text(line.description, style = GmType.body, color = colors.textPrimary)
+                if (index > 0) HorizontalDivider()
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
+                        Text(line.description, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
                         Text(
                             listOfNotNull(line.partNumber, "${formatQuantity(line.quantity)} ${line.unit}").joinToString(" · "),
-                            style = if (line.partNumber != null) GmType.code.copy(fontSize = GmType.bodySmall.fontSize, lineHeight = GmType.bodySmall.lineHeight) else GmType.bodySmall,
-                            color = colors.textMuted,
+                            style = if (line.partNumber != null) MaterialTheme.typography.bodySmall.mono() else MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                     line.availability?.let { PartBadge(it) }
-                    if (d.actions.editLines) GmIconButton(GmIcons.Trash, "Remove ${line.description}", onClick = { onRemoveLine(line) }, size = ButtonSize.Small, enabled = canEdit)
+                    if (d.actions.editLines) IconButton(onClick = { onRemoveLine(line) }, enabled = canEdit) { Icon(Icons.Outlined.Delete, contentDescription = "Remove ${line.description}") }
                 }
             }
-            if (d.actions.editLines) Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.control)) {
+            if (d.actions.editLines) Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                 val fill = Modifier.weight(1f)
-                if (servicesEnabled) GmButton("Service", onClick = { onAdd(JobCardSheet.Service) }, variant = ButtonVariant.Outline, leadingIcon = GmIcons.Plus, enabled = canEdit, modifier = fill)
-                GmButton("Part", onClick = { onAdd(JobCardSheet.Part) }, variant = ButtonVariant.Outline, leadingIcon = GmIcons.Plus, enabled = canEdit, modifier = fill)
-                GmButton("Charge", onClick = { onAdd(JobCardSheet.Charge) }, variant = ButtonVariant.Outline, leadingIcon = GmIcons.Plus, enabled = canEdit, modifier = fill)
+                if (servicesEnabled) AddLineButton("Service", enabled = canEdit, modifier = fill) { onAdd(JobCardSheet.Service) }
+                AddLineButton("Part", enabled = canEdit, modifier = fill) { onAdd(JobCardSheet.Part) }
+                AddLineButton("Charge", enabled = canEdit, modifier = fill) { onAdd(JobCardSheet.Charge) }
             }
         }
         if (d.inspectionPoints.isNotEmpty() || d.actions.inspect) card(
             "Inspection Points",
             action = if (d.actions.inspect) ({ AddButton("Add Point", enabled = canInspect) { onAdd(JobCardSheet.InspectionPoint) } }) else null,
         ) {
-            if (d.inspectionPoints.isEmpty()) Text("No inspection points yet. Add what you checked, with a photo of any defect.", style = GmType.body, color = colors.textMuted)
+            if (d.inspectionPoints.isEmpty()) Text("No inspection points yet. Add what you checked, with a photo of any defect.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             d.inspectionPoints.forEachIndexed { index, p ->
-                if (index > 0) GmDivider()
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GmSpacing.xxs)) {
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-                            Text(p.title, style = GmType.body, color = colors.textPrimary, modifier = Modifier.weight(1f, fill = false))
+                if (index > 0) HorizontalDivider()
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                            Text(p.title, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f, fill = false))
                             p.result?.let { StatusBadge(Statuses.inspectionResult, it) }
                         }
-                        p.note?.takeIf { it.isNotBlank() }?.let { Text(it, style = GmType.bodySmall, color = colors.textSecondary) }
-                        Text(listOfNotNull(p.author, formatDateTime(p.createdAt), p.photoUrl?.let { "Photo" }).joinToString(" · "), style = GmType.bodySmall, color = colors.textMuted)
+                        p.note?.takeIf { it.isNotBlank() }?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface) }
+                        Text(listOfNotNull(p.author, formatDateTime(p.createdAt), p.photoUrl?.let { "Photo" }).joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    if (d.actions.inspect) GmIconButton(GmIcons.Trash, "Remove ${p.title}", onClick = { onRemovePoint(p) }, size = ButtonSize.Small, enabled = canInspect)
+                    if (d.actions.inspect) IconButton(onClick = { onRemovePoint(p) }, enabled = canInspect) { Icon(Icons.Outlined.Delete, contentDescription = "Remove ${p.title}") }
                 }
             }
         }
@@ -245,7 +273,7 @@ private fun TaskRow(task: JobTask, enabled: Boolean, onTask: (String, String) ->
     val done = task.status == "done"
     val skipped = task.status == "skipped"
     Row(verticalAlignment = Alignment.CenterVertically) {
-        GmCheckbox(
+        CheckboxRow(
             checked = done,
             onCheckedChange = { onTask(task.id, if (it) "done" else "pending") },
             label = task.title,
@@ -258,19 +286,32 @@ private fun TaskRow(task: JobTask, enabled: Boolean, onTask: (String, String) ->
             enabled = enabled && !skipped,
             modifier = Modifier.weight(1f),
         )
-        if (enabled && !done) GmButton(if (skipped) "Undo Skip" else "Skip", onClick = { onTask(task.id, if (skipped) "pending" else "skipped") }, variant = ButtonVariant.Ghost, size = ButtonSize.Small)
+        if (enabled && !done) TextButton(onClick = { onTask(task.id, if (skipped) "pending" else "skipped") }) { Text(if (skipped) "Undo Skip" else "Skip") }
     }
 }
 
 private fun LazyListScope.card(title: String, action: (@Composable () -> Unit)? = null, content: @Composable () -> Unit) {
     item(key = title) {
-        GmCard(title = title, headerAction = action?.let { a -> { a() } }) {
-            Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.md)) { content() }
+        SectionCard(title = title, headerAction = action?.let { a -> { a() } }) {
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) { content() }
         }
     }
 }
 
 @Composable
 private fun AddButton(label: String, enabled: Boolean, onClick: () -> Unit) {
-    GmButton(label, onClick = onClick, variant = ButtonVariant.Ghost, size = ButtonSize.Small, leadingIcon = GmIcons.Plus, enabled = enabled)
+    TextButton(onClick = onClick, enabled = enabled, contentPadding = ButtonDefaults.TextButtonWithIconContentPadding) {
+        Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+        Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+        Text(label)
+    }
+}
+
+@Composable
+private fun AddLineButton(label: String, enabled: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    OutlinedButton(onClick = onClick, enabled = enabled, modifier = modifier, contentPadding = ButtonWithIconPadding) {
+        Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+        Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+        Text(label)
+    }
 }

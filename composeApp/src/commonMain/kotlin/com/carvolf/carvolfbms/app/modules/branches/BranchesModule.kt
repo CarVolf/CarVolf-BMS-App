@@ -1,51 +1,68 @@
 package com.carvolf.carvolfbms.app.modules.branches
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ShowChart
+import androidx.compose.material.icons.outlined.ChevronRight
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Place
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Store
+import androidx.compose.material.icons.outlined.Tune
+import androidx.compose.material3.BottomAppBar
+import com.carvolf.carvolfbms.app.design.components.Button
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
+import com.carvolf.carvolfbms.app.design.components.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import com.carvolf.carvolfbms.app.design.components.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import com.carvolf.carvolfbms.app.ghostm.GmIcons
-import com.carvolf.carvolfbms.app.ghostm.GmTheme
-import com.carvolf.carvolfbms.app.ghostm.components.AvatarSize
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
-import com.carvolf.carvolfbms.app.ghostm.components.GmActionBar
-import com.carvolf.carvolfbms.app.ghostm.components.GmAvatar
-import com.carvolf.carvolfbms.app.ghostm.components.GmBarChart
-import com.carvolf.carvolfbms.app.ghostm.components.GmButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
-import com.carvolf.carvolfbms.app.ghostm.components.GmEmptyState
-import com.carvolf.carvolfbms.app.ghostm.components.GmIconButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmIconTile
-import com.carvolf.carvolfbms.app.ghostm.components.GmKeyValue
-import com.carvolf.carvolfbms.app.ghostm.components.GmLegend
-import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
-import com.carvolf.carvolfbms.app.ghostm.components.GmPage
-import com.carvolf.carvolfbms.app.ghostm.components.GmPageColumn
-import com.carvolf.carvolfbms.app.ghostm.components.GmSearchField
-import com.carvolf.carvolfbms.app.ghostm.components.GmSection
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatGrid
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatusBadge
-import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
-import com.carvolf.carvolfbms.app.ghostm.components.series
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmRadius
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
-import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
+import androidx.compose.ui.text.style.TextOverflow
+import com.carvolf.carvolfbms.app.design.components.AppScreen
+import com.carvolf.carvolfbms.app.design.components.Avatar
+import com.carvolf.carvolfbms.app.design.components.AvatarSize
+import com.carvolf.carvolfbms.app.design.components.BarChart
+import com.carvolf.carvolfbms.app.design.components.ChartLegend
+import com.carvolf.carvolfbms.app.design.components.EmptyState
+import com.carvolf.carvolfbms.app.design.components.FieldKind
+import com.carvolf.carvolfbms.app.design.components.IconTile
+import com.carvolf.carvolfbms.app.design.components.KeyValueRow
+import com.carvolf.carvolfbms.app.design.components.PageSection
+import com.carvolf.carvolfbms.app.design.components.ScreenColumn
+import com.carvolf.carvolfbms.app.design.components.ScreenTopBar
+import com.carvolf.carvolfbms.app.design.components.SectionCard
+import com.carvolf.carvolfbms.app.design.components.StatCard
+import com.carvolf.carvolfbms.app.design.components.StatGrid
+import com.carvolf.carvolfbms.app.design.components.StatusBadge as ToneBadge
+import com.carvolf.carvolfbms.app.design.components.series
+import com.carvolf.carvolfbms.app.design.theme.Spacing
+import com.carvolf.carvolfbms.app.design.theme.Tone
+import com.carvolf.carvolfbms.app.design.theme.carVolf
+import com.carvolf.carvolfbms.app.design.theme.mono
+import com.carvolf.carvolfbms.app.design.theme.tabular
 import com.carvolf.carvolfbms.app.modules.LocalModuleNav
 import com.carvolf.carvolfbms.app.modules.Module
 import com.carvolf.carvolfbms.app.modules.ScreenDef
@@ -54,7 +71,7 @@ import com.carvolf.carvolfbms.app.ui.Statuses
 
 // Design: CRM Reference / "20 — Branch Operations (Mobile)". Sample data until the branches API exists.
 val BranchesModule = Module(
-    "20", "Branch Operations", GmIcons.Store,
+    "20", "Branch Operations", Icons.Outlined.Store,
     listOf(
         ScreenDef("20.1", "Branch List") { BranchListScreen() },
         ScreenDef("20.2", "Branch Details") { BranchDetailsScreen() },
@@ -82,37 +99,59 @@ private val branches = listOf(
 @Composable
 private fun BranchListScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
     val search = rememberTextFieldState()
-    GmPage(topBar = {
-        GmTopBar("Branches", onBack = nav::back, subtitle = "Garage network operations", actions = {
-            GmIconButton(GmIcons.SlidersHorizontal, "Filters", onClick = {})
+    AppScreen(topBar = {
+        ScreenTopBar("Branches", onBack = nav::back, subtitle = "Garage network operations", actions = {
+            IconButton(onClick = {}) { Icon(Icons.Outlined.Tune, contentDescription = "Filters") }
         })
     }) {
         // Search stays put; below it either the scrolling list or, full height, the empty state.
         Column(Modifier.fillMaxSize()) {
-            GmSearchField(search, "Search branch name", Modifier.padding(start = GmSpacing.page, end = GmSpacing.page, top = GmSpacing.page))
+            OutlinedTextField(
+                state = search,
+                modifier = Modifier.padding(start = Spacing.screen, end = Spacing.screen, top = Spacing.screen).fillMaxWidth(),
+                placeholder = { Text("Search branch name") },
+                leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
+                trailingIcon = if (search.text.isNotEmpty()) ({ IconButton(onClick = { search.clearText() }) { Icon(Icons.Outlined.Close, contentDescription = "Clear search") } }) else null,
+                keyboardOptions = FieldKind.Search.keyboardOptions,
+                lineLimits = TextFieldLineLimits.SingleLine,
+            )
             val query = search.text.toString().trim()
             val shown = branches.filter { query.isEmpty() || it.name.contains(query, ignoreCase = true) }
             if (shown.isEmpty()) {
-                GmEmptyState("No branches match this search.", title = "No Branches")
-            } else GmPageColumn {
-                GmCard(contentPadding = false) {
+                EmptyState("No branches match this search.", title = "No Branches")
+            } else ScreenColumn {
+                SectionCard(contentPadding = false) {
                     shown.forEachIndexed { i, b ->
-                        if (i > 0) GmDivider()
-                        GmListRow(
-                            b.name,
-                            description = "${b.area} · Manager: ${b.manager}",
-                            meta = "${b.staff} Staff · ${b.activeJobs} Active Jobs",
-                            titleTrailing = { StatusBadge(Statuses.activeState, "active") },
-                            trailing = {
-                                Column(horizontalAlignment = Alignment.End) {
-                                    Text(b.revenue, style = GmType.numeric, color = colors.textPrimary)
-                                    Text("This Month", style = GmType.bodySmall, color = colors.textMuted)
+                        if (i > 0) HorizontalDivider()
+                        ListItem(
+                            headlineContent = {
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                                    Text(b.name, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                                    StatusBadge(Statuses.activeState, "active")
                                 }
                             },
-                            showChevron = true,
-                            onClick = { nav.open("20.2") },
+                            supportingContent = {
+                                Column {
+                                    Text("${b.area} · Manager: ${b.manager}", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    Text(
+                                        "${b.staff} Staff · ${b.activeJobs} Active Jobs",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        maxLines = 2,
+                                    )
+                                }
+                            },
+                            trailingContent = {
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                                    Column(horizontalAlignment = Alignment.End) {
+                                        Text(b.revenue, style = MaterialTheme.typography.bodyMedium.tabular(), color = MaterialTheme.colorScheme.onSurface)
+                                        Text("This Month", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    }
+                                    Icon(Icons.Outlined.ChevronRight, contentDescription = null)
+                                }
+                            },
+                            modifier = Modifier.clickable { nav.open("20.2") },
                         )
                     }
                 }
@@ -126,52 +165,52 @@ private fun BranchListScreen() {
 @Composable
 private fun BranchDetailsScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
-    GmPage(
+    AppScreen(
         topBar = {
-            GmTopBar("Jaipur Garage", onBack = nav::back, subtitle = "Branch Hub Code: CVG-006", actions = {
-                GmIconButton(GmIcons.ChartLine, "Branch performance", onClick = { nav.open("20.3") })
+            ScreenTopBar("Jaipur Garage", onBack = nav::back, subtitle = "Branch Hub Code: CVG-006", actions = {
+                IconButton(onClick = { nav.open("20.3") }) { Icon(Icons.AutoMirrored.Outlined.ShowChart, contentDescription = "Branch performance") }
             })
         },
         bottomBar = {
-            GmActionBar {
-                GmButton("Edit Branch", onClick = {}, variant = ButtonVariant.Outline, size = ButtonSize.Large, modifier = Modifier.weight(1f))
-                GmButton("Manage Staff", onClick = {}, size = ButtonSize.Large, modifier = Modifier.weight(1f))
+            ActionBar {
+                OutlinedButton(onClick = {}, modifier = Modifier.weight(1f)) { Text("Edit Branch") }
+                Button(onClick = {}, modifier = Modifier.weight(1f)) { Text("Manage Staff") }
             }
         },
     ) {
-        GmPageColumn {
-            GmCard {
+        ScreenColumn {
+            SectionCard {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("CVG-006", style = GmType.code, color = colors.textSecondary, modifier = Modifier.weight(1f))
+                    Text("CVG-006", style = MaterialTheme.typography.bodyMedium.mono(), color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
                     StatusBadge(Statuses.activeState, "active")
                 }
-                Text("CarVolf - Jaipur", style = GmType.h3, color = colors.textPrimary)
-                Text("B10, M. D. Road, Adarsh Nagar, Jaipur 302004", style = GmType.body, color = colors.textMuted)
+                Text("CarVolf - Jaipur", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
+                Text("B10, M. D. Road, Adarsh Nagar, Jaipur 302004", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 // Map placeholder until a map view exists.
                 Box(
-                    Modifier.fillMaxWidth().height(GmSpacing.huge * 2).background(colors.primarySubtle, GmRadius.controlShape)
+                    Modifier.fillMaxWidth().height(Spacing.xxl * 2).background(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.shapes.small)
                         .semantics { contentDescription = "Branch location map" },
                     contentAlignment = Alignment.Center,
-                ) { GmIconTile(GmIcons.MapPin) }
+                ) { IconTile(Icons.Outlined.Place) }
             }
-            GmCard(title = "Operating Hours") {
-                GmKeyValue("Monday - Saturday", "9:00 am - 8:00 pm")
-                GmKeyValue("Sunday", "Closed")
+            SectionCard(title = "Operating Hours") {
+                KeyValueRow("Monday - Saturday", "9:00 am - 8:00 pm")
+                KeyValueRow("Sunday", "Closed")
             }
-            GmCard(
+            SectionCard(
                 title = "Management & Staff",
-                headerAction = { GmButton("View All (32)", onClick = {}, variant = ButtonVariant.Ghost, size = ButtonSize.Small) },
+                headerAction = { TextButton(onClick = {}) { Text("View All (32)") } },
             ) {
-                GmListRow(
-                    "Sufiyan Jin", description = "Branch Manager (Jaipur Hub)",
-                    leading = { GmAvatar("Sufiyan Jin", size = AvatarSize.Large) },
+                ListItem(
+                    headlineContent = { Text("Sufiyan Jin") },
+                    supportingContent = { Text("Branch Manager (Jaipur Hub)") },
+                    leadingContent = { Avatar("Sufiyan Jin", size = AvatarSize.Large) },
                 )
             }
-            GmSection("Facility Capacity") {
-                GmStatGrid(content = listOf(
-                    { m -> GmStatCard("Total Servicing Area", "8 Bays", m) },
-                    { m -> GmStatCard("Water Bay Stations", "2 Washing", m) },
+            PageSection("Facility Capacity") {
+                StatGrid(content = listOf(
+                    { m -> StatCard("Total Servicing Area", "8 Bays", m) },
+                    { m -> StatCard("Water Bay Stations", "2 Washing", m) },
                 ))
             }
         }
@@ -189,34 +228,41 @@ private val categories = listOf(
 @Composable
 private fun BranchPerformanceScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
-    GmPage(topBar = { GmTopBar("Jaipur Performance", onBack = nav::back, subtitle = "Real-time operational dashboard") }) {
-        GmPageColumn {
+    AppScreen(topBar = { ScreenTopBar("Jaipur Performance", onBack = nav::back, subtitle = "Real-time operational dashboard") }) {
+        ScreenColumn {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Comparing performance of:", style = GmType.label, color = colors.textPrimary, modifier = Modifier.weight(1f))
-                GmStatusBadge("This Month", Statuses.markerTone)
+                Text("Comparing performance of:", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
+                ToneBadge("This Month", Statuses.markerTone)
             }
-            GmStatGrid(content = listOf(
-                { m -> GmStatCard("Revenue", "₹22.8 Lakh", m, hint = "+14.2% vs target", hintTone = Tone.Success) },
-                { m -> GmStatCard("Jobs Completed", "245 Cars", m, hint = "+8% vs last month", hintTone = Tone.Success) },
-                { m -> GmStatCard("CSAT Rating", "4.9 / 5.0", m, hint = "92% Happy Users") },
-                { m -> GmStatCard("Avg Turnaround", "3.5 Hours", m, hint = "Optimal Duration") },
+            StatGrid(content = listOf(
+                { m -> StatCard("Revenue", "₹22.8 Lakh", m, hint = "+14.2% vs target", hintTone = Tone.Success) },
+                { m -> StatCard("Jobs Completed", "245 Cars", m, hint = "+8% vs last month", hintTone = Tone.Success) },
+                { m -> StatCard("CSAT Rating", "4.9 / 5.0", m, hint = "92% Happy Users") },
+                { m -> StatCard("Avg Turnaround", "3.5 Hours", m, hint = "Optimal Duration") },
             ))
-            GmCard(title = "Weekly Revenue Trend") {
-                GmBarChart(
+            SectionCard(title = "Weekly Revenue Trend") {
+                BarChart(
                     listOf(45f, 65f, 85f, 55f), listOf("W1", "W2", "W3", "W4"),
                     contentDescription = "Weekly revenue peaked in week 3 at 85, against 45 in week 1, 65 in week 2 and 55 in week 4.",
                     highlight = 2,
                 )
             }
-            GmCard(title = "Service Category Split") {
+            SectionCard(title = "Service Category Split") {
                 categories.forEachIndexed { i, (label, value) ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        GmLegend(label, colors.series(i), modifier = Modifier.weight(1f))
-                        Text(value, style = GmType.numeric, color = colors.textPrimary)
+                        ChartLegend(label, MaterialTheme.carVolf.series(i), modifier = Modifier.weight(1f))
+                        Text(value, style = MaterialTheme.typography.bodyMedium.tabular(), color = MaterialTheme.colorScheme.onSurface)
                     }
                 }
             }
         }
+    }
+}
+
+/** A sticky bar of actions under the screen, above the navigation bar. */
+@Composable
+private fun ActionBar(content: @Composable RowScope.() -> Unit) {
+    BottomAppBar {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.sm), verticalAlignment = Alignment.CenterVertically, content = content)
     }
 }

@@ -10,7 +10,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
  * order. Screens are addressed by their design id ("03.1") and show sample data until their APIs exist.
  */
 
-/** One designed screen, e.g. id "03.1", title "Lead List". [content] draws a whole page (GmPage). */
+/** One designed screen, e.g. id "03.1", title "Lead List". [content] draws a whole page (AppScreen). */
 class ScreenDef(val id: String, val title: String, val content: @Composable () -> Unit)
 
 /** A module section from the design, e.g. "03", "Leads Management". */

@@ -3,7 +3,25 @@ package com.carvolf.carvolfbms.app.modules.superadmin
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.AdminPanelSettings
+import androidx.compose.material.icons.outlined.Business
+import androidx.compose.material.icons.outlined.Receipt
+import androidx.compose.material.icons.outlined.Tune
+import com.carvolf.carvolfbms.app.design.components.ButtonWithIconPadding
+import com.carvolf.carvolfbms.app.design.components.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
+import com.carvolf.carvolfbms.app.design.components.OutlinedButton
 import androidx.compose.material3.Text
+import com.carvolf.carvolfbms.app.design.components.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -11,34 +29,26 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.carvolf.carvolfbms.app.ghostm.GmIcons
-import com.carvolf.carvolfbms.app.ghostm.GmTheme
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
-import com.carvolf.carvolfbms.app.ghostm.components.GmAlert
-import com.carvolf.carvolfbms.app.ghostm.components.GmButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmConfirmDialog
-import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
-import com.carvolf.carvolfbms.app.ghostm.components.GmIconButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmIconTile
-import com.carvolf.carvolfbms.app.ghostm.components.GmKeyValue
-import com.carvolf.carvolfbms.app.ghostm.components.GmLineChart
-import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
-import com.carvolf.carvolfbms.app.ghostm.components.GmMeter
-import com.carvolf.carvolfbms.app.ghostm.components.GmPage
-import com.carvolf.carvolfbms.app.ghostm.components.GmPageColumn
-import com.carvolf.carvolfbms.app.ghostm.components.GmSection
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatGrid
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatusBadge
-import com.carvolf.carvolfbms.app.ghostm.components.GmSwitch
-import com.carvolf.carvolfbms.app.ghostm.components.GmTimeline
-import com.carvolf.carvolfbms.app.ghostm.components.GmTimelineEntry
-import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
-import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
+import com.carvolf.carvolfbms.app.design.components.AppScreen
+import com.carvolf.carvolfbms.app.design.components.ConfirmDialog
+import com.carvolf.carvolfbms.app.design.components.IconTile
+import com.carvolf.carvolfbms.app.design.components.InlineAlert
+import com.carvolf.carvolfbms.app.design.components.KeyValueRow
+import com.carvolf.carvolfbms.app.design.components.LineChart
+import com.carvolf.carvolfbms.app.design.components.Meter
+import com.carvolf.carvolfbms.app.design.components.PageSection
+import com.carvolf.carvolfbms.app.design.components.ScreenColumn
+import com.carvolf.carvolfbms.app.design.components.ScreenTopBar
+import com.carvolf.carvolfbms.app.design.components.SectionCard
+import com.carvolf.carvolfbms.app.design.components.StatCard
+import com.carvolf.carvolfbms.app.design.components.StatGrid
+import com.carvolf.carvolfbms.app.design.components.StatusBadge
+import com.carvolf.carvolfbms.app.design.components.SwitchRow
+import com.carvolf.carvolfbms.app.design.components.Timeline
+import com.carvolf.carvolfbms.app.design.components.TimelineEntry
+import com.carvolf.carvolfbms.app.design.theme.Spacing
+import com.carvolf.carvolfbms.app.design.theme.Tone
+import com.carvolf.carvolfbms.app.design.theme.tabular
 import com.carvolf.carvolfbms.app.modules.LocalModuleNav
 import com.carvolf.carvolfbms.app.modules.Module
 import com.carvolf.carvolfbms.app.modules.ScreenDef
@@ -49,7 +59,7 @@ import com.carvolf.carvolfbms.app.ui.tone
 
 // Design: CRM Reference / "26 — Super Admin (Mobile)". Sample data until the console API exists.
 val SuperAdminModule = Module(
-    "26", "Super Admin", GmIcons.ShieldUser,
+    "26", "Super Admin", Icons.Outlined.AdminPanelSettings,
     listOf(
         ScreenDef("26.1", "Tenant Management") { TenantManagementScreen() },
         ScreenDef("26.2", "Workspace Management") { WorkspaceManagementScreen() },
@@ -86,32 +96,31 @@ private val tenants = listOf(
 @Composable
 private fun TenantManagementScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
-    GmPage(topBar = {
-        GmTopBar("Tenant Management", onBack = nav::back, subtitle = "Super Admin", actions = {
-            GmIconButton(GmIcons.SlidersHorizontal, "Filters", onClick = {})
+    AppScreen(topBar = {
+        ScreenTopBar("Tenant Management", onBack = nav::back, subtitle = "Super Admin", actions = {
+            IconButton(onClick = {}) { Icon(Icons.Outlined.Tune, contentDescription = "Filters") }
         })
     }) {
-        GmPageColumn {
-            GmSection("All Registered Tenants (${tenants.size})") {
+        ScreenColumn {
+            PageSection("All Registered Tenants (${tenants.size})") {
                 tenants.forEach { t ->
                     // A card per tenant (not a list row): each has its own figures and actions.
-                    GmCard(
+                    SectionCard(
                         compact = true,
                         footer = {
-                            GmButton("Edit Tenant", onClick = {}, variant = ButtonVariant.Ghost, size = ButtonSize.Small)
-                            GmButton("View Workspaces", onClick = { nav.open("26.2") }, variant = ButtonVariant.Outline, size = ButtonSize.Small)
+                            TextButton(onClick = {}) { Text("Edit Tenant") }
+                            OutlinedButton(onClick = { nav.open("26.2") }) { Text("View Workspaces") }
                         },
                     ) {
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
-                            GmIconTile(GmIcons.Building)
-                            Text(t.name, style = GmType.h4, color = colors.textPrimary, maxLines = 1, modifier = Modifier.weight(1f))
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                            IconTile(Icons.Outlined.Business)
+                            Text(t.name, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface, maxLines = 1, modifier = Modifier.weight(1f))
                             StatusBadge(Statuses.garageStatus, t.status)
                         }
-                        GmDivider()
-                        GmKeyValue("Plan Level", t.plan)
-                        GmKeyValue("Users", t.users)
-                        GmKeyValue("Monthly Contribution", t.monthly, numeric = true)
+                        HorizontalDivider()
+                        KeyValueRow("Plan Level", t.plan)
+                        KeyValueRow("Users", t.users)
+                        KeyValueRow("Monthly Contribution", t.monthly, numeric = true)
                     }
                 }
             }
@@ -133,17 +142,17 @@ private val workspaces = listOf(
 @Composable
 private fun WorkspaceManagementScreen() {
     val nav = LocalModuleNav.current
-    GmPage(topBar = {
-        GmTopBar("Workspace Clusters", onBack = nav::back, subtitle = "Tenant Assets", actions = {
-            GmIconButton(GmIcons.SlidersHorizontal, "Filters", onClick = {})
+    AppScreen(topBar = {
+        ScreenTopBar("Workspace Clusters", onBack = nav::back, subtitle = "Tenant Assets", actions = {
+            IconButton(onClick = {}) { Icon(Icons.Outlined.Tune, contentDescription = "Filters") }
         })
     }) {
-        GmPageColumn {
-            GmSection("Assigned Workspaces (${workspaces.size})") {
+        ScreenColumn {
+            PageSection("Assigned Workspaces (${workspaces.size})") {
                 workspaces.forEach { w ->
                     var confirmArchive by rememberSaveable(w.name) { mutableStateOf(false) }
                     if (confirmArchive) {
-                        GmConfirmDialog(
+                        ConfirmDialog(
                             title = "Archive ${w.name}?",
                             description = "The workspace is hidden and read-only. It can be restored later.",
                             confirmLabel = "Archive",
@@ -152,18 +161,24 @@ private fun WorkspaceManagementScreen() {
                             onDismiss = { confirmArchive = false },
                         )
                     }
-                    GmCard(
+                    SectionCard(
                         compact = true,
                         footer = {
-                            GmButton("Edit Cluster", onClick = {}, variant = ButtonVariant.Outline, size = ButtonSize.Small)
-                            GmButton("Archive", onClick = { confirmArchive = true }, variant = ButtonVariant.Destructive, size = ButtonSize.Small)
+                            OutlinedButton(onClick = {}) { Text("Edit Cluster") }
+                            Button(
+                                onClick = { confirmArchive = true },
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = MaterialTheme.colorScheme.error,
+                                    contentColor = MaterialTheme.colorScheme.onError,
+                                ),
+                            ) { Text("Archive") }
                         },
                     ) {
                         TitleBadgeRow(w.name, w.tenant) { StatusBadge(WorkspaceStatus, w.status) }
-                        GmDivider()
-                        GmKeyValue("Database Endpoint", w.endpoint, mono = true)
-                        GmKeyValue("Storage Used", w.storage, numeric = true)
-                        GmKeyValue("Staff Seat Allocation", w.seats, numeric = true)
+                        HorizontalDivider()
+                        KeyValueRow("Database Endpoint", w.endpoint, mono = true)
+                        KeyValueRow("Storage Used", w.storage, numeric = true)
+                        KeyValueRow("Staff Seat Allocation", w.seats, numeric = true)
                     }
                 }
             }
@@ -185,22 +200,26 @@ private val subscriptions = listOf(
 @Composable
 private fun SubscriptionLicenseScreen() {
     val nav = LocalModuleNav.current
-    GmPage(topBar = { GmTopBar("Subscription & Licenses", onBack = nav::back, subtitle = "CRM Revenue") }) {
-        GmPageColumn {
-            GmStatGrid(content = listOf(
-                { m -> GmStatCard("Active Licenses", "38", m, hint = "across 14 tenants") },
-                { m -> GmStatCard("MRR", "\$14.2K", m, hint = "+12% this month", hintTone = Tone.Success) },
-                { m -> GmStatCard("Expiring Soon", "4", m, hint = "within 30 days") },
+    AppScreen(topBar = { ScreenTopBar("Subscription & Licenses", onBack = nav::back, subtitle = "CRM Revenue") }) {
+        ScreenColumn {
+            StatGrid(content = listOf(
+                { m -> StatCard("Active Licenses", "38", m, hint = "across 14 tenants") },
+                { m -> StatCard("MRR", "\$14.2K", m, hint = "+12% this month", hintTone = Tone.Success) },
+                { m -> StatCard("Expiring Soon", "4", m, hint = "within 30 days") },
             ))
-            GmSection("Active Tenant Subscriptions") {
+            PageSection("Active Tenant Subscriptions") {
                 subscriptions.forEach { s ->
-                    GmCard(compact = true) {
+                    SectionCard(compact = true) {
                         TitleBadgeRow(s.tenant, s.plan) { StatusBadge(Statuses.subscriptionStatus, s.status) }
-                        GmDivider()
-                        GmKeyValue("Validity Period", s.validity)
-                        GmKeyValue("Recurring Amount", s.amount, numeric = true)
-                        GmKeyValue("Auto-Renewal", if (s.autoRenew) "On" else "Off")
-                        GmButton("Manage Invoice", onClick = {}, variant = ButtonVariant.Outline, size = ButtonSize.Small, leadingIcon = GmIcons.Receipt)
+                        HorizontalDivider()
+                        KeyValueRow("Validity Period", s.validity)
+                        KeyValueRow("Recurring Amount", s.amount, numeric = true)
+                        KeyValueRow("Auto-Renewal", if (s.autoRenew) "On" else "Off")
+                        OutlinedButton(onClick = {}, contentPadding = ButtonWithIconPadding) {
+                            Icon(Icons.Outlined.Receipt, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                            Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+                            Text("Manage Invoice")
+                        }
                     }
                 }
             }
@@ -213,34 +232,36 @@ private fun SubscriptionLicenseScreen() {
 @Composable
 private fun PlatformAnalyticsScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
-    GmPage(topBar = { GmTopBar("Platform Analytics", onBack = nav::back, subtitle = "CarVolf Core") }) {
-        GmPageColumn {
-            GmStatGrid(content = listOf(
-                { m -> GmStatCard("Tenants", "156", m, hint = "+8%", hintTone = Tone.Success) },
-                { m -> GmStatCard("Total Users", "2.4K", m, hint = "+14%", hintTone = Tone.Success) },
-                { m -> GmStatCard("API Calls/d", "1.2M", m, hint = "99.98% Uptime", hintTone = Tone.Success) },
+    AppScreen(topBar = { ScreenTopBar("Platform Analytics", onBack = nav::back, subtitle = "CarVolf Core") }) {
+        ScreenColumn {
+            StatGrid(content = listOf(
+                { m -> StatCard("Tenants", "156", m, hint = "+8%", hintTone = Tone.Success) },
+                { m -> StatCard("Total Users", "2.4K", m, hint = "+14%", hintTone = Tone.Success) },
+                { m -> StatCard("API Calls/d", "1.2M", m, hint = "99.98% Uptime", hintTone = Tone.Success) },
             ))
-            GmCard(title = "Platform Traffic Trend", headerAction = { Text("Last 24 Hours", style = GmType.bodySmall, color = colors.textMuted) }) {
+            SectionCard(title = "Platform Traffic Trend", headerAction = { Text("Last 24 Hours", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }) {
                 // Heights read off the design's sparkline.
-                GmLineChart(
+                LineChart(
                     listOf(1f, 5f, 0f, 8f, 15f, 21f, 12f, 24f, 18f, 36f, 33f), emptyList(),
                     contentDescription = "Platform traffic over the last 24 hours, rising from near zero to its peak in the last hours",
                 )
             }
-            GmCard(title = "Distribution by Plan Type") {
-                GmMeter("Enterprise Premium", "42 (35%)", 0.35f)
-                GmMeter("Scale Pro Plus", "78 (50%)", 0.50f)
-                GmMeter("Basic Starter", "36 (15%)", 0.15f)
+            SectionCard(title = "Distribution by Plan Type") {
+                Meter("Enterprise Premium", "42 (35%)", 0.35f)
+                Meter("Scale Pro Plus", "78 (50%)", 0.50f)
+                Meter("Basic Starter", "36 (15%)", 0.15f)
             }
-            GmCard(title = "Feature Adoption Metrics", contentPadding = false) {
+            SectionCard(title = "Feature Adoption Metrics", contentPadding = false) {
                 listOf(
                     "Digital Job Cards" to "94% Adoption",
                     "WhatsApp Notifications" to "82% Adoption",
                     "Automated Estimates" to "67% Adoption",
                 ).forEachIndexed { i, (feature, adoption) ->
-                    if (i > 0) GmDivider()
-                    GmListRow(feature, titleStyle = GmType.body, trailing = { Text(adoption, style = GmType.numeric, color = colors.textPrimary) })
+                    if (i > 0) HorizontalDivider()
+                    ListItem(
+                        headlineContent = { Text(feature, maxLines = 1) },
+                        trailingContent = { Text(adoption, style = MaterialTheme.typography.bodyMedium.tabular(), color = MaterialTheme.colorScheme.onSurface) },
+                    )
                 }
             }
         }
@@ -260,26 +281,29 @@ private val flags = listOf(
 @Composable
 private fun FeatureFlagsScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
-    GmPage(topBar = { GmTopBar("Feature Flags", onBack = nav::back, subtitle = "Super Admin") }) {
-        GmPageColumn {
+    AppScreen(topBar = { ScreenTopBar("Feature Flags", onBack = nav::back, subtitle = "Super Admin") }) {
+        ScreenColumn {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Active Engine Flags", style = GmType.h4, color = colors.textPrimary, modifier = Modifier.weight(1f))
-                GmButton("Create Flag", onClick = {}, size = ButtonSize.Small, leadingIcon = GmIcons.Plus)
+                Text("Active Engine Flags", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
+                Button(onClick = {}, contentPadding = ButtonWithIconPadding) {
+                    Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                    Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+                    Text("Create Flag")
+                }
             }
             flags.forEach { f ->
                 var on by rememberSaveable(f.key) { mutableStateOf(true) }
-                GmCard(compact = true) {
-                    GmSwitch(on, { on = it }, label = f.key, description = f.description)
+                SectionCard(compact = true) {
+                    SwitchRow(on, { on = it }, label = f.key, description = f.description)
                     // Environments name where the flag is deployed (a fact, not a state).
-                    Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
-                        f.envs.forEach { GmStatusBadge(it, Statuses.markerTone) }
+                    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                        f.envs.forEach { StatusBadge(it, Statuses.markerTone) }
                     }
-                    GmDivider()
-                    GmMeter("Target Rollout Capacity", "${(f.rollout * 100).toInt()}%", f.rollout)
+                    HorizontalDivider()
+                    Meter("Target Rollout Capacity", "${(f.rollout * 100).toInt()}%", f.rollout)
                     Row {
-                        Text("Serving to ${f.tenants} tenants", style = GmType.bodySmall, color = colors.textMuted, modifier = Modifier.weight(1f))
-                        Text(f.modified, style = GmType.bodySmall, color = colors.textMuted)
+                        Text("Serving to ${f.tenants} tenants", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+                        Text(f.modified, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
             }
@@ -301,34 +325,33 @@ private val services = listOf(
 @Composable
 private fun SystemHealthScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
-    GmPage(topBar = { GmTopBar("System Health", onBack = nav::back, subtitle = "Core Monitoring") }) {
-        GmPageColumn {
-            GmAlert("All primary servers operational · 99.98% overall uptime", tone = Tone.Success)
-            GmSection("Service Clusters Load State") {
-                GmStatGrid(content = services.map { s ->
+    AppScreen(topBar = { ScreenTopBar("System Health", onBack = nav::back, subtitle = "Core Monitoring") }) {
+        ScreenColumn {
+            InlineAlert("All primary servers operational · 99.98% overall uptime", tone = Tone.Success)
+            PageSection("Service Clusters Load State") {
+                StatGrid(content = services.map { s ->
                     { m: Modifier ->
-                        GmCard(m, compact = true) {
-                            Text(s.name, style = GmType.label, color = colors.textPrimary, maxLines = 1)
+                        SectionCard(m, compact = true) {
+                            Text(s.name, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurface, maxLines = 1)
                             StatusBadge(ServiceHealth, s.status)
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("Response Delay", style = GmType.bodySmall, color = colors.textMuted, maxLines = 1, modifier = Modifier.weight(1f))
-                                Text(s.delay, style = GmType.numeric, color = colors.textPrimary)
+                                Text("Response Delay", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, modifier = Modifier.weight(1f))
+                                Text(s.delay, style = MaterialTheme.typography.bodyMedium.tabular(), color = MaterialTheme.colorScheme.onSurface)
                             }
                         }
                     }
                 })
             }
-            GmCard(title = "CPU Load History (24h)") {
-                GmLineChart(
+            SectionCard(title = "CPU Load History (24h)") {
+                LineChart(
                     listOf(0f, 2f, 4f, 12f, 40f, 36f, 6f, 9f, 3f, 5f, 9f), emptyList(),
                     contentDescription = "CPU load over the last 24 hours: low, a spike around the middle of the period, then low again",
                 )
             }
-            GmCard(title = "Recent Incidents") {
-                GmTimeline(listOf(
-                    GmTimelineEntry("Redis payload surge", "10m ago", Tone.Warning),
-                    GmTimelineEntry("Auto Backup Successful", "2h ago", Tone.Success),
+            SectionCard(title = "Recent Incidents") {
+                Timeline(listOf(
+                    TimelineEntry("Redis payload surge", "10m ago", Tone.Warning),
+                    TimelineEntry("Auto Backup Successful", "2h ago", Tone.Success),
                 ))
             }
         }
@@ -340,11 +363,10 @@ private fun SystemHealthScreen() {
 /** Card header: title, muted subtitle, a status badge at the end. */
 @Composable
 private fun TitleBadgeRow(title: String, subtitle: String, badge: @Composable () -> Unit) {
-    val colors = GmTheme.colors
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
-            Text(title, style = GmType.h4, color = colors.textPrimary, maxLines = 1)
-            Text(subtitle, style = GmType.bodySmall, color = colors.textMuted, maxLines = 1)
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+            Text(title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface, maxLines = 1)
+            Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
         }
         badge()
     }

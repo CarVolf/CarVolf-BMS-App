@@ -3,34 +3,43 @@ package com.carvolf.carvolfbms.app.modules.membership
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Badge
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.CurrencyRupee
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.StarOutline
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
+import com.carvolf.carvolfbms.app.design.components.ButtonWithIconPadding
+import com.carvolf.carvolfbms.app.design.components.OutlinedButton
 import androidx.compose.material3.Text
+import com.carvolf.carvolfbms.app.design.components.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.carvolf.carvolfbms.app.ghostm.GmIcons
-import com.carvolf.carvolfbms.app.ghostm.GmTheme
-import com.carvolf.carvolfbms.app.ghostm.components.AvatarSize
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
-import com.carvolf.carvolfbms.app.ghostm.components.GmAvatar
-import com.carvolf.carvolfbms.app.ghostm.components.GmBarChart
-import com.carvolf.carvolfbms.app.ghostm.components.GmButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
-import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
-import com.carvolf.carvolfbms.app.ghostm.components.GmMeter
-import com.carvolf.carvolfbms.app.ghostm.components.GmPage
-import com.carvolf.carvolfbms.app.ghostm.components.GmPageColumn
-import com.carvolf.carvolfbms.app.ghostm.components.GmSection
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatGrid
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatusBadge
-import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmIconSize
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
+import androidx.compose.ui.text.style.TextOverflow
+import com.carvolf.carvolfbms.app.design.components.AppScreen
+import com.carvolf.carvolfbms.app.design.components.Avatar
+import com.carvolf.carvolfbms.app.design.components.AvatarSize
+import com.carvolf.carvolfbms.app.design.components.BarChart
+import com.carvolf.carvolfbms.app.design.components.Meter
+import com.carvolf.carvolfbms.app.design.components.PageSection
+import com.carvolf.carvolfbms.app.design.components.ScreenColumn
+import com.carvolf.carvolfbms.app.design.components.ScreenTopBar
+import com.carvolf.carvolfbms.app.design.components.SectionCard
+import com.carvolf.carvolfbms.app.design.components.StatCard
+import com.carvolf.carvolfbms.app.design.components.StatGrid
+import com.carvolf.carvolfbms.app.design.components.StatusBadge as ToneStatusBadge
+import com.carvolf.carvolfbms.app.design.theme.IconSize
+import com.carvolf.carvolfbms.app.design.theme.Spacing
+import com.carvolf.carvolfbms.app.design.theme.carVolf
+import com.carvolf.carvolfbms.app.design.theme.tabular
 import com.carvolf.carvolfbms.app.modules.LocalModuleNav
 import com.carvolf.carvolfbms.app.modules.Module
 import com.carvolf.carvolfbms.app.modules.ScreenDef
@@ -39,7 +48,7 @@ import com.carvolf.carvolfbms.app.ui.Statuses
 
 // Design: CRM Reference / "17 — Membership & Loyalty (Mobile)". Sample data until the membership API exists.
 val MembershipModule = Module(
-    "17", "Membership & Loyalty", GmIcons.IdCard,
+    "17", "Membership & Loyalty", Icons.Outlined.Badge,
     listOf(
         ScreenDef("17.1", "Membership Dashboard") { MembershipDashboardScreen() },
         ScreenDef("17.2", "Membership Plans") { MembershipPlansScreen() },
@@ -56,23 +65,22 @@ private val tierCounts = listOf("Platinum" to "195", "Gold" to "280", "Silver" t
 @Composable
 private fun MembershipDashboardScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
-    GmPage(topBar = { GmTopBar("Membership", onBack = nav::back, subtitle = "Track loyalty contracts & annual tiers") }) {
-        GmPageColumn {
-            GmSection("Plan Distribution") {
-                GmStatGrid(content = tierCounts.map { (tier, count) ->
-                    @Composable { m: Modifier -> GmStatCard(tier, count, m, hint = "Members", onClick = { nav.open("17.2") }) }
+    AppScreen(topBar = { ScreenTopBar("Membership", onBack = nav::back, subtitle = "Track loyalty contracts & annual tiers") }) {
+        ScreenColumn {
+            PageSection("Plan Distribution") {
+                StatGrid(content = tierCounts.map { (tier, count) ->
+                    @Composable { m: Modifier -> StatCard(tier, count, m, hint = "Members", onClick = { nav.open("17.2") }) }
                 })
             }
-            GmCard {
-                Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
-                    Text("Membership Revenue", style = GmType.body, color = colors.textMuted)
-                    Text("₹12,40,000", style = GmType.display, color = colors.textPrimary)
-                    Text("+12% vs last month", style = GmType.bodySmall, color = colors.successText)
+            SectionCard {
+                Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                    Text("Membership Revenue", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("₹12,40,000", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.onSurface)
+                    Text("+12% vs last month", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.carVolf.successText)
                 }
             }
-            GmCard(title = "New Subscribers") {
-                GmBarChart(
+            SectionCard(title = "New Subscribers") {
+                BarChart(
                     values = listOf(13f, 19f, 30f, 20f, 23f, 40f, 57f, 60f, 50f, 63f),
                     labels = emptyList(),
                     contentDescription = "New subscribers over the last ten periods: 13, 19, 30, 20, 23, 40, 57, 60, 50 and 63.",
@@ -100,35 +108,38 @@ private val plans = listOf(
 @Composable
 private fun MembershipPlansScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
-    GmPage(topBar = { GmTopBar("Membership Plans", onBack = nav::back, subtitle = "Configure tier values & benefits") }) {
-        GmPageColumn {
+    AppScreen(topBar = { ScreenTopBar("Membership Plans", onBack = nav::back, subtitle = "Configure tier values & benefits") }) {
+        ScreenColumn {
             plans.forEach { p ->
                 // Plan card opens the member profile (the design's only member-level screen).
-                GmCard(
+                SectionCard(
                     onClick = { nav.open("17.3") },
                     footer = {
-                        GmButton("Deactivate", onClick = {}, variant = ButtonVariant.Ghost, size = ButtonSize.Small)
-                        GmButton("Edit", onClick = {}, variant = ButtonVariant.Outline, size = ButtonSize.Small, leadingIcon = GmIcons.Pencil)
+                        TextButton(onClick = {}) { Text("Deactivate") }
+                        OutlinedButton(onClick = {}, contentPadding = ButtonWithIconPadding) {
+                            Icon(Icons.Outlined.Edit, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                            Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+                            Text("Edit")
+                        }
                     },
                 ) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-                        Text(p.name, style = GmType.h4, color = colors.textPrimary)
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                        Text(p.name, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
                         if (p.popular) StatusBadge(Statuses.planBadge, "popular")
                     }
-                    Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
-                        Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(GmSpacing.inline)) {
-                            Text(p.price, style = GmType.h1, color = colors.textPrimary)
-                            Text("/ Year", style = GmType.body, color = colors.textMuted)
+                    Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                        Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                            Text(p.price, style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.onSurface)
+                            Text("/ Year", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
-                        Text(p.members, style = GmType.bodySmall, color = colors.textMuted)
+                        Text(p.members, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    GmDivider()
-                    Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
+                    HorizontalDivider()
+                    Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                         p.benefits.forEach { b ->
-                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-                                Icon(GmIcons.Check, contentDescription = null, tint = colors.successText, modifier = Modifier.size(GmIconSize.sm))
-                                Text(b, style = GmType.body, color = colors.textPrimary)
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                                Icon(Icons.Outlined.Check, contentDescription = null, tint = MaterialTheme.carVolf.successText, modifier = Modifier.size(IconSize.sm))
+                                Text(b, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
                             }
                         }
                     }
@@ -150,37 +161,40 @@ private val savings = listOf(
 @Composable
 private fun MemberDetailsScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
-    GmPage(topBar = { GmTopBar("Member Details", onBack = nav::back, subtitle = "Sufiyan Jin · Platinum Tier") }) {
-        GmPageColumn {
-            GmCard {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.lg)) {
-                    GmAvatar("Sufiyan Jin", size = AvatarSize.Large)
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-                            Text("Sufiyan Jin", style = GmType.h3, color = colors.textPrimary)
-                            GmStatusBadge("Platinum", Statuses.markerTone)
+    AppScreen(topBar = { ScreenTopBar("Member Details", onBack = nav::back, subtitle = "Sufiyan Jin · Platinum Tier") }) {
+        ScreenColumn {
+            SectionCard {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                    Avatar("Sufiyan Jin", size = AvatarSize.Large)
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                            Text("Sufiyan Jin", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
+                            ToneStatusBadge("Platinum", Statuses.markerTone)
                         }
-                        Text("Joined: 16 Jul 2024 · Renewal: 16 Jul 2025", style = GmType.bodySmall, color = colors.textMuted)
+                        Text("Joined: 16 Jul 2024 · Renewal: 16 Jul 2025", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
             }
-            GmStatGrid(content = listOf(
-                { m -> GmStatCard("Rewards Balance", "2,450 pts", m, icon = GmIcons.Star) },
-                { m -> GmStatCard("Total Savings", "₹22,400", m, icon = GmIcons.IndianRupee) },
+            StatGrid(content = listOf(
+                { m -> StatCard("Rewards Balance", "2,450 pts", m, icon = Icons.Outlined.StarOutline) },
+                { m -> StatCard("Total Savings", "₹22,400", m, icon = Icons.Outlined.CurrencyRupee) },
             ))
-            GmCard(title = "Benefit Utilization") {
-                GmMeter("Labour Discount", "8 / Unlimited", 0.22f)
-                GmMeter("Premium Car Wash", "4 / 12 utilized", 0.33f)
+            SectionCard(title = "Benefit Utilization") {
+                Meter("Labour Discount", "8 / Unlimited", 0.22f)
+                Meter("Premium Car Wash", "4 / 12 utilized", 0.33f)
             }
-            GmCard(title = "Service Savings History", contentPadding = false) {
+            SectionCard(title = "Service Savings History", contentPadding = false) {
                 savings.forEachIndexed { i, s ->
-                    if (i > 0) GmDivider()
-                    GmListRow(
-                        s.title,
-                        description = "Saved ${s.saved}",
-                        meta = s.date,
-                        trailing = { Text(s.amount, style = GmType.numeric, color = colors.textPrimary) },
+                    if (i > 0) HorizontalDivider()
+                    ListItem(
+                        headlineContent = { Text(s.title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        supportingContent = {
+                            Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                                Text("Saved ${s.saved}", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(s.date, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
+                            }
+                        },
+                        trailingContent = { Text(s.amount, style = MaterialTheme.typography.bodyMedium.tabular(), color = MaterialTheme.colorScheme.onSurface) },
                     )
                 }
             }

@@ -15,7 +15,7 @@ Package and application ID: `com.carvolf.carvolfbms` (debug builds `com.carvolf.
 
 AI agents (Codex, Gemini, Antigravity, Claude Code and others): read [AGENTS.md](AGENTS.md) first.
 
-Every screen is built from **GhostM**, the shared `Gm*` components and tokens, which follow the web's Ghost UI design system. Read [docs/design-system.md](docs/design-system.md) before building a screen; debug builds show every component under Account → Developer → GhostM.
+Every screen is built with official **Material 3** (Jetpack Compose material3, multiplatform build) and Material icons, in CarVolf's colours. Read [docs/design-system.md](docs/design-system.md) before building a screen.
 
 ## Open in Android Studio
 
@@ -77,7 +77,7 @@ The modules come from the **CarVolf BMS Design System** Figma file (page "CRM Re
 sections "02 — Dashboard (Mobile)" to "27 — Vehicle Master (Mobile)"), 89 screens in 26 modules: dashboard, leads, customers, vehicles, appointments,
 check-in, inspections, estimates, work orders, workshop, QC, inventory, billing, payments, feedback, membership,
 CRM, staff, branches, reports, notifications, audit, settings, AI, super admin and vehicle master. They are built
-from GhostM like every other screen, and **show sample data** until their `/api/v1` endpoint exists. A screen that has
+with Material 3 like every other screen, and **show sample data** until their `/api/v1` endpoint exists. A screen that has
 one reads it when `ModuleNav.live` is true (signed in) and keeps its sample data for the demo.
 
 | Where | What |

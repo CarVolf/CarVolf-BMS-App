@@ -1,11 +1,31 @@
 package com.carvolf.carvolfbms.app.modules.billing
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material.icons.outlined.Print
+import androidx.compose.material.icons.outlined.Receipt
+import androidx.compose.material3.BottomAppBar
+import com.carvolf.carvolfbms.app.design.components.ButtonWithIconPadding
+import com.carvolf.carvolfbms.app.design.components.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
+import com.carvolf.carvolfbms.app.design.components.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -15,30 +35,21 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
-import com.carvolf.carvolfbms.app.ghostm.GmIcons
-import com.carvolf.carvolfbms.app.ghostm.GmTheme
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
-import com.carvolf.carvolfbms.app.ghostm.components.CellAlign
-import com.carvolf.carvolfbms.app.ghostm.components.GmActionBar
-import com.carvolf.carvolfbms.app.ghostm.components.GmButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmColumn
-import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
-import com.carvolf.carvolfbms.app.ghostm.components.GmFab
-import com.carvolf.carvolfbms.app.ghostm.components.GmFilterChip
-import com.carvolf.carvolfbms.app.ghostm.components.GmIconButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmKeyValue
-import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
-import com.carvolf.carvolfbms.app.ghostm.components.GmPage
-import com.carvolf.carvolfbms.app.ghostm.components.GmPageColumn
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatGrid
-import com.carvolf.carvolfbms.app.ghostm.components.GmTable
-import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
-import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
+import androidx.compose.ui.text.style.TextOverflow
+import com.carvolf.carvolfbms.app.design.components.AppScreen
+import com.carvolf.carvolfbms.app.design.components.CellAlign
+import com.carvolf.carvolfbms.app.design.components.DataTable
+import com.carvolf.carvolfbms.app.design.components.KeyValueRow
+import com.carvolf.carvolfbms.app.design.components.ScreenColumn
+import com.carvolf.carvolfbms.app.design.components.ScreenTopBar
+import com.carvolf.carvolfbms.app.design.components.SectionCard
+import com.carvolf.carvolfbms.app.design.components.StatCard
+import com.carvolf.carvolfbms.app.design.components.StatGrid
+import com.carvolf.carvolfbms.app.design.components.TableColumn
+import com.carvolf.carvolfbms.app.design.theme.Spacing
+import com.carvolf.carvolfbms.app.design.theme.Tone
+import com.carvolf.carvolfbms.app.design.theme.mono
+import com.carvolf.carvolfbms.app.design.theme.tabular
 import com.carvolf.carvolfbms.app.modules.LocalModuleNav
 import com.carvolf.carvolfbms.app.modules.Module
 import com.carvolf.carvolfbms.app.modules.ScreenDef
@@ -47,7 +58,7 @@ import com.carvolf.carvolfbms.app.ui.Statuses
 
 // Design: CRM Reference / "14 — Billing & Invoicing (Mobile)". Sample data until the billing API exists.
 val BillingModule = Module(
-    "14", "Billing & Invoicing", GmIcons.Receipt,
+    "14", "Billing & Invoicing", Icons.Outlined.Receipt,
     listOf(
         ScreenDef("14.1", "Invoice Dashboard") { InvoiceDashboardScreen() },
         ScreenDef("14.2", "Invoice Details") { InvoiceDetailsScreen() },
@@ -70,38 +81,49 @@ private val invoices = listOf(
 @Composable
 private fun InvoiceDashboardScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
     var filter by rememberSaveable { mutableStateOf<String?>(null) }
-    GmPage(floatingActionButton = { GmFab("New invoice", onClick = {}) }, topBar = {
-        GmTopBar("Invoices", onBack = nav::back)
+    AppScreen(floatingActionButton = { FloatingActionButton(onClick = {}) { Icon(Icons.Outlined.Add, contentDescription = "New invoice") } }, topBar = {
+        ScreenTopBar("Invoices", onBack = nav::back)
     }) {
-        GmPageColumn(fabClearance = true) {
-            GmStatGrid(content = listOf(
-                { m -> GmStatCard("Total Billed", "₹24.50L", m, hint = "+12% vs last month", hintTone = Tone.Success) },
-                { m -> GmStatCard("Total Paid", "₹18.40L", m, hint = "On track", hintTone = Tone.Success) },
-                { m -> GmStatCard("Outstanding", "₹4.25L", m, hint = "5 Pending", hintTone = Tone.Warning) },
-                { m -> GmStatCard("Overdue", "₹1.80L", m, hint = "Critical action", hintIsError = true) },
+        ScreenColumn(fabClearance = true) {
+            StatGrid(content = listOf(
+                { m -> StatCard("Total Billed", "₹24.50L", m, hint = "+12% vs last month", hintTone = Tone.Success) },
+                { m -> StatCard("Total Paid", "₹18.40L", m, hint = "On track", hintTone = Tone.Success) },
+                { m -> StatCard("Outstanding", "₹4.25L", m, hint = "5 Pending", hintTone = Tone.Warning) },
+                { m -> StatCard("Overdue", "₹1.80L", m, hint = "Critical action", hintIsError = true) },
             ))
-            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-                GmFilterChip("All", selected = filter == null, onClick = { filter = null }, count = invoices.size)
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                FilterChip(selected = filter == null, onClick = { filter = null }, label = { Text("All (${invoices.size})") })
                 FILTER_KEYS.forEach { key ->
-                    GmFilterChip(Statuses.invoiceStatus.label(key), selected = filter == key, onClick = { filter = key }, count = invoices.count { it.status == key })
+                    FilterChip(
+                        selected = filter == key,
+                        onClick = { filter = key },
+                        label = { Text("${Statuses.invoiceStatus.label(key)} (${invoices.count { it.status == key }})") },
+                    )
                 }
             }
             val shown = invoices.filter { filter == null || it.status == filter }
-            GmCard(contentPadding = false) {
+            SectionCard(contentPadding = false) {
                 // The list sits below the figures in one scroll, so an empty filter is a line in the card,
-                // not GmEmptyState (a full-height lazy list that can't sit in GmPageColumn).
-                if (shown.isEmpty()) GmListRow("No invoices in this state.", titleStyle = GmType.body)
+                // not EmptyState (a full-height block that can't sit in ScreenColumn).
+                if (shown.isEmpty()) ListItem(headlineContent = { Text("No invoices in this state.", style = MaterialTheme.typography.bodyMedium) })
                 shown.forEachIndexed { i, inv ->
-                    if (i > 0) GmDivider()
-                    GmListRow(
-                        inv.customer,
-                        description = "${inv.number} · ${inv.date}",
-                        meta = "Due Date: ${inv.due}",
-                        titleTrailing = { StatusBadge(Statuses.invoiceStatus, inv.status) },
-                        trailing = { Text(inv.amount, style = GmType.numeric, color = colors.textPrimary) },
-                        onClick = { nav.open("14.2") },
+                    if (i > 0) HorizontalDivider()
+                    ListItem(
+                        headlineContent = {
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                                Text(inv.customer, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                                StatusBadge(Statuses.invoiceStatus, inv.status)
+                            }
+                        },
+                        supportingContent = {
+                            Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                                Text("${inv.number} · ${inv.date}", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text("Due Date: ${inv.due}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
+                            }
+                        },
+                        trailingContent = { Text(inv.amount, style = MaterialTheme.typography.bodyMedium.tabular(), color = MaterialTheme.colorScheme.onSurface) },
+                        modifier = Modifier.clickable(onClick = { nav.open("14.2") }),
                     )
                 }
             }
@@ -122,60 +144,66 @@ private val lineItems = listOf(
 @Composable
 private fun InvoiceDetailsScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
-    GmPage(
+    AppScreen(
         topBar = {
-            GmTopBar("Invoice Details", onBack = nav::back, actions = {
-                GmIconButton(GmIcons.Printer, "Print invoice", onClick = {})
+            ScreenTopBar("Invoice Details", onBack = nav::back, actions = {
+                IconButton(onClick = {}) { Icon(Icons.Outlined.Print, contentDescription = "Print invoice") }
             })
         },
         bottomBar = {
-            GmActionBar {
-                GmButton("Download PDF", onClick = {}, variant = ButtonVariant.Outline, size = ButtonSize.Large, leadingIcon = GmIcons.Download, modifier = Modifier.weight(1f))
-                GmButton("Send Reminder", onClick = {}, size = ButtonSize.Large, modifier = Modifier.weight(1f))
+            BottomAppBar {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.sm), verticalAlignment = Alignment.CenterVertically) {
+                    OutlinedButton(onClick = {}, modifier = Modifier.weight(1f), contentPadding = ButtonWithIconPadding) {
+                        Icon(Icons.Outlined.Download, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                        Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+                        Text("Download PDF")
+                    }
+                    Button(onClick = {}, modifier = Modifier.weight(1f)) { Text("Send Reminder") }
+                }
             }
         },
     ) {
-        GmPageColumn {
-            GmCard {
-                Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
-                        Text("INV-2024-0756", style = GmType.codeLarge, color = colors.textPrimary)
-                        Text("Date: 15 Oct 2024 · Job Card: JC-8941", style = GmType.bodySmall, color = colors.textMuted)
+        ScreenColumn {
+            SectionCard {
+                Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                        Text("INV-2024-0756", style = MaterialTheme.typography.titleMedium.mono(), color = MaterialTheme.colorScheme.onSurface)
+                        Text("Date: 15 Oct 2024 · Job Card: JC-8941", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     StatusBadge(Statuses.invoiceStatus, "paid")
                 }
-                GmDivider()
-                GmKeyValue("Billed To", "Rahul Sharma")
-                GmKeyValue("Paid Via", "Google Pay UPI")
-                GmKeyValue("Vehicle", "Honda City i-VTEC")
-                GmKeyValue("Registration", "MH-02-AB-1234", mono = true)
+                HorizontalDivider()
+                KeyValueRow("Billed To", "Rahul Sharma")
+                KeyValueRow("Paid Via", "Google Pay UPI")
+                KeyValueRow("Vehicle", "Honda City i-VTEC")
+                KeyValueRow("Registration", "MH-02-AB-1234", mono = true)
             }
-            GmCard(title = "Items & Labour", contentPadding = false) {
-                GmTable(
+            SectionCard(title = "Items & Labour", contentPadding = false) {
+                DataTable(
                     items = lineItems,
                     columns = listOf(
-                        GmColumn("Item", 1.6f, text = { it.name }),
-                        GmColumn("SAC / HSN", 1.1f, text = { it.code }, mono = true),
-                        GmColumn("Qty", 0.6f, CellAlign.End, text = { it.qty }, numeric = true),
-                        GmColumn("Amount", 1f, CellAlign.End, text = { it.amount }, numeric = true),
+                        TableColumn("Item", 1.6f, text = { it.name }),
+                        TableColumn("SAC / HSN", 1.1f, text = { it.code }, mono = true),
+                        TableColumn("Qty", 0.6f, CellAlign.End, text = { it.qty }, numeric = true),
+                        TableColumn("Amount", 1f, CellAlign.End, text = { it.amount }, numeric = true),
                     ),
                     key = { it.code },
                     // On phones each line reads as the old row: name, code and quantity, amount on the right.
                     compactRow = { item ->
-                        GmListRow(
-                            item.name, description = "${item.code} · Qty: ${item.qty}",
-                            trailing = { Text(item.amount, style = GmType.numeric, color = colors.textPrimary) },
+                        ListItem(
+                            headlineContent = { Text(item.name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                            supportingContent = { Text("${item.code} · Qty: ${item.qty}", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                            trailingContent = { Text(item.amount, style = MaterialTheme.typography.bodyMedium.tabular(), color = MaterialTheme.colorScheme.onSurface) },
                         )
                     },
                 )
             }
-            GmCard(title = "Summary") {
+            SectionCard(title = "Summary") {
                 TotalRow("Subtotal", "₹8,100.00")
                 TotalRow("GST (18%)", "₹1,458.00")
                 TotalRow("Discount", "-₹500.00")
-                GmDivider()
-                TotalRow("Grand Total", "₹9,058.00", style = GmType.label)
+                HorizontalDivider()
+                TotalRow("Grand Total", "₹9,058.00", style = MaterialTheme.typography.labelLarge)
             }
         }
     }
@@ -184,9 +212,13 @@ private fun InvoiceDetailsScreen() {
 /** A totals line: label left, amount right-aligned in tabular figures. */
 @Composable
 private fun TotalRow(label: String, value: String, style: TextStyle? = null) {
-    val colors = GmTheme.colors
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(label, style = style ?: GmType.body, color = if (style == null) colors.textMuted else colors.textPrimary, modifier = Modifier.weight(1f))
-        Text(value, style = style ?: GmType.numeric, color = colors.textPrimary)
+        Text(
+            label,
+            style = style ?: MaterialTheme.typography.bodyMedium,
+            color = if (style == null) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.weight(1f),
+        )
+        Text(value, style = style ?: MaterialTheme.typography.bodyMedium.tabular(), color = MaterialTheme.colorScheme.onSurface)
     }
 }

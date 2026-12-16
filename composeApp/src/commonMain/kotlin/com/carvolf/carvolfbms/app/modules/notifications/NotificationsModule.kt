@@ -1,13 +1,35 @@
 package com.carvolf.carvolfbms.app.modules.notifications
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Chat
+import androidx.compose.material.icons.outlined.Build
+import androidx.compose.material.icons.outlined.CalendarMonth
+import androidx.compose.material.icons.outlined.ChatBubbleOutline
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.ChevronRight
+import androidx.compose.material.icons.outlined.Email
+import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.Phone
+import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
+import com.carvolf.carvolfbms.app.design.components.OutlinedButton
 import androidx.compose.material3.Text
+import com.carvolf.carvolfbms.app.design.components.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -16,23 +38,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import com.carvolf.carvolfbms.app.ghostm.GmIcons
-import com.carvolf.carvolfbms.app.ghostm.GmTheme
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
-import com.carvolf.carvolfbms.app.ghostm.components.GmButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
-import com.carvolf.carvolfbms.app.ghostm.components.GmEmptyState
-import com.carvolf.carvolfbms.app.ghostm.components.GmFilterChip
-import com.carvolf.carvolfbms.app.ghostm.components.GmIconTile
-import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
-import com.carvolf.carvolfbms.app.ghostm.components.GmPage
-import com.carvolf.carvolfbms.app.ghostm.components.GmPageColumn
-import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
-import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
+import androidx.compose.ui.text.style.TextOverflow
+import com.carvolf.carvolfbms.app.design.components.AppScreen
+import com.carvolf.carvolfbms.app.design.components.EmptyState
+import com.carvolf.carvolfbms.app.design.components.IconTile
+import com.carvolf.carvolfbms.app.design.components.ScreenColumn
+import com.carvolf.carvolfbms.app.design.components.ScreenTopBar
+import com.carvolf.carvolfbms.app.design.components.SectionCard
+import com.carvolf.carvolfbms.app.design.theme.Spacing
+import com.carvolf.carvolfbms.app.design.theme.Tone
 import com.carvolf.carvolfbms.app.modules.LocalModuleNav
 import com.carvolf.carvolfbms.app.modules.Module
 import com.carvolf.carvolfbms.app.modules.ScreenDef
@@ -43,7 +57,7 @@ import com.carvolf.carvolfbms.app.ui.tone
 
 // Design: CRM Reference / "22 — Notification Center (Mobile)". Sample data mirrors the design copy.
 val NotificationsModule = Module(
-    "22", "Notification Center", GmIcons.Bell,
+    "22", "Notification Center", Icons.Outlined.Notifications,
     listOf(
         ScreenDef("22.1", "Notification Center") { NotificationCenterScreen() },
         ScreenDef("22.2", "Communication Logs") { CommunicationLogsScreen() },
@@ -81,11 +95,11 @@ private data class Notif(
 )
 
 private val notifications = listOf(
-    Notif("Bay 3: Diagnostics Done", "Honda City MH-02-AB-1234 is ready for customer approval.", "10m ago", GmIcons.Wrench, null, true, NotifKind.Workshop),
-    Notif("Payment Received", "Rahul Sharma approved and paid ₹12,450 for Invoice #8921.", "45m ago", GmIcons.Check, Tone.Success, true, NotifKind.Payment),
-    Notif("API Outage Warning", "WhatsApp gateway latency spiked over 2.4s momentarily.", "2h ago", GmIcons.Clock, Tone.Warning, false, NotifKind.System),
-    Notif("New Appointment Booked", "Maruti Swift scheduled for general servicing tomorrow 10 am.", "4h ago", GmIcons.CalendarDays, null, false, NotifKind.Appointment),
-    Notif("Database Backup Success", "Automated nightly DB snapshot successfully saved to S3.", "12h ago", GmIcons.Check, null, false, NotifKind.System),
+    Notif("Bay 3: Diagnostics Done", "Honda City MH-02-AB-1234 is ready for customer approval.", "10m ago", Icons.Outlined.Build, null, true, NotifKind.Workshop),
+    Notif("Payment Received", "Rahul Sharma approved and paid ₹12,450 for Invoice #8921.", "45m ago", Icons.Outlined.Check, Tone.Success, true, NotifKind.Payment),
+    Notif("API Outage Warning", "WhatsApp gateway latency spiked over 2.4s momentarily.", "2h ago", Icons.Outlined.Schedule, Tone.Warning, false, NotifKind.System),
+    Notif("New Appointment Booked", "Maruti Swift scheduled for general servicing tomorrow 10 am.", "4h ago", Icons.Outlined.CalendarMonth, null, false, NotifKind.Appointment),
+    Notif("Database Backup Success", "Automated nightly DB snapshot successfully saved to S3.", "12h ago", Icons.Outlined.Check, null, false, NotifKind.System),
 )
 
 private val NOTIF_TABS = listOf("All", "Unread", "Workshop", "System")
@@ -93,7 +107,6 @@ private val NOTIF_TABS = listOf("All", "Unread", "Workshop", "System")
 @Composable
 private fun NotificationCenterScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
     var allRead by rememberSaveable { mutableStateOf(false) }
     var tab by rememberSaveable { mutableStateOf(0) }
     fun isUnread(n: Notif) = n.unread && !allRead
@@ -103,43 +116,46 @@ private fun NotificationCenterScreen() {
         3 -> n.kind == NotifKind.System
         else -> true
     }
-    GmPage(topBar = { GmTopBar("Notifications", onBack = nav::back) }) {
+    AppScreen(topBar = { ScreenTopBar("Notifications", onBack = nav::back) }) {
         // Header and filters stay put; below them the scrolling list or, full height, the empty state.
         Column(Modifier.fillMaxSize()) {
-            Column(Modifier.padding(start = GmSpacing.page, end = GmSpacing.page, top = GmSpacing.page), verticalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
+            Column(Modifier.padding(start = Spacing.screen, end = Spacing.screen, top = Spacing.screen), verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                     Text(
                         "Track real-time workshop activities and critical system alerts.",
-                        style = GmType.bodySmall, color = colors.textMuted, modifier = Modifier.weight(1f),
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f),
                     )
-                    GmButton("Mark All as Read", onClick = { allRead = true }, variant = ButtonVariant.Ghost, size = ButtonSize.Small,
-                        leadingIcon = GmIcons.Check, enabled = !allRead)
+                    TextButton(onClick = { allRead = true }, enabled = !allRead, contentPadding = ButtonDefaults.TextButtonWithIconContentPadding) {
+                        Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                        Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+                        Text("Mark All as Read")
+                    }
                 }
-                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                     NOTIF_TABS.forEachIndexed { i, label ->
-                        GmFilterChip(label, selected = tab == i, onClick = { tab = i }, count = notifications.count { matches(it, i) })
+                        FilterChip(selected = tab == i, onClick = { tab = i }, label = { Text("$label (${notifications.count { matches(it, i) }})") })
                     }
                 }
             }
             val shown = notifications.filter { matches(it, tab) }
             if (shown.isEmpty()) {
-                GmEmptyState("You're all caught up.", title = "No Notifications", icon = GmIcons.Bell)
-            } else GmPageColumn {
-                GmCard(contentPadding = false) {
+                EmptyState("You're all caught up.", title = "No Notifications", icon = Icons.Outlined.Notifications)
+            } else ScreenColumn {
+                SectionCard(contentPadding = false) {
                     shown.forEachIndexed { i, n ->
-                        if (i > 0) GmDivider()
-                        GmListRow(
-                            n.title,
-                            meta = n.body,
-                            leading = { GmIconTile(n.icon, tone = n.tone) },
-                            titleTrailing = {
-                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
+                        if (i > 0) HorizontalDivider()
+                        ListItem(
+                            headlineContent = {
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                                    Text(n.title, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
                                     if (isUnread(n)) StatusBadge(ReadState, "unread")
-                                    Text(n.time, style = GmType.bodySmall, color = colors.textMuted)
+                                    Text(n.time, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
                             },
-                            showChevron = true,
-                            onClick = { nav.open(if (n.kind == NotifKind.System) "22.3" else "22.2") },
+                            supportingContent = { Text(n.body, style = MaterialTheme.typography.bodySmall, maxLines = 2) },
+                            leadingContent = { IconTile(n.icon, tone = n.tone) },
+                            trailingContent = { Icon(Icons.Outlined.ChevronRight, contentDescription = null) },
+                            modifier = Modifier.clickable { nav.open(if (n.kind == NotifKind.System) "22.3" else "22.2") },
                         )
                     }
                 }
@@ -170,11 +186,11 @@ private val commLogs = listOf(
 )
 
 private fun channelIcon(channel: String) = when (channel) {
-    "WhatsApp" -> GmIcons.MessageCircle
-    "SMS" -> GmIcons.MessageSquareText
-    "Email" -> GmIcons.Mail
-    "Call" -> GmIcons.Phone
-    else -> GmIcons.Bell
+    "WhatsApp" -> Icons.Outlined.ChatBubbleOutline
+    "SMS" -> Icons.AutoMirrored.Outlined.Chat
+    "Email" -> Icons.Outlined.Email
+    "Call" -> Icons.Outlined.Phone
+    else -> Icons.Outlined.Notifications
 }
 
 private val CHANNEL_TABS = listOf("All", "WhatsApp", "SMS", "Email")
@@ -182,27 +198,38 @@ private val CHANNEL_TABS = listOf("All", "WhatsApp", "SMS", "Email")
 @Composable
 private fun CommunicationLogsScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
     var tab by rememberSaveable { mutableStateOf(0) }
-    GmPage(topBar = { GmTopBar("Communication Logs", onBack = nav::back) }) {
-        GmPageColumn {
-            Text("Audit log of all outbound notifications and client messages.", style = GmType.bodySmall, color = colors.textMuted)
-            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
+    AppScreen(topBar = { ScreenTopBar("Communication Logs", onBack = nav::back) }) {
+        ScreenColumn {
+            Text("Audit log of all outbound notifications and client messages.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                 CHANNEL_TABS.forEachIndexed { i, label ->
-                    GmFilterChip(label, selected = tab == i, onClick = { tab = i },
-                        count = if (i == 0) commLogs.size else commLogs.count { it.channel == label })
+                    val count = if (i == 0) commLogs.size else commLogs.count { it.channel == label }
+                    FilterChip(selected = tab == i, onClick = { tab = i }, label = { Text("$label ($count)") })
                 }
             }
             val shown = if (tab == 0) commLogs else commLogs.filter { it.channel == CHANNEL_TABS[tab] }
-            GmCard(contentPadding = false) {
+            SectionCard(contentPadding = false) {
                 shown.forEachIndexed { i, log ->
-                    if (i > 0) GmDivider()
-                    GmListRow(
-                        log.recipient,
-                        description = log.message,
-                        meta = "${log.channel} · ${if (log.inbound) "Inbound" else "Outbound"} · ${log.contact} · ${log.time}",
-                        leading = { GmIconTile(channelIcon(log.channel)) },
-                        titleTrailing = { StatusBadge(MessageStatus, log.status) },
+                    if (i > 0) HorizontalDivider()
+                    ListItem(
+                        headlineContent = {
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                                Text(log.recipient, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                                StatusBadge(MessageStatus, log.status)
+                            }
+                        },
+                        supportingContent = {
+                            Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                                Text(log.message, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(
+                                    "${log.channel} · ${if (log.inbound) "Inbound" else "Outbound"} · ${log.contact} · ${log.time}",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    maxLines = 2,
+                                )
+                            }
+                        },
+                        leadingContent = { IconTile(channelIcon(log.channel)) },
                     )
                 }
             }
@@ -224,31 +251,30 @@ private val systemAlerts = listOf(
 @Composable
 private fun SystemAlertsScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
     var severity by rememberSaveable { mutableStateOf<String?>(null) }
     val severities = listOf("critical", "warning", "info")
-    GmPage(topBar = { GmTopBar("System Alerts", onBack = nav::back) }) {
-        GmPageColumn {
-            Text("Monitor active gateway anomalies and database storage health.", style = GmType.bodySmall, color = colors.textMuted)
-            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-                GmFilterChip("All", selected = severity == null, onClick = { severity = null }, count = systemAlerts.size)
+    AppScreen(topBar = { ScreenTopBar("System Alerts", onBack = nav::back) }) {
+        ScreenColumn {
+            Text("Monitor active gateway anomalies and database storage health.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                FilterChip(selected = severity == null, onClick = { severity = null }, label = { Text("All (${systemAlerts.size})") })
                 severities.forEach { key ->
-                    GmFilterChip(Statuses.severityTag.label(key), selected = severity == key, onClick = { severity = key },
-                        count = systemAlerts.count { it.severity == key })
+                    val count = systemAlerts.count { it.severity == key }
+                    FilterChip(selected = severity == key, onClick = { severity = key }, label = { Text("${Statuses.severityTag.label(key)} ($count)") })
                 }
             }
             systemAlerts.filter { severity == null || it.severity == severity }.forEach { a ->
                 // One card per alert: each carries its own action, which a list row has no room for.
-                GmCard(
+                SectionCard(
                     title = a.title,
                     description = a.system,
-                    headerAction = { StatusBadge(Statuses.severityTag, a.severity, Modifier.padding(end = GmSpacing.sm)) },
+                    headerAction = { StatusBadge(Statuses.severityTag, a.severity, Modifier.padding(end = Spacing.sm)) },
                     footer = {
-                        Text(a.time, style = GmType.bodySmall, color = colors.textMuted, modifier = Modifier.weight(1f))
-                        GmButton(a.action, onClick = {}, variant = ButtonVariant.Outline, size = ButtonSize.Small)
+                        Text(a.time, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+                        OutlinedButton(onClick = {}) { Text(a.action) }
                     },
                 ) {
-                    Text(a.body, style = GmType.body, color = colors.textPrimary)
+                    Text(a.body, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
                 }
             }
         }

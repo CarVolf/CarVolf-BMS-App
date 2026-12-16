@@ -10,7 +10,15 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Chat
+import androidx.compose.material.icons.automirrored.outlined.TrendingUp
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.outlined.StarOutline
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -23,27 +31,24 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.Dp
-import com.carvolf.carvolfbms.app.ghostm.GmIcons
-import com.carvolf.carvolfbms.app.ghostm.GmTheme
-import com.carvolf.carvolfbms.app.ghostm.components.AvatarSize
-import com.carvolf.carvolfbms.app.ghostm.components.GmAvatar
-import com.carvolf.carvolfbms.app.ghostm.components.GmBarChart
-import com.carvolf.carvolfbms.app.ghostm.components.GmCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
-import com.carvolf.carvolfbms.app.ghostm.components.GmEmptyState
-import com.carvolf.carvolfbms.app.ghostm.components.GmFilterChip
-import com.carvolf.carvolfbms.app.ghostm.components.GmKeyValue
-import com.carvolf.carvolfbms.app.ghostm.components.GmMeter
-import com.carvolf.carvolfbms.app.ghostm.components.GmPage
-import com.carvolf.carvolfbms.app.ghostm.components.GmPageColumn
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatGrid
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatusBadge
-import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmIconSize
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
-import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
+import com.carvolf.carvolfbms.app.design.components.AppScreen
+import com.carvolf.carvolfbms.app.design.components.Avatar
+import com.carvolf.carvolfbms.app.design.components.AvatarSize
+import com.carvolf.carvolfbms.app.design.components.BarChart
+import com.carvolf.carvolfbms.app.design.components.EmptyState
+import com.carvolf.carvolfbms.app.design.components.KeyValueRow
+import com.carvolf.carvolfbms.app.design.components.Meter
+import com.carvolf.carvolfbms.app.design.components.ScreenColumn
+import com.carvolf.carvolfbms.app.design.components.ScreenTopBar
+import com.carvolf.carvolfbms.app.design.components.SectionCard
+import com.carvolf.carvolfbms.app.design.components.StatCard
+import com.carvolf.carvolfbms.app.design.components.StatGrid
+import com.carvolf.carvolfbms.app.design.components.StatusBadge as ToneStatusBadge
+import com.carvolf.carvolfbms.app.design.theme.IconSize
+import com.carvolf.carvolfbms.app.design.theme.Spacing
+import com.carvolf.carvolfbms.app.design.theme.Tone
+import com.carvolf.carvolfbms.app.design.theme.carVolf
+import com.carvolf.carvolfbms.app.design.theme.mono
 import com.carvolf.carvolfbms.app.modules.LocalModuleNav
 import com.carvolf.carvolfbms.app.modules.Module
 import com.carvolf.carvolfbms.app.modules.ScreenDef
@@ -54,7 +59,7 @@ import com.carvolf.carvolfbms.app.ui.tone
 
 // Design: CRM Reference / "16 — Customer Feedback (Mobile)". Sample data until the feedback API exists.
 val FeedbackModule = Module(
-    "16", "Customer Feedback", GmIcons.MessageSquareText,
+    "16", "Customer Feedback", Icons.AutoMirrored.Outlined.Chat,
     listOf(
         ScreenDef("16.1", "Feedback Dashboard") { FeedbackDashboardScreen() },
         ScreenDef("16.2", "Ratings & Reviews") { RatingsReviewsScreen() },
@@ -92,15 +97,16 @@ private val ComplaintStatus = localStatusGroup(
 
 /** Five stars, the first [filled] in the warning colour; read aloud as "N out of 5 stars". */
 @Composable
-private fun Stars(filled: Int, size: Dp = GmIconSize.xs) {
-    val colors = GmTheme.colors
+private fun Stars(filled: Int, size: Dp = IconSize.sm) {
+    val warning = MaterialTheme.carVolf.warning
+    val empty = MaterialTheme.colorScheme.outline
     Row(
         Modifier.clearAndSetSemantics { contentDescription = "$filled out of 5 stars" },
-        horizontalArrangement = Arrangement.spacedBy(GmSpacing.xxs),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.xxs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         repeat(5) { i ->
-            Icon(GmIcons.Star, contentDescription = null, tint = if (i < filled) colors.warning else colors.borderStrong, modifier = Modifier.size(size))
+            Icon(if (i < filled) Icons.Filled.Star else Icons.Outlined.StarOutline, contentDescription = null, tint = if (i < filled) warning else empty, modifier = Modifier.size(size))
         }
     }
 }
@@ -118,37 +124,36 @@ private val recentVoices = listOf(
 @Composable
 private fun FeedbackDashboardScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
-    GmPage(topBar = { GmTopBar("Feedback Overview", onBack = nav::back, subtitle = "Monitor customer satisfaction & sentiment") }) {
-        GmPageColumn {
-            GmStatGrid(content = listOf(
-                { m -> GmStatCard("CSAT Average", "4.6", m, hint = "Excellent (92%)", hintTone = Tone.Success, icon = GmIcons.Star) },
-                { m -> GmStatCard("NPS Score", "+72", m, hint = "+8% vs last month", hintTone = Tone.Success, icon = GmIcons.TrendingUp) },
+    AppScreen(topBar = { ScreenTopBar("Feedback Overview", onBack = nav::back, subtitle = "Monitor customer satisfaction & sentiment") }) {
+        ScreenColumn {
+            StatGrid(content = listOf(
+                { m -> StatCard("CSAT Average", "4.6", m, hint = "Excellent (92%)", hintTone = Tone.Success, icon = Icons.Outlined.StarOutline) },
+                { m -> StatCard("NPS Score", "+72", m, hint = "+8% vs last month", hintTone = Tone.Success, icon = Icons.AutoMirrored.Outlined.TrendingUp) },
             ))
-            GmCard(title = "Feedback Volume", description = "Weekly") {
-                GmBarChart(
+            SectionCard(title = "Feedback Volume", description = "Weekly") {
+                BarChart(
                     values = listOf(30f, 45f, 60f, 25f, 55f, 75f, 90f),
                     labels = listOf("W1", "W2", "W3", "W4", "W5", "W6", "W7"),
                     contentDescription = "Feedback received per week, W1 to W7: 30, 45, 60, 25, 55, 75 and 90.",
                 )
             }
-            GmCard(title = "Recent Customer Voice", contentPadding = false) {
+            SectionCard(title = "Recent Customer Voice", contentPadding = false) {
                 recentVoices.forEachIndexed { i, v ->
-                    if (i > 0) GmDivider()
+                    if (i > 0) HorizontalDivider()
                     Column(
                         Modifier.fillMaxWidth().clickable { nav.open("16.2") }
-                            .padding(horizontal = GmSpacing.rowHorizontal, vertical = GmSpacing.rowVertical),
-                        verticalArrangement = Arrangement.spacedBy(GmSpacing.sm),
+                            .padding(horizontal = Spacing.md, vertical = Spacing.sm),
+                        verticalArrangement = Arrangement.spacedBy(Spacing.sm),
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(v.name, style = GmType.label, color = colors.textPrimary, maxLines = 1, modifier = Modifier.weight(1f))
-                            Text(v.time, style = GmType.bodySmall, color = colors.textMuted)
+                            Text(v.name, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurface, maxLines = 1, modifier = Modifier.weight(1f))
+                            Text(v.time, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                             Stars(v.stars)
                             StatusBadge(SentimentStatus, v.sentiment)
                         }
-                        Text("\"${v.quote}\"", style = GmType.body, color = colors.textSecondary)
+                        Text("\"${v.quote}\"", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
                     }
                 }
             }
@@ -181,53 +186,52 @@ private val ratingDistribution = listOf(5 to 75, 4 to 15, 3 to 6, 2 to 3, 1 to 1
 @Composable
 private fun RatingsReviewsScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
     val filters = listOf("All", "5 Stars", "4 Stars", "3 Stars", "2 Stars")
     var sel by rememberSaveable { mutableIntStateOf(0) }
-    GmPage(topBar = { GmTopBar("Ratings & Reviews", onBack = nav::back, subtitle = "1,240 verified client testimonials") }) {
-        GmPageColumn {
-            GmCard {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.xl)) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(GmSpacing.inline)) {
-                        Text("4.6", style = GmType.display, color = colors.textPrimary)
-                        Stars(4, GmIconSize.sm)
-                        Text("out of 5 stars", style = GmType.bodySmall, color = colors.textMuted)
+    AppScreen(topBar = { ScreenTopBar("Ratings & Reviews", onBack = nav::back, subtitle = "1,240 verified client testimonials") }) {
+        ScreenColumn {
+            SectionCard {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.lg)) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                        Text("4.6", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.onSurface)
+                        Stars(4, IconSize.sm)
+                        Text("out of 5 stars", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GmSpacing.inline)) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                         ratingDistribution.forEach { (star, pct) ->
-                            GmMeter(if (star == 1) "1 Star" else "$star Stars", "$pct%", pct / 100f)
+                            Meter(if (star == 1) "1 Star" else "$star Stars", "$pct%", pct / 100f)
                         }
                     }
                 }
             }
-            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-                filters.forEachIndexed { i, label -> GmFilterChip(label, selected = sel == i, onClick = { sel = i }) }
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                filters.forEachIndexed { i, label -> FilterChip(selected = sel == i, onClick = { sel = i }, label = { Text(label) }) }
             }
             val shown = if (sel == 0) reviews else reviews.filter { it.stars == 6 - sel }
-            // Inline message, not GmEmptyState: the summary card above scrolls with the page.
+            // Inline message, not EmptyState: the summary card above scrolls with the page.
             if (shown.isEmpty()) {
-                Text("No reviews with this rating yet.", style = GmType.body, color = colors.textMuted)
-            } else GmCard(contentPadding = false) {
+                Text("No reviews with this rating yet.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            } else SectionCard(contentPadding = false) {
                 shown.forEachIndexed { i, r ->
-                    if (i > 0) GmDivider()
+                    if (i > 0) HorizontalDivider()
                     Column(
-                        Modifier.fillMaxWidth().padding(horizontal = GmSpacing.rowHorizontal, vertical = GmSpacing.rowVertical),
-                        verticalArrangement = Arrangement.spacedBy(GmSpacing.md),
+                        Modifier.fillMaxWidth().padding(horizontal = Spacing.md, vertical = Spacing.sm),
+                        verticalArrangement = Arrangement.spacedBy(Spacing.md),
                     ) {
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
-                            GmAvatar(r.name, size = AvatarSize.Large)
-                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GmSpacing.xxs)) {
-                                Text(r.name, style = GmType.label, color = colors.textPrimary, maxLines = 1)
-                                Text(r.vehicle, style = GmType.bodySmall, color = colors.textMuted, maxLines = 1)
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                            Avatar(r.name, size = AvatarSize.Large)
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
+                                Text(r.name, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurface, maxLines = 1)
+                                Text(r.vehicle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
                             }
-                            Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
+                            Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                                 Stars(r.stars)
-                                Text(r.time, style = GmType.bodySmall, color = colors.textMuted)
+                                Text(r.time, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
-                        Text("\"${r.text}\"", style = GmType.body, color = colors.textSecondary)
-                        Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-                            GmStatusBadge(r.service, Statuses.markerTone)
+                        Text("\"${r.text}\"", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
+                        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                            ToneStatusBadge(r.service, Statuses.markerTone)
                             StatusBadge(ReviewResponseStatus, r.status)
                         }
                     }
@@ -255,46 +259,49 @@ private val complaintCounts = mapOf("open" to 8, "in_progress" to 5, "resolved" 
 @Composable
 private fun ComplaintsScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
     // The design opens on the "Open" chip.
     var filter by rememberSaveable { mutableStateOf<String?>("open") }
-    GmPage(topBar = { GmTopBar("Complaints", onBack = nav::back, subtitle = "Track SLA violations & customer grievances") }) {
+    AppScreen(topBar = { ScreenTopBar("Complaints", onBack = nav::back, subtitle = "Track SLA violations & customer grievances") }) {
         // Chips stay put; below them the scrolling list or, full height, the empty state.
         Column(Modifier.fillMaxSize()) {
             Row(
-                Modifier.horizontalScroll(rememberScrollState()).padding(start = GmSpacing.page, end = GmSpacing.page, top = GmSpacing.page),
-                horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm),
+                Modifier.horizontalScroll(rememberScrollState()).padding(start = Spacing.screen, end = Spacing.screen, top = Spacing.screen),
+                horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
             ) {
-                GmFilterChip("All", selected = filter == null, onClick = { filter = null }, count = 17)
+                FilterChip(selected = filter == null, onClick = { filter = null }, label = { Text("All (17)") })
                 ComplaintStatus.keys.forEach { key ->
-                    GmFilterChip(ComplaintStatus.label(key), selected = filter == key, onClick = { filter = key }, count = complaintCounts[key])
+                    val count = complaintCounts[key]
+                    FilterChip(
+                        selected = filter == key, onClick = { filter = key },
+                        label = { Text(if (count != null) "${ComplaintStatus.label(key)} ($count)" else ComplaintStatus.label(key)) },
+                    )
                 }
             }
             val shown = complaints.filter { filter == null || it.status == filter }
             if (shown.isEmpty()) {
-                GmEmptyState("No complaints in this stage.", title = "No Complaints")
-            } else GmPageColumn {
-                GmCard(contentPadding = false) {
+                EmptyState("No complaints in this stage.", title = "No Complaints")
+            } else ScreenColumn {
+                SectionCard(contentPadding = false) {
                     shown.forEachIndexed { i, cp ->
-                        if (i > 0) GmDivider()
+                        if (i > 0) HorizontalDivider()
                         Column(
-                            Modifier.fillMaxWidth().padding(horizontal = GmSpacing.rowHorizontal, vertical = GmSpacing.rowVertical),
-                            verticalArrangement = Arrangement.spacedBy(GmSpacing.sm),
+                            Modifier.fillMaxWidth().padding(horizontal = Spacing.md, vertical = Spacing.sm),
+                            verticalArrangement = Arrangement.spacedBy(Spacing.sm),
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(cp.id, style = GmType.code, color = colors.textMuted, modifier = Modifier.weight(1f))
+                                Text(cp.id, style = MaterialTheme.typography.bodyMedium.mono(), color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
                                 StatusBadge(ComplaintPriority, cp.priority)
                             }
-                            Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
-                                Text(cp.title, style = GmType.label, color = colors.textPrimary)
-                                Text("Client: ${cp.client}", style = GmType.bodySmall, color = colors.textMuted)
+                            Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                                Text(cp.title, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurface)
+                                Text("Client: ${cp.client}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
-                            GmDivider()
-                            GmKeyValue("Assigned To", cp.assignee)
-                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
-                                Text("SLA Timer", style = GmType.body, color = colors.textMuted, modifier = Modifier.weight(0.4f))
+                            HorizontalDivider()
+                            KeyValueRow("Assigned To", cp.assignee)
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                                Text("SLA Timer", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(0.4f))
                                 Text(
-                                    cp.sla, style = GmType.label, color = if (cp.overdue) colors.errorText else colors.successText,
+                                    cp.sla, style = MaterialTheme.typography.labelLarge, color = if (cp.overdue) MaterialTheme.colorScheme.error else MaterialTheme.carVolf.successText,
                                     modifier = Modifier.weight(0.6f),
                                 )
                             }

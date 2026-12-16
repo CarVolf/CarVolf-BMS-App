@@ -1,12 +1,28 @@
 package com.carvolf.carvolfbms.app.modules.audit
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ArrowForward
+import androidx.compose.material.icons.outlined.ChevronRight
+import androidx.compose.material.icons.outlined.History
+import androidx.compose.material.icons.outlined.VerifiedUser
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
+import com.carvolf.carvolfbms.app.design.components.ButtonWithIconPadding
+import com.carvolf.carvolfbms.app.design.components.OutlinedButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import com.carvolf.carvolfbms.app.design.components.TextButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -16,28 +32,21 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
-import com.carvolf.carvolfbms.app.ghostm.GmIcons
-import com.carvolf.carvolfbms.app.ghostm.GmTheme
-import com.carvolf.carvolfbms.app.ghostm.components.AvatarSize
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
-import com.carvolf.carvolfbms.app.ghostm.components.GmAvatar
-import com.carvolf.carvolfbms.app.ghostm.components.GmButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmConfirmDialog
-import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
-import com.carvolf.carvolfbms.app.ghostm.components.GmIconText
-import com.carvolf.carvolfbms.app.ghostm.components.GmInset
-import com.carvolf.carvolfbms.app.ghostm.components.GmKeyValue
-import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
-import com.carvolf.carvolfbms.app.ghostm.components.GmPage
-import com.carvolf.carvolfbms.app.ghostm.components.GmPageColumn
-import com.carvolf.carvolfbms.app.ghostm.components.GmStatusBadge
-import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmIconSize
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
-import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
+import androidx.compose.ui.text.style.TextOverflow
+import com.carvolf.carvolfbms.app.design.components.AppScreen
+import com.carvolf.carvolfbms.app.design.components.Avatar
+import com.carvolf.carvolfbms.app.design.components.AvatarSize
+import com.carvolf.carvolfbms.app.design.components.ConfirmDialog
+import com.carvolf.carvolfbms.app.design.components.IconText
+import com.carvolf.carvolfbms.app.design.components.KeyValueRow
+import com.carvolf.carvolfbms.app.design.components.ScreenColumn
+import com.carvolf.carvolfbms.app.design.components.ScreenTopBar
+import com.carvolf.carvolfbms.app.design.components.SectionCard
+import com.carvolf.carvolfbms.app.design.components.StatusBadge
+import com.carvolf.carvolfbms.app.design.theme.IconSize
+import com.carvolf.carvolfbms.app.design.theme.Spacing
+import com.carvolf.carvolfbms.app.design.theme.Tone
+import com.carvolf.carvolfbms.app.design.theme.carVolf
 import com.carvolf.carvolfbms.app.modules.LocalModuleNav
 import com.carvolf.carvolfbms.app.modules.Module
 import com.carvolf.carvolfbms.app.modules.ScreenDef
@@ -48,7 +57,7 @@ import com.carvolf.carvolfbms.app.ui.tone
 
 // Design: CRM Reference / "23 — Audit Logs (Mobile)". Sample data until the audit API exists.
 val AuditModule = Module(
-    "23", "Audit Logs", GmIcons.History,
+    "23", "Audit Logs", Icons.Outlined.History,
     listOf(
         ScreenDef("23.1", "User Activity Log") { UserActivityLogScreen() },
         ScreenDef("23.2", "Login History") { LoginHistoryScreen() },
@@ -66,7 +75,7 @@ private val LoginResult = localStatusGroup(
 /** The page's one-line explanation, above its cards. */
 @Composable
 private fun Intro(text: String) {
-    Text(text, style = GmType.body, color = GmTheme.colors.textMuted)
+    Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 /* ---------- 23.1 User Activity Log ---------- */
@@ -84,24 +93,37 @@ private val auditEntries = listOf(
 @Composable
 private fun UserActivityLogScreen() {
     val nav = LocalModuleNav.current
-    GmPage(topBar = { GmTopBar("Audit Logs", onBack = nav::back) }) {
-        GmPageColumn {
+    AppScreen(topBar = { ScreenTopBar("Audit Logs", onBack = nav::back) }) {
+        ScreenColumn {
             Intro("Track all actions, data creation, modifications, and deletions.")
-            GmCard(
+            SectionCard(
                 title = "All Actions Today",
                 contentPadding = false,
-                headerAction = { GmButton("Logins", onClick = { nav.open("23.2") }, variant = ButtonVariant.Ghost, size = ButtonSize.Small) },
+                headerAction = { TextButton(onClick = { nav.open("23.2") }) { Text("Logins") } },
             ) {
                 auditEntries.forEachIndexed { i, e ->
-                    if (i > 0) GmDivider()
-                    GmListRow(
-                        e.user,
-                        description = e.description,
-                        meta = "${e.time} · IP: ${e.ip} · Target: ${e.target}",
-                        leading = { GmAvatar(e.user, size = AvatarSize.Medium) },
-                        titleTrailing = { GmStatusBadge(e.action, Statuses.markerTone) },
-                        showChevron = true,
-                        onClick = { nav.open("23.3") },
+                    if (i > 0) HorizontalDivider()
+                    ListItem(
+                        headlineContent = {
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                                Text(e.user, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                                StatusBadge(e.action, Statuses.markerTone)
+                            }
+                        },
+                        supportingContent = {
+                            Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                                Text(e.description, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(
+                                    "${e.time} · IP: ${e.ip} · Target: ${e.target}",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 2,
+                                )
+                            }
+                        },
+                        leadingContent = { Avatar(e.user, size = AvatarSize.Medium) },
+                        trailingContent = { Icon(Icons.Outlined.ChevronRight, contentDescription = null) },
+                        modifier = Modifier.clickable(onClick = { nav.open("23.3") }),
                     )
                 }
             }
@@ -123,14 +145,14 @@ private val loginSessions = listOf(
 @Composable
 private fun LoginHistoryScreen() {
     val nav = LocalModuleNav.current
-    GmPage(topBar = { GmTopBar("Login History", onBack = nav::back) }) {
-        GmPageColumn {
+    AppScreen(topBar = { ScreenTopBar("Login History", onBack = nav::back) }) {
+        ScreenColumn {
             Intro("Monitor user login sessions, suspicious activity, and failed password attempts.")
             loginSessions.forEach { s ->
-                GmCard(title = s.user, description = s.role, headerAction = { StatusBadge(LoginResult, s.result, Modifier.padding(end = GmSpacing.sm)) }) {
-                    GmKeyValue("Login Time", s.time)
-                    GmKeyValue("Session Duration", s.duration)
-                    GmKeyValue("Device / Browser", s.device)
+                SectionCard(title = s.user, description = s.role, headerAction = { StatusBadge(LoginResult, s.result, Modifier.padding(end = Spacing.sm)) }) {
+                    KeyValueRow("Login Time", s.time)
+                    KeyValueRow("Session Duration", s.duration)
+                    KeyValueRow("Device / Browser", s.device)
                 }
             }
         }
@@ -151,31 +173,42 @@ private val changes = listOf(
 @Composable
 private fun ChangeHistoryScreen() {
     val nav = LocalModuleNav.current
-    val colors = GmTheme.colors
-    GmPage(topBar = { GmTopBar("Change History", onBack = nav::back) }) {
-        GmPageColumn {
+    AppScreen(topBar = { ScreenTopBar("Change History", onBack = nav::back) }) {
+        ScreenColumn {
             Intro("Compare original values against database modifications and perform reverts.")
             changes.forEach { ch ->
                 var confirmRevert by rememberSaveable(ch.entity, ch.field) { mutableStateOf(false) }
-                GmCard(
+                SectionCard(
                     title = ch.entity,
                     description = "By ${ch.by} · ${ch.ago}",
-                    headerAction = { GmStatusBadge(ch.field, Statuses.markerTone, Modifier.padding(end = GmSpacing.sm)) },
+                    headerAction = { StatusBadge(ch.field, Statuses.markerTone, Modifier.padding(end = Spacing.sm)) },
                     footer = {
-                        GmIconText(GmIcons.ShieldCheck, "State backup secure", Modifier.weight(1f))
-                        GmButton("Revert", onClick = { confirmRevert = true }, variant = ButtonVariant.Outline, size = ButtonSize.Small, leadingIcon = GmIcons.History)
+                        IconText(Icons.Outlined.VerifiedUser, "State backup secure", Modifier.weight(1f))
+                        OutlinedButton(onClick = { confirmRevert = true }, contentPadding = ButtonWithIconPadding) {
+                            Icon(Icons.Outlined.History, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                            Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+                            Text("Revert")
+                        }
                     },
                 ) {
-                    GmInset {
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.lg)) {
-                            DiffValue("Original", ch.original, colors.errorText, Modifier.weight(1f), alignEnd = false)
-                            Icon(GmIcons.ArrowRight, contentDescription = "changed to", tint = colors.textMuted, modifier = Modifier.size(GmIconSize.sm))
-                            DiffValue("Modified", ch.modified, colors.successText, Modifier.weight(1f), alignEnd = true)
+                    // A tonal inset panel around the before/after values.
+                    Surface(color = MaterialTheme.colorScheme.surfaceVariant, shape = MaterialTheme.shapes.small) {
+                        Column(Modifier.fillMaxWidth().padding(Spacing.md), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                                DiffValue("Original", ch.original, MaterialTheme.colorScheme.error, Modifier.weight(1f), alignEnd = false)
+                                Icon(
+                                    Icons.AutoMirrored.Outlined.ArrowForward,
+                                    contentDescription = "changed to",
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.size(IconSize.sm),
+                                )
+                                DiffValue("Modified", ch.modified, MaterialTheme.carVolf.successText, Modifier.weight(1f), alignEnd = true)
+                            }
                         }
                     }
                 }
                 if (confirmRevert) {
-                    GmConfirmDialog(
+                    ConfirmDialog(
                         title = "Revert ${ch.field}?",
                         description = "${ch.entity} goes back to \"${ch.original}\". The current value is kept in the change history.",
                         confirmLabel = "Revert",
@@ -192,8 +225,8 @@ private fun ChangeHistoryScreen() {
 /** One side of a change: its label ("Original" / "Modified") carries the meaning, the colour repeats it. */
 @Composable
 private fun DiffValue(label: String, value: String, color: Color, modifier: Modifier, alignEnd: Boolean) {
-    Column(modifier, horizontalAlignment = if (alignEnd) Alignment.End else Alignment.Start, verticalArrangement = Arrangement.spacedBy(GmSpacing.xxs)) {
-        Text(label.uppercase(), style = GmType.overline, color = GmTheme.colors.textMuted)
-        Text(value, style = GmType.label, color = color, textAlign = if (alignEnd) TextAlign.End else TextAlign.Start)
+    Column(modifier, horizontalAlignment = if (alignEnd) Alignment.End else Alignment.Start, verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
+        Text(label.uppercase(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(value, style = MaterialTheme.typography.labelLarge, color = color, textAlign = if (alignEnd) TextAlign.End else TextAlign.Start)
     }
 }

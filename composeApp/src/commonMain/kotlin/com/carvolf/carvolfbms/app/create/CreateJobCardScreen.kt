@@ -1,47 +1,59 @@
 package com.carvolf.carvolfbms.app.create
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material3.BottomAppBar
+import com.carvolf.carvolfbms.app.design.components.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import com.carvolf.carvolfbms.app.design.components.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.carvolf.carvolfbms.app.ghostm.GmTheme
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
-import com.carvolf.carvolfbms.app.ghostm.components.FieldKind
-import com.carvolf.carvolfbms.app.ghostm.components.GmActionBar
-import com.carvolf.carvolfbms.app.ghostm.components.GmAlert
-import com.carvolf.carvolfbms.app.ghostm.components.GmButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmConfirmDialog
-import com.carvolf.carvolfbms.app.ghostm.components.GmDateField
-import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
-import com.carvolf.carvolfbms.app.ghostm.components.GmErrorState
-import com.carvolf.carvolfbms.app.ghostm.components.GmFieldGroup
-import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
-import com.carvolf.carvolfbms.app.ghostm.components.GmLoadingState
-import com.carvolf.carvolfbms.app.ghostm.components.GmOption
-import com.carvolf.carvolfbms.app.ghostm.components.GmPage
-import com.carvolf.carvolfbms.app.ghostm.components.GmPageColumn
-import com.carvolf.carvolfbms.app.ghostm.components.GmPlate
-import com.carvolf.carvolfbms.app.ghostm.components.GmSearchField
-import com.carvolf.carvolfbms.app.ghostm.components.GmSection
-import com.carvolf.carvolfbms.app.ghostm.components.GmSelectField
-import com.carvolf.carvolfbms.app.ghostm.components.GmSpinner
-import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
-import com.carvolf.carvolfbms.app.ghostm.components.DigitsOnly
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
-import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
-import com.carvolf.carvolfbms.app.ghostm.components.GmCheckbox
-import com.carvolf.carvolfbms.app.ghostm.components.GmKeyValue
+import com.carvolf.carvolfbms.app.design.components.AppScreen
+import com.carvolf.carvolfbms.app.design.components.CheckboxRow
+import com.carvolf.carvolfbms.app.design.components.ConfirmDialog
+import com.carvolf.carvolfbms.app.design.components.DateField
+import com.carvolf.carvolfbms.app.design.components.DigitsOnly
+import com.carvolf.carvolfbms.app.design.components.ErrorState
+import com.carvolf.carvolfbms.app.design.components.FieldKind
+import com.carvolf.carvolfbms.app.design.components.InlineAlert
+import com.carvolf.carvolfbms.app.design.components.KeyValueRow
+import com.carvolf.carvolfbms.app.design.components.LoadingState
+import com.carvolf.carvolfbms.app.design.components.NumberPlate
+import com.carvolf.carvolfbms.app.design.components.Option
+import com.carvolf.carvolfbms.app.design.components.PageSection
+import com.carvolf.carvolfbms.app.design.components.ScreenColumn
+import com.carvolf.carvolfbms.app.design.components.ScreenTopBar
+import com.carvolf.carvolfbms.app.design.components.SectionCard
+import com.carvolf.carvolfbms.app.design.components.SelectField
+import com.carvolf.carvolfbms.app.design.theme.Spacing
+import com.carvolf.carvolfbms.app.design.theme.Tone
+import com.carvolf.carvolfbms.app.design.theme.carVolf
 import com.carvolf.carvolfbms.app.ui.Remote
 import com.carvolf.carvolfbms.shared.api.JobCardFormOptions
 import com.carvolf.carvolfbms.shared.api.JobCardLineOptions
@@ -63,23 +75,26 @@ fun CreateJobCardScreen(onBack: () -> Unit, onCreated: (id: String, message: Str
     LaunchedEffect(state.createdId) { state.createdId?.let { onCreated(it, state.createdMessage) } }
     val loaded = options.data
 
-    GmPage(
-        topBar = { GmTopBar("New Job Card", onBack = onBack) },
+    AppScreen(
+        topBar = { ScreenTopBar("New Job Card", onBack = onBack) },
         bottomBar = {
-            if (loaded != null) GmActionBar {
-                GmButton("Create Job Card", onClick = { viewModel.create() }, size = ButtonSize.Large, loading = state.saving, modifier = Modifier.weight(1f))
+            if (loaded != null) BottomAppBar {
+                Button(onClick = { viewModel.create() }, enabled = !state.saving, modifier = Modifier.weight(1f)) {
+                    if (state.saving) CircularProgressIndicator(Modifier.size(ButtonDefaults.IconSize), strokeWidth = 2.dp, color = LocalContentColor.current)
+                    else Text("Create Job Card")
+                }
             }
         },
     ) {
         when {
-            loaded == null && options.loading -> GmLoadingState()
-            loaded == null -> GmErrorState(options.error ?: "Create Job Card couldn't be opened.", onRetry = viewModel::loadOptions)
+            loaded == null && options.loading -> LoadingState()
+            loaded == null -> ErrorState(options.error ?: "Create Job Card couldn't be opened.", onRetry = viewModel::loadOptions)
             else -> Form(state, loaded, lineOptions, viewModel)
         }
     }
 
     state.openJob?.let { number ->
-        GmConfirmDialog(
+        ConfirmDialog(
             title = "Open a second job?",
             description = "${state.form.vehicle?.registrationNo ?: "This vehicle"} already has an open job, $number. Open another job for it anyway?",
             confirmLabel = "Open Second Job",
@@ -93,56 +108,56 @@ fun CreateJobCardScreen(onBack: () -> Unit, onCreated: (id: String, message: Str
 private fun Form(state: JobCardCreateState, options: JobCardFormOptions, lineOptions: Remote<JobCardLineOptions>, viewModel: CreateJobCardViewModel) {
     val f = state.form
     val errors = state.fieldErrors
-    val staff = listOf(GmOption("", "Not assigned")) + options.staff.map { GmOption(it.id, it.name) }
-    GmPageColumn {
-        state.error?.let { GmAlert(it, tone = Tone.Error) }
-        GmSection("Vehicle") {
+    val staff = listOf(Option("", "Not assigned")) + options.staff.map { Option(it.id, it.name) }
+    ScreenColumn {
+        state.error?.let { InlineAlert(it, tone = Tone.Error) }
+        PageSection("Vehicle") {
             val vehicle = f.vehicle
             if (vehicle != null) {
-                GmCard(compact = true) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
-                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
-                            GmPlate(vehicle.registrationNo)
-                            Text("${vehicle.make} ${vehicle.model}", style = GmType.bodyLarge, color = GmTheme.colors.textPrimary)
-                            Text("${vehicle.customerName} · ${vehicle.customerPhone}", style = GmType.body, color = GmTheme.colors.textMuted)
-                            vehicle.openJob?.let { Text("Open job ${it.jobNumber}", style = GmType.caption, color = GmTheme.colors.warningText) }
+                SectionCard(compact = true) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                            NumberPlate(vehicle.registrationNo)
+                            Text("${vehicle.make} ${vehicle.model}", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
+                            Text("${vehicle.customerName} · ${vehicle.customerPhone}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            vehicle.openJob?.let { Text("Open job ${it.jobNumber}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.carVolf.warningText) }
                         }
-                        GmButton("Change", onClick = { viewModel.pick(null) }, variant = ButtonVariant.Ghost)
+                        TextButton(onClick = { viewModel.pick(null) }) { Text("Change") }
                     }
                 }
             } else {
                 VehicleSearch(state, onQuery = viewModel::search, onPick = viewModel::pick, error = errors["vehicleId"])
             }
         }
-        GmSection("Visit") {
-            GmFieldGroup {
+        PageSection("Visit") {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.field)) {
                 BoundTextField(
                     f.odometer, { v -> viewModel.edit { it.copy(odometer = v) } }, label = "Odometer", id = f.vehicle?.id ?: "odo",
                     kind = FieldKind.Number, inputTransformation = DigitsOnly(7), suffix = "km", required = true, error = errors["odometerIn"],
                 )
-                GmSelectField(
-                    listOf(GmOption("", "Not recorded")) + options.fuelLevels.map { GmOption(it.key, it.label) },
+                SelectField(
+                    listOf(Option("", "Not recorded")) + options.fuelLevels.map { Option(it.key, it.label) },
                     f.fuel, { v -> viewModel.edit { it.copy(fuel = v) } }, label = "Fuel level", error = errors["fuelIn"],
                 )
-                GmSelectField(
-                    options.sources.map { GmOption(it.key, it.label) },
+                SelectField(
+                    options.sources.map { Option(it.key, it.label) },
                     f.source, { v -> viewModel.edit { it.copy(source = v) } }, label = "Source", required = true, error = errors["source"],
                 )
                 BoundTextField(
                     f.workRequested, { v -> viewModel.edit { it.copy(workRequested = v) } }, label = "Work requested", optional = true,
                     helper = "One point per line. Each becomes a task on the job card.", lines = 3, error = errors["complaint"],
                 )
-                GmSelectField(staff, f.advisorId, { v -> viewModel.edit { it.copy(advisorId = v) } }, label = "Service advisor", error = errors["advisorStaffId"])
-                GmSelectField(staff, f.engineerId, { v -> viewModel.edit { it.copy(engineerId = v) } }, label = "Assigned engineer", error = errors["engineerStaffId"])
-                GmDateField(f.expectedDate, { v -> viewModel.edit { it.copy(expectedDate = v) } }, label = "Expected delivery", error = errors["expectedDate"])
+                SelectField(staff, f.advisorId, { v -> viewModel.edit { it.copy(advisorId = v) } }, label = "Service advisor", error = errors["advisorStaffId"])
+                SelectField(staff, f.engineerId, { v -> viewModel.edit { it.copy(engineerId = v) } }, label = "Assigned engineer", error = errors["engineerStaffId"])
+                DateField(f.expectedDate, { v -> viewModel.edit { it.copy(expectedDate = v) } }, label = "Expected delivery", error = errors["expectedDate"])
             }
         }
-        GmSection("Services, Parts and Charges", description = "Optional. More can be added on the job card until work is complete.") {
+        PageSection("Services, Parts and Charges", description = "Optional. More can be added on the job card until work is complete.") {
             val catalogue = lineOptions.data
             when {
-                f.vehicle == null -> Text("Find the vehicle first: parts are shown for its make and model.", style = GmType.body, color = GmTheme.colors.textMuted)
-                catalogue == null && lineOptions.loading -> GmSpinner()
-                catalogue == null -> GmAlert(lineOptions.error ?: "The catalogue couldn't be loaded.", tone = Tone.Error, action = { GmButton("Retry", onClick = viewModel::loadLineOptions, variant = ButtonVariant.Ghost, size = ButtonSize.Small) })
+                f.vehicle == null -> Text("Find the vehicle first: parts are shown for its make and model.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                catalogue == null && lineOptions.loading -> CircularProgressIndicator()
+                catalogue == null -> InlineAlert(lineOptions.error ?: "The catalogue couldn't be loaded.", tone = Tone.Error, action = { TextButton(onClick = viewModel::loadLineOptions) { Text("Retry") } })
                 else -> LinesEditor(
                     lines = f.lines,
                     services = catalogue.services,
@@ -159,49 +174,63 @@ private fun Form(state: JobCardCreateState, options: JobCardFormOptions, lineOpt
                 )
             }
         }
-        if (f.lines.isNotEmpty()) GmSection("Discount and GST") {
-            GmFieldGroup {
-                Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.control), verticalAlignment = Alignment.Top) {
-                    GmSelectField(DISCOUNT_MODES, f.discountMode, { v -> viewModel.edit { it.copy(discountMode = v) } }, label = "Discount", modifier = Modifier.weight(1f))
+        if (f.lines.isNotEmpty()) PageSection("Discount and GST") {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.field)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), verticalAlignment = Alignment.Top) {
+                    SelectField(DISCOUNT_MODES, f.discountMode, { v -> viewModel.edit { it.copy(discountMode = v) } }, label = "Discount", modifier = Modifier.weight(1f))
                     BoundTextField(
                         f.discountValue, { v -> viewModel.edit { it.copy(discountValue = v) } }, label = "Value", optional = true,
                         kind = FieldKind.Decimal, inputTransformation = DecimalOnly, error = errors["discountValue"], modifier = Modifier.weight(1f),
                     )
                 }
-                GmCheckbox(f.withGst, { v -> viewModel.edit { it.copy(withGst = v) } }, label = "Charge GST", description = "Without GST every line is charged at 0%.")
+                CheckboxRow(f.withGst, { v -> viewModel.edit { it.copy(withGst = v) } }, label = "Charge GST", description = "Without GST every line is charged at 0%.")
                 BoundTextField(f.notes, { v -> viewModel.edit { it.copy(notes = v) } }, label = "Notes", optional = true, lines = 3, error = errors["notes"])
             }
-            subtotalPaise(f.lines)?.let { GmKeyValue("Subtotal before discount and GST", formatRupees(it)) }
+            subtotalPaise(f.lines)?.let { KeyValueRow("Subtotal before discount and GST", formatRupees(it)) }
         }
     }
 }
 
-private val DISCOUNT_MODES = listOf(GmOption("amount", "₹ Amount"), GmOption("percent", "% Percent"))
+private val DISCOUNT_MODES = listOf(Option("amount", "₹ Amount"), Option("percent", "% Percent"))
 
 @Composable
 private fun VehicleSearch(state: JobCardCreateState, onQuery: (String) -> Unit, onPick: (VehicleOption) -> Unit, error: String?) {
     val query = rememberTextFieldState(state.query)
     LaunchedEffect(query) { snapshotFlow { query.text.toString() }.collect(onQuery) }
-    Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-        GmSearchField(query, placeholder = "Registration, mobile or owner name")
-        if (error != null) Text(error, style = GmType.caption, color = GmTheme.colors.errorText)
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+        OutlinedTextField(
+            state = query,
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text("Registration, mobile or owner name") },
+            leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
+            trailingIcon = if (query.text.isNotEmpty()) ({ IconButton(onClick = { query.clearText() }) { Icon(Icons.Outlined.Close, contentDescription = "Clear search") } }) else null,
+            keyboardOptions = FieldKind.Search.keyboardOptions,
+            lineLimits = TextFieldLineLimits.SingleLine,
+        )
+        if (error != null) Text(error, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
         val results = state.results
         when {
-            state.searching -> GmSpinner()
-            state.searchError != null -> GmAlert(state.searchError, tone = Tone.Error)
-            results == null -> Text("Type at least two characters.", style = GmType.caption, color = GmTheme.colors.textMuted)
+            state.searching -> CircularProgressIndicator()
+            state.searchError != null -> InlineAlert(state.searchError, tone = Tone.Error)
+            results == null -> Text("Type at least two characters.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             results.isEmpty() -> Text(
                 "No vehicle matches. Add the vehicle and its owner on the web, then search again.",
-                style = GmType.body, color = GmTheme.colors.textMuted,
+                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            else -> GmCard(contentPadding = false) {
+            else -> SectionCard(contentPadding = false) {
                 results.forEachIndexed { i, v ->
-                    if (i > 0) GmDivider()
-                    GmListRow(
-                        title = v.registrationNo,
-                        description = "${v.make} ${v.model} · ${v.customerName}",
-                        meta = v.openJob?.let { "Open job ${it.jobNumber}" },
-                        onClick = { onPick(v) },
+                    if (i > 0) HorizontalDivider()
+                    ListItem(
+                        headlineContent = { Text(v.registrationNo, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        supportingContent = {
+                            Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                                Text("${v.make} ${v.model} · ${v.customerName}", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                v.openJob?.let {
+                                    Text("Open job ${it.jobNumber}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
+                                }
+                            }
+                        },
+                        modifier = Modifier.clickable(onClick = { onPick(v) }),
                     )
                 }
             }

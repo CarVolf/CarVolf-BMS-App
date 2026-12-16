@@ -4,21 +4,20 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.carvolf.carvolfbms.app.account.AccountViewModel
-import com.carvolf.carvolfbms.app.ghostm.GmTheme
-import com.carvolf.carvolfbms.app.ghostm.components.GmAlert
-import com.carvolf.carvolfbms.app.ghostm.components.GmCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmOption
-import com.carvolf.carvolfbms.app.ghostm.components.GmPage
-import com.carvolf.carvolfbms.app.ghostm.components.GmPageColumn
-import com.carvolf.carvolfbms.app.ghostm.components.GmRadioGroup
-import com.carvolf.carvolfbms.app.ghostm.components.GmSwitch
-import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
-import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
+import com.carvolf.carvolfbms.app.design.components.AppScreen
+import com.carvolf.carvolfbms.app.design.components.InlineAlert
+import com.carvolf.carvolfbms.app.design.components.Option
+import com.carvolf.carvolfbms.app.design.components.RadioGroup
+import com.carvolf.carvolfbms.app.design.components.ScreenColumn
+import com.carvolf.carvolfbms.app.design.components.ScreenTopBar
+import com.carvolf.carvolfbms.app.design.components.SectionCard
+import com.carvolf.carvolfbms.app.design.components.SwitchRow
+import com.carvolf.carvolfbms.app.design.theme.Spacing
+import com.carvolf.carvolfbms.app.design.theme.Tone
 import com.carvolf.carvolfbms.shared.settings.ThemeMode
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -29,29 +28,29 @@ fun AppSettingsScreen(onBack: () -> Unit, viewModel: AccountViewModel = koinView
     val biometricEnabled by viewModel.biometricEnabled.collectAsStateWithLifecycle()
     val biometricMessage by viewModel.biometricMessage.collectAsStateWithLifecycle()
 
-    GmPage(topBar = { GmTopBar("Settings", onBack = onBack) }, systemBarInsets = false) {
-        GmPageColumn {
-            GmCard(title = "Appearance") {
-                GmRadioGroup(
-                    options = ThemeMode.entries.map { GmOption(it, it.label) },
+    AppScreen(topBar = { ScreenTopBar("Settings", onBack = onBack) }, systemBarInsets = false) {
+        ScreenColumn {
+            SectionCard(title = "Appearance") {
+                RadioGroup(
+                    options = ThemeMode.entries.map { Option(it, it.label) },
                     selected = themeMode,
                     onSelect = viewModel::setThemeMode,
                     label = null,
                 )
             }
-            if (viewModel.biometricAvailable) GmCard(title = "Security") {
-                Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
-                    GmSwitch(
+            if (viewModel.biometricAvailable) SectionCard(title = "Security") {
+                Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                    SwitchRow(
                         checked = biometricEnabled,
                         onCheckedChange = viewModel::setBiometric,
                         label = "Unlock with Fingerprint",
                         description = "Ask for your fingerprint or phone PIN each time the app opens.",
                     )
-                    biometricMessage?.let { GmAlert(it, tone = Tone.Error) }
+                    biometricMessage?.let { InlineAlert(it, tone = Tone.Error) }
                 }
             }
-            GmCard(title = "About") {
-                Text("CarVolf BMS", style = GmType.body, color = GmTheme.colors.textPrimary)
+            SectionCard(title = "About") {
+                Text("CarVolf BMS", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
             }
         }
     }

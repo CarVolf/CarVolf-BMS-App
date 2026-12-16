@@ -1,16 +1,43 @@
 package com.carvolf.carvolfbms.app.jobs
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.PhotoCamera
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Upload
+import com.carvolf.carvolfbms.app.design.components.ButtonWithIconPadding
+import com.carvolf.carvolfbms.app.design.components.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import com.carvolf.carvolfbms.app.design.components.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import com.carvolf.carvolfbms.app.design.components.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -20,30 +47,24 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import com.carvolf.carvolfbms.app.create.BoundTextField
 import com.carvolf.carvolfbms.app.create.DecimalOnly
 import com.carvolf.carvolfbms.app.create.GST_OPTIONS
-import com.carvolf.carvolfbms.app.ghostm.GmIcons
-import com.carvolf.carvolfbms.app.ghostm.GmTheme
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
-import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
-import com.carvolf.carvolfbms.app.ghostm.components.FieldKind
-import com.carvolf.carvolfbms.app.ghostm.components.GmAlert
-import com.carvolf.carvolfbms.app.ghostm.components.GmBottomSheet
-import com.carvolf.carvolfbms.app.ghostm.components.GmButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmCheckbox
-import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
-import com.carvolf.carvolfbms.app.ghostm.components.GmErrorState
-import com.carvolf.carvolfbms.app.ghostm.components.GmIconText
-import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
-import com.carvolf.carvolfbms.app.ghostm.components.GmOption
-import com.carvolf.carvolfbms.app.ghostm.components.GmRadioGroup
-import com.carvolf.carvolfbms.app.ghostm.components.GmSearchField
-import com.carvolf.carvolfbms.app.ghostm.components.GmSelectField
-import com.carvolf.carvolfbms.app.ghostm.components.GmSpinner
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
-import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
+import com.carvolf.carvolfbms.app.design.components.CheckboxRow
+import com.carvolf.carvolfbms.app.design.components.ErrorState
+import com.carvolf.carvolfbms.app.design.components.FieldKind
+import com.carvolf.carvolfbms.app.design.components.IconText
+import com.carvolf.carvolfbms.app.design.components.InlineAlert
+import com.carvolf.carvolfbms.app.design.components.Option
+import com.carvolf.carvolfbms.app.design.components.RadioGroup
+import com.carvolf.carvolfbms.app.design.components.SelectField
+import com.carvolf.carvolfbms.app.design.theme.Spacing
+import com.carvolf.carvolfbms.app.design.theme.Tone
 import com.carvolf.carvolfbms.app.ui.Remote
 import com.carvolf.carvolfbms.app.ui.Statuses
 import com.carvolf.carvolfbms.app.ui.formatQuantity
@@ -64,13 +85,13 @@ import com.carvolf.carvolfbms.shared.format.formatRupees
 @Composable
 internal fun RequestSheet(sheet: SheetState, onAdd: (String) -> Unit, onTyped: (String) -> Unit, onDismiss: () -> Unit) {
     var text by rememberSaveable { mutableStateOf("") }
-    GmBottomSheet("Add Requested Service", onDismiss = onDismiss) {
-        sheet.error?.let { GmAlert(it, tone = Tone.Error) }
+    JobSheet("Add Requested Service", onDismiss = onDismiss) {
+        sheet.error?.let { InlineAlert(it, tone = Tone.Error) }
         BoundTextField(
             text, { text = it; onTyped("text") }, label = "Requested service", required = true, placeholder = "e.g. AC not cooling",
             helper = "Becomes a task to tick off and is added to Work Requested.", error = sheet.fieldErrors["text"],
         )
-        GmButton("Add Request", onClick = { onAdd(text) }, size = ButtonSize.Large, loading = sheet.saving, enabled = text.trim().length >= 2, fullWidth = true)
+        SheetButton("Add Request", onClick = { onAdd(text) }, saving = sheet.saving, enabled = text.trim().length >= 2)
     }
 }
 
@@ -78,12 +99,12 @@ internal fun RequestSheet(sheet: SheetState, onAdd: (String) -> Unit, onTyped: (
 @Composable
 internal fun ServiceSheet(sheet: SheetState, options: Remote<JobCardLineOptions>, onRetry: () -> Unit, onAdd: (AddLineBody) -> Unit, onTyped: (String) -> Unit, onDismiss: () -> Unit) {
     var serviceId by rememberSaveable { mutableStateOf<String?>(null) }
-    GmBottomSheet("Add Service", onDismiss = onDismiss) {
+    JobSheet("Add Service", onDismiss = onDismiss) {
         val loaded = options.data
         when {
-            loaded == null && options.loading -> GmSpinner()
-            loaded == null -> GmErrorState(options.error ?: "The service catalogue couldn't be loaded.", onRetry = onRetry)
-            !loaded.servicesEnabled -> Text("Services aren't turned on for job cards in this garage. Add the work as labour instead.", style = GmType.body, color = GmTheme.colors.textMuted)
+            loaded == null && options.loading -> CircularProgressIndicator()
+            loaded == null -> ErrorState(options.error ?: "The service catalogue couldn't be loaded.", onRetry = onRetry)
+            !loaded.servicesEnabled -> Text("Services aren't turned on for job cards in this garage. Add the work as labour instead.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             serviceId == null -> CatalogueList(
                 items = loaded.services.map { PickItem(it.id, it.name, listOfNotNull(it.category, formatRupees(it.unitPrice), it.minutes?.let { m -> "$m min" }).joinToString(" · ")) },
                 empty = "No active services in the catalogue. Add the work as labour instead.",
@@ -103,33 +124,33 @@ private fun ColumnScope.ServiceForm(service: CatalogueService, sheet: SheetState
     // As on the web: every part the service uses starts ticked.
     val ticked = remember(service.id) { mutableStateListOf(*service.parts.map { it.partId }.toTypedArray()) }
     val errors = sheet.fieldErrors
-    Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
-        sheet.error?.let { GmAlert(it, tone = Tone.Error) }
+    Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
+        sheet.error?.let { InlineAlert(it, tone = Tone.Error) }
         Picked(service.name, service.category, onChange)
-        Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.control), verticalAlignment = Alignment.Top) {
+        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), verticalAlignment = Alignment.Top) {
             BoundTextField(price, { price = it; onTyped("unitPrice") }, label = "Price", id = "${service.id}-p", kind = FieldKind.Decimal, inputTransformation = DecimalOnly, prefix = "₹", required = true, helper = "Before GST", error = errors["unitPrice"], modifier = Modifier.weight(1f))
             BoundTextField(discount, { discount = it; onTyped("discount") }, label = "Discount", id = "${service.id}-d", kind = FieldKind.Decimal, inputTransformation = DecimalOnly, prefix = "₹", optional = true, error = errors["discount"], modifier = Modifier.weight(1f))
         }
         if (service.parts.isNotEmpty()) {
-            Text("Parts this service uses", style = GmType.label, color = GmTheme.colors.textPrimary)
+            Text("Parts this service uses", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurface)
             service.parts.forEach { p ->
-                GmCheckbox(
+                CheckboxRow(
                     checked = p.partId in ticked,
                     onCheckedChange = { if (it) ticked.add(p.partId) else ticked.remove(p.partId) },
                     label = p.name,
                     description = listOfNotNull(p.partNumber, "${formatQuantity(p.quantity)} ${p.unit}", "${formatQuantity(p.available)} in stock").joinToString(" · "),
                 )
             }
-            Text("Ticked parts are reserved from stock now and issued at Work Complete.", style = GmType.caption, color = GmTheme.colors.textMuted)
+            Text("Ticked parts are reserved from stock now and issued at Work Complete.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
-    GmButton(
+    SheetButton(
         "Add Service",
         onClick = {
             val parts = service.parts.filter { it.partId in ticked }.map { ServicePartBody(it.partId, it.quantity) }
             onAdd(AddLineBody.service(service.id, "1", price, discount, parts))
         },
-        size = ButtonSize.Large, loading = sheet.saving, fullWidth = true,
+        saving = sheet.saving,
     )
 }
 
@@ -138,11 +159,11 @@ private fun ColumnScope.ServiceForm(service: CatalogueService, sheet: SheetState
 internal fun PartSheet(sheet: SheetState, options: Remote<JobCardLineOptions>, onRetry: () -> Unit, onAdd: (AddLineBody) -> Unit, onTyped: (String) -> Unit, onDismiss: () -> Unit) {
     // "" = outside part, typed by name; null = still choosing.
     var partId by rememberSaveable { mutableStateOf<String?>(null) }
-    GmBottomSheet("Add Part", onDismiss = onDismiss) {
+    JobSheet("Add Part", onDismiss = onDismiss) {
         val loaded = options.data
         when {
-            loaded == null && options.loading -> GmSpinner()
-            loaded == null -> GmErrorState(options.error ?: "The parts catalogue couldn't be loaded.", onRetry = onRetry)
+            loaded == null && options.loading -> CircularProgressIndicator()
+            loaded == null -> ErrorState(options.error ?: "The parts catalogue couldn't be loaded.", onRetry = onRetry)
             partId == null -> {
                 CatalogueList(
                     items = loaded.parts.map { PickItem(it.id, it.name, partDetail(it)) },
@@ -150,7 +171,7 @@ internal fun PartSheet(sheet: SheetState, options: Remote<JobCardLineOptions>, o
                     onPick = { partId = it },
                     modifier = Modifier.weight(1f, fill = false),
                 )
-                GmButton("Type an Outside Part", onClick = { partId = "" }, variant = ButtonVariant.Ghost, fullWidth = true)
+                TextButton(onClick = { partId = "" }, modifier = Modifier.fillMaxWidth()) { Text("Type an Outside Part") }
             }
             else -> PartForm(loaded.parts.firstOrNull { it.id == partId }, sheet, onAdd, onTyped, onChange = { partId = null })
         }
@@ -168,8 +189,8 @@ private fun ColumnScope.PartForm(part: CataloguePart?, sheet: SheetState, onAdd:
     var discount by rememberSaveable(key) { mutableStateOf("") }
     var taxRate by rememberSaveable(key) { mutableStateOf("1800") }
     val errors = sheet.fieldErrors
-    Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
-        sheet.error?.let { GmAlert(it, tone = Tone.Error) }
+    Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
+        sheet.error?.let { InlineAlert(it, tone = Tone.Error) }
         if (part != null) {
             Picked(part.name, partDetail(part), onChange)
         } else {
@@ -178,23 +199,23 @@ private fun ColumnScope.PartForm(part: CataloguePart?, sheet: SheetState, onAdd:
                 helper = "Bought outside: billed on the job card, not taken from stock.", error = errors["partId"] ?: errors["description"],
             )
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.control), verticalAlignment = Alignment.Top) {
+        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), verticalAlignment = Alignment.Top) {
             BoundTextField(quantity, { quantity = it; onTyped("quantity") }, label = "Qty", id = "$key-q", kind = FieldKind.Decimal, inputTransformation = DecimalOnly, required = true, error = errors["quantity"], modifier = Modifier.weight(0.8f))
             BoundTextField(price, { price = it; onTyped("unitPrice") }, label = "Unit price", id = "$key-p", kind = FieldKind.Decimal, inputTransformation = DecimalOnly, prefix = "₹", required = true, error = errors["unitPrice"], modifier = Modifier.weight(1.2f))
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.control), verticalAlignment = Alignment.Top) {
+        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), verticalAlignment = Alignment.Top) {
             BoundTextField(discount, { discount = it; onTyped("discount") }, label = "Discount", id = "$key-d", kind = FieldKind.Decimal, inputTransformation = DecimalOnly, prefix = "₹", optional = true, error = errors["discount"], modifier = Modifier.weight(1f))
             // An inventory part's GST rate comes from the catalogue.
-            if (part == null) GmSelectField(GST_OPTIONS, taxRate, { taxRate = it }, label = "GST", error = errors["taxRate"], modifier = Modifier.weight(1f))
+            if (part == null) SelectField(GST_OPTIONS, taxRate, { taxRate = it }, label = "GST", error = errors["taxRate"], modifier = Modifier.weight(1f))
         }
-        if (part != null) Text("Reserved from stock now and issued at Work Complete. Short stock goes on as pending.", style = GmType.caption, color = GmTheme.colors.textMuted)
+        if (part != null) Text("Reserved from stock now and issued at Work Complete. Short stock goes on as pending.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
-    GmButton(
+    SheetButton(
         "Add Part",
         onClick = {
             onAdd(if (part != null) AddLineBody.inventoryPart(part.id, quantity, price, discount) else AddLineBody.outsidePart(description, quantity, price, discount, taxRate))
         },
-        size = ButtonSize.Large, loading = sheet.saving, fullWidth = true,
+        saving = sheet.saving,
     )
 }
 
@@ -207,19 +228,19 @@ internal fun ChargeSheet(sheet: SheetState, onAdd: (AddLineBody) -> Unit, onType
     var discount by rememberSaveable { mutableStateOf("") }
     var taxRate by rememberSaveable { mutableStateOf("1800") }
     val errors = sheet.fieldErrors
-    GmBottomSheet("Add Charge", onDismiss = onDismiss) {
-        sheet.error?.let { GmAlert(it, tone = Tone.Error) }
-        GmSelectField(listOf(GmOption("labour", "Labour"), GmOption("other", "Other charge")), kind, { kind = it }, label = "Type")
+    JobSheet("Add Charge", onDismiss = onDismiss) {
+        sheet.error?.let { InlineAlert(it, tone = Tone.Error) }
+        SelectField(listOf(Option("labour", "Labour"), Option("other", "Other charge")), kind, { kind = it }, label = "Type")
         BoundTextField(
             description, { description = it; onTyped("description") }, label = "Description", required = true,
             placeholder = if (kind == "labour") "e.g. Brake fitting" else "e.g. Towing", error = errors["description"],
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.control), verticalAlignment = Alignment.Top) {
+        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), verticalAlignment = Alignment.Top) {
             BoundTextField(price, { price = it; onTyped("unitPrice") }, label = "Amount", kind = FieldKind.Decimal, inputTransformation = DecimalOnly, prefix = "₹", required = true, helper = "For the whole job, before GST", error = errors["unitPrice"], modifier = Modifier.weight(1.2f))
-            GmSelectField(GST_OPTIONS, taxRate, { taxRate = it }, label = "GST", error = errors["taxRate"], modifier = Modifier.weight(1f))
+            SelectField(GST_OPTIONS, taxRate, { taxRate = it }, label = "GST", error = errors["taxRate"], modifier = Modifier.weight(1f))
         }
         BoundTextField(discount, { discount = it; onTyped("discount") }, label = "Discount", kind = FieldKind.Decimal, inputTransformation = DecimalOnly, prefix = "₹", optional = true, error = errors["discount"])
-        GmButton("Add Charge", onClick = { onAdd(AddLineBody.charge(kind, description, price, discount, taxRate)) }, size = ButtonSize.Large, loading = sheet.saving, fullWidth = true)
+        SheetButton("Add Charge", onClick = { onAdd(AddLineBody.charge(kind, description, price, discount, taxRate)) }, saving = sheet.saving)
     }
 }
 
@@ -238,12 +259,12 @@ internal fun InspectionPointSheet(
     var result by rememberSaveable { mutableStateOf<String?>(null) }
     var note by rememberSaveable { mutableStateOf("") }
     val errors = sheet.fieldErrors
-    GmBottomSheet("Add Inspection Point", onDismiss = onDismiss) {
-        Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
-            sheet.error?.let { GmAlert(it, tone = Tone.Error) }
+    JobSheet("Add Inspection Point", onDismiss = onDismiss) {
+        Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
+            sheet.error?.let { InlineAlert(it, tone = Tone.Error) }
             BoundTextField(title, { title = it; onTyped("title") }, label = "Part or area checked", required = true, placeholder = "e.g. Front brake pads", error = errors["title"])
-            GmRadioGroup(
-                options = INSPECTION_RESULTS.map { GmOption(it, Statuses.inspectionResult.label(it)) },
+            RadioGroup(
+                options = INSPECTION_RESULTS.map { Option(it, Statuses.inspectionResult.label(it)) },
                 selected = result,
                 onSelect = { result = it; onTyped("result") },
                 label = "Condition",
@@ -251,25 +272,33 @@ internal fun InspectionPointSheet(
                 error = errors["result"],
             )
             BoundTextField(note, { note = it; onTyped("note") }, label = "Note", optional = true, lines = 3, error = errors["note"])
-            Text("Photo", style = GmType.label, color = GmTheme.colors.textPrimary)
+            Text("Photo", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurface)
             when {
-                !photos.available -> Text(photos.unavailableReason.orEmpty(), style = GmType.caption, color = GmTheme.colors.textMuted)
-                photos.preparing -> GmSpinner()
+                !photos.available -> Text(photos.unavailableReason.orEmpty(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                photos.preparing -> CircularProgressIndicator()
                 hasPhoto -> Row(verticalAlignment = Alignment.CenterVertically) {
-                    GmIconText(GmIcons.Camera, "Photo attached", Modifier.weight(1f))
-                    GmButton("Remove", onClick = onRemovePhoto, variant = ButtonVariant.Ghost, size = ButtonSize.Small)
+                    IconText(Icons.Outlined.PhotoCamera, "Photo attached", Modifier.weight(1f))
+                    TextButton(onClick = onRemovePhoto) { Text("Remove") }
                 }
-                else -> Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.control)) {
-                    GmButton("Take Photo", onClick = photos::takePhoto, variant = ButtonVariant.Outline, leadingIcon = GmIcons.Camera, modifier = Modifier.weight(1f))
-                    GmButton("Choose Photo", onClick = photos::choosePhoto, variant = ButtonVariant.Outline, leadingIcon = GmIcons.Upload, modifier = Modifier.weight(1f))
+                else -> Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                    OutlinedButton(onClick = photos::takePhoto, modifier = Modifier.weight(1f), contentPadding = ButtonWithIconPadding) {
+                        Icon(Icons.Outlined.PhotoCamera, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                        Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+                        Text("Take Photo")
+                    }
+                    OutlinedButton(onClick = photos::choosePhoto, modifier = Modifier.weight(1f), contentPadding = ButtonWithIconPadding) {
+                        Icon(Icons.Outlined.Upload, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                        Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+                        Text("Choose Photo")
+                    }
                 }
             }
-            errors["photo"]?.let { Text(it, style = GmType.caption, color = GmTheme.colors.errorText) }
+            errors["photo"]?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
         }
-        GmButton(
+        SheetButton(
             "Add Point",
             onClick = { onAdd(title, result.orEmpty(), note) },
-            size = ButtonSize.Large, loading = sheet.saving, enabled = !photos.preparing, fullWidth = true,
+            saving = sheet.saving, enabled = !photos.preparing,
         )
     }
 }
@@ -279,16 +308,28 @@ private data class PickItem(val id: String, val name: String, val detail: String
 @Composable
 private fun CatalogueList(items: List<PickItem>, empty: String, onPick: (String) -> Unit, modifier: Modifier = Modifier) {
     val query = rememberTextFieldState()
-    GmSearchField(query, placeholder = "Search by name or number")
+    OutlinedTextField(
+        state = query,
+        modifier = Modifier.fillMaxWidth(),
+        placeholder = { Text("Search by name or number") },
+        leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
+        trailingIcon = if (query.text.isNotEmpty()) ({ IconButton(onClick = { query.clearText() }) { Icon(Icons.Outlined.Close, contentDescription = "Clear search") } }) else null,
+        keyboardOptions = FieldKind.Search.keyboardOptions,
+        lineLimits = TextFieldLineLimits.SingleLine,
+    )
     val q = query.text.toString().trim()
     val shown = items.filter { q.isEmpty() || it.name.contains(q, ignoreCase = true) || it.detail.contains(q, ignoreCase = true) }.take(50)
     if (shown.isEmpty()) {
-        Text(if (items.isEmpty()) empty else "No match for \"$q\".", style = GmType.body, color = GmTheme.colors.textMuted)
+        Text(if (items.isEmpty()) empty else "No match for \"$q\".", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     } else {
         LazyColumn(modifier.fillMaxWidth()) {
             items(shown, key = { it.id }) {
-                GmListRow(title = it.name, description = it.detail, onClick = { onPick(it.id) })
-                GmDivider()
+                ListItem(
+                    headlineContent = { Text(it.name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    supportingContent = { Text(it.detail, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    modifier = Modifier.clickable { onPick(it.id) },
+                )
+                HorizontalDivider()
             }
         }
     }
@@ -297,11 +338,41 @@ private fun CatalogueList(items: List<PickItem>, empty: String, onPick: (String)
 /** The catalogue item chosen, with a way back to the list. */
 @Composable
 private fun Picked(name: String, detail: String?, onChange: () -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GmSpacing.xxs)) {
-            Text(name, style = GmType.bodyLarge, color = GmTheme.colors.textPrimary)
-            detail?.let { Text(it, style = GmType.bodySmall, color = GmTheme.colors.textMuted) }
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
+            Text(name, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
+            detail?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         }
-        GmButton("Change", onClick = onChange, variant = ButtonVariant.Ghost, size = ButtonSize.Small)
+        TextButton(onClick = onChange) { Text("Change") }
+    }
+}
+
+/** A job card add form: a full-height [ModalBottomSheet] with the form's title. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun JobSheet(title: String, onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+    ) {
+        Column(
+            Modifier.fillMaxWidth().padding(horizontal = Spacing.screen).padding(bottom = Spacing.lg).semantics { paneTitle = title },
+            verticalArrangement = Arrangement.spacedBy(Spacing.md),
+        ) {
+            Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+            content()
+        }
+    }
+}
+
+/** A sheet's full-width main action; shows a spinner and stays disabled while [saving]. */
+@Composable
+private fun SheetButton(text: String, onClick: () -> Unit, saving: Boolean, enabled: Boolean = true) {
+    Button(onClick = onClick, enabled = enabled && !saving, modifier = Modifier.fillMaxWidth()) {
+        if (saving) {
+            CircularProgressIndicator(Modifier.size(ButtonDefaults.IconSize), strokeWidth = 2.dp, color = LocalContentColor.current)
+        } else {
+            Text(text)
+        }
     }
 }
