@@ -32,6 +32,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathOperation
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -79,7 +80,6 @@ fun AppNavigationBar(
 ) {
     val colors = MaterialTheme.colorScheme
     val muted = colors.onSurfaceVariant.copy(alpha = 0.72f)
-    val shadow = colors.scrim
     Column(modifier.fillMaxWidth().padding(horizontal = FloatMargin)) {
         BoxWithConstraints(Modifier.fillMaxWidth().height(BubbleRise + BarHeight)) {
             val count = destinations.size.coerceAtLeast(1)
@@ -92,7 +92,7 @@ fun AppNavigationBar(
                 // A soft shadow under the bar: Android 11 can't cast one from a notched shape, so it's drawn as
                 // widening, fading strokes a little below the bar, then the bar on top.
                 translate(top = 2.dp.toPx()) {
-                    for (step in 1..4) drawPath(bar, shadow.copy(alpha = 0.05f), style = Stroke(width = (step * 3).dp.toPx()))
+                    for (step in 1..12) drawPath(bar, Color.Black.copy(alpha = 0.006f), style = Stroke(width = (step * 2).dp.toPx()))
                 }
                 drawPath(bar, colors.surface)
             }
