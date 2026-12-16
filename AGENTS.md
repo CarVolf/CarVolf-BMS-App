@@ -43,22 +43,27 @@ adb shell am start -n com.carvolf.carvolfbms.debug/com.carvolf.carvolfbms.androi
 
 Look at what you changed on a device before calling UI work done; a passing build doesn't show layout bugs.
 
-## Design system (GhostM): read `docs/design-system.md` before building a screen
+## Design system (Material 3): read `docs/design-system.md` before building a screen
 
+The app uses **official Material 3** (Jetpack Compose `androidx.compose.material3`, multiplatform build
+`org.jetbrains.compose.material3`) with CarVolf's colours. The custom GhostM kit (`Gm*`) is gone; don't bring it back.
 The short version:
 
-1. Screens use `Gm*` components only, never Material `Button`, `Card`, `TextField`, `AlertDialog` and so on.
-2. No raw values in screens: colours from `GmTheme.colors`, text from `GmType`, sizes from `GmSpacing`, `GmRadius`,
-   `GmControlSize`, `GmIconSize`. No hex or raw dp padding in a feature file. Use `GmSpacing.sm` (8dp) for all
-   screen-level margins and padding; semantic screen-padding tokens also resolve to 8dp. Only GhostM components may
-   use different internal insets when their component spec requires them.
-3. One `Primary` button per screen; everything else `Outline` or `Ghost`. Nothing fully rounded.
+1. Screens use Material 3 components directly: `Button`, `OutlinedButton`, `TextButton`, `IconButton`, `Card`,
+   `ListItem`, `OutlinedTextField`, `FilterChip`, `TopAppBar`, `NavigationBar`, `AlertDialog`, `ModalBottomSheet` and
+   so on. App composables in `composeApp/.../app/design/components/` exist only where Material 3 has no component
+   (number plate, status badge, charts, record cards) or for a repeated app rule (`ConfirmDialog`, `SelectField`).
+2. Shapes, type scale, component sizes and paddings are Material 3's defaults; don't restyle components. Colours come
+   from `MaterialTheme.colorScheme` or `MaterialTheme.carVolf` (status, plates, charts), text from
+   `MaterialTheme.typography`, space between components from `Spacing`. No hex values in a feature file.
+3. One filled `Button` per screen for the main action; the rest outlined, tonal or text buttons. Create actions are a
+   floating action button.
 4. Status labels and tones come only from `composeApp/.../app/ui/Status.kt` (`Statuses.<group>`), which mirrors the
    web's `status.ts`. A group the web doesn't have yet is a `localStatusGroup` and should be added to the web.
-5. Destructive actions (delete, deactivate, archive, cancel, revert, disconnect) open a `GmConfirmDialog` first.
-6. `GmEmptyState` is a full-height lazy list: never put it inside `GmPageColumn`'s scroll.
-7. Icons come from `GmIcons` (Lucide). A new component goes in `ghostm/components/`, the showcase
-   (`GhostMScreen.kt`) and `docs/design-system.md` in the same change.
+5. Destructive actions (delete, deactivate, archive, cancel, revert, disconnect) open a `ConfirmDialog` first.
+6. `EmptyState` is a full-height block: never put it inside `ScreenColumn`'s scroll.
+7. Icons are Material icons (`Icons.Outlined.*`). A new app composable goes in `design/components/` and
+   `docs/design-system.md` in the same change.
 
 ## Git
 
@@ -72,4 +77,4 @@ The short version:
 
 Give each agent its own branch, or its own git worktree, and its own set of files. Two agents editing the same file
 at the same time overwrite each other. Shared files that cause conflicts: `ModuleRegistry.kt`, `Status.kt`,
-`GmIcons`, `docs/design-system.md`.
+`design/`, `docs/design-system.md`.
