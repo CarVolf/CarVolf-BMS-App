@@ -305,6 +305,8 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
 
     GmPage(
         systemBarInsets = false,
+        // The navigation bar is see-through around its corners and notch: tab pages run on behind it.
+        drawBehindBottomBar = true,
         topBar = {
             AppHeader(
                 userName = userName,

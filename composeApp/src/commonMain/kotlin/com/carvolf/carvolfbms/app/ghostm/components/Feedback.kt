@@ -26,6 +26,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.remember
@@ -118,7 +120,10 @@ fun GmEmptyState(
     action: (@Composable () -> Unit)? = null,
 ) {
     val colors = GmTheme.colors
-    LazyColumn(modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+    LazyColumn(
+        modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = LocalGmBottomBarClearance.current),
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
+    ) {
         item {
             Column(
                 Modifier.widthIn(max = GmLayout.dialogMaxWidth).padding(GmSpacing.page),
@@ -235,13 +240,13 @@ fun GmBottomSheet(title: String, onDismiss: () -> Unit, content: @Composable Col
         tonalElevation = 0.dp,
         dragHandle = { Box(Modifier.padding(top = GmSpacing.sm).size(width = 32.dp, height = 4.dp).background(colors.borderStrong, GmRadius.xsShape)) },
     ) {
-        Column(
+        CompositionLocalProvider(LocalGmBottomBarClearance provides 0.dp) { Column(
             Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = GmSpacing.sheet).padding(bottom = GmSpacing.sheetBottom).semantics { paneTitle = title },
             verticalArrangement = Arrangement.spacedBy(GmSpacing.field),
         ) {
             Text(title, style = GmType.h3, color = colors.textPrimary, modifier = Modifier.padding(top = GmSpacing.sm).semantics { heading() })
             content()
-        }
+        } }
     }
 }
 
@@ -295,7 +300,7 @@ fun GmFormSheet(
         dragHandle = null,
         contentWindowInsets = { WindowInsets(0) },
     ) {
-        Column(Modifier.fillMaxWidth().fillMaxHeight(FormSheetHeight).imePadding().semantics { paneTitle = title }) {
+        CompositionLocalProvider(LocalGmBottomBarClearance provides 0.dp) { Column(Modifier.fillMaxWidth().fillMaxHeight(FormSheetHeight).imePadding().semantics { paneTitle = title }) {
             Row(
                 Modifier.fillMaxWidth().heightIn(min = GmControlSize.lg + GmSpacing.sm).padding(start = if (onBack != null) GmSpacing.xs else GmSpacing.sheet, end = GmSpacing.xs),
                 verticalAlignment = Alignment.CenterVertically,
@@ -319,7 +324,7 @@ fun GmFormSheet(
                     content = actions,
                 )
             } else Spacer(Modifier.navigationBarsPadding().padding(bottom = GmSpacing.sheetBottom))
-        }
+        } }
         if (asking) GmConfirmDialog(
             title = "Discard this ${unsaved ?: "form"}?",
             description = "What you've entered will be lost.",

@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -208,9 +209,11 @@ fun GmTopBar(
 data class GmNavItem(val label: String, val icon: ImageVector)
 
 /*
- * Bottom navigation (design: Navigation Bar.svg): a floating bar on the surface colour with 16dp corners
- * ([GmRadius.card]). The current tab's icon rises into a circle above the bar, which a notch in the bar's top
- * edge wraps with a small gap; the circle slides to the tab you pick. Labels stay in the bar, the current one
+ * Bottom navigation (design: Navigation Bar.svg): a full-width bar on the surface colour with 16dp top corners
+ * ([GmRadius.card]), sitting flush on the phone's navigation area, which it fills in the same colour. Pages run
+ * behind it ([GmPage]'s drawBehindBottomBar), so around its corners and notch you see the page. The current
+ * tab's icon rises into a circle above the bar, which a notch in the bar's top edge wraps with a small gap;
+ * the circle slides to the tab you pick. Labels stay in the bar, the current one
  * blue, the rest muted. Its shadow is light ([GmElevation.nav], at [NavShadowAlpha]): the hairline does most
  * of the work of setting it off the page.
  */
@@ -229,18 +232,15 @@ private const val NavShadowAlpha = 0.08f
 fun GmBottomNav(items: List<GmNavItem>, selectedIndex: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
     val colors = GmTheme.colors
     val position by animateFloatAsState(selectedIndex.toFloat(), tween(GmMotion.medium, easing = GmMotion.easeOut))
-    BoxWithConstraints(
-        modifier.fillMaxWidth()
-            .windowInsetsPadding(WindowInsets.navigationBars)
-            .padding(start = GmSpacing.sm, end = GmSpacing.sm, bottom = GmSpacing.sm)
-            .height(NavBarHeight + NavRise),
-    ) {
+    // The phone's navigation area (gesture handle or buttons): the bar runs on under it, in its own colour.
+    val systemNav = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    BoxWithConstraints(modifier.fillMaxWidth().height(NavRise + NavBarHeight + systemNav)) {
         val slot = maxWidth / items.size.coerceAtLeast(1)
         val center = slot * (position + 0.5f)
         val shape = NotchedBarShape(center, NavBubble / 2 + NavBubbleGap, NavShoulder, GmRadius.card)
         val shadow = Color.Black.copy(alpha = NavShadowAlpha)
         Box(
-            Modifier.align(Alignment.BottomStart).fillMaxWidth().height(NavBarHeight)
+            Modifier.align(Alignment.BottomStart).fillMaxWidth().height(NavBarHeight + systemNav)
                 .shadow(GmElevation.nav, shape, ambientColor = shadow, spotColor = shadow)
                 .background(colors.surface, shape)
                 .border(GmStroke.hairline, colors.border, shape),
@@ -257,7 +257,7 @@ fun GmBottomNav(items: List<GmNavItem>, selectedIndex: Int, onSelect: (Int) -> U
                 contentAlignment = Alignment.Center,
             ) { Icon(current.icon, contentDescription = null, tint = colors.primary, modifier = Modifier.size(GmIconSize.lg)) }
         }
-        Row(Modifier.align(Alignment.BottomStart).fillMaxWidth().height(NavBarHeight).selectableGroup()) {
+        Row(Modifier.align(Alignment.TopStart).padding(top = NavRise).fillMaxWidth().height(NavBarHeight).selectableGroup()) {
             items.forEachIndexed { index, item ->
                 val selected = index == selectedIndex
                 Column(
@@ -279,7 +279,7 @@ fun GmBottomNav(items: List<GmNavItem>, selectedIndex: Int, onSelect: (Int) -> U
 }
 
 /**
- * A rounded rectangle (corners [corner]) with a round notch in its top edge, centred at [notchCenter] from the
+ * A rectangle with rounded top corners ([corner]; the bottom meets the screen's edge) and a round notch in its top edge, centred at [notchCenter] from the
  * left: the notch has radius [notchRadius] around a point on the top edge, joined to the edge by round shoulders
  * of radius [shoulder].
  */
@@ -290,14 +290,17 @@ private class NotchedBarShape(
     private val corner: Dp,
 ) : Shape {
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline = with(density) {
-        val r = corner.toPx().coerceAtMost(size.height / 2)
+        val r = corner.toPx()
         val cx = notchCenter.toPx()
         val d = notchRadius.toPx()
         val f = shoulder.toPx()
         // Shoulder circles sit f below the top edge, touching the notch circle: d + f from its centre.
         val dx = sqrt((d + f) * (d + f) - f * f)
         val touch = f * d / (d + f) // depth where each shoulder meets the notch
-        val bar = Path().apply { addRoundRect(RoundRect(0f, 0f, size.width, size.height, CornerRadius(r))) }
+        val top = CornerRadius(r)
+        val bar = Path().apply {
+            addRoundRect(RoundRect(0f, 0f, size.width, size.height, topLeftCornerRadius = top, topRightCornerRadius = top, bottomRightCornerRadius = CornerRadius.Zero, bottomLeftCornerRadius = CornerRadius.Zero))
+        }
         // What the notch takes away: the space between the shoulders down to where they meet the notch, and the notch.
         // Cutting it out of the pill (not tracing one outline) keeps the corners clean when the notch sits at an end.
         val between = Path().apply { addRect(Rect(cx - dx, -size.height, cx + dx, touch)) }

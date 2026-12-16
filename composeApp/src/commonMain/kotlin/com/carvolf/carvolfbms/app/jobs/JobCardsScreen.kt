@@ -21,6 +21,7 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmEmptyState
 import com.carvolf.carvolfbms.app.ghostm.components.GmErrorState
 import com.carvolf.carvolfbms.app.ghostm.components.GmFab
 import com.carvolf.carvolfbms.app.ghostm.components.GmFabClearance
+import com.carvolf.carvolfbms.app.ghostm.components.LocalGmBottomBarClearance
 import com.carvolf.carvolfbms.app.ghostm.components.GmServiceCard
 import com.carvolf.carvolfbms.app.ghostm.components.GmListSkeleton
 import com.carvolf.carvolfbms.app.ghostm.components.GmTab
@@ -64,7 +65,7 @@ fun JobCardsScreen(onOpen: (String) -> Unit, onCreate: (() -> Unit)? = null, vie
                     )
                     else -> LazyColumn(
                         Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(start = GmSpacing.page, top = GmSpacing.page, end = GmSpacing.page, bottom = if (onCreate != null) GmFabClearance else GmSpacing.page),
+                        contentPadding = PaddingValues(start = GmSpacing.page, top = GmSpacing.page, end = GmSpacing.page, bottom = (if (onCreate != null) GmFabClearance else GmSpacing.page) + LocalGmBottomBarClearance.current),
                         verticalArrangement = Arrangement.spacedBy(GmSpacing.stack),
                     ) {
                         state.error?.let { item { GmAlert(it, tone = Tone.Error) } }
@@ -75,7 +76,7 @@ fun JobCardsScreen(onOpen: (String) -> Unit, onCreate: (() -> Unit)? = null, vie
         }
         // Only with job_sheets create, as the web's Create Job Card button.
         if (onCreate != null) {
-            GmFab("New job card", onClick = onCreate, modifier = Modifier.align(Alignment.BottomEnd).padding(GmSpacing.page))
+            GmFab("New job card", onClick = onCreate, modifier = Modifier.align(Alignment.BottomEnd).padding(GmSpacing.page).padding(bottom = LocalGmBottomBarClearance.current))
         }
     }
 }

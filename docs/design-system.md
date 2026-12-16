@@ -134,7 +134,7 @@ Z-order needs no tokens in Compose: dialogs, sheets, menus and toasts are window
 | `GmAppBar` | phone header in `app-shell.tsx` | not used by the app now (bottom navigation instead). Matte bar: menu button (`onMenu`), white wordmark, `actions` (`GmAppBarButton`); pads for the status bar |
 | `GmNavDrawer` | `mobile-nav.tsx` sheet + `sidebar-nav.tsx` | not used by the app now. Side menu around the content: `state`, `groups: List<GmMenuGroup>` of `GmMenuEntry(key, label, icon)`, `selectedKey`, `onSelect`, `context` (garage · branch), `gesturesEnabled`, `footer`; Back closes it |
 | `GmMenuRow` | `nav-link.tsx` | a 40dp menu row, blue fill when `selected`; for a drawer `footer` |
-| `GmBottomNav` | `bottom-nav.tsx` | `GmNavItem(label, icon)`. The app's top-level navigation (two to five tabs). Floating bar with 16dp corners (`GmRadius.card`) and a light shadow (`GmElevation.nav`, 8% black); the current tab's icon rises into a circle wrapped by a notch in the bar, which slides to the picked tab (design: Navigation Bar.svg) |
+| `GmBottomNav` | `bottom-nav.tsx` | `GmNavItem(label, icon)`. The app's top-level navigation (two to five tabs). Full-width bar with 16dp top corners (`GmRadius.card`) and a light shadow (`GmElevation.nav`, 8% black), flush on the phone's navigation area, which it fills in its own colour. Tab pages run behind it (`GmPage(drawBehindBottomBar = true)`), so it is see-through around its corners and notch; scrolling screens keep `LocalGmBottomBarClearance` clear at their end (`GmPageColumn`, the FAB and toasts do it themselves, sheets reset it to 0). The current tab's icon rises into a circle wrapped by a notch in the bar, which slides to the picked tab (design: Navigation Bar.svg) |
 | `GmMenu`, `GmMenuItem`, `GmOverflowMenu` | `.cn-dropdown-menu-*` | `destructive` items, icons |
 | `GmFilterChip` | FilterChips | `selected`, `count` |
 | `GmCard` | `.cn-card` | `title`, `description`, `headerAction`, `footer`, `compact`, `onClick`, `contentPadding` |
@@ -159,7 +159,7 @@ Z-order needs no tokens in Compose: dialogs, sheets, menus and toasts are window
 | `GmBottomSheet` | Sheet | phone form of the web's drawer; short pickers and one-field forms |
 | `GmFormSheet` | Sheet (form) | every create flow: nearly full height, header with `title`/`subtitle`, Close and optional `onBack` (a step), scrolling content, `actions` pinned above the keyboard. Not dragged closed; while `unsaved` is set ("job card"), closing asks "Discard this job card?" first |
 | `GmToastHost` | `.cn-toast` | through `GmPage(toasts = …)` |
-| `GmPage`, `GmPageColumn`, `GmActionBar` | page layout | top bar, bottom bar, toasts; content capped at 840dp and centred |
+| `GmPage`, `GmPageColumn`, `GmActionBar` | page layout | top bar, bottom bar, toasts; content capped at 840dp and centred; `drawBehindBottomBar` runs the content on under a see-through bottom bar |
 | `BrandLogo` | `<Logo>` | follows light/dark |
 
 Example:
