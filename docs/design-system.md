@@ -43,7 +43,7 @@ Domain mappings stay outside: `app/ui/Status.kt` (status → label and tone, mir
    captions, labelLarge field labels, labelMedium badges, labelSmall overlines. Codes and registrations add `.mono()`;
    money and counts in columns add `.tabular()`.
 5. **Space between components from `Spacing`:** `Spacing.screen` (16dp) margins, `Spacing.section` (16dp) between
-   cards, `Spacing.field` (8dp) between form fields, `Spacing.sm` (8dp) between lines inside a card. Don't change the
+   cards, `Spacing.field` (8dp) between form fields, `Spacing.md` (16dp) between blocks inside a card (`SectionCard` does this). Don't change the
    padding inside Material components.
 6. **One filled `Button` per screen or section** for the main action; the rest `OutlinedButton`, `FilledTonalButton`
    or `TextButton`. Destructive actions use `Button` with `ButtonDefaults.buttonColors(containerColor =
