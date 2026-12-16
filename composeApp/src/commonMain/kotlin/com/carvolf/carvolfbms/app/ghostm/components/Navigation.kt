@@ -2,6 +2,11 @@ package com.carvolf.carvolfbms.app.ghostm.components
 
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
+import kotlin.math.abs
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.Spring
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.draw.shadow
@@ -43,6 +48,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.Icon
+import androidx.compose.material3.ripple
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -229,55 +235,97 @@ private val NavRise = NavBubble / 2
 /** How dark the bar's and the circle's shadows are at most (Android 9 and later; older ones ignore the colour). */
 private const val NavShadowAlpha = 0.08f
 
+/**
+ * How the circle travels to the picked tab: a soft spring with no bounce, so a quick second tap carries on from
+ * where it is instead of restarting.
+ */
+private val NavSlide = spring<Float>(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = Spring.StiffnessMediumLow)
+
+/** How much tab [index] is the current one while the circle is at [position]: 1 under the circle, 0 a tab away. */
+private fun closeness(position: Float, index: Int): Float = (1f - abs(position - index)).coerceIn(0f, 1f)
+
 /** Bottom navigation for the app's top-level sections (two to five). The current one is blue, raised in a circle. */
 @Composable
 fun GmBottomNav(items: List<GmNavItem>, selectedIndex: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
     val colors = GmTheme.colors
-    val position by animateFloatAsState(selectedIndex.toFloat(), tween(GmMotion.medium, easing = GmMotion.easeOut))
+    // Read only in layout and drawing (offset, graphicsLayer) and by the bar's own shape, so a frame of the slide
+    // doesn't recompose the tabs.
+    val position = animateFloatAsState(selectedIndex.toFloat(), NavSlide, label = "navPosition")
     // The phone's navigation area (gesture handle or buttons): the bar runs on under it, in its own colour.
     val systemNav = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    val shadow = Color.Black.copy(alpha = NavShadowAlpha)
     BoxWithConstraints(modifier.fillMaxWidth().height(NavRise + NavBarHeight + systemNav)) {
         val slot = maxWidth / items.size.coerceAtLeast(1)
-        val center = slot * (position + 0.5f)
-        val shape = NotchedBarShape(center, NavBubble / 2 + NavBubbleGap, NavShoulder, GmRadius.card)
-        val shadow = Color.Black.copy(alpha = NavShadowAlpha)
-        Box(
-            Modifier.align(Alignment.BottomStart).fillMaxWidth().height(NavBarHeight + systemNav)
-                .shadow(GmElevation.nav, shape, ambientColor = shadow, spotColor = shadow)
-                .background(colors.surface, shape)
-                .border(GmStroke.hairline, colors.border, shape),
+        NotchedBar(
+            center = { slot * (position.value + 0.5f) },
+            shadow = shadow,
+            modifier = Modifier.align(Alignment.BottomStart).fillMaxWidth().height(NavBarHeight + systemNav),
         )
-        // The current tab's icon in its circle, centred on the notch.
-        val current = items.getOrNull(selectedIndex)
-        if (current != null) {
-            Box(
-                Modifier.offset(x = center - NavBubble / 2)
-                    .size(NavBubble)
-                    .shadow(GmElevation.nav, CircleShape, ambientColor = shadow, spotColor = shadow)
-                    .background(colors.surface, CircleShape)
-                    .border(GmStroke.hairline, colors.border, CircleShape),
-                contentAlignment = Alignment.Center,
-            ) { Icon(current.icon, contentDescription = null, tint = colors.primary, modifier = Modifier.size(GmIconSize.lg)) }
+        // The circle, centred on the notch. Its icon cross-fades from one tab's to the next as it travels.
+        val density = LocalDensity.current
+        Box(
+            Modifier.offset { IntOffset(with(density) { (slot * (position.value + 0.5f) - NavBubble / 2).roundToPx() }, 0) }
+                .size(NavBubble)
+                .shadow(GmElevation.nav, CircleShape, ambientColor = shadow, spotColor = shadow)
+                .background(colors.surface, CircleShape)
+                .border(GmStroke.hairline, colors.border, CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            items.forEachIndexed { index, item ->
+                Icon(
+                    item.icon, contentDescription = null, tint = colors.primary,
+                    modifier = Modifier.size(GmIconSize.lg).graphicsLayer { alpha = closeness(position.value, index) },
+                )
+            }
         }
         Row(Modifier.align(Alignment.TopStart).padding(top = NavRise).fillMaxWidth().height(NavBarHeight).selectableGroup()) {
             items.forEachIndexed { index, item ->
-                val selected = index == selectedIndex
                 Box(
                     Modifier.weight(1f).fillMaxHeight()
-                        .selectable(selected, role = Role.Tab, onClick = { onSelect(index) })
+                        // A round ripple around the icon, not a grey block over the whole slot.
+                        .selectable(
+                            selected = index == selectedIndex, interactionSource = null,
+                            indication = ripple(bounded = false, radius = GmControlSize.lg / 2),
+                            role = Role.Tab, onClick = { onSelect(index) },
+                        )
                         .semantics { contentDescription = item.label },
-                    contentAlignment = if (selected) Alignment.BottomCenter else Alignment.Center,
                 ) {
-                    // Only the current tab is labelled, under its icon (which is up in the circle); the others
-                    // show their icon alone, centred in the bar.
-                    if (selected) Text(
+                    // Only the current tab is labelled, under the circle; the others show their icon alone, centred.
+                    // Both follow the circle: the icon fades out as it arrives, the label fades and rises in.
+                    Icon(
+                        item.icon, contentDescription = null, tint = colors.textMuted,
+                        modifier = Modifier.align(Alignment.Center).size(GmIconSize.lg).graphicsLayer {
+                            val c = closeness(position.value, index)
+                            alpha = 1f - c
+                            scaleX = 1f - 0.2f * c
+                            scaleY = 1f - 0.2f * c
+                        },
+                    )
+                    Text(
                         item.label, style = GmType.labelSmall, color = colors.primary, maxLines = 1,
-                        modifier = Modifier.padding(bottom = GmSpacing.md).clearAndSetSemantics {},
-                    ) else Icon(item.icon, contentDescription = null, tint = colors.textMuted, modifier = Modifier.size(GmIconSize.lg))
+                        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = GmSpacing.md).clearAndSetSemantics {}
+                            .graphicsLayer {
+                                val c = closeness(position.value, index)
+                                alpha = c
+                                translationY = (1f - c) * GmSpacing.xs.toPx()
+                            },
+                    )
                 }
             }
         }
     }
+}
+
+/** The bar with its notch at [center]: on its own so the slide redraws only this, not the tabs. */
+@Composable
+private fun NotchedBar(center: () -> Dp, shadow: Color, modifier: Modifier) {
+    val colors = GmTheme.colors
+    val shape = NotchedBarShape(center(), NavBubble / 2 + NavBubbleGap, NavShoulder, GmRadius.card)
+    Box(
+        modifier.shadow(GmElevation.nav, shape, ambientColor = shadow, spotColor = shadow)
+            .background(colors.surface, shape)
+            .border(GmStroke.hairline, colors.border, shape),
+    )
 }
 
 /**

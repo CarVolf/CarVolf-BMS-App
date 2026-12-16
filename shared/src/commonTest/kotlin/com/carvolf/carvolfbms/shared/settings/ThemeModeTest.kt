@@ -19,9 +19,10 @@ class ThemeModeTest {
     }
 
     @Test
-    fun systemFollowsThePhone() {
-        assertTrue(ThemeMode.System.isDark(systemDark = true))
-        assertFalse(ThemeMode.System.isDark(systemDark = false))
+    fun onlyLightAndDark() {
+        assertEquals(listOf(ThemeMode.Light, ThemeMode.Dark), ThemeMode.entries)
+        // An older app saved "System": that is now Light.
+        assertEquals(ThemeMode.Light, ThemeMode.fromName("System"))
     }
 
     @Test

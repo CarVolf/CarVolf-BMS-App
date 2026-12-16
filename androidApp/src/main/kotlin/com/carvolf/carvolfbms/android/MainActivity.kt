@@ -32,8 +32,7 @@ class MainActivity : ComponentActivity() {
 
     override fun attachBaseContext(newBase: Context) {
         // The splash and the window background resolve values-night from this activity's configuration. Match it to
-        // the saved in-app choice so an explicit Light or Dark mode also applies before Compose starts. System Default
-        // keeps the phone's own night mode, which is also what isSystemInDarkTheme() then reads.
+        // the saved in-app choice (Light or Dark) so it also applies before Compose starts.
         val mode = ThemeMode.fromName(
             newBase.getSharedPreferences(THEME_PREFS, Context.MODE_PRIVATE).getString(THEME_MODE_KEY, null),
         )
@@ -42,7 +41,6 @@ class MainActivity : ComponentActivity() {
         val night = when (mode) {
             ThemeMode.Dark -> Configuration.UI_MODE_NIGHT_YES
             ThemeMode.Light -> Configuration.UI_MODE_NIGHT_NO
-            ThemeMode.System -> configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
         }
         configuration.uiMode = (configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or night
         super.attachBaseContext(newBase.createConfigurationContext(configuration))

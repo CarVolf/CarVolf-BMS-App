@@ -19,6 +19,9 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
 import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
+import com.carvolf.carvolfbms.app.ghostm.components.GmTabs
+import com.carvolf.carvolfbms.app.ghostm.components.GmTab
+import com.carvolf.carvolfbms.app.ghostm.components.TabStyle
 import com.carvolf.carvolfbms.shared.settings.ThemeMode
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -31,12 +34,12 @@ fun AppSettingsScreen(onBack: () -> Unit, viewModel: AccountViewModel = koinView
 
     GmPage(topBar = { GmTopBar("Settings", onBack = onBack) }, systemBarInsets = false) {
         GmPageColumn {
-            GmCard(title = "Appearance") {
-                GmRadioGroup(
-                    options = ThemeMode.entries.map { GmOption(it, it.label) },
-                    selected = themeMode,
-                    onSelect = viewModel::setThemeMode,
-                    label = null,
+            GmCard(title = "Appearance", description = "Theme for this phone. It stays as you set it, whatever the phone's own setting.") {
+                GmTabs(
+                    tabs = ThemeMode.entries.map { GmTab(it.label) },
+                    selectedIndex = ThemeMode.entries.indexOf(themeMode),
+                    onSelect = { viewModel.setThemeMode(ThemeMode.entries[it]) },
+                    style = TabStyle.Segmented,
                 )
             }
             if (viewModel.biometricAvailable) GmCard(title = "Security") {

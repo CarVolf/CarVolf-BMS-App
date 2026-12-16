@@ -3,24 +3,20 @@ package com.carvolf.carvolfbms.shared.settings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
-/** The app's colour scheme, chosen in Profile → Appearance. */
+/** The app's theme, chosen in Settings → Appearance: Light or Dark, whatever the phone is set to. */
 enum class ThemeMode(val label: String) {
-    Light("Light Mode"),
-    Dark("Dark Mode"),
-    System("System Default");
+    Light("Light"),
+    Dark("Dark");
 
-    /** Whether this mode draws dark, given the phone's own setting [systemDark]. */
-    fun isDark(systemDark: Boolean): Boolean = when (this) {
-        Light -> false
-        Dark -> true
-        System -> systemDark
-    }
+    /** Whether this mode draws dark. [systemDark] (the phone's own setting) no longer decides it. */
+    @Suppress("UNUSED_PARAMETER")
+    fun isDark(systemDark: Boolean = false): Boolean = this == Dark
 
     companion object {
         /** What a new install starts with. */
         val Default = Light
 
-        /** The saved name back to a mode; anything unknown (an older or newer app wrote it) is [Default]. */
+        /** The saved name back to a mode; anything unknown (an older app's "System", say) is [Default]. */
         fun fromName(name: String?): ThemeMode = entries.firstOrNull { it.name == name } ?: Default
     }
 }

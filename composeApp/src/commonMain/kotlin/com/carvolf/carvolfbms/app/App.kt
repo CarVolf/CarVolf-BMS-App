@@ -2,7 +2,6 @@ package com.carvolf.carvolfbms.app
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -161,13 +160,13 @@ private fun canSettings() = true
  * returns to sign-in. A session locked with "Unlock with fingerprint" (switched on in Account) shows [UnlockScreen] first.
  * Debug builds can also browse the sample module screens without a session ("Explore Demo"), and
  * [startScreen] (a design id such as "14.2", from the launch intent) opens one directly in that demo.
- * Light, dark or the phone's setting comes from [ThemeStore] (Profile → Appearance). [onSystemBarsChange] tells the
+ * Light or Dark comes from [ThemeStore] (Settings → Appearance). [onSystemBarsChange] tells the
  * platform what sits behind the status and navigation bars, so it can draw their icons light or dark.
  */
 @Composable
 fun App(startScreen: String? = null, onSystemBarsChange: (SystemBars) -> Unit = {}) {
     val themeMode by koinInject<ThemeStore>().mode.collectAsStateWithLifecycle()
-    val dark = themeMode.isDark(isSystemInDarkTheme())
+    val dark = themeMode.isDark()
     val bars = SystemBars(statusBarDark = dark, navigationBarDark = dark)
     LaunchedEffect(bars) { onSystemBarsChange(bars) }
     val auth = koinInject<AuthRepository>()
