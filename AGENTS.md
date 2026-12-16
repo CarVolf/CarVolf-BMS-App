@@ -50,9 +50,9 @@ The app uses **official Material 3** (Jetpack Compose `androidx.compose.material
 The short version:
 
 1. Screens use Material 3 components directly: `Button`, `OutlinedButton`, `TextButton`, `IconButton`, `Card`,
-   `ListItem`, `OutlinedTextField`, `FilterChip`, `TopAppBar`, `NavigationBar`, `AlertDialog`, `ModalBottomSheet` and
+   `ListItem`, `OutlinedTextField`, `FilterChip`, `TopAppBar`, `AlertDialog`, `ModalBottomSheet` and
    so on. App composables in `composeApp/.../app/design/components/` exist only where Material 3 has no component
-   (number plate, status badge, charts, record cards) or for a repeated app rule (`ConfirmDialog`, `SelectField`).
+   (number plate, status badge, charts, record cards, the bump `AppNavigationBar`) or for a repeated app rule (`ConfirmDialog`, `SelectField`).
 2. Shapes, type scale, component sizes and paddings are Material 3's defaults; don't restyle components. Colours come
    from `MaterialTheme.colorScheme` or `MaterialTheme.carVolf` (status, plates, charts), text from
    `MaterialTheme.typography`, space between components from `Spacing`. No hex values in a feature file.

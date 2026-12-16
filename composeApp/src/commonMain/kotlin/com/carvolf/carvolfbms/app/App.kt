@@ -44,8 +44,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
+import com.carvolf.carvolfbms.app.design.components.AppNavigationBar
+import com.carvolf.carvolfbms.app.design.components.NavBarItem
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -129,9 +129,6 @@ import org.koin.compose.koinInject
  * A top-level section: its bottom-navigation item, route, and the module screen it shows (null for the sections
  * with screens of their own).
  */
-/** A bottom-navigation destination: [icon] when not selected, [selectedIcon] (the filled version) when selected. */
-private class NavBarItem(val label: String, val icon: ImageVector, val selectedIcon: ImageVector)
-
 private class Section(val item: NavBarItem, val route: Any, val module: ScopedModule? = null)
 
 private val DASHBOARD = Section(NavBarItem("Dashboard", Icons.Outlined.Dashboard, Icons.Filled.Dashboard), DashboardRoute, AppScope.DASHBOARD)
@@ -289,7 +286,7 @@ private fun AppHeader(
 }
 
 /**
- * The signed-in app: the tabs [access] allows along the bottom ([NavigationBar]). Each tab draws its own title bar;
+ * The signed-in app: the tabs [access] allows along the bottom ([AppNavigationBar]). Each tab draws its own title bar;
  * screens opened from a tab (a job card, a module's other screens, Gate Pass and Settings from Profile, the GP
  * Scanner) cover the bar with their own Back bar. [access] is null only in demo mode, which shows the module tabs
  * with sample data and lists every other module's screens under Profile.
@@ -351,24 +348,18 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
             )
         },
         bottomBar = {
-            if (current >= 0) NavigationBar {
-                tabs.forEachIndexed { index, tab ->
-                    val selected = index == current
-                    NavigationBarItem(
-                        selected = selected,
-                        onClick = {
-                            nav.navigate(tab.route) {
-                                popUpTo(nav.graph.findStartDestination().id) { saveState = true }
-                                launchSingleTop = true
-                                restoreState = true
-                            }
-                        },
-                        // Material 3: the filled icon for the current destination, the outlined one for the rest.
-                        icon = { Icon(if (selected) tab.item.selectedIcon else tab.item.icon, contentDescription = null) },
-                        label = { Text(tab.item.label) },
-                    )
-                }
-            }
+            if (current >= 0) AppNavigationBar(
+                destinations = tabs.map { it.item },
+                selectedIndex = current,
+                raisedIndex = tabs.indexOf(JOBS).takeIf { it >= 0 },
+                onSelect = { index ->
+                    nav.navigate(tabs[index].route) {
+                        popUpTo(nav.graph.findStartDestination().id) { saveState = true }
+                        launchSingleTop = true
+                        restoreState = true
+                    }
+                },
+            )
         },
     ) {
         if (startScreen != null) {
