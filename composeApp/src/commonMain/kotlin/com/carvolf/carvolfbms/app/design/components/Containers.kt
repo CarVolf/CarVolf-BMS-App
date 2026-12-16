@@ -3,6 +3,9 @@ package com.carvolf.carvolfbms.app.design.components
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -37,8 +40,6 @@ import com.carvolf.carvolfbms.app.design.theme.tabular
  * object (a job, a customer, a payment); don't nest cards, use HorizontalDivider instead.
  */
 
-/** Below this card width a [StatCard] figure steps down from titleLarge to titleMedium so it isn't clipped. */
-private val NarrowStatCard = 140.dp
 
 /** Smallest height of a [StatCard], so a row of them lines up whether or not each has a hint. */
 private val StatCardMinHeight = 96.dp
@@ -72,7 +73,7 @@ fun SectionCard(
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                     Text(
                         title,
-                        style = if (compact) MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleMedium,
+                        style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.semantics { heading() },
                     )
@@ -159,26 +160,23 @@ fun StatCard(
     onClick: (() -> Unit)? = null,
 ) {
     SectionCard(modifier.heightIn(min = StatCardMinHeight), compact = true, onClick = onClick) {
-        BoxWithConstraints {
-            val figure = if (maxWidth < NarrowStatCard) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge
-            Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                if (icon != null) IconTile(icon, size = StatCardIconTile, modifier = Modifier.padding(bottom = Spacing.xs))
-                Text(
-                    label,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Text(value, style = figure.tabular(), color = MaterialTheme.colorScheme.onSurface, maxLines = 1)
-                if (hint != null) {
-                    val hintColor = when {
-                        hintIsError -> MaterialTheme.colorScheme.onErrorContainer
-                        hintTone != null -> hintTone.colors.text
-                        else -> MaterialTheme.colorScheme.onSurfaceVariant
-                    }
-                    Text(hint, style = MaterialTheme.typography.bodySmall, color = hintColor, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+            if (icon != null) IconTile(icon, size = StatCardIconTile, modifier = Modifier.padding(bottom = Spacing.xs))
+            Text(
+                label,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(value, style = MaterialTheme.typography.titleLarge.tabular(), color = MaterialTheme.colorScheme.onSurface, maxLines = 1)
+            if (hint != null) {
+                val hintColor = when {
+                    hintIsError -> MaterialTheme.colorScheme.onErrorContainer
+                    hintTone != null -> hintTone.colors.text
+                    else -> MaterialTheme.colorScheme.onSurfaceVariant
                 }
+                Text(hint, style = MaterialTheme.typography.bodySmall, color = hintColor, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
     }
@@ -194,8 +192,9 @@ fun StatGrid(modifier: Modifier = Modifier, columns: Int? = null, content: List<
         val perRow = (columns ?: if (maxWidth >= Widths.compact) 4 else 2).coerceAtLeast(1)
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
             content.chunked(perRow).forEach { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-                    row.forEach { it(Modifier.weight(1f)) }
+                // Cards in a row share one height, so their labels, figures and hints line up.
+                Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                    row.forEach { it(Modifier.weight(1f).fillMaxHeight()) }
                     repeat(perRow - row.size) { Box(Modifier.weight(1f)) }
                 }
             }
