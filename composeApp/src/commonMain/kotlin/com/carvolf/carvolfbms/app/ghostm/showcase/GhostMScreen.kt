@@ -196,6 +196,7 @@ private fun Foundations() {
             listOf("xs 4" to GmRadius.xs, "control 6" to GmRadius.control, "card 16" to GmRadius.card, "surface 20" to GmRadius.surface).forEach { (name, r) ->
                 Shape(name, androidx.compose.foundation.shape.RoundedCornerShape(r))
             }
+            ElevationSample("nav", GmElevation.nav)
             ElevationSample("overlay", GmElevation.overlay)
             ElevationSample("modal", GmElevation.modal)
         }

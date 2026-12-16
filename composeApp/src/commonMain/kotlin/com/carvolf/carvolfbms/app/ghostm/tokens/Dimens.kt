@@ -10,6 +10,8 @@ import androidx.compose.ui.unit.dp
 /** 8dp grid with 4dp micro steps. Prefer the semantic names below the scale. */
 object GmSpacing {
     val none = 0.dp
+    /** The bottom navigation bar and its raised circle: a light lift, the hairline does the rest. */
+    val nav = 2.dp
     val xxs = 2.dp
     val xs = 4.dp
     val sm = 8.dp
@@ -93,6 +95,8 @@ object GmIconSize {
 /** Borders first: shadows only on things that float over the page. */
 object GmElevation {
     val none = 0.dp
+    /** The bottom navigation bar and its raised circle: a light lift, the hairline does the rest. */
+    val nav = 2.dp
     /** Menus and popovers. */
     val overlay = 6.dp
     /** The floating action button over a list. */

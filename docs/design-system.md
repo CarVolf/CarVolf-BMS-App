@@ -105,7 +105,7 @@ H5 and H6 are not defined: a phone screen has no use for six heading levels, and
 | `GmControlSize` | `xs 28`, `sm 32`, `md 40`, `lg 48`; every touch target is at least 48dp |
 | `GmCardSize` | `stat 96` | minimum height for consistent stat cards |
 | `GmIconSize` | `xs 14`, `sm 16`, `md 20`, `lg 24`, `xl 40` |
-| `GmElevation` | `none`, `overlay 6dp` (menus), `modal 12dp` (dialogs, sheets) |
+| `GmElevation` | `none`, `nav 2dp` (bottom navigation, light shadow), `overlay 6dp` (menus), `floating 6dp` (FAB), `modal 12dp` (dialogs, sheets) |
 | `GmMotion` | `fast 120ms` (press, colour), `medium 180ms` (tabs, switch), `slow 200ms` (overlays, sliding highlight), `chart 900ms` (bars grow in, `chartDelay 80` + `chartStagger 60` per bar); easings `easeOut` (standard), `easeExit`, `easeEmphasized` |
 | `GmLayout` | `compact 600dp`, `expanded 840dp`, `contentMaxWidth 840`, `formMaxWidth 560`, `dialogMaxWidth 480` |
 
@@ -132,7 +132,7 @@ Z-order needs no tokens in Compose: dialogs, sheets, menus and toasts are window
 | `GmAppBar` | phone header in `app-shell.tsx` | not used by the app now (bottom navigation instead). Matte bar: menu button (`onMenu`), white wordmark, `actions` (`GmAppBarButton`); pads for the status bar |
 | `GmNavDrawer` | `mobile-nav.tsx` sheet + `sidebar-nav.tsx` | not used by the app now. Side menu around the content: `state`, `groups: List<GmMenuGroup>` of `GmMenuEntry(key, label, icon)`, `selectedKey`, `onSelect`, `context` (garage · branch), `gesturesEnabled`, `footer`; Back closes it |
 | `GmMenuRow` | `nav-link.tsx` | a 40dp menu row, blue fill when `selected`; for a drawer `footer` |
-| `GmBottomNav` | `bottom-nav.tsx` | `GmNavItem(label, icon)`. The app's top-level navigation (two to five tabs). Floating pill bar; the current tab's icon rises into a circle wrapped by a notch in the bar, which slides to the picked tab (design: Navigation Bar.svg). Its round ends are the one exception to "nothing fully rounded" |
+| `GmBottomNav` | `bottom-nav.tsx` | `GmNavItem(label, icon)`. The app's top-level navigation (two to five tabs). Floating bar with 16dp corners (`GmRadius.card`) and a light shadow (`GmElevation.nav`, 8% black); the current tab's icon rises into a circle wrapped by a notch in the bar, which slides to the picked tab (design: Navigation Bar.svg) |
 | `GmMenu`, `GmMenuItem`, `GmOverflowMenu` | `.cn-dropdown-menu-*` | `destructive` items, icons |
 | `GmFilterChip` | FilterChips | `selected`, `count` |
 | `GmCard` | `.cn-card` | `title`, `description`, `headerAction`, `footer`, `compact`, `onClick`, `contentPadding` |

@@ -49,6 +49,7 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInParent
@@ -63,6 +64,7 @@ import androidx.compose.ui.unit.dp
 import com.carvolf.carvolfbms.app.ghostm.GmIcons
 import com.carvolf.carvolfbms.app.ghostm.GmTheme
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmControlSize
+import com.carvolf.carvolfbms.app.ghostm.tokens.GmElevation
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmIconSize
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmMotion
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmRadius
@@ -206,10 +208,11 @@ fun GmTopBar(
 data class GmNavItem(val label: String, val icon: ImageVector)
 
 /*
- * Bottom navigation (design: Navigation Bar.svg): a floating pill bar on the surface colour. The current tab's
- * icon rises into a circle above the bar, which a notch in the bar's top edge wraps with a small gap; the
- * circle slides to the tab you pick. Labels stay in the bar, the current one blue, the rest muted.
- * The ends are fully round because the design is; the rest of GhostM keeps its small radii.
+ * Bottom navigation (design: Navigation Bar.svg): a floating bar on the surface colour with 16dp corners
+ * ([GmRadius.card]). The current tab's icon rises into a circle above the bar, which a notch in the bar's top
+ * edge wraps with a small gap; the circle slides to the tab you pick. Labels stay in the bar, the current one
+ * blue, the rest muted. Its shadow is light ([GmElevation.nav], at [NavShadowAlpha]): the hairline does most
+ * of the work of setting it off the page.
  */
 
 private val NavBarHeight = 64.dp
@@ -218,6 +221,8 @@ private val NavBubbleGap = 4.dp
 private val NavShoulder = 10.dp
 /** How far the circle rises above the bar's top edge. */
 private val NavRise = NavBubble / 2
+/** How dark the bar's and the circle's shadows are at most (Android 9 and later; older ones ignore the colour). */
+private const val NavShadowAlpha = 0.08f
 
 /** Bottom navigation for the app's top-level sections (two to five). The current one is blue, raised in a circle. */
 @Composable
@@ -232,10 +237,11 @@ fun GmBottomNav(items: List<GmNavItem>, selectedIndex: Int, onSelect: (Int) -> U
     ) {
         val slot = maxWidth / items.size.coerceAtLeast(1)
         val center = slot * (position + 0.5f)
-        val shape = NotchedBarShape(center, NavBubble / 2 + NavBubbleGap, NavShoulder)
+        val shape = NotchedBarShape(center, NavBubble / 2 + NavBubbleGap, NavShoulder, GmRadius.card)
+        val shadow = Color.Black.copy(alpha = NavShadowAlpha)
         Box(
             Modifier.align(Alignment.BottomStart).fillMaxWidth().height(NavBarHeight)
-                .shadow(6.dp, shape)
+                .shadow(GmElevation.nav, shape, ambientColor = shadow, spotColor = shadow)
                 .background(colors.surface, shape)
                 .border(GmStroke.hairline, colors.border, shape),
         )
@@ -245,7 +251,7 @@ fun GmBottomNav(items: List<GmNavItem>, selectedIndex: Int, onSelect: (Int) -> U
             Box(
                 Modifier.offset(x = center - NavBubble / 2)
                     .size(NavBubble)
-                    .shadow(4.dp, CircleShape)
+                    .shadow(GmElevation.nav, CircleShape, ambientColor = shadow, spotColor = shadow)
                     .background(colors.surface, CircleShape)
                     .border(GmStroke.hairline, colors.border, CircleShape),
                 contentAlignment = Alignment.Center,
@@ -273,21 +279,27 @@ fun GmBottomNav(items: List<GmNavItem>, selectedIndex: Int, onSelect: (Int) -> U
 }
 
 /**
- * A pill with a round notch in its top edge, centred at [notchCenter] from the left: the notch has radius
- * [notchRadius] around a point on the top edge, joined to the edge by round shoulders of radius [shoulder].
+ * A rounded rectangle (corners [corner]) with a round notch in its top edge, centred at [notchCenter] from the
+ * left: the notch has radius [notchRadius] around a point on the top edge, joined to the edge by round shoulders
+ * of radius [shoulder].
  */
-private class NotchedBarShape(private val notchCenter: Dp, private val notchRadius: Dp, private val shoulder: Dp) : Shape {
+private class NotchedBarShape(
+    private val notchCenter: Dp,
+    private val notchRadius: Dp,
+    private val shoulder: Dp,
+    private val corner: Dp,
+) : Shape {
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline = with(density) {
-        val r = size.height / 2
+        val r = corner.toPx().coerceAtMost(size.height / 2)
         val cx = notchCenter.toPx()
         val d = notchRadius.toPx()
         val f = shoulder.toPx()
         // Shoulder circles sit f below the top edge, touching the notch circle: d + f from its centre.
         val dx = sqrt((d + f) * (d + f) - f * f)
         val touch = f * d / (d + f) // depth where each shoulder meets the notch
-        val pill = Path().apply { addRoundRect(RoundRect(0f, 0f, size.width, size.height, CornerRadius(r))) }
+        val bar = Path().apply { addRoundRect(RoundRect(0f, 0f, size.width, size.height, CornerRadius(r))) }
         // What the notch takes away: the space between the shoulders down to where they meet the notch, and the notch.
-        // Cutting it out of the pill (not tracing one outline) keeps the ends round when the notch sits at an end.
+        // Cutting it out of the pill (not tracing one outline) keeps the corners clean when the notch sits at an end.
         val between = Path().apply { addRect(Rect(cx - dx, -size.height, cx + dx, touch)) }
         val shoulders = Path().apply {
             addOval(Rect(cx - dx - f, 0f, cx - dx + f, 2 * f))
@@ -295,7 +307,7 @@ private class NotchedBarShape(private val notchCenter: Dp, private val notchRadi
         }
         val notch = Path().apply { addOval(Rect(cx - d, -d, cx + d, d)) }
         val cut = Path.combine(PathOperation.Union, Path.combine(PathOperation.Difference, between, shoulders), notch)
-        val path = Path.combine(PathOperation.Difference, pill, cut)
+        val path = Path.combine(PathOperation.Difference, bar, cut)
         Outline.Generic(path)
     }
 }
