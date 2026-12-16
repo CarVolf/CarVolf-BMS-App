@@ -18,7 +18,9 @@ import io.ktor.http.headersOf
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class DashboardApiTest {
     private val jsonHeaders = headersOf(HttpHeaders.ContentType, "application/json")
@@ -84,6 +86,40 @@ class DashboardApiTest {
         assertEquals("low_stock", page.rows.single().stockStatus)
         assertEquals("out_of_stock", PartRow("p", "x", "n", unit = "pc", available = "0.000").stockStatus)
         assertEquals("in_stock", PartRow("p", "x", "n", unit = "pc", available = "5", reorderLevel = null).stockStatus)
+    }
+
+    @Test
+    fun olderServersStillCountStock() = runTest {
+        val page = client("""{"data":{"rows":[{"id":"pt1","name":"Pads","partNumber":"BP-1","unit":"set","available":"3"},
+            {"id":"pt2","name":"Disc","partNumber":"BD-1","unit":"pc","available":"0"}],"total":2}}""") {}.parts()
+        assertTrue(page.trackQuantity)
+        assertTrue(page.rows[0].isInStock)
+        assertFalse(page.rows[1].isInStock)
+        assertEquals("out_of_stock", page.rows[1].stockStatus)
+
+        val options = client("""{"data":{"job":{"id":"j1","jobNumber":"JC-1"},"services":[],
+            "parts":[{"id":"pt1","partNumber":"BP-1","name":"Pads","unitPrice":100,"taxRate":18,"available":"2.000"}]}}""") {}
+            .estimateFormOptions("j1")
+        assertTrue(options.trackQuantity)
+        assertTrue(options.parts.single().isInStock)
+    }
+
+    @Test
+    fun readsStockWithoutQuantities() = runTest {
+        val page = client("""{"data":{"rows":[{"id":"pt1","name":"Pads","partNumber":"BP-1","unit":"set","onHand":"0","available":"0",
+            "reorderLevel":null,"status":"in_stock","inStock":true},{"id":"pt2","name":"Disc","partNumber":"BD-1","unit":"pc",
+            "onHand":"0","available":"0","reorderLevel":null,"status":"out_of_stock","inStock":false}],"total":2,"trackQuantity":false}}""") {}.parts()
+        assertFalse(page.trackQuantity)
+        // available is "0" when the garage doesn't count, so the server's flag and status win.
+        assertTrue(page.rows[0].isInStock)
+        assertEquals("in_stock", page.rows[0].stockStatus)
+        assertFalse(page.rows[1].isInStock)
+
+        val options = client("""{"data":{"services":[],"states":[],"trackQuantity":false,
+            "parts":[{"id":"pt1","partNumber":"BP-1","name":"Pads","unitPrice":100,"taxRate":18,"available":"0","inStock":true}]}}""") {}
+            .invoiceFormOptions()
+        assertFalse(options.trackQuantity)
+        assertTrue(options.parts.single().isInStock)
     }
 
     @Test

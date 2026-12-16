@@ -173,6 +173,11 @@ data class PartsPage(
     val categories: List<String> = emptyList(),
     val page: Int = 1,
     val size: Int = 25,
+    /**
+     * false: the garage doesn't count stock (Settings → Inventory). Rows then carry only [PartRow.inStock] /
+     * [PartRow.status]; never show a quantity. Older servers don't send it: they always count.
+     */
+    val trackQuantity: Boolean = true,
 )
 
 @Serializable
@@ -191,10 +196,21 @@ data class PartRow(
     val reorderLevel: String? = null,
     val isUniversal: Boolean = false,
     val models: List<String> = emptyList(),
+    /** in_stock, low_stock or out_of_stock, from the server. Older servers don't send it. */
+    val status: String? = null,
+    /** The server's in-stock flag; the only stock fact when the garage doesn't track quantity. */
+    val inStock: Boolean? = null,
 ) {
-    /** in_stock, low_stock or out_of_stock, by the web's rule: nothing available, at or under the reorder level, or more. */
+    /** [inStock], or for older servers anything available. */
+    val isInStock: Boolean get() = inStock ?: ((available.toDoubleOrNull() ?: 0.0) > 0.0)
+
+    /**
+     * in_stock, low_stock or out_of_stock: the server's [status], else by the web's rule: nothing available, at or
+     * under the reorder level, or more.
+     */
     val stockStatus: String
         get() {
+            status?.let { return it }
             val have = available.toDoubleOrNull() ?: 0.0
             val reorder = reorderLevel?.toDoubleOrNull() ?: 0.0
             return when {

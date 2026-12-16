@@ -116,7 +116,12 @@ data class CataloguePart(
     val unitPrice: Long,
     val taxRate: Int,
     val available: String = "0",
-)
+    /** The server's in-stock flag; when the garage doesn't track quantity [available] is "0", so read this. */
+    val inStock: Boolean? = null,
+) {
+    /** [inStock], or for older servers anything available. */
+    val isInStock: Boolean get() = inStock ?: ((available.toDoubleOrNull() ?: 0.0) > 0.0)
+}
 
 @Serializable
 data class JobRef(val id: String, val jobNumber: String)
@@ -128,6 +133,8 @@ data class EstimateFormOptions(
     val services: List<CatalogueService>,
     val parts: List<CataloguePart>,
     val canSend: Boolean = false,
+    /** false: the garage doesn't count stock; show [CataloguePart.isInStock] only, never a quantity. */
+    val trackQuantity: Boolean = true,
 )
 
 @Serializable
@@ -199,6 +206,8 @@ data class InvoiceFormOptions(
     val sellerStateId: String? = null,
     val terms: String = "",
     val canIssue: Boolean = false,
+    /** false: the garage doesn't count stock; show [CataloguePart.isInStock] only, never a quantity. */
+    val trackQuantity: Boolean = true,
 )
 
 /** One counter-sale line. [kind]: service, part, labour or other. */
