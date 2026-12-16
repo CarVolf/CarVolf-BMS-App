@@ -155,7 +155,7 @@ fun GmNavDrawer(
                             }
                         }
                     }
-                    Box(Modifier.padding(GmSpacing.sm).fillMaxWidth().height(GmStroke.hairline).background(colors.sidebarDivider))
+                    Box(Modifier.padding(GmSpacing.sm).fillMaxWidth().hairlineHeight().background(colors.sidebarDivider))
                     Column(Modifier.padding(horizontal = GmSpacing.sm, vertical = GmSpacing.sm), content = footer)
                 }
             }

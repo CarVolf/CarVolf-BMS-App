@@ -127,7 +127,7 @@ private fun UnderlineTabs(tabs: List<GmTab>, selectedIndex: Int, onSelect: (Int)
                 }
             }
         }
-        Box(Modifier.align(Alignment.BottomStart).fillMaxWidth().height(GmStroke.hairline).background(colors.border))
+        Box(Modifier.align(Alignment.BottomStart).fillMaxWidth().hairlineHeight().background(colors.border))
         if (target != null) Box(Modifier.align(Alignment.BottomStart).offset(x = x).width(w).height(GmStroke.focus).background(colors.primary))
     }
 }
@@ -204,7 +204,7 @@ fun GmTopBar(
             } else Spacer(Modifier.weight(1f))
             Row(verticalAlignment = Alignment.CenterVertically, content = actions)
         }
-        if (divider) Box(Modifier.fillMaxWidth().height(GmStroke.hairline).background(colors.border))
+        if (divider) Box(Modifier.fillMaxWidth().hairlineHeight().background(colors.border))
     }
 }
 

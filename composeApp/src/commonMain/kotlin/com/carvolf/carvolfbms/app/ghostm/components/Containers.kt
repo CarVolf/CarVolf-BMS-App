@@ -19,6 +19,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -104,11 +105,20 @@ fun GmCard(
 }
 
 /** A hairline between rows and sections. [inset] indents it to line up with row text. */
+/**
+ * Exactly one physical pixel tall, for lines. [GmStroke.hairline] (Dp.Hairline) means one pixel only as a border
+ * width; used as a height it is 0dp and the line disappears.
+ */
+internal fun Modifier.hairlineHeight(): Modifier = layout { measurable, constraints ->
+    val placeable = measurable.measure(constraints.copy(minHeight = 1, maxHeight = 1))
+    layout(placeable.width, 1) { placeable.place(0, 0) }
+}
+
 @Composable
 fun GmDivider(modifier: Modifier = Modifier, inset: Boolean = false) {
     Box(
         modifier.fillMaxWidth().padding(start = if (inset) GmSpacing.rowHorizontal else 0.dp)
-            .height(GmStroke.hairline).background(GmTheme.colors.border),
+            .hairlineHeight().background(GmTheme.colors.border),
     )
 }
 

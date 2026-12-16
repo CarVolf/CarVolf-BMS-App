@@ -53,6 +53,8 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmAvatarGroup
 import com.carvolf.carvolfbms.app.ghostm.components.GmBarChart
 import com.carvolf.carvolfbms.app.ghostm.components.GmBottomSheet
 import com.carvolf.carvolfbms.app.ghostm.components.GmFormSheet
+import com.carvolf.carvolfbms.app.ghostm.components.GmMenuDivider
+import com.carvolf.carvolfbms.app.ghostm.components.GmMenuHeader
 import com.carvolf.carvolfbms.app.ghostm.components.GmButton
 import com.carvolf.carvolfbms.app.ghostm.components.GmButtonRow
 import com.carvolf.carvolfbms.app.ghostm.components.GmCard
@@ -407,8 +409,11 @@ private fun Navigation() {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("Row actions", style = GmType.body, color = GmTheme.colors.textPrimary, modifier = Modifier.weight(1f))
                     GmOverflowMenu("More actions for JC-0019") { close ->
+                        GmMenuHeader("JC-0019", "Hyundai Creta · RJ14-UF-0666")
+                        GmMenuDivider()
                         GmMenuItem("Print Job Card", onClick = close, leadingIcon = GmIcons.ChevronRight)
                         GmMenuItem("Assign Engineer", onClick = close, leadingIcon = GmIcons.User)
+                        GmMenuDivider()
                         GmMenuItem("Cancel Job Card", onClick = close, leadingIcon = GmIcons.X, destructive = true)
                     }
                 }

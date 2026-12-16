@@ -150,4 +150,7 @@ object GmLayout {
     val formMaxWidth = 560.dp
     /** Dialogs. */
     val dialogMaxWidth = 480.dp
+    /** Menus: Material 3 keeps them between 112 and 280dp; ours start at 200 so labels never touch the edge. */
+    val menuMinWidth = 200.dp
+    val menuMaxWidth = 280.dp
 }

@@ -21,6 +21,16 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import com.carvolf.carvolfbms.app.ghostm.components.LocalGmBottomBarClearance
+import com.carvolf.carvolfbms.app.ghostm.components.GmMenuDivider
+import com.carvolf.carvolfbms.app.ghostm.components.GmMenuHeader
+import com.carvolf.carvolfbms.app.ghostm.components.GmFab
+import com.carvolf.carvolfbms.app.ghostm.components.GmIconTile
+import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
+import com.carvolf.carvolfbms.app.ghostm.components.GmCard
+import com.carvolf.carvolfbms.app.ghostm.components.GmBottomSheet
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -103,6 +113,9 @@ import org.koin.compose.koinInject
 
 /** What a create sheet is making; it opens over the current screen ([Main]), not as a screen of its own. */
 private enum class Creating { JobCard, Estimate, Invoice }
+
+/** One entry in the Dashboard's Create sheet. */
+private class CreateChoice(val label: String, val description: String, val icon: ImageVector, val kind: Creating)
 
 /**
  * A top-level section: its bottom-navigation item, route, and the module screen it shows (null for the sections
@@ -228,10 +241,8 @@ private fun AppHeader(
     onSettings: () -> Unit,
     onLogout: () -> Unit,
     logoutLabel: String,
-    creates: List<Pair<String, () -> Unit>> = emptyList(),
 ) {
     val colors = com.carvolf.carvolfbms.app.ghostm.GmTheme.colors
-    var createMenu by rememberSaveable { mutableStateOf(false) }
     Row(
         Modifier.fillMaxWidth().background(colors.surface)
             .windowInsetsPadding(WindowInsets.statusBars)
@@ -241,13 +252,6 @@ private fun AppHeader(
     ) {
         BrandLogo(Modifier.width(GmControlSize.lg + GmSpacing.huge + GmSpacing.xl))
         Spacer(Modifier.weight(1f))
-        // New: what this person may create (job card, estimate, counter sale), each by its module's create right.
-        if (creates.isNotEmpty()) Box {
-            GmIconButton(GmIcons.Plus, "New", onClick = { createMenu = true })
-            GmMenu(expanded = createMenu, onDismiss = { createMenu = false }) {
-                creates.forEach { (label, open) -> GmMenuItem(label, onClick = { createMenu = false; open() }) }
-            }
-        }
         Box {
             Box(
                 Modifier.height(GmControlSize.lg).width(GmControlSize.lg)
@@ -256,12 +260,11 @@ private fun AppHeader(
                 contentAlignment = Alignment.Center,
             ) { GmAvatar(userName, size = AvatarSize.Medium) }
             GmMenu(expanded = expanded, onDismiss = onDismiss) {
-                Text(userName, style = GmType.label, color = colors.textPrimary, modifier = Modifier.padding(horizontal = GmSpacing.md, vertical = GmSpacing.xs))
-                Text(userRole, style = GmType.bodySmall, color = colors.textMuted, modifier = Modifier.padding(horizontal = GmSpacing.md, vertical = GmSpacing.xs))
-                GmDivider()
+                GmMenuHeader(userName, userRole)
+                GmMenuDivider()
                 GmMenuItem("View Profile", onClick = onProfile, leadingIcon = GmIcons.User)
                 GmMenuItem("Settings", onClick = onSettings, leadingIcon = GmIcons.Settings)
-                GmDivider()
+                GmMenuDivider()
                 GmMenuItem(logoutLabel, onClick = onLogout, leadingIcon = GmIcons.LogOut, destructive = true)
             }
         }
@@ -292,6 +295,14 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
     val newEstimate = access != null && AppScope.canCreateEstimate(access)
     val newInvoice = access != null && AppScope.canCreateInvoice(access)
     var creating by rememberSaveable { mutableStateOf<Creating?>(null) }
+    var choosing by rememberSaveable { mutableStateOf(false) }
+    // What this person may create (job card, estimate, counter sale), each by its module's create right. Started
+    // from the Dashboard's + button (and New job card from the Job Cards list too).
+    val creates = listOfNotNull(
+        if (newJobCard) CreateChoice("New Job Card", "Check in a vehicle and open a job", GmIcons.Wrench, Creating.JobCard) else null,
+        if (newEstimate) CreateChoice("New Estimate", "Quote an open job for the customer", GmIcons.FileText, Creating.Estimate) else null,
+        if (newInvoice) CreateChoice("New Counter Sale", "Sell parts or services without a job card", GmIcons.Receipt, Creating.Invoice) else null,
+    )
     val scope = rememberCoroutineScope()
     val auth = koinInject<AuthRepository>()
     val me by auth.current.collectAsStateWithLifecycle()
@@ -312,10 +323,23 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
         onDismiss = { confirmLogout = false },
     )
 
+    val onDashboard = current >= 0 && tabs[current] === DASHBOARD && creates.isNotEmpty()
+    if (choosing) GmBottomSheet("Create", onDismiss = { choosing = false }) {
+        GmCard(contentPadding = false) {
+            creates.forEachIndexed { i, c ->
+                if (i > 0) GmDivider()
+                GmListRow(
+                    c.label, description = c.description, leading = { GmIconTile(c.icon) }, showChevron = true,
+                    onClick = { choosing = false; creating = c.kind },
+                )
+            }
+        }
+    }
     GmPage(
         systemBarInsets = false,
         // The navigation bar is see-through around its corners and notch: tab pages run on behind it.
         drawBehindBottomBar = true,
+        floatingActionButton = { if (onDashboard) GmFab("Create", onClick = { if (creates.size == 1) creating = creates.single().kind else choosing = true }) },
         topBar = {
             AppHeader(
                 userName = userName,
@@ -327,11 +351,6 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
                 onSettings = { profileMenu = false; nav.navigate(SettingsRoute) },
                 onLogout = { profileMenu = false; confirmLogout = true },
                 logoutLabel = if (me != null) "Sign Out" else "Exit Demo",
-                creates = listOfNotNull(
-                    if (newJobCard) "New Job Card" to { creating = Creating.JobCard } else null,
-                    if (newEstimate) "New Estimate" to { creating = Creating.Estimate } else null,
-                    if (newInvoice) "New Counter Sale" to { creating = Creating.Invoice } else null,
-                ),
             )
         },
         bottomBar = {
@@ -353,6 +372,9 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
         // again: each GmTopBar would otherwise add a blank band the height of the status bar.
         // Likewise at the bottom: the bottom navigation (or this Box, when there is none) already clears the
         // navigation bar, so a screen's own GmPage must not add that gap again below its scrolling content.
+        // The Dashboard's + button floats over its end: keep that clear too.
+        val barClearance = LocalGmBottomBarClearance.current
+        CompositionLocalProvider(LocalGmBottomBarClearance provides if (onDashboard) barClearance + GmControlSize.fab + GmSpacing.page else barClearance) {
         Box(
             Modifier.fillMaxSize()
                 .consumeWindowInsets(WindowInsets.statusBars)
@@ -400,6 +422,7 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
                     ModuleScreenHost(id = it.toRoute<ModuleScreenRoute>().id, onOpen = openScreen, onBack = back, canOpen = canOpen, live = access != null)
                 }
             }
+        }
         }
         // Create flows open as sheets over the screen they were started from.
         val closeSheet = { creating = null }
