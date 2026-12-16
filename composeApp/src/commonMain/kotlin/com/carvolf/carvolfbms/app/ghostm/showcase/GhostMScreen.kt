@@ -187,10 +187,18 @@ private fun Foundations() {
         }
     }
 
-    GmSection("Spacing", description = "8dp grid with 4dp steps. Page margin 16, card padding 20, field gap 20, control gap 8.") {
-        GmCard {
+    GmSection("Spacing", description = "4dp grid. Roles carry Android's Material 3 values for phones; screens use the roles.") {
+        GmCard(title = "Scale") {
             listOf("xs" to GmSpacing.xs, "sm" to GmSpacing.sm, "md" to GmSpacing.md, "lg" to GmSpacing.lg, "xl" to GmSpacing.xl, "xxl" to GmSpacing.xxl, "xxxl" to GmSpacing.xxxl, "huge" to GmSpacing.huge)
                 .forEach { (name, size) -> SpaceBar(name, size) }
+        }
+        GmCard(title = "Roles") {
+            listOf(
+                "page" to GmSpacing.page, "section" to GmSpacing.section, "stack" to GmSpacing.stack, "card" to GmSpacing.card,
+                "cardCompact" to GmSpacing.cardCompact, "rowHorizontal" to GmSpacing.rowHorizontal, "rowVertical" to GmSpacing.rowVertical,
+                "field" to GmSpacing.field, "label" to GmSpacing.label, "fieldInset" to GmSpacing.fieldInset, "sheet" to GmSpacing.sheet,
+                "sheetBottom" to GmSpacing.sheetBottom, "dialog" to GmSpacing.dialog, "control" to GmSpacing.control,
+            ).forEach { (name, size) -> SpaceBar(name, size) }
         }
     }
 

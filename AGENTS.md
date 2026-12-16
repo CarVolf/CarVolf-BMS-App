@@ -49,9 +49,11 @@ The short version:
 
 1. Screens use `Gm*` components only, never Material `Button`, `Card`, `TextField`, `AlertDialog` and so on.
 2. No raw values in screens: colours from `GmTheme.colors`, text from `GmType`, sizes from `GmSpacing`, `GmRadius`,
-   `GmControlSize`, `GmIconSize`. No hex or raw dp padding in a feature file. Use `GmSpacing.sm` (8dp) for all
-   screen-level margins and padding; semantic screen-padding tokens also resolve to 8dp. Only GhostM components may
-   use different internal insets when their component spec requires them.
+   `GmControlSize`, `GmIconSize`. No hex or raw dp padding in a feature file. Margins and padding always come from
+   GhostM's role tokens, which hold Android's Material 3 values: `GmSpacing.page` 16 (screen margin), `section` 16,
+   `stack` 8 (between cards), `card` 16, `rowHorizontal` 16 / `rowVertical` 12, `field` 16 and `label` 4,
+   `fieldInset` 16, `sheet` 16 / `sheetBottom` 24, `dialog` 24, `control` 8. Change a value in `Dimens.kt`, never
+   per screen.
 3. One `Primary` button per screen; everything else `Outline` or `Ghost`. Nothing fully rounded.
 4. Status labels and tones come only from `composeApp/.../app/ui/Status.kt` (`Statuses.<group>`), which mirrors the
    web's `status.ts`. A group the web doesn't have yet is a `localStatusGroup` and should be added to the web.

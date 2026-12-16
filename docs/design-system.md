@@ -29,7 +29,7 @@ Domain mappings that use the system stay outside it: `app/ui/Status.kt` (job and
 ## Rules
 
 1. **Screens use `Gm*` components only.** No `Button`, `OutlinedTextField`, `Card`, `TabRow`, `AlertDialog` or `NavigationBar` from Material in a screen. Material is the engine inside the components; the theme is derived from our tokens so pieces we use directly (pull to refresh, the date picker, bottom sheets) still match.
-2. **No raw values in screens.** Colours come from `GmTheme.colors`, text styles from `GmType`, sizes from `GmSpacing` / `GmRadius` / `GmControlSize` / `GmIconSize`. Use `GmSpacing.sm` (8dp) for all screen-level margins and padding; semantic screen-padding tokens also resolve to 8dp. Only GhostM components may use different internal insets when their component spec requires them. No hex or raw dp padding in a feature file.
+2. **No raw values in screens.** Colours come from `GmTheme.colors`, text styles from `GmType`, sizes from `GmSpacing` / `GmRadius` / `GmControlSize` / `GmIconSize`. Margins and padding come from `GmSpacing`'s role tokens (`page`, `section`, `stack`, `card`, `rowHorizontal`, `field`, `sheet`…), which carry Android's Material 3 values for phones (see Spacing below). Use the raw scale (`xs`…`huge`) only for small gaps inside a block. No hex or raw dp padding in a feature file.
 3. **Blue for one thing.** One `Primary` button per screen or section; everything else `Outline` or `Ghost`.
 4. **Borders first.** Cards and bars have hairlines, not shadows. Shadows only on menus, dialogs and sheets.
 5. **Never fully rounded.** Radio buttons and the bottom navigation's raised current-tab circle are the only circles; avatars, badges, switches and chips are 6dp rectangles.
@@ -101,7 +101,7 @@ H5 and H6 are not defined: a phone screen has no use for six heading levels, and
 
 | Token | Values |
 | --- | --- |
-| `GmSpacing` | Screen margin and padding use the 8dp `sm` token by default. Semantic padding tokens `page`, `section`, `card`, `cardCompact`, `rowHorizontal`, `rowVertical`, and `field` all resolve to 8dp. Use `xs 4`, `md 12`, `lg 16`, `xl 20`, `xxl 24`, `xxxl 32`, and `huge 48` for component sizing and spacing where needed; `label`, `control`, and `inline` resolve to 8dp. |
+| `GmSpacing` | A 4dp grid: `xxs 2`, `xs 4`, `sm 8`, `md 12`, `lg 16`, `xl 20`, `xxl 24`, `xxxl 32`, `huge 48`. Role tokens, with Android's Material 3 values for phones: `page 16` (screen margin), `section 16` (between blocks of a screen), `stack 8` (between cards in a list or grid), `card 16` / `cardCompact 12` (inside cards), `rowHorizontal 16` / `rowVertical 12` (list rows and table cells), `field 16` (between fields), `label 4` (label to its field), `fieldInset 16` (inside fields and selects), `sheet 16` / `sheetBottom 24` (sheets), `dialog 24` (inside dialogs), `control 8` (between buttons), `inline 8` (icon to text). |
 | `GmRadius` | `xs 4` (checkbox, thumb), `control 6` (every control), `card 16` (cards, dialogs, sheets), `surface 20` |
 | `GmStroke` | `hairline` (1px), `default 1dp`, `focus 2dp`, `focusHalo 3dp` |
 | `GmControlSize` | `xs 28`, `sm 32`, `md 40`, `lg 48`; every touch target is at least 48dp |
@@ -141,7 +141,7 @@ Z-order needs no tokens in Compose: dialogs, sheets, menus and toasts are window
 | `GmListRow` | `.cn-item` | `title`, `description`, `meta` (`metaIsError`), `leading`, `trailing`, `titleTrailing`, `showChevron`, `onClick` |
 | `GmVehicleCard` | — | `model`, `registration`, `makeYear`, `facts` (up to three: Last Service, Fuel Type, Mileage), `status` slot, `image` (car glyph on muted until vehicles have photos), `showImage`, `onClick` |
 | `GmCustomerCard` | — | `name`, `tier` slot, `vehicles`, `lastVisit`, `phone`, `email`, `address` (null lines left out), `onClick` |
-| `GmServiceCard` | — | `jobNumber`, `title`, `registration`, `status` slot, `facts` two to a row (null values left out), `timeValue` + `progress` (time to completion over a bar), `overdue` (red), `onClick`. Lists show one card per item, `GmSpacing.section` apart |
+| `GmServiceCard` | — | `jobNumber`, `title`, `registration`, `status` slot, `facts` two to a row (null values left out), `timeValue` + `progress` (time to completion over a bar), `overdue` (red), `onClick`. Lists show one card per item, `GmSpacing.stack` apart |
 | `GmKeyValue` | — | `label`, `value`, `mono`, `numeric`, `trailing` |
 | `GmStatCard`, `GmStatGrid` | StatCard | one 20sp figure size, 96dp minimum card height; 2 per row on phones, 4 from 600dp, or a fixed `columns` (3 counts in one row); `hintTone` for a trend, optional `icon`, `onClick` |
 | `GmBarChart`, `GmLineChart`, `GmDonutChart`, `GmProgressRing`, `GmMeter`, `GmLegend` | charts | series colours `chart1`…`chart5` in order (`GmColors.series(i)`), earlier periods `chartMuted`; a `GmChartSegment` can bring its own `color` (a status donut) and `legendValue` (a count); bars grow in with `GmMotion.chart`; `contentDescription` (required) says what the chart shows |

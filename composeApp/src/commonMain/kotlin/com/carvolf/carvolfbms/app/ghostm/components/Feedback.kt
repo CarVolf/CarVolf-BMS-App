@@ -92,7 +92,7 @@ fun GmAlert(
         modifier.fillMaxWidth()
             .background(if (tone == Tone.Neutral) colors.surface else c.subtle, GmRadius.controlShape)
             .border(GmStroke.hairline, if (tone == Tone.Neutral) colors.border else c.color.copy(alpha = 0.35f), GmRadius.controlShape)
-            .padding(horizontal = GmSpacing.sm, vertical = GmSpacing.sm)
+            .padding(horizontal = GmSpacing.lg, vertical = GmSpacing.md)
             .semantics(mergeDescendants = true) { if (tone == Tone.Error || tone == Tone.Warning) liveRegion = LiveRegionMode.Polite },
         horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm),
     ) {
@@ -121,7 +121,7 @@ fun GmEmptyState(
     LazyColumn(modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
         item {
             Column(
-                Modifier.widthIn(max = GmLayout.dialogMaxWidth).padding(GmSpacing.sm),
+                Modifier.widthIn(max = GmLayout.dialogMaxWidth).padding(GmSpacing.page),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(GmSpacing.sm),
             ) {
@@ -184,13 +184,13 @@ fun GmDialog(
             shadowElevation = GmElevation.modal,
         ) {
             Column {
-                Column(Modifier.padding(GmSpacing.sm), verticalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
+                Column(Modifier.padding(GmSpacing.dialog), verticalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
                     Text(title, style = GmType.h4, color = colors.textPrimary, modifier = Modifier.semantics { heading() })
                     if (description != null) Text(description, style = GmType.body, color = colors.textMuted)
-                    if (content != null) Column(Modifier.padding(top = GmSpacing.sm), verticalArrangement = Arrangement.spacedBy(GmSpacing.md), content = content)
+                    if (content != null) Column(Modifier.padding(top = GmSpacing.sm), verticalArrangement = Arrangement.spacedBy(GmSpacing.field), content = content)
                 }
                 GmDivider()
-                Box(Modifier.fillMaxWidth().background(colors.muted.copy(alpha = 0.5f)).padding(GmSpacing.sm)) {
+                Box(Modifier.fillMaxWidth().background(colors.muted.copy(alpha = 0.5f)).padding(horizontal = GmSpacing.dialog, vertical = GmSpacing.lg)) {
                     GmButtonRow(Modifier.fillMaxWidth()) { buttons() }
                 }
             }
@@ -236,8 +236,8 @@ fun GmBottomSheet(title: String, onDismiss: () -> Unit, content: @Composable Col
         dragHandle = { Box(Modifier.padding(top = GmSpacing.sm).size(width = 32.dp, height = 4.dp).background(colors.borderStrong, GmRadius.xsShape)) },
     ) {
         Column(
-            Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = GmSpacing.page).padding(bottom = GmSpacing.page).semantics { paneTitle = title },
-            verticalArrangement = Arrangement.spacedBy(GmSpacing.lg),
+            Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = GmSpacing.sheet).padding(bottom = GmSpacing.sheetBottom).semantics { paneTitle = title },
+            verticalArrangement = Arrangement.spacedBy(GmSpacing.field),
         ) {
             Text(title, style = GmType.h3, color = colors.textPrimary, modifier = Modifier.padding(top = GmSpacing.sm).semantics { heading() })
             content()
@@ -297,7 +297,7 @@ fun GmFormSheet(
     ) {
         Column(Modifier.fillMaxWidth().fillMaxHeight(FormSheetHeight).imePadding().semantics { paneTitle = title }) {
             Row(
-                Modifier.fillMaxWidth().heightIn(min = GmControlSize.lg + GmSpacing.sm).padding(start = if (onBack != null) GmSpacing.xs else GmSpacing.page, end = GmSpacing.xs),
+                Modifier.fillMaxWidth().heightIn(min = GmControlSize.lg + GmSpacing.sm).padding(start = if (onBack != null) GmSpacing.xs else GmSpacing.sheet, end = GmSpacing.xs),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (onBack != null) GmIconButton(GmIcons.ArrowLeft, "Back", onClick = onBack)
@@ -309,7 +309,16 @@ fun GmFormSheet(
             }
             GmDivider()
             Box(Modifier.weight(1f).fillMaxWidth()) { content() }
-            if (actions != null) GmActionBar(content = actions) else Spacer(Modifier.navigationBarsPadding())
+            if (actions != null) {
+                GmDivider()
+                Row(
+                    Modifier.fillMaxWidth().navigationBarsPadding()
+                        .padding(start = GmSpacing.sheet, end = GmSpacing.sheet, top = GmSpacing.lg, bottom = GmSpacing.sheetBottom),
+                    horizontalArrangement = Arrangement.spacedBy(GmSpacing.control),
+                    verticalAlignment = Alignment.CenterVertically,
+                    content = actions,
+                )
+            } else Spacer(Modifier.navigationBarsPadding().padding(bottom = GmSpacing.sheetBottom))
         }
         if (asking) GmConfirmDialog(
             title = "Discard this ${unsaved ?: "form"}?",

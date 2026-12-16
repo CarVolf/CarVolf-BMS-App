@@ -65,7 +65,7 @@ fun JobCardsScreen(onOpen: (String) -> Unit, onCreate: (() -> Unit)? = null, vie
                     else -> LazyColumn(
                         Modifier.fillMaxSize(),
                         contentPadding = PaddingValues(start = GmSpacing.page, top = GmSpacing.page, end = GmSpacing.page, bottom = if (onCreate != null) GmFabClearance else GmSpacing.page),
-                        verticalArrangement = Arrangement.spacedBy(GmSpacing.section),
+                        verticalArrangement = Arrangement.spacedBy(GmSpacing.stack),
                     ) {
                         state.error?.let { item { GmAlert(it, tone = Tone.Error) } }
                         items(rows, key = { it.id }) { row -> JobCardItem(row, onClick = { onOpen(row.id) }) }

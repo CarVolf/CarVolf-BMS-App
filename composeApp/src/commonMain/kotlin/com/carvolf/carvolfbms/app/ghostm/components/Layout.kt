@@ -110,7 +110,7 @@ fun GmActionBar(modifier: Modifier = Modifier, content: @Composable RowScope.() 
         GmDivider()
         Row(
             Modifier.fillMaxWidth().navigationBarsPadding().padding(GmSpacing.page),
-            horizontalArrangement = Arrangement.spacedBy(GmSpacing.md),
+            horizontalArrangement = Arrangement.spacedBy(GmSpacing.control),
             verticalAlignment = Alignment.CenterVertically,
             content = content,
         )
@@ -157,7 +157,7 @@ fun <T> GmTable(
                         Text(
                             col.header, style = GmType.label, color = colors.textMuted, maxLines = 1,
                             textAlign = if (col.align == CellAlign.End) TextAlign.End else TextAlign.Start,
-                            modifier = Modifier.weight(col.weight).padding(horizontal = GmSpacing.sm),
+                            modifier = Modifier.weight(col.weight).padding(horizontal = GmSpacing.rowHorizontal),
                         )
                     }
                 }
@@ -166,7 +166,7 @@ fun <T> GmTable(
                     key(key(item)) {
                         Row(
                             Modifier.fillMaxWidth().then(if (onRowClick != null) Modifier.clickable { onRowClick(item) } else Modifier)
-                                .padding(vertical = GmSpacing.sm),
+                                .padding(vertical = GmSpacing.rowVertical),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             columns.forEach { col ->
@@ -179,7 +179,7 @@ fun <T> GmTable(
                                     },
                                     color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis,
                                     textAlign = if (col.align == CellAlign.End) TextAlign.End else TextAlign.Start,
-                                    modifier = Modifier.weight(col.weight).padding(horizontal = GmSpacing.sm),
+                                    modifier = Modifier.weight(col.weight).padding(horizontal = GmSpacing.rowHorizontal),
                                 )
                             }
                         }
@@ -193,7 +193,7 @@ fun <T> GmTable(
                     key(key(item)) {
                         if (compactRow != null) compactRow(item) else Column(
                             Modifier.fillMaxWidth().then(if (onRowClick != null) Modifier.clickable { onRowClick(item) } else Modifier)
-                                .padding(horizontal = GmSpacing.sm, vertical = GmSpacing.sm),
+                                .padding(horizontal = GmSpacing.rowHorizontal, vertical = GmSpacing.rowVertical),
                             verticalArrangement = Arrangement.spacedBy(GmSpacing.xs),
                         ) {
                             val first = columns.first()
