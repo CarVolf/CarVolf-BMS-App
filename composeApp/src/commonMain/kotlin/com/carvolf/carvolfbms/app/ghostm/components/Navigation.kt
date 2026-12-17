@@ -222,9 +222,8 @@ data class GmNavItem(val label: String, val icon: ImageVector)
  * behind it ([GmPage]'s drawBehindBottomBar), so around its corners and notch you see the page. The current
  * tab's icon rises into a circle above the bar, which a notch in the bar's top edge wraps with a small gap;
  * the circle slides to the tab you pick. Only the current tab shows its label, in blue, under the circle; the
- * others show their muted icon alone, centred in the bar. A soft shadow all round the bar and the circle
- * ([navHalo]) lifts them off the page: an elevation shadow falls below, under the phone's buttons, and would
- * leave the top edge flat against the background.
+ * others show their muted icon alone, centred in the bar. The bar has no shadow, only its hairline; the circle
+ * has a thin soft shadow ([navHalo]) that sits under the bar, so only its arc above the bar shows.
  */
 
 private val NavBarHeight = 64.dp
@@ -234,25 +233,15 @@ private val NavShoulder = 10.dp
 /** How far the circle rises above the bar's top edge. */
 private val NavRise = NavBubble / 2
 /*
- * The bar's depth: a soft shadow on every side of its outline, darkest at the edge (about 5% black) and gone
- * [NavHaloSteps] x [NavHaloStep] (16dp) out. Drawn as widening strokes of the outline, which works the same on
- * every Android version and follows the notch, unlike an elevation shadow.
+ * The circle's shadow: thin and soft, about 5% black at its edge and gone [BubbleHaloSteps] x [BubbleHaloStep]
+ * (3dp) out. Drawn as widening strokes of the outline, the same on every Android version.
  */
-private const val NavHaloSteps = 8
-private val NavHaloStep = 2.dp
-private const val NavHaloAlpha = 0.007f
-/** The circle's shadow is thinner: the same darkness at the edge, gone 6dp out. */
-private const val BubbleHaloSteps = 6
+private const val BubbleHaloSteps = 3
 private val BubbleHaloStep = 1.dp
-private const val BubbleHaloAlpha = 0.0095f
+private const val BubbleHaloAlpha = 0.016f
 
 /** Draws [shape]'s soft shadow behind this element: [steps] strokes [step] apart, each [alpha] black. */
-private fun Modifier.navHalo(
-    shape: Shape,
-    steps: Int = NavHaloSteps,
-    step: Dp = NavHaloStep,
-    alpha: Float = NavHaloAlpha,
-): Modifier = drawBehind {
+private fun Modifier.navHalo(shape: Shape, steps: Int, step: Dp, alpha: Float): Modifier = drawBehind {
     val path = when (val outline = shape.createOutline(size, layoutDirection, this)) {
         is Outline.Generic -> outline.path
         is Outline.Rounded -> Path().apply { addRoundRect(outline.roundRect) }
@@ -350,8 +339,7 @@ private fun NotchedBar(center: () -> Dp, modifier: Modifier) {
     val colors = GmTheme.colors
     val shape = NotchedBarShape(center(), NavBubble / 2 + NavBubbleGap, NavShoulder, GmRadius.card)
     Box(
-        modifier.navHalo(shape)
-            .background(colors.surface, shape)
+        modifier.background(colors.surface, shape)
             .border(GmStroke.hairline, colors.border, shape),
     )
 }
