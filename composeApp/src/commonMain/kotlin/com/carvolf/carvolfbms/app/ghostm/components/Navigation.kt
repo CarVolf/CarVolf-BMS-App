@@ -9,7 +9,8 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.Spring
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Outline
@@ -73,7 +74,6 @@ import androidx.compose.ui.unit.dp
 import com.carvolf.carvolfbms.app.ghostm.GmIcons
 import com.carvolf.carvolfbms.app.ghostm.GmTheme
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmControlSize
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmElevation
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmIconSize
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmMotion
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmRadius
@@ -222,8 +222,9 @@ data class GmNavItem(val label: String, val icon: ImageVector)
  * behind it ([GmPage]'s drawBehindBottomBar), so around its corners and notch you see the page. The current
  * tab's icon rises into a circle above the bar, which a notch in the bar's top edge wraps with a small gap;
  * the circle slides to the tab you pick. Only the current tab shows its label, in blue, under the circle; the
- * others show their muted icon alone, centred in the bar. Its shadow is light ([GmElevation.nav], at [NavShadowAlpha]): the hairline does most
- * of the work of setting it off the page.
+ * others show their muted icon alone, centred in the bar. A soft shadow all round the bar and the circle
+ * ([navHalo]) lifts them off the page: an elevation shadow falls below, under the phone's buttons, and would
+ * leave the top edge flat against the background.
  */
 
 private val NavBarHeight = 64.dp
@@ -232,8 +233,26 @@ private val NavBubbleGap = 4.dp
 private val NavShoulder = 10.dp
 /** How far the circle rises above the bar's top edge. */
 private val NavRise = NavBubble / 2
-/** How dark the bar's and the circle's shadows are at most (Android 9 and later; older ones ignore the colour). */
-private const val NavShadowAlpha = 0.08f
+/*
+ * The bar's depth: a soft shadow on every side of its outline, darkest at the edge (about 12% black) and gone
+ * [NavHaloSteps] x [NavHaloStep] (16dp) out. Drawn as widening strokes of the outline, which works the same on
+ * every Android version and follows the notch, unlike an elevation shadow.
+ */
+private const val NavHaloSteps = 8
+private val NavHaloStep = 2.dp
+private const val NavHaloAlpha = 0.015f
+
+/** Draws [shape]'s soft shadow behind this element (see NavHaloSteps). */
+private fun Modifier.navHalo(shape: Shape): Modifier = drawBehind {
+    val path = when (val outline = shape.createOutline(size, layoutDirection, this)) {
+        is Outline.Generic -> outline.path
+        is Outline.Rounded -> Path().apply { addRoundRect(outline.roundRect) }
+        is Outline.Rectangle -> Path().apply { addRect(outline.rect) }
+    }
+    for (step in 1..NavHaloSteps) {
+        drawPath(path, Color.Black.copy(alpha = NavHaloAlpha), style = Stroke(width = (NavHaloStep * step * 2).toPx()))
+    }
+}
 
 /**
  * How the circle travels to the picked tab: a soft spring with no bounce, so a quick second tap carries on from
@@ -253,12 +272,10 @@ fun GmBottomNav(items: List<GmNavItem>, selectedIndex: Int, onSelect: (Int) -> U
     val position = animateFloatAsState(selectedIndex.toFloat(), NavSlide, label = "navPosition")
     // The phone's navigation area (gesture handle or buttons): the bar runs on under it, in its own colour.
     val systemNav = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
-    val shadow = Color.Black.copy(alpha = NavShadowAlpha)
     BoxWithConstraints(modifier.fillMaxWidth().height(NavRise + NavBarHeight + systemNav)) {
         val slot = maxWidth / items.size.coerceAtLeast(1)
         NotchedBar(
             center = { slot * (position.value + 0.5f) },
-            shadow = shadow,
             modifier = Modifier.align(Alignment.BottomStart).fillMaxWidth().height(NavBarHeight + systemNav),
         )
         // The circle, centred on the notch. Its icon cross-fades from one tab's to the next as it travels.
@@ -266,7 +283,7 @@ fun GmBottomNav(items: List<GmNavItem>, selectedIndex: Int, onSelect: (Int) -> U
         Box(
             Modifier.offset { IntOffset(with(density) { (slot * (position.value + 0.5f) - NavBubble / 2).roundToPx() }, 0) }
                 .size(NavBubble)
-                .shadow(GmElevation.nav, CircleShape, ambientColor = shadow, spotColor = shadow)
+                .navHalo(CircleShape)
                 .background(colors.surface, CircleShape)
                 .border(GmStroke.hairline, colors.border, CircleShape),
             contentAlignment = Alignment.Center,
@@ -318,11 +335,11 @@ fun GmBottomNav(items: List<GmNavItem>, selectedIndex: Int, onSelect: (Int) -> U
 
 /** The bar with its notch at [center]: on its own so the slide redraws only this, not the tabs. */
 @Composable
-private fun NotchedBar(center: () -> Dp, shadow: Color, modifier: Modifier) {
+private fun NotchedBar(center: () -> Dp, modifier: Modifier) {
     val colors = GmTheme.colors
     val shape = NotchedBarShape(center(), NavBubble / 2 + NavBubbleGap, NavShoulder, GmRadius.card)
     Box(
-        modifier.shadow(GmElevation.nav, shape, ambientColor = shadow, spotColor = shadow)
+        modifier.navHalo(shape)
             .background(colors.surface, shape)
             .border(GmStroke.hairline, colors.border, shape),
     )

@@ -106,8 +106,6 @@ object GmIconSize {
 /** Borders first: shadows only on things that float over the page. */
 object GmElevation {
     val none = 0.dp
-    /** The bottom navigation bar and its raised circle: a light lift, the hairline does the rest. */
-    val nav = 2.dp
     /** Menus and popovers. */
     val overlay = 6.dp
     /** The floating action button over a list. */
