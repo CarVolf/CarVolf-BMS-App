@@ -157,7 +157,7 @@ Z-order needs no tokens in Compose: dialogs, sheets, menus and toasts are window
 | `GmEmptyState`, `GmErrorState`, `GmLoadingState` | `.cn-empty` | one sentence and the one next action; scrollable so pull to refresh works |
 | `GmDialog`, `GmConfirmDialog` | `.cn-dialog-*`, alert dialog | title names the object; `destructive` |
 | `GmBottomSheet` | Sheet | phone form of the web's drawer; short pickers and one-field forms |
-| `GmFormSheet` | Sheet (form) | every create flow: nearly full height, header with `title`/`subtitle`, Close and optional `onBack` (a step), scrolling content, `actions` pinned above the keyboard. Not dragged closed; while `unsaved` is set ("job card"), closing asks "Discard this job card?" first |
+| `GmFormSheet` | Sheet (form) | every create flow: opens at three-quarters of the screen and grows to nearly full height on the first scroll (or when the keyboard opens), header with `title`/`subtitle`, Close and optional `onBack` (a step), scrolling content, `actions` pinned above the keyboard. Not dragged closed; while `unsaved` is set ("job card"), closing asks "Discard this job card?" first |
 | `GmToastHost` | `.cn-toast` | through `GmPage(toasts = …)` |
 | `GmPage`, `GmPageColumn`, `GmActionBar` | page layout | top bar, bottom bar, toasts; content capped at 840dp and centred; `drawBehindBottomBar` runs the content on under a see-through bottom bar |
 | `BrandLogo` | `<Logo>` | follows light/dark |

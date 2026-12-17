@@ -26,6 +26,15 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import com.carvolf.carvolfbms.app.ghostm.tokens.GmMotion
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.foundation.layout.ime
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -252,7 +261,8 @@ fun GmBottomSheet(title: String, onDismiss: () -> Unit, content: @Composable Col
 
 /**
  * A form sheet: how every create flow opens (New Job Card, New Estimate, New Counter Sale, Add Part and the like),
- * over the screen it was started from. Nearly full height, 16dp top corners, a header with the [title] (and
+ * over the screen it was started from. It opens at three-quarters of the screen and grows to nearly full height
+ * as soon as the form is scrolled; 16dp top corners, a header with the [title] (and
  * [subtitle]), a Back button when [onBack] is given (a step inside the form) and Close, the form in [content]
  * (scrolls itself: a [GmPageColumn] or a lazy list), and the form's buttons pinned in [actions], which rise with
  * the keyboard. It isn't dragged closed, so a long form isn't lost to a swipe.
@@ -300,7 +310,20 @@ fun GmFormSheet(
         dragHandle = null,
         contentWindowInsets = { WindowInsets(0) },
     ) {
-        CompositionLocalProvider(LocalGmBottomBarClearance provides 0.dp) { Column(Modifier.fillMaxWidth().fillMaxHeight(FormSheetHeight).imePadding().semantics { paneTitle = title }) {
+        // Opens shorter; the first scroll of the form (or the keyboard) grows it to full height, and it stays there.
+        var full by rememberSaveable { mutableStateOf(false) }
+        val height by animateFloatAsState(if (full) FormSheetHeight else FormSheetOpenHeight, tween(GmMotion.slow, easing = GmMotion.easeOut), label = "formSheetHeight")
+        val growOnScroll = remember {
+            object : NestedScrollConnection {
+                override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
+                    if (available.y < 0f) full = true
+                    return Offset.Zero
+                }
+            }
+        }
+        val keyboardOpen = WindowInsets.ime.getBottom(LocalDensity.current) > 0
+        LaunchedEffect(keyboardOpen) { if (keyboardOpen) full = true }
+        CompositionLocalProvider(LocalGmBottomBarClearance provides 0.dp) { Column(Modifier.fillMaxWidth().fillMaxHeight(height).imePadding().semantics { paneTitle = title }) {
             Row(
                 Modifier.fillMaxWidth().heightIn(min = GmControlSize.lg + GmSpacing.sm).padding(start = if (onBack != null) GmSpacing.xs else GmSpacing.sheet, end = GmSpacing.xs),
                 verticalAlignment = Alignment.CenterVertically,
@@ -313,7 +336,7 @@ fun GmFormSheet(
                 GmIconButton(GmIcons.X, "Close", onClick = requestClose)
             }
             GmDivider()
-            Box(Modifier.weight(1f).fillMaxWidth()) { content() }
+            Box(Modifier.weight(1f).fillMaxWidth().nestedScroll(growOnScroll)) { content() }
             if (actions != null) {
                 GmDivider()
                 Row(
@@ -339,6 +362,8 @@ fun GmFormSheet(
 
 /** How much of the window a [GmFormSheet] fills: the screen it came from shows above it, under the scrim. */
 private const val FormSheetHeight = 0.94f
+/** How much a [GmFormSheet] fills when it opens, before the form is scrolled. */
+private const val FormSheetOpenHeight = 0.75f
 
 /** Where toasts appear. Show one with `snackbar.showSnackbar("Work started.")`, in sentence case. */
 @Composable
