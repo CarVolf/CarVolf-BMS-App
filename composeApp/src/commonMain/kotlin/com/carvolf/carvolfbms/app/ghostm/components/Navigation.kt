@@ -274,16 +274,18 @@ fun GmBottomNav(items: List<GmNavItem>, selectedIndex: Int, onSelect: (Int) -> U
     val systemNav = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     BoxWithConstraints(modifier.fillMaxWidth().height(NavRise + NavBarHeight + systemNav)) {
         val slot = maxWidth / items.size.coerceAtLeast(1)
+        val density = LocalDensity.current
+        val bubbleAt = Modifier.offset { IntOffset(with(density) { (slot * (position.value + 0.5f) - NavBubble / 2).roundToPx() }, 0) }
+        // The circle's shadow sits under the bar: the bar covers its lower half, so only the arc above shows.
+        Box(bubbleAt.size(NavBubble).navHalo(CircleShape))
         NotchedBar(
             center = { slot * (position.value + 0.5f) },
             modifier = Modifier.align(Alignment.BottomStart).fillMaxWidth().height(NavBarHeight + systemNav),
         )
         // The circle, centred on the notch. Its icon cross-fades from one tab's to the next as it travels.
-        val density = LocalDensity.current
         Box(
-            Modifier.offset { IntOffset(with(density) { (slot * (position.value + 0.5f) - NavBubble / 2).roundToPx() }, 0) }
+            bubbleAt
                 .size(NavBubble)
-                .navHalo(CircleShape)
                 .background(colors.surface, CircleShape)
                 .border(GmStroke.hairline, colors.border, CircleShape),
             contentAlignment = Alignment.Center,
