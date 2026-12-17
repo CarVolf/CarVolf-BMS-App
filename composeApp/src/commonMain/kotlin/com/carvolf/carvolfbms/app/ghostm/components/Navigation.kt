@@ -234,13 +234,13 @@ private val NavShoulder = 10.dp
 /** How far the circle rises above the bar's top edge. */
 private val NavRise = NavBubble / 2
 /*
- * The bar's depth: a soft shadow on every side of its outline, darkest at the edge (about 12% black) and gone
+ * The bar's depth: a soft shadow on every side of its outline, darkest at the edge (about 5% black) and gone
  * [NavHaloSteps] x [NavHaloStep] (16dp) out. Drawn as widening strokes of the outline, which works the same on
  * every Android version and follows the notch, unlike an elevation shadow.
  */
 private const val NavHaloSteps = 8
 private val NavHaloStep = 2.dp
-private const val NavHaloAlpha = 0.015f
+private const val NavHaloAlpha = 0.007f
 
 /** Draws [shape]'s soft shadow behind this element (see NavHaloSteps). */
 private fun Modifier.navHalo(shape: Shape): Modifier = drawBehind {
