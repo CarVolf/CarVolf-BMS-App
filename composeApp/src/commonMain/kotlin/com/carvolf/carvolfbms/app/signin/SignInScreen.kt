@@ -20,6 +20,9 @@ import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.layout.size
+import com.carvolf.carvolfbms.app.ghostm.tokens.GmIconSize
+import androidx.compose.material3.Icon
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -256,7 +259,7 @@ private fun PasswordStrength(password: String) {
 private fun RequirementLine(label: String, met: Boolean) {
     val colors = GmTheme.colors
     Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.xs), verticalAlignment = Alignment.CenterVertically) {
-        Text(if (met) "✓" else "○", style = GmType.label, color = if (met) colors.success else colors.textMuted)
+        Icon(if (met) GmIcons.CircleCheck else GmIcons.Circle, contentDescription = null, tint = if (met) colors.success else colors.textMuted, modifier = Modifier.size(GmIconSize.sm))
         Text(label, style = GmType.caption, color = colors.textMuted)
     }
 }

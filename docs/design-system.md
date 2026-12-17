@@ -28,7 +28,7 @@ Domain mappings that use the system stay outside it: `app/ui/Status.kt` (job and
 
 ## Rules
 
-1. **Screens use `Gm*` components only.** No `Button`, `OutlinedTextField`, `Card`, `TabRow`, `AlertDialog` or `NavigationBar` from Material in a screen. Material is the engine inside the components; the theme is derived from our tokens so pieces we use directly (pull to refresh, the date picker, bottom sheets) still match.
+1. **Screens use `Gm*` components only.** No `Button`, `OutlinedTextField`, `Card`, `TabRow`, `AlertDialog` or `NavigationBar` from Material in a screen. Material is the engine inside the components; the theme is derived from our tokens so pieces we use directly (pull to refresh, bottom sheets) still match.
 2. **No raw values in screens.** Colours come from `GmTheme.colors`, text styles from `GmType`, sizes from `GmSpacing` / `GmRadius` / `GmControlSize` / `GmIconSize`. Margins and padding come from `GmSpacing`'s role tokens (`page`, `section`, `stack`, `card`, `rowHorizontal`, `field`, `sheet`…), which carry Android's Material 3 values for phones (see Spacing below). Use the raw scale (`xs`…`huge`) only for small gaps inside a block. No hex or raw dp padding in a feature file.
 3. **Blue for one thing.** One `Primary` button per screen or section; everything else `Outline` or `Ghost`.
 4. **Borders first.** Cards and bars have hairlines, not shadows. Shadows only on menus, dialogs and sheets.
@@ -38,7 +38,7 @@ Domain mappings that use the system stay outside it: `app/ui/Status.kt` (job and
 8. **Logo only through `BrandLogo`.**
 9. **Before adding a component**, check the showcase and this file. If one is close, add a parameter. A new component goes in `components/`, takes data and callbacks (no view models, no API types), and is added to the showcase in the same change.
 10. **No one-off abstractions.** A component exists because two screens need it.
-11. **Icons are Lucide, always.** Only `GmIcons` (Lucide path data); never `Icons.*` from Material or a drawable. A missing icon is copied from lucide.dev into `GmIcons`.
+11. **Icons are Lucide, always.** Only `GmIcons` (Lucide path data); never `Icons.*` from Material, a drawable, or a symbol typed as text (✓, ○, →). A missing icon is copied from lucide.dev into `GmIcons`. Don't use a Material component that draws its own icons (its date picker, search bar, dropdown arrow): build the GhostM one.
 12. **Creating opens a sheet.** Every create or add flow (job card, estimate, counter sale, part, lead, vehicle…) is a `GmFormSheet` over the screen it was started from, never a screen of its own. Short pickers and one-field forms are a `GmBottomSheet`. A create sheet's view models are scoped to it (`CreateSheetScope`), so each New starts empty.
 
 ## Tokens
@@ -126,7 +126,7 @@ Z-order needs no tokens in Compose: dialogs, sheets, menus and toasts are window
 | `GmPasswordField` | `.cn-input` + show/hide | `state`, Show/Hide button built in |
 | `GmSearchField` | input group | magnifier, clear button, Search key |
 | `GmSelectField` | `.cn-select-*` | `options: List<GmOption>`, `selected`, `onSelect`; popup list with a check on the current value |
-| `GmDateField` | date picker | `LocalDate`, shown as "12 Jan 2027" |
+| `GmDateField` | date picker | `LocalDate`, shown as "12 Jan 2027"; picked in a GhostM calendar dialog (a month at a time with Lucide chevrons, Sunday first, picked day filled blue, today ringed), not Material's date picker, whose arrows are Material icons |
 | `GmCheckbox`, `GmRadioGroup`, `GmSwitch` | `.cn-checkbox`, `.cn-radio-group-item`, `.cn-switch` | whole row is the target; `description`, `error`, `enabled` |
 | `GmFieldGroup` | `.cn-field-group` | fields 20dp apart |
 | `GmTabs` | `.cn-tabs-*` | `style` Underline (sections) or Segmented (views of one list), `GmTab(label, count)` |

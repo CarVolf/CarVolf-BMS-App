@@ -8,17 +8,29 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.DatePicker
-import androidx.compose.material3.DatePickerDefaults
-import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import com.carvolf.carvolfbms.app.ghostm.tokens.GmControlSize
+import androidx.compose.foundation.layout.Row
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.CircleShape
+import kotlin.time.Clock
+import kotlinx.datetime.todayIn
+import kotlinx.datetime.isoDayNumber
+import kotlinx.datetime.minus
+import kotlinx.datetime.plus
+import kotlinx.datetime.DateTimeUnit
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmLayout
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.semantics.heading
@@ -53,9 +65,6 @@ import com.carvolf.carvolfbms.app.ghostm.tokens.GmStroke
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
-import kotlinx.datetime.atStartOfDayIn
-import kotlinx.datetime.toLocalDateTime
-import kotlin.time.Instant
 
 /*
  * Select and date fields: the same box as GmTextField, opening Ghost-UI's popup list (.cn-select-content:
@@ -102,8 +111,7 @@ fun <T> GmSelectField(
     }
 }
 
-/** A calendar date. Shown as "12 Jan 2027", as the web formats dates. */
-@OptIn(ExperimentalMaterial3Api::class)
+/** A calendar date. Shown as "12 Jan 2027", as the web formats dates; picked in a GhostM calendar (Lucide arrows). */
 @Composable
 fun GmDateField(
     value: LocalDate?,
@@ -123,26 +131,7 @@ fun GmDateField(
             error = error, enabled = enabled, size = FieldSize.Large, label = label, onClick = { open = true },
         )
     }
-    if (open) {
-        val colors = GmTheme.colors
-        val state = rememberDatePickerState(initialSelectedDateMillis = value?.atStartOfDayIn(TimeZone.UTC)?.toEpochMilliseconds())
-        DatePickerDialog(
-            onDismissRequest = { open = false },
-            shape = GmRadius.cardShape,
-            colors = DatePickerDefaults.colors(containerColor = colors.surfaceElevated),
-            confirmButton = {
-                GmButtonRow(Modifier.padding(end = GmSpacing.sm, bottom = GmSpacing.sm)) {
-                    GmButton("Cancel", onClick = { open = false }, variant = ButtonVariant.Ghost)
-                    GmButton("Choose Date", enabled = state.selectedDateMillis != null, onClick = {
-                        state.selectedDateMillis?.let { onValueChange(Instant.fromEpochMilliseconds(it).toLocalDateTime(TimeZone.UTC).date) }
-                        open = false
-                    })
-                }
-            },
-        ) {
-            DatePicker(state, showModeToggle = false)
-        }
-    }
+    if (open) GmCalendarDialog(value, onDismiss = { open = false }, onChoose = { open = false; onValueChange(it) })
 }
 
 @Composable
@@ -178,6 +167,69 @@ private fun PickerTrigger(
 private val MONTHS = listOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 
 internal fun formatPickerDate(date: LocalDate) = "${date.day} ${MONTHS[date.month.ordinal]} ${date.year}"
+
+private val MONTH_NAMES = listOf("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
+/** Weeks start on Sunday, as Indian calendars do. */
+private val WEEKDAYS = listOf("Su", "Mo", "Tu", "We", "Th", "Fr", "Sa")
+
+/**
+ * The date picker: a month at a time, moved with Lucide chevrons, Sunday first. The picked day is filled blue,
+ * today has a blue ring. Nothing is saved until Choose Date.
+ */
+@Composable
+private fun GmCalendarDialog(initial: LocalDate?, onDismiss: () -> Unit, onChoose: (LocalDate) -> Unit) {
+    val colors = GmTheme.colors
+    val today = remember { Clock.System.todayIn(TimeZone.currentSystemDefault()) }
+    var picked by remember { mutableStateOf(initial) }
+    var month by remember { mutableStateOf((initial ?: today).let { LocalDate(it.year, it.month, 1) }) }
+    GmDialog(
+        title = "Choose a Date",
+        onDismiss = onDismiss,
+        buttons = {
+            GmButton("Cancel", onClick = onDismiss, variant = ButtonVariant.Ghost)
+            GmButton("Choose Date", enabled = picked != null, onClick = { picked?.let(onChoose) })
+        },
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            GmIconButton(GmIcons.ChevronLeft, "Previous month", onClick = { month = month.minus(1, DateTimeUnit.MONTH) })
+            Text(
+                "${MONTH_NAMES[month.month.ordinal]} ${month.year}", style = GmType.label, color = colors.textPrimary,
+                textAlign = TextAlign.Center, modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite },
+            )
+            GmIconButton(GmIcons.ChevronRight, "Next month", onClick = { month = month.plus(1, DateTimeUnit.MONTH) })
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.xxs)) {
+            Row {
+                WEEKDAYS.forEach { Text(it, style = GmType.caption, color = colors.textMuted, textAlign = TextAlign.Center, modifier = Modifier.weight(1f)) }
+            }
+            // Blanks before the 1st (Sunday = 0), then the month's days, in rows of seven.
+            val lead = month.dayOfWeek.isoDayNumber % 7
+            val days = month.plus(1, DateTimeUnit.MONTH).minus(1, DateTimeUnit.DAY).day
+            val cells: List<LocalDate?> = List(lead) { null } + (1..days).map { LocalDate(month.year, month.month, it) }
+            cells.chunked(7).forEach { week ->
+                Row {
+                    week.forEach { date -> Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { if (date != null) CalendarDay(date, date == picked, date == today) { picked = date } } }
+                    repeat(7 - week.size) { Box(Modifier.weight(1f)) }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CalendarDay(date: LocalDate, selected: Boolean, today: Boolean, onClick: () -> Unit) {
+    val colors = GmTheme.colors
+    Box(
+        Modifier.size(GmControlSize.md).clip(CircleShape)
+            .then(if (selected) Modifier.background(colors.primary, CircleShape) else Modifier)
+            .then(if (today && !selected) Modifier.border(GmStroke.default, colors.primary, CircleShape) else Modifier)
+            .clickable(role = Role.RadioButton, onClickLabel = "Choose", onClick = onClick)
+            .semantics { this.selected = selected; contentDescription = formatPickerDate(date) },
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(date.day.toString(), style = GmType.body.copy(fontFeatureSettings = "tnum"), color = if (selected) colors.onPrimary else colors.textPrimary)
+    }
+}
 
 /*
  * Menus, as Ghost-UI's .cn-dropdown-menu-content with Material 3's measures: elevated surface, 1px ring, 6dp
