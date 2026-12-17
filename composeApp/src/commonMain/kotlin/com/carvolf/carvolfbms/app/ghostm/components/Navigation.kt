@@ -241,16 +241,25 @@ private val NavRise = NavBubble / 2
 private const val NavHaloSteps = 8
 private val NavHaloStep = 2.dp
 private const val NavHaloAlpha = 0.007f
+/** The circle's shadow is thinner: the same darkness at the edge, gone 6dp out. */
+private const val BubbleHaloSteps = 6
+private val BubbleHaloStep = 1.dp
+private const val BubbleHaloAlpha = 0.0095f
 
-/** Draws [shape]'s soft shadow behind this element (see NavHaloSteps). */
-private fun Modifier.navHalo(shape: Shape): Modifier = drawBehind {
+/** Draws [shape]'s soft shadow behind this element: [steps] strokes [step] apart, each [alpha] black. */
+private fun Modifier.navHalo(
+    shape: Shape,
+    steps: Int = NavHaloSteps,
+    step: Dp = NavHaloStep,
+    alpha: Float = NavHaloAlpha,
+): Modifier = drawBehind {
     val path = when (val outline = shape.createOutline(size, layoutDirection, this)) {
         is Outline.Generic -> outline.path
         is Outline.Rounded -> Path().apply { addRoundRect(outline.roundRect) }
         is Outline.Rectangle -> Path().apply { addRect(outline.rect) }
     }
-    for (step in 1..NavHaloSteps) {
-        drawPath(path, Color.Black.copy(alpha = NavHaloAlpha), style = Stroke(width = (NavHaloStep * step * 2).toPx()))
+    for (i in 1..steps) {
+        drawPath(path, Color.Black.copy(alpha = alpha), style = Stroke(width = (step * i * 2).toPx()))
     }
 }
 
@@ -277,7 +286,7 @@ fun GmBottomNav(items: List<GmNavItem>, selectedIndex: Int, onSelect: (Int) -> U
         val density = LocalDensity.current
         val bubbleAt = Modifier.offset { IntOffset(with(density) { (slot * (position.value + 0.5f) - NavBubble / 2).roundToPx() }, 0) }
         // The circle's shadow sits under the bar: the bar covers its lower half, so only the arc above shows.
-        Box(bubbleAt.size(NavBubble).navHalo(CircleShape))
+        Box(bubbleAt.size(NavBubble).navHalo(CircleShape, BubbleHaloSteps, BubbleHaloStep, BubbleHaloAlpha))
         NotchedBar(
             center = { slot * (position.value + 0.5f) },
             modifier = Modifier.align(Alignment.BottomStart).fillMaxWidth().height(NavBarHeight + systemNav),
