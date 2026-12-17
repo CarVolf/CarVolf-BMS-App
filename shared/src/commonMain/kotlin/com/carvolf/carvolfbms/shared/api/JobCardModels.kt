@@ -67,7 +67,6 @@ data class JobInfo(
     val jobNumber: String,
     val complaint: String? = null,
     val odometerIn: Int? = null,
-    val fuelIn: String? = null,
     val checkedInAt: String? = null,
     val advisor: String? = null,
 )

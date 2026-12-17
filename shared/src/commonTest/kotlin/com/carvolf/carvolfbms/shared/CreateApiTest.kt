@@ -36,7 +36,7 @@ class CreateApiTest {
         selectGarage("g1", "b1")
     }
     private val body = CreateJobCardBody(
-        "v1", "45210", "", "walk_in", "Brake noise", "s1", "", "", allowSecondOpenJob = false,
+        "v1", "45210", "walk_in", "Brake noise", "s1", "", "", allowSecondOpenJob = false,
         services = emptyList(), parts = emptyList(), charges = emptyList(), discountMode = "amount", discountValue = "", withGst = true, notes = "",
     )
 
@@ -48,7 +48,9 @@ class CreateApiTest {
             assertEquals("Bearer tok.sig", request.headers[HttpHeaders.Authorization])
             val sent = request.body.toByteArray().decodeToString()
             // Defaults aren't encoded by the client, so every field must be sent explicitly.
-            for (field in listOf("\"fuelIn\":\"\"", "\"engineerStaffId\":\"\"", "\"expectedDate\":\"\"", "\"allowSecondOpenJob\":false")) assertTrue(field in sent, sent)
+            for (field in listOf("\"engineerStaffId\":\"\"", "\"expectedDate\":\"\"", "\"allowSecondOpenJob\":false")) assertTrue(field in sent, sent)
+            // The app no longer records fuel level (optional on the server).
+            assertTrue("fuelIn" !in sent, sent)
             respond("""{"data":{"id":"w1","number":"CVG001_0215","jobNumber":"CVG001_J0215"},"message":"Created."}""", HttpStatusCode.Created, jsonHeaders)
         }
         val saved = ApiClient(ApiConfig("https://garage.example"), session, engine).createJobCard(body)

@@ -198,7 +198,7 @@ class JobCardActionsApiTest {
             answer("""{"data":{"id":"w1","number":"N","jobNumber":"J"},"message":"Created."}""", HttpStatusCode.Created)
         }.createJobCard(
             CreateJobCardBody(
-                "v1", "45210", "", "walk_in", "", "s1", "", "", allowSecondOpenJob = false,
+                "v1", "45210", "walk_in", "", "s1", "", "", allowSecondOpenJob = false,
                 services = lines.services, parts = lines.parts, charges = lines.charges,
                 discountMode = "amount", discountValue = "", withGst = true, notes = "",
             ),

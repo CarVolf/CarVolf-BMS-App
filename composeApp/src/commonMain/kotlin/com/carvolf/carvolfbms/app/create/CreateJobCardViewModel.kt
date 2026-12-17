@@ -24,7 +24,6 @@ import kotlinx.datetime.LocalDate
 data class JobCardForm(
     val vehicle: VehicleOption? = null,
     val odometer: String = "",
-    val fuel: String = "",
     val source: String = "walk_in",
     val workRequested: String = "",
     val advisorId: String = "",
@@ -147,7 +146,6 @@ class CreateJobCardViewModel(private val api: ApiClient) : ViewModel() {
                     CreateJobCardBody(
                         vehicleId = vehicle.id,
                         odometerIn = f.odometer.trim(),
-                        fuelIn = f.fuel,
                         source = f.source,
                         complaint = f.workRequested,
                         advisorStaffId = f.advisorId,

@@ -12,7 +12,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class SearchBody(val q: String)
 
-/** A fixed choice from the server: a visit source or a fuel level. */
+/** A fixed choice from the server: a visit source. */
 @Serializable
 data class Choice(val key: String, val label: String)
 
@@ -23,7 +23,6 @@ data class StaffOption(val id: String, val name: String)
 @Serializable
 data class JobCardFormOptions(
     val sources: List<Choice>,
-    val fuelLevels: List<Choice>,
     val staff: List<StaffOption>,
     val defaultAdvisorId: String? = null,
 )
@@ -48,7 +47,6 @@ data class VehicleOption(
 data class CreateJobCardBody(
     val vehicleId: String,
     val odometerIn: String,
-    val fuelIn: String,
     val source: String,
     val complaint: String,
     val advisorStaffId: String,

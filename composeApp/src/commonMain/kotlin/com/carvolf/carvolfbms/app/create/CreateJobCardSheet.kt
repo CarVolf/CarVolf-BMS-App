@@ -125,10 +125,6 @@ private fun Form(state: JobCardCreateState, options: JobCardFormOptions, lineOpt
                     kind = FieldKind.Number, inputTransformation = DigitsOnly(7), suffix = "km", required = true, error = errors["odometerIn"],
                 )
                 GmSelectField(
-                    listOf(GmOption("", "Not recorded")) + options.fuelLevels.map { GmOption(it.key, it.label) },
-                    f.fuel, { v -> viewModel.edit { it.copy(fuel = v) } }, label = "Fuel level", error = errors["fuelIn"],
-                )
-                GmSelectField(
                     options.sources.map { GmOption(it.key, it.label) },
                     f.source, { v -> viewModel.edit { it.copy(source = v) } }, label = "Source", required = true, error = errors["source"],
                 )
