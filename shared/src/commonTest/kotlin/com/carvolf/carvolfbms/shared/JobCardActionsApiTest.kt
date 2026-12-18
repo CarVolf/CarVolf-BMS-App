@@ -2,6 +2,7 @@ package com.carvolf.carvolfbms.shared
 
 import com.carvolf.carvolfbms.shared.api.AddLineBody
 import com.carvolf.carvolfbms.shared.api.ApiClient
+import com.carvolf.carvolfbms.shared.api.ApiJson
 import com.carvolf.carvolfbms.shared.api.ApiConfig
 import com.carvolf.carvolfbms.shared.api.ApiException
 import com.carvolf.carvolfbms.shared.api.CreateJobCardBody
@@ -207,7 +208,7 @@ class JobCardActionsApiTest {
 
     @Test
     fun theDetailReadsTheNewButtonsAndAChargeLine() {
-        val detail = Json { ignoreUnknownKeys = true }.decodeFromString(
+        val detail = ApiJson.decodeFromString(
             JobCardDetail.serializer(),
             """{"id":"w1","number":"CVG001_0214","status":"paused","job":{"id":"j1","jobNumber":"J"},"customer":{"name":"Priya Kulkarni","phone":"+919822012345"},
                "vehicle":{"registrationNo":"MH 12 AB 3456","make":"Maruti","model":"Swift"},

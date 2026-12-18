@@ -34,6 +34,15 @@ import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 
 /**
+ * How /api/v1 JSON is read and written. One instance: tests decode with it too, so they see what the client sees.
+ * Unknown keys are ignored (the server can add fields first) and nulls are left out of request bodies.
+ */
+internal val ApiJson = Json {
+    ignoreUnknownKeys = true
+    explicitNulls = false
+}
+
+/**
  * The /api/v1 client. Every call sends the bearer token and the chosen garage and branch
  * (X-CarVolf-Garage / X-CarVolf-Branch); the server checks each against the person's memberships.
  * A 401 clears the stored session, which sends the app back to sign-in.
@@ -43,10 +52,7 @@ class ApiClient(
     private val session: SessionStore,
     engine: HttpClientEngine? = null,
 ) {
-    val json = Json {
-        ignoreUnknownKeys = true
-        explicitNulls = false
-    }
+    val json: Json = ApiJson
 
     private val http: HttpClient = engine?.let { HttpClient(it) { setUp() } } ?: HttpClient { setUp() }
 
