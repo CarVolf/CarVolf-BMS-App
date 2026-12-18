@@ -20,8 +20,10 @@ CarVolf BMS, the staff app for CarVolf garages. Kotlin Multiplatform with Compos
   then the client here. Release builds always use `https://garage.carvolf.com`.
 - The 89 screens under `composeApp/.../app/modules/` (26 modules, design ids 02.1–27.3) **show sample data**. Each
   moves to real data, with a view model, when its `/api/v1` endpoint exists: signed in (`ModuleNav.live`) it reads
-  the API, and the demo keeps the sample. 02.1, 13.2, 15.1 and 15.2 do so now. Signed-in staff never see sample
-  screens. `ModuleRegistry.kt` lists them in order.
+  the API, and the demo keeps the sample. 02.1, 13.2, 15.1 and 15.2 do so now; Payments (15.x) left the bottom bar
+  on 18 Dec 2026. The Vehicles tab (05.1, 05.2) is the exception: signed in it shows `app/vehicles/` from
+  `/api/v1/vehicles` instead of the module screens. Signed-in staff never see sample screens. `ModuleRegistry.kt`
+  lists them in order.
 
 ## Build and test
 
