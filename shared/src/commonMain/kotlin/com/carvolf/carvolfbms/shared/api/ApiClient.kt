@@ -317,6 +317,30 @@ class ApiClient(
         }
     }
 
+    /**
+     * The Vehicles list, garage-wide, newest first. With [query] it searches (registration, make and model, owner
+     * name or mobile) through POST /api/v1/vehicles/search, so the text never goes in a URL.
+     */
+    suspend fun vehicles(query: String = "", status: VehicleStatusFilter? = null, page: Int = 1, size: Int = 25): VehiclePage =
+        call(VehiclePage.serializer(), authenticated = true) {
+            val q = query.trim()
+            if (q.isEmpty()) {
+                http.get("api/v1/vehicles") {
+                    withSession()
+                    status?.let { parameter("status", it.key) }
+                    parameter("page", page)
+                    parameter("size", size)
+                }
+            } else {
+                http.post("api/v1/vehicles/search") { jsonBody(VehicleSearchBody(q, status?.key, page, size)) }
+            }
+        }
+
+    /** The vehicle page; another garage's vehicle is a not-found error. */
+    suspend fun vehicle(id: String): VehicleDetail = call(VehicleDetail.serializer(), authenticated = true) {
+        http.get("api/v1/vehicles/$id") { withSession() }
+    }
+
     /** No search: names and plates stay out of the URL, as the server asks. */
     suspend fun outstanding(age: AgeBucket? = null, page: Int = 1, size: Int = 50): OutstandingPage =
         call(OutstandingPage.serializer(), authenticated = true) {

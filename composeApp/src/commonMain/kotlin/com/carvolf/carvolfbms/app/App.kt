@@ -77,6 +77,8 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmSpinner
 import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
 import com.carvolf.carvolfbms.app.jobs.JobCardScreen
 import com.carvolf.carvolfbms.app.jobs.JobCardsScreen
+import com.carvolf.carvolfbms.app.vehicles.VehicleScreen
+import com.carvolf.carvolfbms.app.vehicles.VehiclesScreen
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmControlSize
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
@@ -102,7 +104,8 @@ import org.koin.compose.koinInject
 @Serializable data object JobsRoute
 /** [created]: the "Job Card … created." message to show once, when the card was just created. */
 @Serializable data class JobCardRoute(val id: String, val created: String? = null)
-@Serializable data object PaymentsRoute
+@Serializable data object VehiclesRoute
+@Serializable data class VehicleRoute(val id: String)
 @Serializable data object InventoryRoute
 @Serializable data object AccountRoute
 @Serializable data object AllScreensRoute
@@ -125,22 +128,24 @@ private class Section(val item: GmNavItem, val route: Any, val module: ScopedMod
 
 private val DASHBOARD = Section(GmNavItem("Dashboard", GmIcons.LayoutDashboard), DashboardRoute, AppScope.DASHBOARD)
 private val JOBS = Section(GmNavItem("Job Cards", GmIcons.Wrench), JobsRoute)
-private val PAYMENTS = Section(GmNavItem("Payments", GmIcons.IndianRupee), PaymentsRoute, AppScope.PAYMENTS)
+private val VEHICLES = Section(GmNavItem("Vehicles", GmIcons.Car), VehiclesRoute)
 private val INVENTORY_SECTION = Section(GmNavItem("Inventory", GmIcons.Package), InventoryRoute, AppScope.INVENTORY)
 private val PROFILE = Section(GmNavItem("Profile", GmIcons.User), AccountRoute)
 
 /**
- * Bottom-navigation tabs [access] allows, in order, with Dashboard (the home screen) in the middle: Job Cards,
- * Payments, Dashboard, Inventory, Profile. With fewer tabs Dashboard stays as near the middle as it can. Every tab
- * with sample data in demo mode (null access), which has no session for Job Cards to read. Profile is never gated.
+ * Bottom-navigation tabs [access] allows, in order, with Dashboard (the home screen) in the middle: Vehicles,
+ * Job Cards, Dashboard, Inventory, Profile. With fewer tabs Dashboard stays as near the middle as it can. Every tab
+ * but Job Cards in demo mode (null access), with sample data: the demo has no session for Job Cards to read.
+ * Profile is never gated. Payments isn't in the app (since 18 Dec 2026).
  * Gate Pass and Settings open from Profile.
  */
 private fun tabsFor(access: Access?): List<Section> {
-    val allowed = listOf(JOBS, PAYMENTS, DASHBOARD, INVENTORY_SECTION, PROFILE).filter { tab ->
+    val allowed = listOf(VEHICLES, JOBS, DASHBOARD, INVENTORY_SECTION, PROFILE).filter { tab ->
         when {
             tab === PROFILE -> true
             access == null -> tab !== JOBS
             tab === JOBS -> access.can(AppScope.JOB_CARDS)
+            tab === VEHICLES -> access.can(AppScope.VEHICLES)
             else -> AppScope.can(tab.module!!, access)
         }
     }
@@ -386,7 +391,14 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
                     ModuleScreenHost(id = tab.module!!.home.id, onOpen = openScreen, onBack = back, canOpen = canOpen, isTab = true, live = access != null)
                 }
                 if (DASHBOARD in tabs) composable<DashboardRoute> { moduleTab(DASHBOARD) }
-                if (PAYMENTS in tabs) composable<PaymentsRoute> { moduleTab(PAYMENTS) }
+                if (VEHICLES in tabs) {
+                    // Signed in: the garage's vehicles from the API. The demo shows the sample Vehicle List (05.1).
+                    composable<VehiclesRoute> {
+                        if (access != null) VehiclesScreen(onOpen = { nav.navigate(VehicleRoute(it)) })
+                        else ModuleScreenHost(id = "05.1", onOpen = openScreen, onBack = back, canOpen = canOpen, isTab = true, live = false)
+                    }
+                    composable<VehicleRoute> { VehicleScreen(id = it.toRoute<VehicleRoute>().id, onBack = back) }
+                }
                 if (INVENTORY_SECTION in tabs) composable<InventoryRoute> { moduleTab(INVENTORY_SECTION) }
                 if (JOBS in tabs) {
                     composable<JobsRoute> {
