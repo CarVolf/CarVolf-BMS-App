@@ -21,7 +21,7 @@ kotlin {
         target.binaries.framework {
             baseName = "ComposeApp"
             isStatic = true
-            export(project(":shared"))
+            export(project.dependencies.project(mapOf("path" to ":shared")))
         }
     }
 

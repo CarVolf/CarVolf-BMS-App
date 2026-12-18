@@ -207,7 +207,7 @@ class JobCardActionsApiTest {
 
     @Test
     fun theDetailReadsTheNewButtonsAndAChargeLine() {
-        val detail = Json { ignoreUnknownKeys = true }.decodeFromString(
+        val detail = Json.decodeFromString(
             JobCardDetail.serializer(),
             """{"id":"w1","number":"CVG001_0214","status":"paused","job":{"id":"j1","jobNumber":"J"},"customer":{"name":"Priya Kulkarni","phone":"+919822012345"},
                "vehicle":{"registrationNo":"MH 12 AB 3456","make":"Maruti","model":"Swift"},
