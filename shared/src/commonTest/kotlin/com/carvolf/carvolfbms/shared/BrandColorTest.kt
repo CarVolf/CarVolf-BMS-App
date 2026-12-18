@@ -1,5 +1,6 @@
 package com.carvolf.carvolfbms.shared
 
+import com.carvolf.carvolfbms.shared.api.ApiJson
 import com.carvolf.carvolfbms.shared.api.Me
 import com.carvolf.carvolfbms.shared.brand.BrandColor
 import kotlin.math.abs
@@ -7,7 +8,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import kotlinx.serialization.json.Json
 
 class BrandColorTest {
     private val rgb = { argb: Int -> argb and 0xFFFFFF }
@@ -61,7 +61,7 @@ class BrandColorTest {
     }
 
     @Test fun meReadsBrandColorAndToleratesServersWithoutIt() {
-        val json = Json { ignoreUnknownKeys = true }
+        val json = ApiJson
         val withColor = json.decodeFromString<Me>("""{"user":{"id":"u","name":"Imran","email":"i@example.test"},"garage":{"id":"g","name":"CarVolf Demo Garage","code":"CVG001","status":"active","brandColor":"#E11D48"}}""")
         assertEquals("#E11D48", withColor.garage?.brandColor)
         val lapsed = json.decodeFromString<Me>("""{"user":{"id":"u","name":"Imran","email":"i@example.test"},"garage":{"id":"g","name":"CarVolf Demo Garage","code":"CVG001","status":"active","brandColor":null}}""")
