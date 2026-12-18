@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import com.carvolf.carvolfbms.app.create.BoundTextField
 import com.carvolf.carvolfbms.app.create.DecimalOnly
 import com.carvolf.carvolfbms.app.create.GST_OPTIONS
+import com.carvolf.carvolfbms.app.create.stockLabel
 import com.carvolf.carvolfbms.app.ghostm.GmIcons
 import com.carvolf.carvolfbms.app.ghostm.GmTheme
 import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
@@ -90,14 +91,14 @@ internal fun ServiceSheet(sheet: SheetState, options: Remote<JobCardLineOptions>
                 onPick = { serviceId = it },
             )
             else -> loaded.services.firstOrNull { it.id == serviceId }?.let { service ->
-                ServiceForm(service, sheet, onAdd, onTyped, onChange = { serviceId = null })
+                ServiceForm(service, loaded.trackQuantity, sheet, onAdd, onTyped, onChange = { serviceId = null })
             }
         }
     }
 }
 
 @Composable
-private fun ColumnScope.ServiceForm(service: CatalogueService, sheet: SheetState, onAdd: (AddLineBody) -> Unit, onTyped: (String) -> Unit, onChange: () -> Unit) {
+private fun ColumnScope.ServiceForm(service: CatalogueService, trackQuantity: Boolean, sheet: SheetState, onAdd: (AddLineBody) -> Unit, onTyped: (String) -> Unit, onChange: () -> Unit) {
     var price by rememberSaveable(service.id) { mutableStateOf(rupeeText(service.unitPrice)) }
     var discount by rememberSaveable(service.id) { mutableStateOf("") }
     // As on the web: every part the service uses starts ticked.
@@ -117,7 +118,7 @@ private fun ColumnScope.ServiceForm(service: CatalogueService, sheet: SheetState
                     checked = p.partId in ticked,
                     onCheckedChange = { if (it) ticked.add(p.partId) else ticked.remove(p.partId) },
                     label = p.name,
-                    description = listOfNotNull(p.partNumber, "${formatQuantity(p.quantity)} ${p.unit}", "${formatQuantity(p.available)} in stock").joinToString(" · "),
+                    description = listOfNotNull(p.partNumber, "${formatQuantity(p.quantity)} ${p.unit}", stockLabel(p.available, p.unit, p.isInStock, trackQuantity)).joinToString(" · "),
                 )
             }
             Text("Ticked parts are reserved from stock now and issued at Work Complete.", style = GmType.caption, color = GmTheme.colors.textMuted)
@@ -145,22 +146,23 @@ internal fun PartSheet(sheet: SheetState, options: Remote<JobCardLineOptions>, o
             loaded == null -> GmErrorState(options.error ?: "The parts catalogue couldn't be loaded.", onRetry = onRetry)
             partId == null -> {
                 CatalogueList(
-                    items = loaded.parts.map { PickItem(it.id, it.name, partDetail(it)) },
+                    items = loaded.parts.map { PickItem(it.id, it.name, partDetail(it, loaded.trackQuantity)) },
                     empty = "No parts in inventory fit this car. Type an outside part instead.",
                     onPick = { partId = it },
                     modifier = Modifier.weight(1f, fill = false),
                 )
                 GmButton("Type an Outside Part", onClick = { partId = "" }, variant = ButtonVariant.Ghost, fullWidth = true)
             }
-            else -> PartForm(loaded.parts.firstOrNull { it.id == partId }, sheet, onAdd, onTyped, onChange = { partId = null })
+            else -> PartForm(loaded.parts.firstOrNull { it.id == partId }, loaded.trackQuantity, sheet, onAdd, onTyped, onChange = { partId = null })
         }
     }
 }
 
-private fun partDetail(p: CataloguePart) = listOfNotNull(p.partNumber, p.brand, formatRupees(p.unitPrice), "${formatQuantity(p.available)} ${p.unit} in stock").joinToString(" · ")
+private fun partDetail(p: CataloguePart, trackQuantity: Boolean) =
+    listOfNotNull(p.partNumber, p.brand, formatRupees(p.unitPrice), stockLabel(p.available, p.unit, p.isInStock, trackQuantity)).joinToString(" · ")
 
 @Composable
-private fun ColumnScope.PartForm(part: CataloguePart?, sheet: SheetState, onAdd: (AddLineBody) -> Unit, onTyped: (String) -> Unit, onChange: () -> Unit) {
+private fun ColumnScope.PartForm(part: CataloguePart?, trackQuantity: Boolean, sheet: SheetState, onAdd: (AddLineBody) -> Unit, onTyped: (String) -> Unit, onChange: () -> Unit) {
     val key = part?.id ?: "outside"
     var description by rememberSaveable(key) { mutableStateOf("") }
     var quantity by rememberSaveable(key) { mutableStateOf("1") }
@@ -171,7 +173,7 @@ private fun ColumnScope.PartForm(part: CataloguePart?, sheet: SheetState, onAdd:
     Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
         sheet.error?.let { GmAlert(it, tone = Tone.Error) }
         if (part != null) {
-            Picked(part.name, partDetail(part), onChange)
+            Picked(part.name, partDetail(part, trackQuantity), onChange)
         } else {
             BoundTextField(
                 description, { description = it; onTyped("partId") }, label = "Part name", id = "$key-n", required = true, placeholder = "e.g. Wiper blade",
@@ -187,7 +189,10 @@ private fun ColumnScope.PartForm(part: CataloguePart?, sheet: SheetState, onAdd:
             // An inventory part's GST rate comes from the catalogue.
             if (part == null) GmSelectField(GST_OPTIONS, taxRate, { taxRate = it }, label = "GST", error = errors["taxRate"], modifier = Modifier.weight(1f))
         }
-        if (part != null) Text("Reserved from stock now and issued at Work Complete. Short stock goes on as pending.", style = GmType.caption, color = GmTheme.colors.textMuted)
+        if (part != null) Text(
+            // Short stock can't happen when the garage doesn't count it.
+            if (trackQuantity) "Reserved from stock now and issued at Work Complete. Short stock goes on as pending." else "Reserved from stock now and issued at Work Complete.",
+            style = GmType.caption, color = GmTheme.colors.textMuted)
     }
     GmButton(
         "Add Part",
