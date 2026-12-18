@@ -59,6 +59,8 @@ internal fun LinesEditor(
     onChange: (DraftLine) -> Unit,
     onRemove: (Long) -> Unit,
     error: String? = null,
+    /** false: the garage doesn't count stock; the part picker says In stock / Out of stock, never a quantity. */
+    trackQuantity: Boolean = true,
     /** false: the garage has services switched off for job cards; work goes on as labour. */
     allowServices: Boolean = true,
 ) {
@@ -90,7 +92,9 @@ internal fun LinesEditor(
         Picking.Part -> CataloguePicker(
             title = "Add Part",
             items = parts.map {
-                CatalogueItem(it.id, it.name, listOfNotNull(it.partNumber, it.brand, formatRupees(it.unitPrice), "${formatQuantity(it.available)} ${it.unit} in stock").joinToString(" · "))
+                CatalogueItem(it.id, it.name, listOfNotNull(it.partNumber, it.brand, formatRupees(it.unitPrice),
+                    if (trackQuantity) "${formatQuantity(it.available)} ${it.unit} in stock" else if (it.isInStock) "In stock" else "Out of stock",
+                ).joinToString(" · "))
             },
             typeLabel = "Type an outside part instead",
             onPick = { id -> picking = null; onAddPart(id?.let { parts.first { p -> p.id == it } }) },

@@ -122,6 +122,7 @@ private fun Form(state: InvoiceCreateState, options: InvoiceFormOptions, viewMod
                 parts = options.parts,
                 errors = state.lineErrors,
                 withQuantity = { true },
+                trackQuantity = options.trackQuantity,
                 onAddService = viewModel::addService,
                 onAddPart = viewModel::addPart,
                 onAddCharge = viewModel::addCharge,
