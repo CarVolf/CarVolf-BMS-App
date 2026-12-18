@@ -100,7 +100,8 @@ import org.koin.compose.koinInject
 
 @Serializable data object DashboardRoute
 @Serializable data object JobsRoute
-@Serializable data class JobCardRoute(val id: String)
+/** [created]: the "Job Card … created." message to show once, when the card was just created. */
+@Serializable data class JobCardRoute(val id: String, val created: String? = null)
 @Serializable data object PaymentsRoute
 @Serializable data object InventoryRoute
 @Serializable data object AccountRoute
@@ -391,7 +392,7 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
                     composable<JobsRoute> {
                         JobCardsScreen(onOpen = { nav.navigate(JobCardRoute(it)) }, onCreate = if (newJobCard) ({ creating = Creating.JobCard }) else null)
                     }
-                    composable<JobCardRoute> { JobCardScreen(id = it.toRoute<JobCardRoute>().id, onBack = back) }
+                    composable<JobCardRoute> { val route = it.toRoute<JobCardRoute>(); JobCardScreen(id = route.id, onBack = back, created = route.created) }
                 }
                 if (access != null && gatePass) composable<GatePassRoute> {
                     GatePassListScreen(
@@ -426,9 +427,10 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
         // Create flows open as sheets over the screen they were started from.
         val closeSheet = { creating = null }
         when (creating) {
-            Creating.JobCard -> if (newJobCard) CreateJobCardSheet(onDismiss = closeSheet, onCreated = { id, _ ->
+            Creating.JobCard -> if (newJobCard) CreateJobCardSheet(onDismiss = closeSheet, onCreated = { id, message ->
                 closeSheet()
-                if (JOBS in tabs) nav.navigate(JobCardRoute(id))
+                // As on the web: open the new job card and say it was created.
+                if (JOBS in tabs) nav.navigate(JobCardRoute(id, created = message))
             })
             Creating.Estimate -> if (newEstimate) CreateEstimateSheet(onDismiss = closeSheet)
             Creating.Invoice -> if (newInvoice) CreateInvoiceSheet(onDismiss = closeSheet)
