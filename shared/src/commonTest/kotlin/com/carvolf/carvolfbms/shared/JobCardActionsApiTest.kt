@@ -183,6 +183,30 @@ class JobCardActionsApiTest {
     }
 
     @Test
+    fun lineOptionsSayWhetherAPartIsInStock() = runTest {
+        // An older server sends no trackQuantity or inStock: it counts stock, and a part is in stock when any is available.
+        val older = client {
+            answer("""{"data":{"services":[{"id":"s1","name":"Oil change","unitPrice":50000,"taxRate":1800,
+                "parts":[{"partId":"p1","name":"Oil","unitPrice":10000,"taxRate":1800,"available":"0.000"}]}],
+                "parts":[{"id":"p2","partNumber":"F-1","name":"Filter","unitPrice":20000,"taxRate":1800,"available":"2"}]}}""")
+        }.jobCardLineOptions("w1")
+        assertTrue(older.trackQuantity)
+        assertFalse(older.services.single().parts.single().isInStock)
+        assertTrue(older.parts.single().isInStock)
+
+        // The garage doesn't count stock: available is "0" everywhere, so the server's flag decides.
+        val untracked = client {
+            answer("""{"data":{"trackQuantity":false,"services":[{"id":"s1","name":"Oil change","unitPrice":50000,"taxRate":1800,
+                "parts":[{"partId":"p1","name":"Oil","unitPrice":10000,"taxRate":1800,"available":"0","inStock":true}]}],
+                "parts":[{"id":"p2","partNumber":"F-1","name":"Filter","unitPrice":20000,"taxRate":1800,"available":"0","inStock":true},
+                  {"id":"p3","partNumber":"F-2","name":"Belt","unitPrice":20000,"taxRate":1800,"available":"0","inStock":false}]}}""")
+        }.jobCardLineOptions("w1")
+        assertFalse(untracked.trackQuantity)
+        assertTrue(untracked.services.single().parts.single().isInStock)
+        assertEquals(listOf(true, false), untracked.parts.map { it.isInStock })
+    }
+
+    @Test
     fun createJobCardSendsItsLinesInTheEstimateShape() = runTest {
         val lines = EstimateLines(
             listOf(

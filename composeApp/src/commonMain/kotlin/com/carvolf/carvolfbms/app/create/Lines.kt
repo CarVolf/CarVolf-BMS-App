@@ -93,7 +93,7 @@ internal fun LinesEditor(
             title = "Add Part",
             items = parts.map {
                 CatalogueItem(it.id, it.name, listOfNotNull(it.partNumber, it.brand, formatRupees(it.unitPrice),
-                    if (trackQuantity) "${formatQuantity(it.available)} ${it.unit} in stock" else if (it.isInStock) "In stock" else "Out of stock",
+                    stockLabel(it.available, it.unit, it.isInStock, trackQuantity),
                 ).joinToString(" · "))
             },
             typeLabel = "Type an outside part instead",
@@ -172,3 +172,10 @@ private fun CataloguePicker(title: String, items: List<CatalogueItem>, typeLabel
         GmButton(typeLabel, onClick = { onPick(null) }, variant = ButtonVariant.Ghost, fullWidth = true)
     }
 }
+
+/**
+ * A part's stock in a picker: "3 nos in stock" when the garage counts stock, else only "In stock" or "Out of stock",
+ * never a number ([available] is "0" then).
+ */
+internal fun stockLabel(available: String, unit: String, inStock: Boolean, trackQuantity: Boolean): String =
+    if (trackQuantity) "${formatQuantity(available)} $unit in stock" else if (inStock) "In stock" else "Out of stock"
