@@ -10,6 +10,8 @@ import androidx.annotation.RequiresApi
 import com.carvolf.carvolfbms.shared.auth.SessionStore
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import java.io.IOException
+import java.security.GeneralSecurityException
 import java.security.KeyFactory
 import java.security.KeyPairGenerator
 import java.security.KeyStore
@@ -217,8 +219,18 @@ class KeystoreSessionStore(context: Context) : SessionStore {
         }.generateKeyPair()
     }
 
+    /**
+     * Best effort. A key left behind is harmless: every caller also discards the token sealed with it, and
+     * [createBioKey] replaces the alias anyway.
+     */
     private fun deleteBioKey() {
-        runCatching { keyStore().deleteEntry(BIO_KEY_ALIAS) }
+        try {
+            keyStore().deleteEntry(BIO_KEY_ALIAS)
+        } catch (_: GeneralSecurityException) {
+            // Keystore unavailable or the entry is already gone.
+        } catch (_: IOException) {
+            // Loading the keystore failed.
+        }
     }
 
     private fun savePlain(token: String) {
