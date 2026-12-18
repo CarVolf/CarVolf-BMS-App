@@ -86,7 +86,14 @@ class AndroidBiometricLock(
         suspendCancellableCoroutine<PromptResult> { continuation ->
             val cancel = CancellationSignal()
             // A cancellation handler must never throw: an exception here crashes the app, not just the prompt.
-            continuation.invokeOnCancellation { runCatching { cancel.cancel() } }
+            // cancel() runs the framework's cancel listener, which can only fail with a runtime exception.
+            continuation.invokeOnCancellation {
+                try {
+                    cancel.cancel()
+                } catch (_: RuntimeException) {
+                    // The prompt is going away anyway; nothing left to cancel.
+                }
+            }
             val prompt = BiometricPrompt.Builder(activity)
                 .setTitle(title)
                 .apply { if (subtitle != null) setSubtitle(subtitle) }
