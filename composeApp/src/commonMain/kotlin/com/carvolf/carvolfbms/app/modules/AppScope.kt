@@ -2,7 +2,6 @@ package com.carvolf.carvolfbms.app.modules
 
 import com.carvolf.carvolfbms.app.modules.dashboard.DashboardModule
 import com.carvolf.carvolfbms.app.modules.inventory.InventoryModule
-import com.carvolf.carvolfbms.app.modules.payments.PaymentsModule
 import com.carvolf.carvolfbms.shared.api.Access
 import com.carvolf.carvolfbms.shared.api.Right
 
@@ -24,13 +23,16 @@ class ScopedModule(
 }
 
 /**
- * What this release of the app ships: the bottom-navigation modules ([DASHBOARD], [PAYMENTS], [INVENTORY]) plus
- * Job Cards and Profile, with Gate Pass reached from Profile. Personal settings use the shared preferences screen.
+ * What this release of the app ships: the bottom-navigation modules ([DASHBOARD], [INVENTORY]) plus Vehicles,
+ * Job Cards and Profile (Payments left the app on 18 Dec 2026), with Gate Pass reached from Profile. Personal settings use the shared preferences screen.
  * Every other module in
  * [ModuleRegistry] stays in the code but is hidden from signed-in people; debug builds still list them in demo
  * mode. Profile is never gated.
  */
 object AppScope {
+    /** Web module key for vehicles: the Vehicles tab (vehicles/view, as the web's Vehicles list). */
+    const val VEHICLES = "vehicles"
+
     /** Web module key for job cards: the Job Cards tab. */
     const val JOB_CARDS = "job_sheets"
 
@@ -42,11 +44,10 @@ object AppScope {
 
     /** Overview only: 02.2 and 02.3 are sample data with no web page behind them yet. */
     val DASHBOARD = ScopedModule(DashboardModule, key = "dashboard", screenIds = setOf("02.1"))
-    val PAYMENTS = ScopedModule(PaymentsModule, key = "payments")
     /** Opens on the Parts Catalogue, as the web's Inventory; the 13.1 stock dashboard has no web page yet. */
     val INVENTORY = ScopedModule(InventoryModule, key = "inventory", screenIds = setOf("13.2"))
     /** Every shipped module, in design order. */
-    val modules: List<ScopedModule> = listOf(DASHBOARD, INVENTORY, PAYMENTS)
+    val modules: List<ScopedModule> = listOf(DASHBOARD, INVENTORY)
 
     private val byScreen: Map<String, ScopedModule> by lazy {
         modules.flatMap { m -> m.screens.map { it.id to m } }.toMap()
@@ -72,6 +73,8 @@ object AppScope {
     fun canCreateEstimate(access: Access): Boolean = access.can(ESTIMATES) && access.can(ESTIMATES, Right.Create)
 
     /** Create Counter Sale: invoices create, plus view for its catalogue (the web's /invoices/new). */
+    fun canCreatePart(access: Access): Boolean = access.can(INVENTORY.key) && access.can(INVENTORY.key, Right.Create)
+
     fun canCreateInvoice(access: Access): Boolean = access.can(INVOICES) && access.can(INVOICES, Right.Create)
 
     /** Whether [access] lets this person use the GP Scanner and release vehicles at the gate. */

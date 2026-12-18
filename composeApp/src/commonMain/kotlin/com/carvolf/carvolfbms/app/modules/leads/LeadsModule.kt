@@ -30,6 +30,8 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmButton
 import com.carvolf.carvolfbms.app.ghostm.components.GmCard
 import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
 import com.carvolf.carvolfbms.app.ghostm.components.GmEmptyState
+import com.carvolf.carvolfbms.app.ghostm.components.GmFab
+import com.carvolf.carvolfbms.app.ghostm.components.GmFormSheet
 import com.carvolf.carvolfbms.app.ghostm.components.GmFieldGroup
 import com.carvolf.carvolfbms.app.ghostm.components.GmFilterChip
 import com.carvolf.carvolfbms.app.ghostm.components.GmIconButton
@@ -62,7 +64,7 @@ val LeadsModule = Module(
     listOf(
         ScreenDef("03.1", "Lead List") { LeadListScreen() },
         ScreenDef("03.2", "Lead Details") { LeadDetailsScreen() },
-        ScreenDef("03.3", "Add New Lead") { AddLeadScreen() },
+        ScreenDef("03.3", "Add New Lead") { LeadListScreen(startAdding = true) },
     ),
 )
 
@@ -84,14 +86,15 @@ private val leads = listOf(
 )
 
 @Composable
-private fun LeadListScreen() {
+private fun LeadListScreen(startAdding: Boolean = false) {
     val nav = LocalModuleNav.current
     val search = rememberTextFieldState()
     var filter by rememberSaveable { mutableStateOf<String?>(null) }
-    GmPage(topBar = {
+    var adding by rememberSaveable { mutableStateOf(startAdding) }
+    if (adding) AddLeadSheet(onDismiss = { adding = false })
+    GmPage(floatingActionButton = { GmFab("Add lead", onClick = { adding = true }) }, topBar = {
         GmTopBar("Leads", onBack = nav::back, actions = {
             GmIconButton(GmIcons.SlidersHorizontal, "Filters", onClick = {})
-            GmIconButton(GmIcons.Plus, "Add lead", onClick = { nav.open("03.3") })
         })
     }) {
         // Search and filters stay put; below them either the scrolling list or, full height, the empty state.
@@ -110,7 +113,7 @@ private fun LeadListScreen() {
             val shown = leads.filter { (filter == null || it.status == filter) && (query.isEmpty() || it.name.contains(query, ignoreCase = true)) }
             if (shown.isEmpty()) {
                 GmEmptyState("No leads match this search or filter.", title = "No Leads")
-            } else GmPageColumn {
+            } else GmPageColumn(fabClearance = true) {
                 GmCard(contentPadding = false) {
                     shown.forEachIndexed { i, lead ->
                         if (i > 0) GmDivider()
@@ -178,22 +181,19 @@ private val SOURCES = listOf("Website Inquiry", "Google Ads", "Referral", "Walk-
 private val VEHICLES = listOf("Hyundai Creta (2024)", "Maruti Swift (2023)", "Tata Nexon (2024)", "Honda City (2022)").map { GmOption(it, it) }
 
 @Composable
-private fun AddLeadScreen() {
-    val nav = LocalModuleNav.current
+private fun AddLeadSheet(onDismiss: () -> Unit) {
     val name = rememberTextFieldState()
     val phone = rememberTextFieldState()
     val email = rememberTextFieldState()
     val notes = rememberTextFieldState()
     var source by rememberSaveable { mutableStateOf<String?>(null) }
     var vehicle by rememberSaveable { mutableStateOf<String?>(null) }
-    GmPage(
-        topBar = { GmTopBar("Add New Lead", onBack = nav::back) },
-        bottomBar = {
-            GmActionBar {
-                GmButton("Cancel", onClick = nav::back, variant = ButtonVariant.Outline, size = ButtonSize.Large, modifier = Modifier.weight(1f))
-                GmButton("Save Lead", onClick = nav::back, size = ButtonSize.Large, modifier = Modifier.weight(1f))
-            }
-        },
+    val entered = name.text.isNotBlank() || phone.text.isNotBlank() || email.text.isNotBlank() || notes.text.isNotBlank()
+    GmFormSheet(
+        "Add New Lead",
+        onDismiss = onDismiss,
+        unsaved = if (entered) "lead" else null,
+        actions = { GmButton("Save Lead", onClick = onDismiss, size = ButtonSize.Large, modifier = Modifier.weight(1f)) },
     ) {
         GmPageColumn(maxWidth = GmLayout.formMaxWidth) {
             GmFieldGroup {

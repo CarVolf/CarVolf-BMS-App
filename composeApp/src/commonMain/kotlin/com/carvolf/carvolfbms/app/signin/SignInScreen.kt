@@ -20,6 +20,9 @@ import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.layout.size
+import com.carvolf.carvolfbms.app.ghostm.tokens.GmIconSize
+import androidx.compose.material3.Icon
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -53,6 +56,7 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmPasswordField
 import com.carvolf.carvolfbms.app.ghostm.components.GmTextField
 import com.carvolf.carvolfbms.app.ghostm.components.DigitsOnly
 import com.carvolf.carvolfbms.app.ghostm.components.FieldKind
+import com.carvolf.carvolfbms.app.ghostm.tokens.GmControlSize
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmLayout
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
@@ -117,7 +121,7 @@ fun SignInScreen(viewModel: SignInViewModel = koinViewModel(), onExploreDemo: ((
                     )
                 )
                 Column(
-                    Modifier.align(Alignment.BottomStart).padding(horizontal = GmSpacing.sm, vertical = GmSpacing.sm),
+                    Modifier.align(Alignment.BottomStart).padding(GmSpacing.page),
                     verticalArrangement = Arrangement.spacedBy(GmSpacing.sm),
                 ) {
                     Text("TRUST  •  EXPERTISE  •  TECHNOLOGY", style = GmType.overline, color = colors.textSecondary)
@@ -131,12 +135,12 @@ fun SignInScreen(viewModel: SignInViewModel = koinViewModel(), onExploreDemo: ((
                         size = ButtonSize.Medium,
                     )
                     Text("CarVolf BMS", style = GmType.h4, color = colors.textPrimary,
-                        modifier = Modifier.align(Alignment.TopStart).padding(start = GmSpacing.sm, top = GmSpacing.sm))
+                        modifier = Modifier.align(Alignment.TopStart).padding(start = GmSpacing.sm + GmControlSize.md + GmSpacing.md, top = GmSpacing.lg))
                 }
             }
 
             Column(
-                Modifier.padding(horizontal = GmSpacing.sm, vertical = GmSpacing.sm)
+                Modifier.padding(horizontal = GmSpacing.page, vertical = GmSpacing.xxl)
                     .widthIn(max = GmLayout.formMaxWidth).fillMaxWidth(),
             ) {
                 Text(pageTitle, style = GmType.h1, color = colors.textPrimary, modifier = Modifier.semantics { heading() })
@@ -236,7 +240,7 @@ private fun PasswordStrength(password: String) {
     val colors = GmTheme.colors
     val strong = password.length >= 12 && password.any(Char::isUpperCase) &&
         password.any(Char::isDigit) && password.any { !it.isLetterOrDigit() }
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
         repeat(4) { index ->
             Spacer(
                 Modifier.weight(1f).height(3.dp)
@@ -255,7 +259,7 @@ private fun PasswordStrength(password: String) {
 private fun RequirementLine(label: String, met: Boolean) {
     val colors = GmTheme.colors
     Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.xs), verticalAlignment = Alignment.CenterVertically) {
-        Text(if (met) "✓" else "○", style = GmType.label, color = if (met) colors.success else colors.textMuted)
+        Icon(if (met) GmIcons.CircleCheck else GmIcons.Circle, contentDescription = null, tint = if (met) colors.success else colors.textMuted, modifier = Modifier.size(GmIconSize.sm))
         Text(label, style = GmType.caption, color = colors.textMuted)
     }
 }

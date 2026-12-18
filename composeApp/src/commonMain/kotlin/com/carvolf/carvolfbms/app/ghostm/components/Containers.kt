@@ -19,6 +19,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -81,13 +82,13 @@ fun GmCard(
                     top = if (title != null) (if (contentPadding) GmSpacing.md else GmSpacing.sm) else if (contentPadding) pad else 0.dp,
                     bottom = if (contentPadding) pad else 0.dp,
                 ),
-                verticalArrangement = Arrangement.spacedBy(GmSpacing.md),
+                verticalArrangement = Arrangement.spacedBy(if (compact) GmSpacing.sm else GmSpacing.md),
                 content = content,
             )
             if (footer != null) {
                 GmDivider()
                 Row(
-                    Modifier.fillMaxWidth().background(colors.muted.copy(alpha = 0.5f)).padding(pad),
+                    Modifier.fillMaxWidth().background(colors.muted.copy(alpha = 0.5f)).padding(horizontal = pad, vertical = GmSpacing.md),
                     horizontalArrangement = Arrangement.spacedBy(GmSpacing.control, Alignment.End),
                     verticalAlignment = Alignment.CenterVertically,
                     content = footer,
@@ -104,11 +105,20 @@ fun GmCard(
 }
 
 /** A hairline between rows and sections. [inset] indents it to line up with row text. */
+/**
+ * Exactly one physical pixel tall, for lines. [GmStroke.hairline] (Dp.Hairline) means one pixel only as a border
+ * width; used as a height it is 0dp and the line disappears.
+ */
+internal fun Modifier.hairlineHeight(): Modifier = layout { measurable, constraints ->
+    val placeable = measurable.measure(constraints.copy(minHeight = 1, maxHeight = 1))
+    layout(placeable.width, 1) { placeable.place(0, 0) }
+}
+
 @Composable
 fun GmDivider(modifier: Modifier = Modifier, inset: Boolean = false) {
     Box(
         modifier.fillMaxWidth().padding(start = if (inset) GmSpacing.rowHorizontal else 0.dp)
-            .height(GmStroke.hairline).background(GmTheme.colors.border),
+            .hairlineHeight().background(GmTheme.colors.border),
     )
 }
 
@@ -225,9 +235,9 @@ fun GmStatCard(
 fun GmStatGrid(modifier: Modifier = Modifier, columns: Int? = null, content: List<@Composable (Modifier) -> Unit>) {
     BoxWithConstraints(modifier.fillMaxWidth()) {
         val perRow = columns ?: if (maxWidth >= GmLayout.compact) 4 else 2
-        Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
+        Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.stack)) {
             content.chunked(perRow).forEach { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.stack)) {
                     row.forEach { it(Modifier.weight(1f)) }
                     repeat(perRow - row.size) { Box(Modifier.weight(1f)) }
                 }
@@ -253,7 +263,7 @@ fun GmSection(title: String, modifier: Modifier = Modifier, description: String?
 @Composable
 fun GmInset(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     Column(
-        modifier.fillMaxWidth().background(GmTheme.colors.muted, GmRadius.controlShape).padding(GmSpacing.md),
+        modifier.fillMaxWidth().background(GmTheme.colors.muted, GmRadius.controlShape).padding(GmSpacing.cardCompact),
         verticalArrangement = Arrangement.spacedBy(GmSpacing.xs),
         content = content,
     )

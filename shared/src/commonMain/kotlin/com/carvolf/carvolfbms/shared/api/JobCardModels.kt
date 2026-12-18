@@ -67,7 +67,6 @@ data class JobInfo(
     val jobNumber: String,
     val complaint: String? = null,
     val odometerIn: Int? = null,
-    val fuelIn: String? = null,
     val checkedInAt: String? = null,
     val advisor: String? = null,
 )
@@ -103,7 +102,7 @@ data class JobLine(
     val description: String,
     val partNumber: String? = null,
     val quantity: String,
-    val unit: String,
+    val unit: String = "nos",
     val availability: String? = null,
 )
 
@@ -126,7 +125,88 @@ data class JobCardActions(
     val resume: Boolean = false,
     val complete: Boolean = false,
     val updateTasks: Boolean = false,
+    /** Add requested services and add or remove service, part, labour and other-charge lines (an open job card). */
+    val editLines: Boolean = false,
+    /** Add or remove inspection points (any job card not closed or locked). */
+    val inspect: Boolean = false,
 )
 
 @Serializable
 internal data class TaskStatusBody(val status: String)
+
+@Serializable
+internal data class RequestBody(val text: String)
+
+/** A part a catalogue service brings onto the job card. [unitPrice] paise before GST, [taxRate] basis points. */
+@Serializable
+data class ServicePart(
+    val partId: String,
+    val name: String,
+    val partNumber: String? = null,
+    val unit: String = "nos",
+    val quantity: String = "1",
+    val unitPrice: Long,
+    val taxRate: Int,
+    val available: String = "0",
+)
+
+@Serializable
+data class JobCardRef(val id: String, val number: String)
+
+/**
+ * GET /api/v1/options/job-card-lines: what the line picker offers at one branch, cut to the parts that fit the car.
+ * [servicesEnabled] false: the garage adds work as labour, and service lines are refused.
+ */
+@Serializable
+data class JobCardLineOptions(
+    val jobCard: JobCardRef? = null,
+    val servicesEnabled: Boolean = true,
+    val services: List<CatalogueService> = emptyList(),
+    val parts: List<CataloguePart> = emptyList(),
+    val chargeKinds: List<Choice> = emptyList(),
+    val gstRates: List<Int> = GST_RATES,
+)
+
+@Serializable
+data class ServicePartBody(val partId: String, val quantity: String)
+
+/**
+ * POST /api/v1/job-cards/{id}/lines, the web's addLineSchema. Money is rupee text, [taxRate] basis-point text.
+ * Fields a kind doesn't use stay null and aren't sent. Build one with [service], [inventoryPart], [outsidePart]
+ * or [charge] so each kind carries exactly the fields the server expects.
+ */
+@Serializable
+data class AddLineBody(
+    val kind: String,
+    val garageServiceId: String? = null,
+    val partId: String? = null,
+    val description: String? = null,
+    val quantity: String? = null,
+    val unitPrice: String,
+    val discount: String,
+    val taxRate: String? = null,
+    val parts: List<ServicePartBody>? = null,
+) {
+    companion object {
+        fun service(garageServiceId: String, quantity: String, unitPrice: String, discount: String, parts: List<ServicePartBody>) =
+            AddLineBody(kind = "service", garageServiceId = garageServiceId, quantity = quantity.trim(), unitPrice = unitPrice.trim(), discount = discount.trim(), parts = parts)
+
+        /** From inventory: reserves stock now. The server takes the name and GST rate from the catalogue. */
+        fun inventoryPart(partId: String, quantity: String, unitPrice: String, discount: String) =
+            AddLineBody(kind = "part", partId = partId, quantity = quantity.trim(), unitPrice = unitPrice.trim(), discount = discount.trim())
+
+        /** Bought outside, typed by name: billed, never taken from stock. */
+        fun outsidePart(description: String, quantity: String, unitPrice: String, discount: String, taxRate: String) =
+            AddLineBody(kind = "part", partId = "", description = description.trim(), quantity = quantity.trim(), unitPrice = unitPrice.trim(), discount = discount.trim(), taxRate = taxRate)
+
+        /** [kind]: labour or other. One price for the job. */
+        fun charge(kind: String, description: String, unitPrice: String, discount: String, taxRate: String) =
+            AddLineBody(kind = kind, description = description.trim(), unitPrice = unitPrice.trim(), discount = discount.trim(), taxRate = taxRate)
+    }
+}
+
+/** A photo ready to upload: JPEG bytes, already scaled down on the phone. */
+class PhotoUpload(val bytes: ByteArray, val fileName: String = "inspection.jpg", val contentType: String = "image/jpeg")
+
+/** An inspection point's condition, as the web's: ok, attention or issue. */
+val INSPECTION_RESULTS: List<String> = listOf("ok", "attention", "issue")

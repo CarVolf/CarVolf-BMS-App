@@ -24,6 +24,8 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmAlert
 import com.carvolf.carvolfbms.app.ghostm.components.GmButton
 import com.carvolf.carvolfbms.app.ghostm.components.GmCard
 import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
+import com.carvolf.carvolfbms.app.ghostm.components.GmFab
+import com.carvolf.carvolfbms.app.ghostm.components.GmFormSheet
 import com.carvolf.carvolfbms.app.ghostm.components.GmFieldGroup
 import com.carvolf.carvolfbms.app.ghostm.components.GmIconButton
 import com.carvolf.carvolfbms.app.ghostm.components.GmKeyValue
@@ -53,7 +55,7 @@ val EstimatesModule = Module(
     listOf(
         ScreenDef("09.1", "Estimate Dashboard") { EstimateDashboardScreen() },
         ScreenDef("09.2", "Estimate Details") { EstimateDetailsScreen() },
-        ScreenDef("09.3", "Estimate Create Form") { EstimateCreateScreen() },
+        ScreenDef("09.3", "Estimate Create Form") { EstimateDashboardScreen(startCreating = true) },
     ),
 )
 
@@ -79,16 +81,16 @@ private val estimates = listOf(
 )
 
 @Composable
-private fun EstimateDashboardScreen() {
+private fun EstimateDashboardScreen(startCreating: Boolean = false) {
     val nav = LocalModuleNav.current
     val colors = GmTheme.colors
     val search = rememberTextFieldState()
-    GmPage(topBar = {
-        GmTopBar("Estimates", onBack = nav::back, subtitle = "Manage and track customer quotes", actions = {
-            GmIconButton(GmIcons.Plus, "New estimate", onClick = { nav.open("09.3") })
-        })
+    var creating by rememberSaveable { mutableStateOf(startCreating) }
+    if (creating) EstimateFormSheet("New Estimate", "Create a new quote for customer approval", onDismiss = { creating = false })
+    GmPage(floatingActionButton = { GmFab("New estimate", onClick = { creating = true }) }, topBar = {
+        GmTopBar("Estimates", onBack = nav::back, subtitle = "Manage and track customer quotes")
     }) {
-        GmPageColumn {
+        GmPageColumn(fabClearance = true) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
                 GmSearchField(search, "Search estimates…", Modifier.weight(1f))
                 GmIconButton(GmIcons.SlidersHorizontal, "Filters", onClick = {})
@@ -139,11 +141,13 @@ private val lineItems = listOf(
 private fun EstimateDetailsScreen() {
     val nav = LocalModuleNav.current
     val colors = GmTheme.colors
+    var editing by rememberSaveable { mutableStateOf(false) }
+    if (editing) EstimateFormSheet("Edit Estimate", "EST-2024-0189 · Hyundai Creta", onDismiss = { editing = false })
     GmPage(
         topBar = { GmTopBar("EST-2024-0189", onBack = nav::back, subtitle = "Hyundai Creta · Anjali Gupta", monoTitle = true) },
         bottomBar = {
             GmActionBar {
-                GmButton("Edit Estimate", onClick = { nav.open("09.3") }, variant = ButtonVariant.Outline, size = ButtonSize.Large, modifier = Modifier.weight(1f))
+                GmButton("Edit Estimate", onClick = { editing = true }, variant = ButtonVariant.Outline, size = ButtonSize.Large, modifier = Modifier.weight(1f))
                 GmButton("Convert to WO", onClick = { nav.open("10.2") }, size = ButtonSize.Large, modifier = Modifier.weight(1f))
             }
         },
@@ -180,8 +184,7 @@ private val CUSTOMERS = listOf("Anjali Gupta (+91 98765 43210)", "Vikram Singh (
 private val VEHICLES = listOf("Hyundai Creta (MH-12-CD-5678)", "Maruti Swift (MH-02-AB-1234)").map { GmOption(it, it) }
 
 @Composable
-private fun EstimateCreateScreen() {
-    val nav = LocalModuleNav.current
+private fun EstimateFormSheet(title: String, subtitle: String, onDismiss: () -> Unit) {
     val itemName = rememberTextFieldState("Brake Pad Replacement")
     val rate = rememberTextFieldState("3200")
     val quantity = rememberTextFieldState("1")
@@ -189,13 +192,13 @@ private fun EstimateCreateScreen() {
     val discount = rememberTextFieldState("10")
     var customer by rememberSaveable { mutableStateOf<String?>(CUSTOMERS.first().value) }
     var vehicle by rememberSaveable { mutableStateOf<String?>(VEHICLES.first().value) }
-    GmPage(
-        topBar = { GmTopBar("New Estimate", onBack = nav::back, subtitle = "Create a new quote for customer approval") },
-        bottomBar = {
-            GmActionBar {
-                GmButton("Save Draft", onClick = nav::back, variant = ButtonVariant.Outline, size = ButtonSize.Large, modifier = Modifier.weight(1f))
-                GmButton("Send to Customer", onClick = nav::back, size = ButtonSize.Large, modifier = Modifier.weight(1f))
-            }
+    GmFormSheet(
+        title,
+        onDismiss = onDismiss,
+        subtitle = subtitle,
+        actions = {
+            GmButton("Save Draft", onClick = onDismiss, variant = ButtonVariant.Outline, size = ButtonSize.Large, modifier = Modifier.weight(1f))
+            GmButton("Send to Customer", onClick = onDismiss, size = ButtonSize.Large, modifier = Modifier.weight(1f))
         },
     ) {
         GmPageColumn(maxWidth = GmLayout.formMaxWidth) {

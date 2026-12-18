@@ -18,7 +18,7 @@ Everything lives in `composeApp/src/commonMain/.../app/ghostm` and is shared by 
 | `tokens/Colors.kt` | `GmColors` (light and dark), status `Tone`s |
 | `tokens/Typography.kt` | `GmType` scale |
 | `tokens/Dimens.kt` | `GmSpacing`, `GmRadius`, `GmStroke`, `GmControlSize`, `GmIconSize`, `GmElevation`, `GmMotion`, `GmLayout` |
-| `tokens/LogoVector.kt` | The wordmark (generated from the web's SVG; regenerate, never hand-edit) |
+| `tokens/LogoVector.kt` | The CarVolf Garage wordmark (generated from `design/splash-logo.svg`, like the splash; regenerate, never hand-edit) |
 | `Theme.kt` | `GhostMTheme`, `GmTheme.colors`; derives the Material 3 theme from the tokens |
 | `Icons.kt` | `GmIcons` (Lucide paths) |
 | `components/` | The `Gm*` components |
@@ -28,16 +28,18 @@ Domain mappings that use the system stay outside it: `app/ui/Status.kt` (job and
 
 ## Rules
 
-1. **Screens use `Gm*` components only.** No `Button`, `OutlinedTextField`, `Card`, `TabRow`, `AlertDialog` or `NavigationBar` from Material in a screen. Material is the engine inside the components; the theme is derived from our tokens so pieces we use directly (pull to refresh, the date picker, bottom sheets) still match.
-2. **No raw values in screens.** Colours come from `GmTheme.colors`, text styles from `GmType`, sizes from `GmSpacing` / `GmRadius` / `GmControlSize` / `GmIconSize`. Use `GmSpacing.sm` (8dp) for all screen-level margins and padding; semantic screen-padding tokens also resolve to 8dp. Only GhostM components may use different internal insets when their component spec requires them. No hex or raw dp padding in a feature file.
+1. **Screens use `Gm*` components only.** No `Button`, `OutlinedTextField`, `Card`, `TabRow`, `AlertDialog` or `NavigationBar` from Material in a screen. Material is the engine inside the components; the theme is derived from our tokens so pieces we use directly (pull to refresh, bottom sheets) still match.
+2. **No raw values in screens.** Colours come from `GmTheme.colors`, text styles from `GmType`, sizes from `GmSpacing` / `GmRadius` / `GmControlSize` / `GmIconSize`. Margins and padding come from `GmSpacing`'s role tokens (`page`, `section`, `stack`, `card`, `rowHorizontal`, `field`, `sheet`…), which carry Android's Material 3 values for phones (see Spacing below). Use the raw scale (`xs`…`huge`) only for small gaps inside a block. No hex or raw dp padding in a feature file.
 3. **Blue for one thing.** One `Primary` button per screen or section; everything else `Outline` or `Ghost`.
 4. **Borders first.** Cards and bars have hairlines, not shadows. Shadows only on menus, dialogs and sheets.
-5. **Never fully rounded.** Radio buttons are the only circles; avatars, badges, switches and chips are 6dp rectangles.
+5. **Never fully rounded.** Radio buttons and the bottom navigation's raised current-tab circle are the only circles; avatars, badges, switches and chips are 6dp rectangles.
 6. **Colour is never the only signal.** Every status badge has a label; every alert has an icon and words.
 7. **Status labels and tones come from `Status.kt`**, which mirrors the web's `status.ts`. Never pick a tone inline.
 8. **Logo only through `BrandLogo`.**
 9. **Before adding a component**, check the showcase and this file. If one is close, add a parameter. A new component goes in `components/`, takes data and callbacks (no view models, no API types), and is added to the showcase in the same change.
 10. **No one-off abstractions.** A component exists because two screens need it.
+11. **Icons are Lucide, always.** Only `GmIcons` (Lucide path data); never `Icons.*` from Material, a drawable, or a symbol typed as text (✓, ○, →). A missing icon is copied from lucide.dev into `GmIcons`. Don't use a Material component that draws its own icons (its date picker, search bar, dropdown arrow): build the GhostM one.
+12. **Creating opens a sheet.** Every create or add flow (job card, estimate, counter sale, part, lead, vehicle…) is a `GmFormSheet` over the screen it was started from, never a screen of its own. Short pickers and one-field forms are a `GmBottomSheet`. A create sheet's view models are scoped to it (`CreateSheetScope`), so each New starts empty.
 
 ## Tokens
 
@@ -99,13 +101,13 @@ H5 and H6 are not defined: a phone screen has no use for six heading levels, and
 
 | Token | Values |
 | --- | --- |
-| `GmSpacing` | Screen margin and padding use the 8dp `sm` token by default. Semantic padding tokens `page`, `section`, `card`, `cardCompact`, `rowHorizontal`, `rowVertical`, and `field` all resolve to 8dp. Use `xs 4`, `md 12`, `lg 16`, `xl 20`, `xxl 24`, `xxxl 32`, and `huge 48` for component sizing and spacing where needed; `label`, `control`, and `inline` resolve to 8dp. |
+| `GmSpacing` | A 4dp grid: `xxs 2`, `xs 4`, `sm 8`, `md 12`, `lg 16`, `xl 20`, `xxl 24`, `xxxl 32`, `huge 48`. Role tokens, with Android's Material 3 values for phones: `page 16` (screen margin), `section 16` (between blocks of a screen), `stack 8` (between cards in a list or grid), `card 16` / `cardCompact 12` (inside cards), `rowHorizontal 16` / `rowVertical 12` (list rows and table cells), `field 16` (between fields), `label 4` (label to its field), `fieldInset 16` (inside fields and selects), `sheet 16` / `sheetBottom 24` (sheets), `dialog 24` (inside dialogs), `control 8` (between buttons), `inline 8` (icon to text). |
 | `GmRadius` | `xs 4` (checkbox, thumb), `control 6` (every control), `card 16` (cards, dialogs, sheets), `surface 20` |
 | `GmStroke` | `hairline` (1px), `default 1dp`, `focus 2dp`, `focusHalo 3dp` |
 | `GmControlSize` | `xs 28`, `sm 32`, `md 40`, `lg 48`; every touch target is at least 48dp |
 | `GmCardSize` | `stat 96` | minimum height for consistent stat cards |
 | `GmIconSize` | `xs 14`, `sm 16`, `md 20`, `lg 24`, `xl 40` |
-| `GmElevation` | `none`, `overlay 6dp` (menus), `modal 12dp` (dialogs, sheets) |
+| `GmElevation` | `none`, `overlay 6dp` (menus), `floating 6dp` (FAB), `modal 12dp` (dialogs, sheets) |
 | `GmMotion` | `fast 120ms` (press, colour), `medium 180ms` (tabs, switch), `slow 200ms` (overlays, sliding highlight), `chart 900ms` (bars grow in, `chartDelay 80` + `chartStagger 60` per bar); easings `easeOut` (standard), `easeExit`, `easeEmphasized` |
 | `GmLayout` | `compact 600dp`, `expanded 840dp`, `contentMaxWidth 840`, `formMaxWidth 560`, `dialogMaxWidth 480` |
 
@@ -116,6 +118,7 @@ Z-order needs no tokens in Compose: dialogs, sheets, menus and toasts are window
 | Component | Ghost-UI | Key parameters |
 | --- | --- | --- |
 | `GmButton` | `.cn-button` | `variant` (Primary, Outline, Secondary, Ghost, Destructive, Link), `size` (Small 32, Medium 40, Large 48), `leadingIcon`, `trailingIcon`, `loading`, `enabled`, `fullWidth` |
+| `GmFab` | Material FAB, card-rounded | `contentDescription` (required, names what it creates: "New job card"), `onClick`, `icon` (default plus). 56dp, blue, bottom end: pass to `GmPage(floatingActionButton = …)`, or in a `Box` align it `BottomEnd` with `GmSpacing.page` padding and pad the list's end with `GmFabClearance` (`GmPageColumn(fabClearance = true)`). The only way to start a new record from a list; never a plus in the top bar. The Dashboard's `GmFab("Create")` opens a Create sheet listing what the person may create (job card, estimate, counter sale) |
 | `GmIconButton` | `size-icon*` | `icon`, `contentDescription` (required), `variant`, `size` |
 | `GmButtonRow` | dialog footer | Buttons right-aligned, primary last |
 | `GmFormField` | `.cn-field` | `label`, `required`, `optional`, `description`, `helper`, `error`, and the control |
@@ -123,7 +126,7 @@ Z-order needs no tokens in Compose: dialogs, sheets, menus and toasts are window
 | `GmPasswordField` | `.cn-input` + show/hide | `state`, Show/Hide button built in |
 | `GmSearchField` | input group | magnifier, clear button, Search key |
 | `GmSelectField` | `.cn-select-*` | `options: List<GmOption>`, `selected`, `onSelect`; popup list with a check on the current value |
-| `GmDateField` | date picker | `LocalDate`, shown as "12 Jan 2027" |
+| `GmDateField` | date picker | `LocalDate`, shown as "12 Jan 2027"; picked in a GhostM calendar dialog (a month at a time with Lucide chevrons, Sunday first, picked day filled blue, today ringed), not Material's date picker, whose arrows are Material icons |
 | `GmCheckbox`, `GmRadioGroup`, `GmSwitch` | `.cn-checkbox`, `.cn-radio-group-item`, `.cn-switch` | whole row is the target; `description`, `error`, `enabled` |
 | `GmFieldGroup` | `.cn-field-group` | fields 20dp apart |
 | `GmTabs` | `.cn-tabs-*` | `style` Underline (sections) or Segmented (views of one list), `GmTab(label, count)` |
@@ -131,11 +134,14 @@ Z-order needs no tokens in Compose: dialogs, sheets, menus and toasts are window
 | `GmAppBar` | phone header in `app-shell.tsx` | not used by the app now (bottom navigation instead). Matte bar: menu button (`onMenu`), white wordmark, `actions` (`GmAppBarButton`); pads for the status bar |
 | `GmNavDrawer` | `mobile-nav.tsx` sheet + `sidebar-nav.tsx` | not used by the app now. Side menu around the content: `state`, `groups: List<GmMenuGroup>` of `GmMenuEntry(key, label, icon)`, `selectedKey`, `onSelect`, `context` (garage · branch), `gesturesEnabled`, `footer`; Back closes it |
 | `GmMenuRow` | `nav-link.tsx` | a 40dp menu row, blue fill when `selected`; for a drawer `footer` |
-| `GmBottomNav` | `bottom-nav.tsx` | `GmNavItem(label, icon)`. The app's top-level navigation (two to five tabs). Floating pill bar; the current tab's icon rises into a circle wrapped by a notch in the bar, which slides to the picked tab (design: Navigation Bar.svg). Its round ends are the one exception to "nothing fully rounded" |
-| `GmMenu`, `GmMenuItem`, `GmOverflowMenu` | `.cn-dropdown-menu-*` | `destructive` items, icons |
+| `GmBottomNav` | `bottom-nav.tsx` | `GmNavItem(label, icon)`. The app's top-level navigation (two to five tabs). Full-width bar with 16dp top corners (`GmRadius.card`) and no shadow (only its hairline); the raised circle has a thin soft shadow (3dp, about 5% black) that sits under the bar, flush on the phone's navigation area, which it fills in its own colour. Tab pages run behind it (`GmPage(drawBehindBottomBar = true)`), so it is see-through around its corners and notch; scrolling screens keep `LocalGmBottomBarClearance` clear at their end (`GmPageColumn`, the FAB and toasts do it themselves, sheets reset it to 0). The current tab's icon rises into a circle wrapped by a notch in the bar, which slides to the picked tab, and only the current tab shows its label; the circle moves on a no-bounce spring, its icon cross-fades and the tabs' icons and label fade in step with it (design: Navigation Bar.svg) |
+| `GmMenu`, `GmMenuItem`, `GmOverflowMenu`, `GmMenuHeader`, `GmMenuDivider` | `.cn-dropdown-menu-*` | Material 3 measures: 200–280dp wide (`GmLayout.menuMinWidth`/`menuMaxWidth`), 4dp below what opened it, 48dp items with 12dp sides; `destructive` items, icons; `GmMenuHeader(title, subtitle)` says what the menu is about (the account menu); `GmMenuDivider` separates groups with 8dp around the line |
 | `GmFilterChip` | FilterChips | `selected`, `count` |
 | `GmCard` | `.cn-card` | `title`, `description`, `headerAction`, `footer`, `compact`, `onClick`, `contentPadding` |
 | `GmListRow` | `.cn-item` | `title`, `description`, `meta` (`metaIsError`), `leading`, `trailing`, `titleTrailing`, `showChevron`, `onClick` |
+| `GmVehicleCard` | — | `model`, `registration`, `makeYear`, `facts` (up to three: Last Service, Fuel Type, Mileage), `status` slot, `image` (car glyph on muted until vehicles have photos), `showImage`, `onClick` |
+| `GmCustomerCard` | — | `name`, `tier` slot, `vehicles`, `lastVisit`, `phone`, `email`, `address` (null lines left out), `onClick` |
+| `GmServiceCard` | — | `jobNumber`, `title`, `registration`, `status` slot, `facts` two to a row (null values left out), `timeValue` + `progress` (time to completion over a bar), `overdue` (red), `onClick`. Lists show one card per item, `GmSpacing.stack` apart |
 | `GmKeyValue` | — | `label`, `value`, `mono`, `numeric`, `trailing` |
 | `GmStatCard`, `GmStatGrid` | StatCard | one 20sp figure size, 96dp minimum card height; 2 per row on phones, 4 from 600dp, or a fixed `columns` (3 counts in one row); `hintTone` for a trend, optional `icon`, `onClick` |
 | `GmBarChart`, `GmLineChart`, `GmDonutChart`, `GmProgressRing`, `GmMeter`, `GmLegend` | charts | series colours `chart1`…`chart5` in order (`GmColors.series(i)`), earlier periods `chartMuted`; a `GmChartSegment` can bring its own `color` (a status donut) and `legendValue` (a count); bars grow in with `GmMotion.chart`; `contentDescription` (required) says what the chart shows |
@@ -150,9 +156,10 @@ Z-order needs no tokens in Compose: dialogs, sheets, menus and toasts are window
 | `GmAlert` | `.cn-alert` | `tone`, `title`, `action`; errors and warnings are announced |
 | `GmEmptyState`, `GmErrorState`, `GmLoadingState` | `.cn-empty` | one sentence and the one next action; scrollable so pull to refresh works |
 | `GmDialog`, `GmConfirmDialog` | `.cn-dialog-*`, alert dialog | title names the object; `destructive` |
-| `GmBottomSheet` | Sheet | phone form of the web's drawer |
+| `GmBottomSheet` | Sheet | phone form of the web's drawer; short pickers and one-field forms |
+| `GmFormSheet` | Sheet (form) | every create flow: opens at three-quarters of the screen and grows to nearly full height on the first scroll (or when the keyboard opens), header with `title`/`subtitle`, Close and optional `onBack` (a step), scrolling content, `actions` pinned above the keyboard. Not dragged closed; while `unsaved` is set ("job card"), closing asks "Discard this job card?" first |
 | `GmToastHost` | `.cn-toast` | through `GmPage(toasts = …)` |
-| `GmPage`, `GmPageColumn`, `GmActionBar` | page layout | top bar, bottom bar, toasts; content capped at 840dp and centred |
+| `GmPage`, `GmPageColumn`, `GmActionBar` | page layout | top bar, bottom bar, toasts; content capped at 840dp and centred; `drawBehindBottomBar` runs the content on under a see-through bottom bar |
 | `BrandLogo` | `<Logo>` | follows light/dark |
 
 Example:
@@ -191,7 +198,7 @@ The app is designed and checked at 360dp (phone), 600dp (small tablet: the gate 
 - **Tabs:** underline tabs scroll sideways when they don't fit; segmented tabs share the width.
 - **Buttons:** sticky action bars split the width equally; `fullWidth` on phones for a form's main action.
 - **Dialogs and sheets:** dialogs keep a 16dp margin on phones; sheets are full width.
-- **Navigation:** `GmBottomNav` with up to five tabs (Dashboard, Job Cards, Payments, Inventory, Profile), each drawing its own `GmTopBar`. The shared app shell places CarVolf branding and the signed-in profile menu above page bars. Screens opened from a tab, and Gate Pass and Settings, keep their own Back `GmTopBar`. `GmAppBar` and `GmNavDrawer` (the web's side menu) stay in the library for a later tablet layout.
+- **Navigation:** `GmBottomNav` with up to five tabs (Job Cards, Payments, Dashboard, Inventory, Profile), Dashboard in the middle and the screen the app opens on, each drawing its own `GmTopBar`. The shared app shell places CarVolf branding and the signed-in profile menu above page bars. Screens opened from a tab, and Gate Pass and Settings, keep their own Back `GmTopBar`. `GmAppBar` and `GmNavDrawer` (the web's side menu) stay in the library for a later tablet layout.
 
 ## Accessibility
 

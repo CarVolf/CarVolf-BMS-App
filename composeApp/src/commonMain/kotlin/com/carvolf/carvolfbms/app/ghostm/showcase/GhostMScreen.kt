@@ -21,6 +21,8 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -50,9 +52,15 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmAvatar
 import com.carvolf.carvolfbms.app.ghostm.components.GmAvatarGroup
 import com.carvolf.carvolfbms.app.ghostm.components.GmBarChart
 import com.carvolf.carvolfbms.app.ghostm.components.GmBottomSheet
+import com.carvolf.carvolfbms.app.ghostm.components.GmFormSheet
+import com.carvolf.carvolfbms.app.ghostm.components.GmMenuDivider
+import com.carvolf.carvolfbms.app.ghostm.components.GmMenuHeader
 import com.carvolf.carvolfbms.app.ghostm.components.GmButton
 import com.carvolf.carvolfbms.app.ghostm.components.GmButtonRow
 import com.carvolf.carvolfbms.app.ghostm.components.GmCard
+import com.carvolf.carvolfbms.app.ghostm.components.GmServiceCard
+import com.carvolf.carvolfbms.app.ghostm.components.GmCustomerCard
+import com.carvolf.carvolfbms.app.ghostm.components.GmVehicleCard
 import com.carvolf.carvolfbms.app.ghostm.components.GmChartSegment
 import com.carvolf.carvolfbms.app.ghostm.components.GmCheckbox
 import com.carvolf.carvolfbms.app.ghostm.components.GmColumn
@@ -61,6 +69,7 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmDateField
 import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
 import com.carvolf.carvolfbms.app.ghostm.components.GmDonutChart
 import com.carvolf.carvolfbms.app.ghostm.components.GmEmptyState
+import com.carvolf.carvolfbms.app.ghostm.components.GmFab
 import com.carvolf.carvolfbms.app.ghostm.components.GmFieldGroup
 import com.carvolf.carvolfbms.app.ghostm.components.GmFilterChip
 import com.carvolf.carvolfbms.app.ghostm.components.GmIconButton
@@ -180,10 +189,18 @@ private fun Foundations() {
         }
     }
 
-    GmSection("Spacing", description = "8dp grid with 4dp steps. Page margin 16, card padding 20, field gap 20, control gap 8.") {
-        GmCard {
+    GmSection("Spacing", description = "4dp grid. Roles carry Android's Material 3 values for phones; screens use the roles.") {
+        GmCard(title = "Scale") {
             listOf("xs" to GmSpacing.xs, "sm" to GmSpacing.sm, "md" to GmSpacing.md, "lg" to GmSpacing.lg, "xl" to GmSpacing.xl, "xxl" to GmSpacing.xxl, "xxxl" to GmSpacing.xxxl, "huge" to GmSpacing.huge)
                 .forEach { (name, size) -> SpaceBar(name, size) }
+        }
+        GmCard(title = "Roles") {
+            listOf(
+                "page" to GmSpacing.page, "section" to GmSpacing.section, "stack" to GmSpacing.stack, "card" to GmSpacing.card,
+                "cardCompact" to GmSpacing.cardCompact, "rowHorizontal" to GmSpacing.rowHorizontal, "rowVertical" to GmSpacing.rowVertical,
+                "field" to GmSpacing.field, "label" to GmSpacing.label, "fieldInset" to GmSpacing.fieldInset, "sheet" to GmSpacing.sheet,
+                "sheetBottom" to GmSpacing.sheetBottom, "dialog" to GmSpacing.dialog, "control" to GmSpacing.control,
+            ).forEach { (name, size) -> SpaceBar(name, size) }
         }
     }
 
@@ -291,6 +308,8 @@ private fun Buttons() {
                 GmIconButton(GmIcons.Plus, "Add", onClick = {}, variant = ButtonVariant.Outline)
                 GmIconButton(GmIcons.Check, "Done", onClick = {}, variant = ButtonVariant.Primary)
             }
+            Text("Floating action button (starts a new record; one per list screen, bottom end)", style = GmType.label, color = GmTheme.colors.textPrimary)
+            GmFab("New job card", onClick = {})
             GmButton("Full Width (Large)", onClick = {}, size = ButtonSize.Large, fullWidth = true)
             GmButtonRow(Modifier.fillMaxWidth()) {
                 GmButton("Cancel", onClick = {}, variant = ButtonVariant.Ghost)
@@ -389,8 +408,11 @@ private fun Navigation() {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("Row actions", style = GmType.body, color = GmTheme.colors.textPrimary, modifier = Modifier.weight(1f))
                     GmOverflowMenu("More actions for JC-0019") { close ->
+                        GmMenuHeader("JC-0019", "Hyundai Creta · RJ14-UF-0666")
+                        GmMenuDivider()
                         GmMenuItem("Print Job Card", onClick = close, leadingIcon = GmIcons.ChevronRight)
                         GmMenuItem("Assign Engineer", onClick = close, leadingIcon = GmIcons.User)
+                        GmMenuDivider()
                         GmMenuItem("Cancel Job Card", onClick = close, leadingIcon = GmIcons.X, destructive = true)
                     }
                 }
@@ -427,6 +449,29 @@ private fun DataDisplay() {
                 GmAvatarGroup(listOf("Arvind Gupta", "Deepak Yadav", "Test Technician", "Ravi Kumar", "Meena Joshi"))
             }
         }
+    }
+    GmSection("Record Cards", description = "One card per vehicle, customer or service job; the screen passes the status badge.") {
+        GmVehicleCard(
+            "Volkswagen Polo GT", "RJ14-UF-0666", makeYear = "2020",
+            facts = listOf("Last Service" to "16 Jul 2025", "Fuel Type" to "Diesel", "Mileage" to "67,897 km"),
+            status = { GmStatusBadge("Active", Tone.Success) },
+        )
+        GmCustomerCard(
+            "Sufiyan Jin", tier = { GmStatusBadge("Premium Pro", Tone.Neutral) }, vehicles = 2, lastVisit = "15 Jul 2026",
+            phone = "97856 69666", email = "sufiyan@carvolf.com", address = "F157 M. D. Road, Adarsh Nagar, Jaipur 302004",
+        )
+        GmServiceCard(
+            "CVG-JS-816", "Periodic Service (Major)", registration = "RJ45-CG-8733",
+            status = { GmStatusBadge("In Progress", Tone.Info) },
+            facts = listOf("Owner" to "Sufiyan Jin", "Vehicle" to "Hyundai Creta", "Advisor" to "Sarah Khan", "Technician" to "Imran Khan"),
+            timeValue = "2h 36m", progress = 0.8f,
+        )
+        GmServiceCard(
+            "CVG-JS-790", "Brake Pad Replacement", registration = "RJ14-CD-5302",
+            status = { GmStatusBadge("Awaiting Parts", Tone.Warning) },
+            facts = listOf("Owner" to "Sapna Yadav", "Technician" to "Hemant Sharma"),
+            timeValue = "Overdue by 1h 10m", progress = 1f, overdue = true,
+        )
     }
     GmSection("Stat Cards", description = "Two per row on phones, four from 600dp.") {
         GmStatGrid(content = listOf(
@@ -532,6 +577,7 @@ private fun Feedback(toasts: SnackbarHostState) {
     var dialog by rememberSaveable { mutableStateOf(false) }
     var destructive by rememberSaveable { mutableStateOf(false) }
     var sheet by rememberSaveable { mutableStateOf(false) }
+    var formSheet by rememberSaveable { mutableStateOf(false) }
     GmSection("Alerts", description = "Inline messages. Form errors stay under their field.") {
         GmAlert("Odometer reading is lower than at the last visit.", tone = Tone.Warning, title = "Check the Odometer")
         GmAlert("Estimate approved by the customer.", tone = Tone.Success)
@@ -552,6 +598,7 @@ private fun Feedback(toasts: SnackbarHostState) {
             GmButton("Open Confirmation", onClick = { dialog = true }, variant = ButtonVariant.Outline, fullWidth = true)
             GmButton("Open Destructive Confirmation", onClick = { destructive = true }, variant = ButtonVariant.Outline, fullWidth = true)
             GmButton("Open Bottom Sheet", onClick = { sheet = true }, variant = ButtonVariant.Outline, fullWidth = true)
+            GmButton("Open Form Sheet", onClick = { formSheet = true }, variant = ButtonVariant.Outline, fullWidth = true)
             GmButton("Show Toast", onClick = { scope.launch { toasts.showSnackbar("Work started on JC-0019.") } }, variant = ButtonVariant.Outline, fullWidth = true)
         }
     }
@@ -567,5 +614,20 @@ private fun Feedback(toasts: SnackbarHostState) {
         var who by remember { mutableStateOf<String?>("deepak") }
         GmRadioGroup(listOf(GmOption("deepak", "Deepak Yadav"), GmOption("ravi", "Ravi Kumar"), GmOption("test", "Test Technician")), who, { who = it }, label = null)
         GmButton("Assign", onClick = { sheet = false }, size = ButtonSize.Large, fullWidth = true)
+    }
+    if (formSheet) {
+        var name by rememberSaveable { mutableStateOf("") }
+        GmFormSheet(
+            "New Lead",
+            onDismiss = { formSheet = false },
+            unsaved = if (name.isNotBlank()) "lead" else null,
+            actions = { GmButton("Save Lead", onClick = { formSheet = false }, size = ButtonSize.Large, modifier = Modifier.weight(1f)) },
+        ) {
+            GmPageColumn {
+                val field = rememberTextFieldState()
+                LaunchedEffect(field) { snapshotFlow { field.text.toString() }.collect { name = it } }
+                GmTextField(field, label = "Customer name", required = true)
+            }
+        }
     }
 }

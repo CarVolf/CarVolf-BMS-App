@@ -5,29 +5,28 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.carvolf.carvolfbms.app.ghostm.GmIcons
 import com.carvolf.carvolfbms.app.ghostm.GmTheme
-import com.carvolf.carvolfbms.app.ghostm.components.AvatarSize
 import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
 import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
 import com.carvolf.carvolfbms.app.ghostm.components.GmActionBar
-import com.carvolf.carvolfbms.app.ghostm.components.GmAvatar
 import com.carvolf.carvolfbms.app.ghostm.components.GmButton
 import com.carvolf.carvolfbms.app.ghostm.components.GmCard
+import com.carvolf.carvolfbms.app.ghostm.components.GmCustomerCard
 import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
 import com.carvolf.carvolfbms.app.ghostm.components.GmEmptyState
+import com.carvolf.carvolfbms.app.ghostm.components.GmFab
 import com.carvolf.carvolfbms.app.ghostm.components.GmFilterChip
 import com.carvolf.carvolfbms.app.ghostm.components.GmIconButton
 import com.carvolf.carvolfbms.app.ghostm.components.GmKeyValue
@@ -38,6 +37,7 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmPageColumn
 import com.carvolf.carvolfbms.app.ghostm.components.GmPlate
 import com.carvolf.carvolfbms.app.ghostm.components.GmSearchField
 import com.carvolf.carvolfbms.app.ghostm.components.GmSelectField
+import com.carvolf.carvolfbms.app.ghostm.components.GmServiceCard
 import com.carvolf.carvolfbms.app.ghostm.components.GmStatusBadge
 import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
@@ -64,15 +64,16 @@ val CustomersModule = Module(
 /* ---------- 04.1 Customer Directory ---------- */
 
 private data class Customer(
-    val name: String, val phone: String, val vehicles: Int, val lastVisit: String, val tier: String, val status: String,
+    val name: String, val phone: String, val email: String, val address: String,
+    val vehicles: Int, val lastVisit: String, val tier: String, val status: String,
 )
 
 private val customers = listOf(
-    Customer("Anjali Gupta", "+91 98334 11223", 2, "15 Jul 2026", "VIP", "active"),
-    Customer("Amit Sharma", "+91 97110 56789", 1, "10 Jul 2026", "Gold", "active"),
-    Customer("Rahul Verma", "+91 98230 12345", 1, "8 Jul 2026", "VIP", "active"),
-    Customer("Rajesh Patel", "+91 99980 43210", 3, "2 Jul 2026", "Standard", "inactive"),
-    Customer("Priya Nair", "+91 95400 98765", 2, "28 Jun 2026", "Gold", "inactive"),
+    Customer("Anjali Gupta", "+91 98334 11223", "anjali.gupta@outlook.com", "Flat 502, Sky High Towers, Powai, Mumbai 400076", 2, "15 Jul 2026", "VIP", "active"),
+    Customer("Amit Sharma", "+91 97110 56789", "amit.sharma@gmail.com", "14 Civil Lines, Jaipur 302006", 1, "10 Jul 2026", "Gold", "active"),
+    Customer("Rahul Verma", "+91 98230 12345", "rahul.verma@yahoo.in", "B-22 Malviya Nagar, Jaipur 302017", 1, "8 Jul 2026", "VIP", "active"),
+    Customer("Rajesh Patel", "+91 99980 43210", "rajesh.patel@gmail.com", "7 Satellite Road, Ahmedabad 380015", 3, "2 Jul 2026", "Standard", "inactive"),
+    Customer("Priya Nair", "+91 95400 98765", "priya.nair@outlook.com", "22 MG Road, Kochi 682016", 2, "28 Jun 2026", "Gold", "inactive"),
 )
 
 @Composable
@@ -81,11 +82,10 @@ private fun CustomerDirectoryScreen() {
     val search = rememberTextFieldState()
     var filter by rememberSaveable { mutableStateOf<String?>(null) }
     val activity = Statuses.activeState
-    GmPage(topBar = {
+    // No "Add Customer" screen exists in the design yet; the button has no destination.
+    GmPage(floatingActionButton = { GmFab("Add customer", onClick = {}) }, topBar = {
         GmTopBar("Customers", onBack = nav::back, actions = {
             GmIconButton(GmIcons.SlidersHorizontal, "Filters", onClick = {})
-            // No "Add Customer" screen exists in the design yet; the action has no destination.
-            GmIconButton(GmIcons.Plus, "Add customer", onClick = {})
         })
     }) {
         // Search and filters stay put; below them either the scrolling list or, full height, the empty state.
@@ -106,25 +106,24 @@ private fun CustomerDirectoryScreen() {
             }
             if (shown.isEmpty()) {
                 GmEmptyState("No customers match this search or filter.", title = "No Customers")
-            } else GmPageColumn {
-                GmCard(contentPadding = false) {
-                    shown.forEachIndexed { i, cu ->
-                        if (i > 0) GmDivider()
-                        GmListRow(
-                            cu.name,
-                            description = "${cu.phone} · ${if (cu.vehicles == 1) "1 Vehicle" else "${cu.vehicles} Vehicles"}",
-                            meta = "Last visit: ${cu.lastVisit}",
-                            leading = { GmAvatar(cu.name, size = AvatarSize.Large) },
-                            titleTrailing = { GmStatusBadge(cu.tier, Statuses.markerTone) },
-                            showChevron = true,
-                            onClick = { nav.open("04.2") },
-                        )
-                    }
-                }
+            } else GmPageColumn(fabClearance = true) {
+                shown.forEach { cu -> CustomerCard(cu, onClick = { nav.open("04.2") }) }
             }
         }
     }
 }
+
+@Composable
+private fun CustomerCard(cu: Customer, onClick: (() -> Unit)? = null) = GmCustomerCard(
+    cu.name,
+    tier = { GmStatusBadge(cu.tier, Statuses.markerTone) },
+    vehicles = cu.vehicles,
+    lastVisit = cu.lastVisit,
+    phone = cu.phone,
+    email = cu.email,
+    address = cu.address,
+    onClick = onClick,
+)
 
 /* ---------- 04.2 Customer Profile ---------- */
 
@@ -143,22 +142,7 @@ private fun CustomerProfileScreen() {
         },
     ) {
         GmPageColumn {
-            GmCard {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.lg)) {
-                    GmAvatar("Anjali Gupta", size = AvatarSize.Large)
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
-                        Text("Anjali Gupta", style = GmType.h3, color = colors.textPrimary)
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-                            GmStatusBadge("VIP", Statuses.markerTone)
-                            Text("Client since 2021", style = GmType.bodySmall, color = colors.textMuted)
-                        }
-                    }
-                }
-                GmDivider()
-                GmKeyValue("Phone", "+91 98334 11223", mono = true)
-                GmKeyValue("Email", "anjali.gupta@outlook.com")
-                GmKeyValue("Address", "Flat 502, Sky High Towers, Powai, Mumbai - 400076")
-            }
+            CustomerCard(customers.first())
             GmCard(title = "Vehicles Owned (2)", contentPadding = false) {
                 GmListRow(
                     "Hyundai Creta", description = "1.5L CRDi Diesel · 2022",
@@ -214,27 +198,12 @@ private fun ServiceHistoryScreen() {
                 }
                 GmSelectField(PERIODS, period, { period = it }, label = null)
             }
-            GmCard(contentPadding = false) {
-                history.forEachIndexed { i, r ->
-                    if (i > 0) GmDivider()
-                    Column(
-                        Modifier.fillMaxWidth().padding(horizontal = GmSpacing.rowHorizontal, vertical = GmSpacing.rowVertical),
-                        verticalArrangement = Arrangement.spacedBy(GmSpacing.sm),
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(r.id, style = GmType.code, color = colors.textMuted, modifier = Modifier.weight(1f))
-                            Text(r.date, style = GmType.bodySmall, color = colors.textMuted)
-                        }
-                        Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
-                            Text(r.title, style = GmType.h4, color = colors.textPrimary)
-                            Text("${r.vehicle} · Advisor: ${r.advisor}", style = GmType.bodySmall, color = colors.textMuted)
-                        }
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(r.amount, style = GmType.numeric, color = colors.textPrimary, modifier = Modifier.weight(1f))
-                            StatusBadge(Statuses.workOrderStatus, r.status)
-                        }
-                    }
-                }
+            history.forEach { r ->
+                GmServiceCard(
+                    r.id, r.title,
+                    status = { StatusBadge(Statuses.workOrderStatus, r.status) },
+                    facts = listOf("Date" to r.date, "Amount" to r.amount, "Vehicle" to r.vehicle, "Advisor" to r.advisor),
+                )
             }
         }
     }

@@ -3,6 +3,7 @@ package com.carvolf.carvolfbms.shared
 import com.carvolf.carvolfbms.shared.api.AgeBucket
 import com.carvolf.carvolfbms.shared.api.ApiClient
 import com.carvolf.carvolfbms.shared.api.ApiConfig
+import com.carvolf.carvolfbms.shared.api.CreatePartBody
 import com.carvolf.carvolfbms.shared.api.OverviewPeriod
 import com.carvolf.carvolfbms.shared.api.PartRow
 import com.carvolf.carvolfbms.shared.api.PaymentsPeriod
@@ -12,6 +13,8 @@ import com.carvolf.carvolfbms.shared.format.formatRupees
 import com.carvolf.carvolfbms.shared.format.groupIndian
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
+import io.ktor.client.engine.mock.toByteArray
+import io.ktor.http.HttpMethod
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.headersOf
@@ -129,5 +132,25 @@ class DashboardApiTest {
         assertEquals("₹0", formatRupees(0))
         assertEquals("1,23,456", groupIndian(123456))
         assertEquals("999", groupIndian(999))
+    }
+
+    @Test
+    fun addsAPartWithEveryFieldTheFormNeeds() = runTest {
+        var sent = ""
+        val engine = MockEngine { request ->
+            assertEquals(HttpMethod.Post, request.method)
+            assertEquals("/api/v1/parts", request.url.encodedPath)
+            sent = request.body.toByteArray().decodeToString()
+            respond("""{"data":{"id":"pt9"},"message":"Cabin filter added as CF-001."}""", HttpStatusCode.Created, jsonHeaders)
+        }
+        val saved = ApiClient(ApiConfig("https://garage.example"), session, engine)
+            .createPart(CreatePartBody.universal(" Cabin filter ", "", "part", "nos", "1800", "450", "", "4"))
+        assertEquals("pt9", saved.data.id)
+        assertEquals("Cabin filter added as CF-001.", saved.message)
+        // Universal and no models are sent even though they are the usual values: the server's form requires them.
+        assertEquals(
+            """{"name":"Cabin filter","partNumber":"","type":"part","unit":"nos","taxRate":"1800","sellingPrice":"450","purchasePrice":"","openingStock":"4","isUniversal":true,"modelIds":[]}""",
+            sent,
+        )
     }
 }

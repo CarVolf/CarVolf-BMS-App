@@ -2,13 +2,13 @@ package com.carvolf.carvolfbms.app
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -20,7 +20,16 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import com.carvolf.carvolfbms.app.ghostm.components.LocalGmBottomBarClearance
+import com.carvolf.carvolfbms.app.ghostm.components.GmMenuDivider
+import com.carvolf.carvolfbms.app.ghostm.components.GmMenuHeader
+import com.carvolf.carvolfbms.app.ghostm.components.GmFab
+import com.carvolf.carvolfbms.app.ghostm.components.GmIconTile
+import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
+import com.carvolf.carvolfbms.app.ghostm.components.GmCard
+import com.carvolf.carvolfbms.app.ghostm.components.GmBottomSheet
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -44,9 +53,9 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.carvolf.carvolfbms.app.account.AccountScreen
-import com.carvolf.carvolfbms.app.create.CreateEstimateScreen
-import com.carvolf.carvolfbms.app.create.CreateInvoiceScreen
-import com.carvolf.carvolfbms.app.create.CreateJobCardScreen
+import com.carvolf.carvolfbms.app.create.CreateEstimateSheet
+import com.carvolf.carvolfbms.app.create.CreateInvoiceSheet
+import com.carvolf.carvolfbms.app.create.CreateJobCardSheet
 import com.carvolf.carvolfbms.app.ghostm.GhostMTheme
 import com.carvolf.carvolfbms.app.ghostm.GmBrandTheme
 import com.carvolf.carvolfbms.app.ghostm.GmIcons
@@ -64,11 +73,12 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmEmptyState
 import com.carvolf.carvolfbms.app.ghostm.components.GmMenu
 import com.carvolf.carvolfbms.app.ghostm.components.GmMenuItem
 import com.carvolf.carvolfbms.app.ghostm.components.GmPage
-import com.carvolf.carvolfbms.app.ghostm.components.LocalGmTopBarInsetHandled
 import com.carvolf.carvolfbms.app.ghostm.components.GmSpinner
 import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
 import com.carvolf.carvolfbms.app.jobs.JobCardScreen
 import com.carvolf.carvolfbms.app.jobs.JobCardsScreen
+import com.carvolf.carvolfbms.app.vehicles.VehicleScreen
+import com.carvolf.carvolfbms.app.vehicles.VehiclesScreen
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmControlSize
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
@@ -92,8 +102,10 @@ import org.koin.compose.koinInject
 
 @Serializable data object DashboardRoute
 @Serializable data object JobsRoute
-@Serializable data class JobCardRoute(val id: String)
-@Serializable data object PaymentsRoute
+/** [created]: the "Job Card … created." message to show once, when the card was just created. */
+@Serializable data class JobCardRoute(val id: String, val created: String? = null)
+@Serializable data object VehiclesRoute
+@Serializable data class VehicleRoute(val id: String)
 @Serializable data object InventoryRoute
 @Serializable data object AccountRoute
 @Serializable data object AllScreensRoute
@@ -101,9 +113,12 @@ import org.koin.compose.koinInject
 @Serializable data object GatePassRoute
 @Serializable data class GateRoute(val number: String = "")
 @Serializable data class ModuleScreenRoute(val id: String)
-@Serializable data object NewJobCardRoute
-@Serializable data object NewEstimateRoute
-@Serializable data object NewInvoiceRoute
+
+/** What a create sheet is making; it opens over the current screen ([Main]), not as a screen of its own. */
+private enum class Creating { JobCard, Estimate, Invoice }
+
+/** One entry in the Dashboard's Create sheet. */
+private class CreateChoice(val label: String, val description: String, val icon: ImageVector, val kind: Creating)
 
 /**
  * A top-level section: its bottom-navigation item, route, and the module screen it shows (null for the sections
@@ -113,23 +128,34 @@ private class Section(val item: GmNavItem, val route: Any, val module: ScopedMod
 
 private val DASHBOARD = Section(GmNavItem("Dashboard", GmIcons.LayoutDashboard), DashboardRoute, AppScope.DASHBOARD)
 private val JOBS = Section(GmNavItem("Job Cards", GmIcons.Wrench), JobsRoute)
-private val PAYMENTS = Section(GmNavItem("Payments", GmIcons.IndianRupee), PaymentsRoute, AppScope.PAYMENTS)
+private val VEHICLES = Section(GmNavItem("Vehicles", GmIcons.Car), VehiclesRoute)
 private val INVENTORY_SECTION = Section(GmNavItem("Inventory", GmIcons.Package), InventoryRoute, AppScope.INVENTORY)
 private val PROFILE = Section(GmNavItem("Profile", GmIcons.User), AccountRoute)
 
 /**
- * Bottom-navigation tabs [access] allows, in order; every tab with sample data in demo mode (null access), which
- * has no session for Job Cards to read. Profile is never gated. Gate Pass and Settings open from Profile.
+ * Bottom-navigation tabs [access] allows, in order, with Dashboard (the home screen) in the middle: Vehicles,
+ * Job Cards, Dashboard, Inventory, Profile. With fewer tabs Dashboard stays as near the middle as it can. Every tab
+ * but Job Cards in demo mode (null access), with sample data: the demo has no session for Job Cards to read.
+ * Profile is never gated. Payments isn't in the app (since 18 Dec 2026).
+ * Gate Pass and Settings open from Profile.
  */
-private fun tabsFor(access: Access?): List<Section> =
-    listOf(DASHBOARD, JOBS, PAYMENTS, INVENTORY_SECTION, PROFILE).filter { tab ->
+private fun tabsFor(access: Access?): List<Section> {
+    val allowed = listOf(VEHICLES, JOBS, DASHBOARD, INVENTORY_SECTION, PROFILE).filter { tab ->
         when {
             tab === PROFILE -> true
             access == null -> tab !== JOBS
             tab === JOBS -> access.can(AppScope.JOB_CARDS)
+            tab === VEHICLES -> access.can(AppScope.VEHICLES)
             else -> AppScope.can(tab.module!!, access)
         }
     }
+    if (DASHBOARD !in allowed) return allowed
+    val others = allowed - DASHBOARD
+    return others.take(others.size / 2) + DASHBOARD + others.drop(others.size / 2)
+}
+
+/** Where the app opens: the Dashboard when the person may see it, else the first tab (as the web's landingPath). */
+private fun homeTab(tabs: List<Section>): Section = if (DASHBOARD in tabs) DASHBOARD else tabs.first()
 
 /** Gate Pass remains permission-gated. Personal preferences are available to every signed-in user. */
 private fun canGatePass(access: Access?) = access != null && AppScope.canGatePass(access)
@@ -140,13 +166,13 @@ private fun canSettings() = true
  * returns to sign-in. A session locked with "Unlock with fingerprint" (switched on in Account) shows [UnlockScreen] first.
  * Debug builds can also browse the sample module screens without a session ("Explore Demo"), and
  * [startScreen] (a design id such as "14.2", from the launch intent) opens one directly in that demo.
- * Light, dark or the phone's setting comes from [ThemeStore] (Profile → Appearance). [onSystemBarsChange] tells the
+ * Light or Dark comes from [ThemeStore] (Settings → Appearance). [onSystemBarsChange] tells the
  * platform what sits behind the status and navigation bars, so it can draw their icons light or dark.
  */
 @Composable
 fun App(startScreen: String? = null, onSystemBarsChange: (SystemBars) -> Unit = {}) {
     val themeMode by koinInject<ThemeStore>().mode.collectAsStateWithLifecycle()
-    val dark = themeMode.isDark(isSystemInDarkTheme())
+    val dark = themeMode.isDark()
     val bars = SystemBars(statusBarDark = dark, navigationBarDark = dark)
     LaunchedEffect(bars) { onSystemBarsChange(bars) }
     val auth = koinInject<AuthRepository>()
@@ -220,10 +246,8 @@ private fun AppHeader(
     onSettings: () -> Unit,
     onLogout: () -> Unit,
     logoutLabel: String,
-    creates: List<Pair<String, () -> Unit>> = emptyList(),
 ) {
     val colors = com.carvolf.carvolfbms.app.ghostm.GmTheme.colors
-    var createMenu by rememberSaveable { mutableStateOf(false) }
     Row(
         Modifier.fillMaxWidth().background(colors.surface)
             .windowInsetsPadding(WindowInsets.statusBars)
@@ -233,13 +257,6 @@ private fun AppHeader(
     ) {
         BrandLogo(Modifier.width(GmControlSize.lg + GmSpacing.huge + GmSpacing.xl))
         Spacer(Modifier.weight(1f))
-        // New: what this person may create (job card, estimate, counter sale), each by its module's create right.
-        if (creates.isNotEmpty()) Box {
-            GmIconButton(GmIcons.Plus, "New", onClick = { createMenu = true })
-            GmMenu(expanded = createMenu, onDismiss = { createMenu = false }) {
-                creates.forEach { (label, open) -> GmMenuItem(label, onClick = { createMenu = false; open() }) }
-            }
-        }
         Box {
             Box(
                 Modifier.height(GmControlSize.lg).width(GmControlSize.lg)
@@ -248,12 +265,11 @@ private fun AppHeader(
                 contentAlignment = Alignment.Center,
             ) { GmAvatar(userName, size = AvatarSize.Medium) }
             GmMenu(expanded = expanded, onDismiss = onDismiss) {
-                Text(userName, style = GmType.label, color = colors.textPrimary, modifier = Modifier.padding(horizontal = GmSpacing.md, vertical = GmSpacing.xs))
-                Text(userRole, style = GmType.bodySmall, color = colors.textMuted, modifier = Modifier.padding(horizontal = GmSpacing.md, vertical = GmSpacing.xs))
-                GmDivider()
+                GmMenuHeader(userName, userRole)
+                GmMenuDivider()
                 GmMenuItem("View Profile", onClick = onProfile, leadingIcon = GmIcons.User)
                 GmMenuItem("Settings", onClick = onSettings, leadingIcon = GmIcons.Settings)
-                GmDivider()
+                GmMenuDivider()
                 GmMenuItem(logoutLabel, onClick = onLogout, leadingIcon = GmIcons.LogOut, destructive = true)
             }
         }
@@ -283,6 +299,15 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
     val newJobCard = access != null && AppScope.canCreateJobCard(access)
     val newEstimate = access != null && AppScope.canCreateEstimate(access)
     val newInvoice = access != null && AppScope.canCreateInvoice(access)
+    var creating by rememberSaveable { mutableStateOf<Creating?>(null) }
+    var choosing by rememberSaveable { mutableStateOf(false) }
+    // What this person may create (job card, estimate, counter sale), each by its module's create right. Started
+    // from the Dashboard's + button (and New job card from the Job Cards list too).
+    val creates = listOfNotNull(
+        if (newJobCard) CreateChoice("New Job Card", "Check in a vehicle and open a job", GmIcons.Wrench, Creating.JobCard) else null,
+        if (newEstimate) CreateChoice("New Estimate", "Quote an open job for the customer", GmIcons.FileText, Creating.Estimate) else null,
+        if (newInvoice) CreateChoice("New Counter Sale", "Sell parts or services without a job card", GmIcons.Receipt, Creating.Invoice) else null,
+    )
     val scope = rememberCoroutineScope()
     val auth = koinInject<AuthRepository>()
     val me by auth.current.collectAsStateWithLifecycle()
@@ -303,9 +328,23 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
         onDismiss = { confirmLogout = false },
     )
 
-    CompositionLocalProvider(LocalGmTopBarInsetHandled provides true) {
+    val onDashboard = current >= 0 && tabs[current] === DASHBOARD && creates.isNotEmpty()
+    if (choosing) GmBottomSheet("Create", onDismiss = { choosing = false }) {
+        GmCard(contentPadding = false) {
+            creates.forEachIndexed { i, c ->
+                if (i > 0) GmDivider()
+                GmListRow(
+                    c.label, description = c.description, leading = { GmIconTile(c.icon) }, showChevron = true,
+                    onClick = { choosing = false; creating = c.kind },
+                )
+            }
+        }
+    }
     GmPage(
         systemBarInsets = false,
+        // The navigation bar is see-through around its corners and notch: tab pages run on behind it.
+        drawBehindBottomBar = true,
+        floatingActionButton = { if (onDashboard) GmFab("Create", onClick = { if (creates.size == 1) creating = creates.single().kind else choosing = true }) },
         topBar = {
             AppHeader(
                 userName = userName,
@@ -317,11 +356,6 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
                 onSettings = { profileMenu = false; nav.navigate(SettingsRoute) },
                 onLogout = { profileMenu = false; confirmLogout = true },
                 logoutLabel = if (me != null) "Sign Out" else "Exit Demo",
-                creates = listOfNotNull(
-                    if (newJobCard) "New Job Card" to { nav.navigate(NewJobCardRoute) } else null,
-                    if (newEstimate) "New Estimate" to { nav.navigate(NewEstimateRoute) } else null,
-                    if (newInvoice) "New Counter Sale" to { nav.navigate(NewInvoiceRoute) } else null,
-                ),
             )
         },
         bottomBar = {
@@ -339,20 +373,38 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
         }
         // The bottom bar keeps tabs above the phone's navigation bar; other screens without their own GmPage
         // (Gate Pass) need the padding themselves.
-        Box(Modifier.fillMaxSize().then(if (current < 0) Modifier.windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom)) else Modifier)) {
-            // Like the web's landingPath: the first section this person can open.
-            NavHost(nav, startDestination = tabs.first().route) {
+        // The app header above already sits below the status bar, so the screens under it must not pad for it
+        // again: each GmTopBar would otherwise add a blank band the height of the status bar.
+        // Likewise at the bottom: the bottom navigation (or this Box, when there is none) already clears the
+        // navigation bar, so a screen's own GmPage must not add that gap again below its scrolling content.
+        // The Dashboard's + button floats over its end: keep that clear too.
+        val barClearance = LocalGmBottomBarClearance.current
+        CompositionLocalProvider(LocalGmBottomBarClearance provides if (onDashboard) barClearance + GmControlSize.fab + GmSpacing.page else barClearance) {
+        Box(
+            Modifier.fillMaxSize()
+                .consumeWindowInsets(WindowInsets.statusBars)
+                .then(if (current < 0) Modifier.windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom)) else Modifier.consumeWindowInsets(WindowInsets.navigationBars)),
+        ) {
+            // Home is the Dashboard (the middle tab) when this person may see it.
+            NavHost(nav, startDestination = homeTab(tabs).route) {
                 val moduleTab: @Composable (Section) -> Unit = { tab ->
                     ModuleScreenHost(id = tab.module!!.home.id, onOpen = openScreen, onBack = back, canOpen = canOpen, isTab = true, live = access != null)
                 }
                 if (DASHBOARD in tabs) composable<DashboardRoute> { moduleTab(DASHBOARD) }
-                if (PAYMENTS in tabs) composable<PaymentsRoute> { moduleTab(PAYMENTS) }
+                if (VEHICLES in tabs) {
+                    // Signed in: the garage's vehicles from the API. The demo shows the sample Vehicle List (05.1).
+                    composable<VehiclesRoute> {
+                        if (access != null) VehiclesScreen(onOpen = { nav.navigate(VehicleRoute(it)) })
+                        else ModuleScreenHost(id = "05.1", onOpen = openScreen, onBack = back, canOpen = canOpen, isTab = true, live = false)
+                    }
+                    composable<VehicleRoute> { VehicleScreen(id = it.toRoute<VehicleRoute>().id, onBack = back) }
+                }
                 if (INVENTORY_SECTION in tabs) composable<InventoryRoute> { moduleTab(INVENTORY_SECTION) }
                 if (JOBS in tabs) {
                     composable<JobsRoute> {
-                        JobCardsScreen(onOpen = { nav.navigate(JobCardRoute(it)) }, onCreate = if (newJobCard) ({ nav.navigate(NewJobCardRoute) }) else null)
+                        JobCardsScreen(onOpen = { nav.navigate(JobCardRoute(it)) }, onCreate = if (newJobCard) ({ creating = Creating.JobCard }) else null)
                     }
-                    composable<JobCardRoute> { JobCardScreen(id = it.toRoute<JobCardRoute>().id, onBack = back) }
+                    composable<JobCardRoute> { val route = it.toRoute<JobCardRoute>(); JobCardScreen(id = route.id, onBack = back, created = route.created) }
                 }
                 if (access != null && gatePass) composable<GatePassRoute> {
                     GatePassListScreen(
@@ -366,14 +418,6 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
                     GateScreen(onBack = back, startNumber = it.toRoute<GateRoute>().number)
                 }
                 if (settings) composable<SettingsRoute> { AppSettingsScreen(onBack = back) }
-                if (newJobCard) composable<NewJobCardRoute> {
-                    CreateJobCardScreen(onBack = back, onCreated = { id, _ ->
-                        // The new job card replaces the form, so Back returns to where New was pressed.
-                        if (JOBS in tabs) nav.navigate(JobCardRoute(id)) { popUpTo<NewJobCardRoute> { inclusive = true } } else back()
-                    })
-                }
-                if (newEstimate) composable<NewEstimateRoute> { CreateEstimateScreen(onBack = back) }
-                if (newInvoice) composable<NewInvoiceRoute> { CreateInvoiceScreen(onBack = back) }
                 composable<AccountRoute> {
                     GmPage(topBar = { GmTopBar(PROFILE.item.label) }, systemBarInsets = false) {
                         AccountScreen(
@@ -391,6 +435,18 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
                 }
             }
         }
-    }
+        }
+        // Create flows open as sheets over the screen they were started from.
+        val closeSheet = { creating = null }
+        when (creating) {
+            Creating.JobCard -> if (newJobCard) CreateJobCardSheet(onDismiss = closeSheet, onCreated = { id, message ->
+                closeSheet()
+                // As on the web: open the new job card and say it was created.
+                if (JOBS in tabs) nav.navigate(JobCardRoute(id, created = message))
+            })
+            Creating.Estimate -> if (newEstimate) CreateEstimateSheet(onDismiss = closeSheet)
+            Creating.Invoice -> if (newInvoice) CreateInvoiceSheet(onDismiss = closeSheet)
+            null -> Unit
+        }
     }
 }

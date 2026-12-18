@@ -1,25 +1,19 @@
 package com.carvolf.carvolfbms.app.modules.vehicles
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.input.rememberTextFieldState
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.carvolf.carvolfbms.app.ghostm.GmIcons
 import com.carvolf.carvolfbms.app.ghostm.GmTheme
@@ -33,6 +27,8 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmButton
 import com.carvolf.carvolfbms.app.ghostm.components.GmCard
 import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
 import com.carvolf.carvolfbms.app.ghostm.components.GmEmptyState
+import com.carvolf.carvolfbms.app.ghostm.components.GmFab
+import com.carvolf.carvolfbms.app.ghostm.components.GmFormSheet
 import com.carvolf.carvolfbms.app.ghostm.components.GmFieldGroup
 import com.carvolf.carvolfbms.app.ghostm.components.GmFilterChip
 import com.carvolf.carvolfbms.app.ghostm.components.GmIconButton
@@ -47,51 +43,59 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmStatCard
 import com.carvolf.carvolfbms.app.ghostm.components.GmStatGrid
 import com.carvolf.carvolfbms.app.ghostm.components.GmTextField
 import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
+import com.carvolf.carvolfbms.app.ghostm.components.GmVehicleCard
 import com.carvolf.carvolfbms.app.ghostm.components.UpperCase
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmIconSize
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmLayout
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmRadius
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
 import com.carvolf.carvolfbms.app.modules.LocalModuleNav
 import com.carvolf.carvolfbms.app.modules.Module
 import com.carvolf.carvolfbms.app.modules.ScreenDef
+import com.carvolf.carvolfbms.app.modules.backAction
 import com.carvolf.carvolfbms.app.ui.StatusBadge
 import com.carvolf.carvolfbms.app.ui.Statuses
+import com.carvolf.carvolfbms.app.ui.formatNumber
 
-// Design: CRM Reference / "05 — Vehicle Management (Mobile)". Sample data until the vehicles API exists.
+// Design: CRM Reference / "05 — Vehicle Management (Mobile)". Sample data for the demo; signed in, the Vehicles tab
+// shows app/vehicles (VehiclesScreen, VehicleScreen) from /api/v1/vehicles.
 val VehiclesModule = Module(
     "05", "Vehicle Management", GmIcons.Car,
     listOf(
         ScreenDef("05.1", "Vehicle List") { VehicleListScreen() },
         ScreenDef("05.2", "Vehicle Details") { VehicleDetailsScreen() },
-        ScreenDef("05.3", "Add Vehicle") { AddVehicleScreen() },
+        ScreenDef("05.3", "Add Vehicle") { VehicleListScreen(startAdding = true) },
     ),
 )
 
 /** [status] is a key of Statuses.vehicleStatus. */
-private data class Vehicle(val model: String, val plate: String, val owner: String, val status: String)
+private data class Vehicle(
+    val model: String, val plate: String, val owner: String, val status: String,
+    val year: Int, val fuel: String, val mileageKm: Int, val lastService: String,
+)
 
 private val vehicles = listOf(
-    Vehicle("Volkswagen Polo GT", "RJ14-UF-0666", "Sufiyan Saifi", "active"),
-    Vehicle("Hyundai Creta", "MH-12-CD-5678", "Rahul Sharma", "active"),
-    Vehicle("BMW 3 Series", "MH-01-GH-3456", "Priya Nair", "inactive"),
-    Vehicle("Toyota Fortuner", "MH-14-IJ-7890", "Anjali Desai", "active"),
-    Vehicle("Kia Seltos", "MH-02-AB-1234", "Amit Sharma", "inactive"),
+    Vehicle("Volkswagen Polo GT", "RJ14-UF-0666", "Sufiyan Saifi", "active", 2020, "Diesel", 67897, "16 Jul 2025"),
+    Vehicle("Hyundai Creta", "MH-12-CD-5678", "Rahul Sharma", "active", 2022, "Diesel", 32410, "2 Oct 2026"),
+    Vehicle("BMW 3 Series", "MH-01-GH-3456", "Priya Nair", "inactive", 2019, "Petrol", 58120, "11 Jan 2026"),
+    Vehicle("Toyota Fortuner", "MH-14-IJ-7890", "Anjali Desai", "active", 2021, "Diesel", 81300, "24 Aug 2026"),
+    Vehicle("Kia Seltos", "MH-02-AB-1234", "Amit Sharma", "inactive", 2023, "Petrol", 14950, "5 May 2026"),
 )
+
+/** Last Service, Fuel Type and Mileage: the facts row of the vehicle card. */
+private fun Vehicle.facts() = listOf("Last Service" to lastService, "Fuel Type" to fuel, "Mileage" to "${formatNumber(mileageKm)} km")
 
 /** The list's filter chips: the vehicle statuses these sample vehicles use. */
 private val VEHICLE_FILTERS = listOf("active", "inactive")
 
 @Composable
-private fun VehicleListScreen() {
+private fun VehicleListScreen(startAdding: Boolean = false) {
     val nav = LocalModuleNav.current
     val search = rememberTextFieldState()
     var filter by rememberSaveable { mutableStateOf<String?>(null) }
-    GmPage(topBar = {
-        GmTopBar("Vehicles", onBack = nav::back, actions = {
+    var adding by rememberSaveable { mutableStateOf(startAdding) }
+    if (adding) AddVehicleSheet(onDismiss = { adding = false })
+    GmPage(floatingActionButton = { GmFab("Add vehicle", onClick = { adding = true }) }, topBar = {
+        GmTopBar("Vehicles", onBack = nav.backAction, actions = {
             GmIconButton(GmIcons.SlidersHorizontal, "Filters", onClick = {})
-            GmIconButton(GmIcons.Plus, "Add vehicle", onClick = { nav.open("05.3") })
         })
     }) {
         // Search and filters stay put; below them either the scrolling list or, full height, the empty state.
@@ -113,19 +117,15 @@ private fun VehicleListScreen() {
             }
             if (shown.isEmpty()) {
                 GmEmptyState("No vehicles match this search or filter.", title = "No Vehicles", icon = GmIcons.Car)
-            } else GmPageColumn {
-                GmCard(contentPadding = false) {
-                    shown.forEachIndexed { i, v ->
-                        if (i > 0) GmDivider()
-                        GmListRow(
-                            v.model,
-                            description = v.plate,
-                            meta = "Owner: ${v.owner}",
-                            titleTrailing = { StatusBadge(Statuses.vehicleStatus, v.status) },
-                            showChevron = true,
-                            onClick = { nav.open("05.2") },
-                        )
-                    }
+            } else GmPageColumn(fabClearance = true) {
+                shown.forEach { v ->
+                    GmVehicleCard(
+                        v.model, v.plate,
+                        makeYear = v.year.toString(),
+                        facts = v.facts(),
+                        status = { StatusBadge(Statuses.vehicleStatus, v.status) },
+                        onClick = { nav.open("05.2") },
+                    )
                 }
             }
         }
@@ -146,36 +146,25 @@ private fun VehicleDetailsScreen() {
         },
     ) {
         GmPageColumn {
-            // Vehicle banner: the design uses a photo; until vehicles have photos, a muted block with the car glyph.
-            Box(
-                Modifier.fillMaxWidth().background(colors.muted, GmRadius.cardShape).padding(vertical = GmSpacing.sm),
-                contentAlignment = Alignment.Center,
-            ) { Icon(GmIcons.Car, contentDescription = null, tint = colors.textMuted, modifier = Modifier.size(GmIconSize.xl)) }
-            GmCard {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
-                        Text("Volkswagen Polo GT", style = GmType.h2, color = colors.textPrimary)
-                        Text("Model Year: 2020", style = GmType.bodySmall, color = colors.textMuted)
-                    }
-                    StatusBadge(Statuses.vehicleStatus, "active")
-                }
-            }
+            // Until vehicles have photos, the card shows the car glyph where the design has the picture.
+            val v = vehicles.first()
+            GmVehicleCard(v.model, v.plate, makeYear = v.year.toString(), facts = v.facts(), status = { StatusBadge(Statuses.vehicleStatus, v.status) })
             GmCard(title = "Engine Specification") {
                 GmKeyValue("Engine", "3.8L-V6 Twin Turbo Diesel")
                 GmDivider()
                 GmKeyValue("Transmission", "5 Speed Manual")
                 GmDivider()
-                GmKeyValue("Fuel Type", "Diesel")
+                GmKeyValue("Fuel Type", v.fuel)
             }
             GmCard(title = "Owner Details", contentPadding = false) {
                 GmListRow(
-                    "Sufiyan Saifi",
+                    v.owner,
                     description = "+91 98230 12345",
-                    leading = { GmAvatar("Sufiyan Saifi", size = AvatarSize.Medium) },
+                    leading = { GmAvatar(v.owner, size = AvatarSize.Medium) },
                 )
             }
             GmStatGrid(content = listOf(
-                { m -> GmStatCard("Last Service", "16 Jul 2026", m, icon = GmIcons.Calendar) },
+                { m -> GmStatCard("Last Service", v.lastService, m, icon = GmIcons.Calendar) },
                 { m -> GmStatCard("Total Visits", "12", m, icon = GmIcons.History) },
             ))
         }
@@ -200,8 +189,7 @@ private val MILEAGE_RANGES = listOf("0 – 10,000", "10,000 – 30,000", "30,000
 private val OWNERS = listOf("Sufiyan Jin", "Anjali Gupta", "Amit Sharma", "Rahul Verma", "Priya Nair").map { GmOption(it, it) }
 
 @Composable
-private fun AddVehicleScreen() {
-    val nav = LocalModuleNav.current
+private fun AddVehicleSheet(onDismiss: () -> Unit) {
     val vin = rememberTextFieldState()
     val registration = rememberTextFieldState()
     var owner by rememberSaveable { mutableStateOf<String?>(null) }
@@ -211,9 +199,12 @@ private fun AddVehicleScreen() {
     var fuel by rememberSaveable { mutableStateOf<String?>(null) }
     var mileage by rememberSaveable { mutableStateOf<String?>(null) }
     val variants = VARIANTS[model].orEmpty().map { GmOption(it, it) }
-    GmPage(
-        topBar = { GmTopBar("Add Vehicle", onBack = nav::back) },
-        bottomBar = { GmActionBar { GmButton("Save Vehicle", onClick = nav::back, size = ButtonSize.Large, modifier = Modifier.weight(1f)) } },
+    val entered = vin.text.isNotBlank() || registration.text.isNotBlank() || owner != null || model != null
+    GmFormSheet(
+        "Add Vehicle",
+        onDismiss = onDismiss,
+        unsaved = if (entered) "vehicle" else null,
+        actions = { GmButton("Save Vehicle", onClick = onDismiss, size = ButtonSize.Large, modifier = Modifier.weight(1f)) },
     ) {
         GmPageColumn(maxWidth = GmLayout.formMaxWidth) {
             GmFieldGroup {

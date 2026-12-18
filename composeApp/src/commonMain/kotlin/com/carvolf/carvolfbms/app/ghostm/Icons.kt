@@ -34,6 +34,7 @@ object GmIcons {
     val ChevronLeft = icon("ChevronLeft", "m15 18-6-6 6-6")
     val ChevronRight = icon("ChevronRight", "m9 18 6-6-6-6")
     val CircleAlert = icon("CircleAlert", CIRCLE, "M12 8v4", "M12 16h.01")
+    val Circle = icon("Circle", CIRCLE)
     val CircleCheck = icon("CircleCheck", CIRCLE, "m9 12 2 2 4-4")
     val CirclePlus = icon("CirclePlus", "M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0", "M8 12h8", "M12 8v8")
     val ClipboardCheck = icon("ClipboardCheck", "M9 2h6a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1z", "M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2", "m9 14 2 2 4-4")

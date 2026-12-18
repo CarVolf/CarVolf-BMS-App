@@ -15,7 +15,20 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.carvolf.carvolfbms.app.ghostm.components.GmAlert
+import com.carvolf.carvolfbms.app.ghostm.components.GmFormSheet
+import com.carvolf.carvolfbms.app.ghostm.components.FieldKind
+import com.carvolf.carvolfbms.app.create.BoundTextField
+import com.carvolf.carvolfbms.app.create.DecimalOnly
+import com.carvolf.carvolfbms.app.create.GST_OPTIONS
+import com.carvolf.carvolfbms.app.modules.AppScope
+import com.carvolf.carvolfbms.shared.api.CreatePartBody
+import com.carvolf.carvolfbms.shared.api.PART_TYPES
+import com.carvolf.carvolfbms.shared.api.PART_UNITS
+import com.carvolf.carvolfbms.shared.api.rights
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.remember
 import com.carvolf.carvolfbms.app.ghostm.components.GmErrorState
+import com.carvolf.carvolfbms.app.ghostm.components.GmFab
 import com.carvolf.carvolfbms.app.ghostm.components.GmListSkeleton
 import com.carvolf.carvolfbms.app.modules.ModuleNav
 import com.carvolf.carvolfbms.app.ui.Remote
@@ -97,13 +110,12 @@ private fun InventoryDashboardScreen() {
     val colors = GmTheme.colors
     val search = rememberTextFieldState()
     var category by rememberSaveable { mutableStateOf<String?>(null) }
-    GmPage(topBar = {
+    GmPage(floatingActionButton = { GmFab("Add part", onClick = { nav.open("13.2") }) }, topBar = {
         GmTopBar("Inventory", onBack = nav.backAction, actions = {
             GmIconButton(GmIcons.Bell, "Notifications", onClick = {})
-            GmIconButton(GmIcons.Plus, "Add part", onClick = { nav.open("13.2") })
         })
     }) {
-        GmPageColumn {
+        GmPageColumn(fabClearance = true) {
             GmSearchField(search, "Search stock, parts, SKUs")
             GmStatGrid(content = listOf(
                 { m -> GmStatCard("Total SKUs", "1,240", m, hint = "+4% this mo", hintTone = Tone.Success) },
@@ -162,11 +174,19 @@ private fun SparePartsCatalogScreen() {
         val category by viewModel.category.collectAsStateWithLifecycle()
         val parts by viewModel.parts.collectAsStateWithLifecycle()
         val me by koinInject<AuthRepository>().current.collectAsStateWithLifecycle()
+        val addPart by viewModel.addPart.collectAsStateWithLifecycle()
+        val toasts = remember { SnackbarHostState() }
+        LaunchedEffect(viewModel) { viewModel.messages.collect { toasts.showSnackbar(it) } }
         LaunchedEffect(search) { snapshotFlow { search.text.toString() }.collect(viewModel::search) }
+        val canAdd = me?.rights?.let(AppScope::canCreatePart) == true
         PartsCatalogue(
             nav, me?.branch?.name, search, stock, viewModel::selectStock, category, viewModel::selectCategory, parts,
             onRetry = viewModel::refresh, onRefresh = viewModel::refresh, demoActions = false,
+            onAdd = if (canAdd) viewModel::openAddPart else null, toasts = toasts,
         )
+        addPart?.let { form ->
+            AddPartSheet(form, me?.branch?.name, onSave = viewModel::createPart, onTyped = viewModel::clearFieldError, onDismiss = viewModel::closeAddPart)
+        }
     } else {
         var stock by rememberSaveable { mutableStateOf<StockFilter?>(null) }
         var category by rememberSaveable { mutableStateOf<String?>(null) }
@@ -194,13 +214,15 @@ private fun PartsCatalogue(
     onRetry: () -> Unit,
     onRefresh: (() -> Unit)? = null,
     demoActions: Boolean,
+    onAdd: (() -> Unit)? = null,
+    toasts: SnackbarHostState? = null,
 ) {
     val colors = GmTheme.colors
     // false: the garage doesn't count stock. Only In Stock / Out of Stock, never a number, and no Low Stock filter.
     val trackQuantity = parts.data?.trackQuantity ?: true
     LaunchedEffect(trackQuantity, stock) { if (!trackQuantity && stock == StockFilter.LowStock) onStock(null) }
     val stockFilters = if (trackQuantity) StockFilter.entries else StockFilter.entries - StockFilter.LowStock
-    GmPage(topBar = {
+    GmPage(toasts = toasts, floatingActionButton = { if (onAdd != null) GmFab("Add part", onClick = onAdd) }, topBar = {
         GmTopBar("Parts Catalogue", subtitle = branch?.let { "Stock shown for $it." }, onBack = nav.backAction, actions = {
             // Adding and adjusting parts needs the inventory write API; until then only the demo shows them.
             if (demoActions) {
@@ -234,14 +256,14 @@ private fun PartsCatalogue(
                 data == null && parts.error != null && !parts.loading -> GmErrorState(parts.error, onRetry = onRetry, modifier = Modifier.weight(1f))
                 data == null -> GmListSkeleton()
                 data.rows.isEmpty() && parts.error == null -> GmEmptyState(
-                    if (stock == null && category == null && search.text.isBlank()) "Parts added on the web show here, with stock at this branch."
+                    if (stock == null && category == null && search.text.isBlank()) (if (onAdd != null) "Add a part with the + button. Parts added on the web show here too, with stock at this branch." else "Parts added on the web show here, with stock at this branch.")
                     else "Try another name, part number or brand, or clear a filter.",
                     title = if (stock == null && category == null && search.text.isBlank()) "No parts yet" else "No parts match these filters",
                     icon = GmIcons.Package,
                 )
                 else -> {
                     val list: @Composable () -> Unit = {
-                        GmPageColumn {
+                        GmPageColumn(fabClearance = onAdd != null) {
                             parts.error?.let { GmAlert(it, tone = Tone.Error) }
                             GmCard(contentPadding = false) {
                                 data.rows.forEachIndexed { i, p ->
@@ -278,6 +300,70 @@ private fun PartsCatalogue(
                     else list()
                 }
             }
+        }
+    }
+}
+
+/**
+ * Add Part, as the web's form cut to what a phone needs: name, number, type, unit, prices, GST and opening stock.
+ * The part is added as universal; linking the models it fits stays on the web.
+ */
+@Composable
+private fun AddPartSheet(form: AddPartState, branch: String?, onSave: (CreatePartBody) -> Unit, onTyped: (String) -> Unit, onDismiss: () -> Unit) {
+    var name by rememberSaveable { mutableStateOf("") }
+    var number by rememberSaveable { mutableStateOf("") }
+    var type by rememberSaveable { mutableStateOf("part") }
+    var unit by rememberSaveable { mutableStateOf("nos") }
+    var selling by rememberSaveable { mutableStateOf("") }
+    var purchase by rememberSaveable { mutableStateOf("") }
+    var taxRate by rememberSaveable { mutableStateOf("1800") }
+    var opening by rememberSaveable { mutableStateOf("") }
+    val errors = form.fieldErrors
+    val dirty = listOf(name, number, selling, purchase, opening).any { it.isNotBlank() }
+    GmFormSheet(
+        "Add Part",
+        onDismiss = onDismiss,
+        unsaved = if (dirty) "part" else null,
+        actions = {
+            GmButton(
+                "Add Part",
+                onClick = { onSave(CreatePartBody.universal(name, number, type, unit, taxRate, selling, purchase, opening)) },
+                size = ButtonSize.Large, loading = form.saving, modifier = Modifier.weight(1f),
+            )
+        },
+    ) {
+        GmPageColumn {
+            form.error?.let { GmAlert(it, tone = Tone.Error) }
+            BoundTextField(name, { name = it; onTyped("name") }, label = "Part name", required = true, placeholder = "e.g. Cabin air filter", error = errors["name"])
+            BoundTextField(
+                number, { number = it; onTyped("partNumber") }, label = "Part number", optional = true,
+                helper = "Leave blank to number it automatically.", error = errors["partNumber"],
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.control), verticalAlignment = Alignment.Top) {
+                GmSelectField(PART_TYPES.map { (k, label) -> GmOption(k, label) }, type, { type = it }, label = "Type", error = errors["type"], modifier = Modifier.weight(1f))
+                GmSelectField(PART_UNITS.map { GmOption(it, it) }, unit, { unit = it }, label = "Unit", error = errors["unit"], modifier = Modifier.weight(1f))
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.control), verticalAlignment = Alignment.Top) {
+                BoundTextField(
+                    selling, { selling = it; onTyped("sellingPrice") }, label = "Selling price", kind = FieldKind.Decimal, inputTransformation = DecimalOnly,
+                    prefix = "₹", required = true, error = errors["sellingPrice"], modifier = Modifier.weight(1f),
+                )
+                BoundTextField(
+                    purchase, { purchase = it; onTyped("purchasePrice") }, label = "Purchase price", kind = FieldKind.Decimal, inputTransformation = DecimalOnly,
+                    prefix = "₹", optional = true, error = errors["purchasePrice"], modifier = Modifier.weight(1f),
+                )
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.control), verticalAlignment = Alignment.Top) {
+                GmSelectField(GST_OPTIONS, taxRate, { taxRate = it }, label = "GST", error = errors["taxRate"], modifier = Modifier.weight(1f))
+                BoundTextField(
+                    opening, { opening = it; onTyped("openingStock") }, label = "Opening stock", kind = FieldKind.Decimal, inputTransformation = DecimalOnly,
+                    suffix = unit, optional = true, error = errors["openingStock"], modifier = Modifier.weight(1f),
+                )
+            }
+            Text(
+                listOfNotNull("Added as universal: link the models it fits on the web.", branch?.let { "Opening stock goes to $it." }).joinToString(" "),
+                style = GmType.caption, color = GmTheme.colors.textMuted,
+            )
         }
     }
 }

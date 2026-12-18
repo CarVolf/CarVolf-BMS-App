@@ -15,15 +15,12 @@ val localPropertiesFile = rootProject.file("local.properties")
 val local = Properties().apply {
     localPropertiesFile.takeIf { it.exists() }?.inputStream()?.use { load(it) }
 }
-// BuildConfig fields read local.properties. Track the file so a changed debug API URL regenerates the APK.
-tasks.matching { it.name.endsWith("DebugBuildConfig") }.configureEach {
-    inputs.file(localPropertiesFile)
-}
-
 // BuildConfig fields come from local.properties. Track it as an input so changing the debug API URL
 // regenerates BuildConfig instead of leaving a stale endpoint in an otherwise up-to-date APK.
+// inputs.files, not inputs.file: the file is optional (fresh clones, CI and worktrees have none),
+// and a missing file in a file collection is simply not tracked rather than failing validation.
 tasks.matching { it.name.endsWith("DebugBuildConfig") }.configureEach {
-    inputs.file(rootProject.file("local.properties"))
+    inputs.files(localPropertiesFile).withPropertyName("localProperties")
 }
 fun quoted(value: String) = "\"" + value.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
 

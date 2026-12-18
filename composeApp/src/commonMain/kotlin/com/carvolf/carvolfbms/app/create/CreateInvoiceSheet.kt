@@ -16,9 +16,9 @@ import com.carvolf.carvolfbms.app.ghostm.GmTheme
 import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
 import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
 import com.carvolf.carvolfbms.app.ghostm.components.FieldKind
-import com.carvolf.carvolfbms.app.ghostm.components.GmActionBar
 import com.carvolf.carvolfbms.app.ghostm.components.GmAlert
 import com.carvolf.carvolfbms.app.ghostm.components.GmButton
+import com.carvolf.carvolfbms.app.ghostm.components.GmFormSheet
 import com.carvolf.carvolfbms.app.ghostm.components.GmCard
 import com.carvolf.carvolfbms.app.ghostm.components.GmCheckbox
 import com.carvolf.carvolfbms.app.ghostm.components.GmDateField
@@ -30,13 +30,11 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmKeyValue
 import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
 import com.carvolf.carvolfbms.app.ghostm.components.GmLoadingState
 import com.carvolf.carvolfbms.app.ghostm.components.GmOption
-import com.carvolf.carvolfbms.app.ghostm.components.GmPage
 import com.carvolf.carvolfbms.app.ghostm.components.GmPageColumn
 import com.carvolf.carvolfbms.app.ghostm.components.GmSearchField
 import com.carvolf.carvolfbms.app.ghostm.components.GmSection
 import com.carvolf.carvolfbms.app.ghostm.components.GmSelectField
 import com.carvolf.carvolfbms.app.ghostm.components.GmSpinner
-import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
 import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
@@ -46,26 +44,31 @@ import com.carvolf.carvolfbms.shared.create.subtotalPaise
 import com.carvolf.carvolfbms.shared.format.formatRupees
 import org.koin.compose.viewmodel.koinViewModel
 
-/** Create Counter Sale, as the web's: parts or services sold to a customer without a job card. */
+/** Create Counter Sale, as the web's, in a [GmFormSheet]: parts or services sold to a customer without a job card. */
 @Composable
-fun CreateInvoiceScreen(onBack: () -> Unit, viewModel: CreateInvoiceViewModel = koinViewModel()) {
+fun CreateInvoiceSheet(onDismiss: () -> Unit) {
+    CreateSheetScope { InvoiceSheet(onDismiss) }
+}
+
+@Composable
+private fun InvoiceSheet(onDismiss: () -> Unit, viewModel: CreateInvoiceViewModel = koinViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val options by viewModel.options.collectAsStateWithLifecycle()
     val loaded = options.data
 
-    GmPage(
-        topBar = { GmTopBar("New Counter Sale", onBack = onBack) },
-        bottomBar = {
-            if (loaded != null) GmActionBar {
-                val fill = Modifier.weight(1f)
-                if (loaded.canIssue) {
-                    GmButton("Save Draft", onClick = { viewModel.save(issue = false) }, variant = ButtonVariant.Outline, size = ButtonSize.Large, enabled = !state.saving, modifier = fill)
-                    GmButton("Save & Issue", onClick = { viewModel.save(issue = true) }, size = ButtonSize.Large, loading = state.saving, modifier = fill)
-                } else {
-                    GmButton("Save Draft", onClick = { viewModel.save(issue = false) }, size = ButtonSize.Large, loading = state.saving, modifier = fill)
-                }
+    GmFormSheet(
+        "New Counter Sale",
+        onDismiss = onDismiss,
+        unsaved = if ((state.customer != null || state.lines.isNotEmpty()) && state.saved == null) "counter sale" else null,
+        actions = if (loaded != null) ({
+            val fill = Modifier.weight(1f)
+            if (loaded.canIssue) {
+                GmButton("Save Draft", onClick = { viewModel.save(issue = false) }, variant = ButtonVariant.Outline, size = ButtonSize.Large, enabled = !state.saving, modifier = fill)
+                GmButton("Save & Issue", onClick = { viewModel.save(issue = true) }, size = ButtonSize.Large, loading = state.saving, modifier = fill)
+            } else {
+                GmButton("Save Draft", onClick = { viewModel.save(issue = false) }, size = ButtonSize.Large, loading = state.saving, modifier = fill)
             }
-        },
+        }) else null,
     ) {
         when {
             loaded == null && options.loading -> GmLoadingState()
@@ -75,7 +78,7 @@ fun CreateInvoiceScreen(onBack: () -> Unit, viewModel: CreateInvoiceViewModel = 
     }
 
     state.saved?.let { message ->
-        GmDialog("Counter sale saved", onDismiss = onBack, description = message, buttons = { GmButton("Done", onClick = onBack) })
+        GmDialog("Counter sale saved", onDismiss = onDismiss, description = message, buttons = { GmButton("Done", onClick = onDismiss) })
     }
 }
 

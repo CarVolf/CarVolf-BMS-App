@@ -9,6 +9,7 @@ import androidx.compose.ui.unit.dp
 
 /** 8dp grid with 4dp micro steps. Prefer the semantic names below the scale. */
 object GmSpacing {
+    // The scale: a 4dp grid, as Material 3.
     val none = 0.dp
     val xxs = 2.dp
     val xs = 4.dp
@@ -20,21 +21,33 @@ object GmSpacing {
     val xxxl = 32.dp
     val huge = 48.dp
 
-    /** Default screen margin and padding (8dp). */
-    val page = sm
-    val section = sm
-    /** Card content padding. */
-    val card = sm
-    val cardCompact = sm
-    /** List row padding. */
-    val rowHorizontal = sm
-    val rowVertical = sm
-    /** Form field and label spacing. */
-    val field = sm
-    val label = sm
-    /** Between buttons and other controls in a row. */
+    // Roles, from Android's Material 3 layout guidance for phones. Screens and components use these, not the scale.
+
+    /** Screen margin: left, right, top and bottom of a screen's content (16dp). */
+    val page = lg
+    /** Between the sections and blocks of a screen, and the items of a GmPageColumn (16dp). */
+    val section = lg
+    /** Between cards in a list or grid (8dp). */
+    val stack = sm
+    /** Inside a card (16dp); `cardCompact` (12dp) for compact and stat cards. */
+    val card = lg
+    val cardCompact = md
+    /** List rows: 16dp at the sides, 12dp above and below. */
+    val rowHorizontal = lg
+    val rowVertical = md
+    /** Between form fields (16dp), and between a label and its control (4dp). */
+    val field = lg
+    val label = xs
+    /** Inside a text field or select: 16dp at the sides (and above and below a multi-line field). */
+    val fieldInset = lg
+    /** Bottom sheets and form sheets: 16dp at the sides, 24dp at the bottom. */
+    val sheet = lg
+    val sheetBottom = xxl
+    /** Inside a dialog (24dp). */
+    val dialog = xxl
+    /** Between buttons and other controls in a row (8dp). */
     val control = sm
-    /** Between an icon and its text inside a control. */
+    /** Between an icon and its text inside a control (8dp). */
     val inline = sm
 }
 
@@ -73,6 +86,8 @@ object GmControlSize {
     /** Workshop actions (job card steps, QC, gate) and the sign-in button. */
     val lg = 48.dp
     val minTouchTarget = 48.dp
+    /** The floating action button that starts a new record. */
+    val fab = 56.dp
 }
 
 /** Standard minimum height for a stat card so dashboard grid rows stay visually consistent. */
@@ -93,6 +108,8 @@ object GmElevation {
     val none = 0.dp
     /** Menus and popovers. */
     val overlay = 6.dp
+    /** The floating action button over a list. */
+    val floating = 6.dp
     /** Dialogs and sheets (over the scrim). */
     val modal = 12.dp
 }
@@ -131,4 +148,7 @@ object GmLayout {
     val formMaxWidth = 560.dp
     /** Dialogs. */
     val dialogMaxWidth = 480.dp
+    /** Menus: Material 3 keeps them between 112 and 280dp; ours start at 200 so labels never touch the edge. */
+    val menuMinWidth = 200.dp
+    val menuMaxWidth = 280.dp
 }

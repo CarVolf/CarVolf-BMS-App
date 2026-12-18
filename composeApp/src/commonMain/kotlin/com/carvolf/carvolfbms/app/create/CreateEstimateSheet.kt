@@ -18,9 +18,9 @@ import com.carvolf.carvolfbms.app.ghostm.GmTheme
 import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
 import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
 import com.carvolf.carvolfbms.app.ghostm.components.FieldKind
-import com.carvolf.carvolfbms.app.ghostm.components.GmActionBar
 import com.carvolf.carvolfbms.app.ghostm.components.GmAlert
 import com.carvolf.carvolfbms.app.ghostm.components.GmButton
+import com.carvolf.carvolfbms.app.ghostm.components.GmFormSheet
 import com.carvolf.carvolfbms.app.ghostm.components.GmCheckbox
 import com.carvolf.carvolfbms.app.ghostm.components.GmDialog
 import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
@@ -32,11 +32,9 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
 import com.carvolf.carvolfbms.app.ghostm.components.GmListSkeleton
 import com.carvolf.carvolfbms.app.ghostm.components.GmLoadingState
 import com.carvolf.carvolfbms.app.ghostm.components.GmOption
-import com.carvolf.carvolfbms.app.ghostm.components.GmPage
 import com.carvolf.carvolfbms.app.ghostm.components.GmPageColumn
 import com.carvolf.carvolfbms.app.ghostm.components.GmSection
 import com.carvolf.carvolfbms.app.ghostm.components.GmSelectField
-import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
 import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
@@ -50,33 +48,37 @@ import org.koin.compose.viewmodel.koinViewModel
 
 private val DISCOUNT_MODES = listOf(GmOption("amount", "₹ Amount"), GmOption("percent", "% Percent"))
 
-/** Create Estimate, as the web's: choose an open job at the branch, then quote its services, parts and charges. */
+/**
+ * Create Estimate, as the web's, in a [GmFormSheet]: choose an open job at the branch, then quote its services,
+ * parts and charges. Back in the sheet's header returns to the job list.
+ */
 @Composable
-fun CreateEstimateScreen(onBack: () -> Unit, viewModel: CreateEstimateViewModel = koinViewModel()) {
+fun CreateEstimateSheet(onDismiss: () -> Unit) {
+    CreateSheetScope { EstimateSheet(onDismiss) }
+}
+
+@Composable
+private fun EstimateSheet(onDismiss: () -> Unit, viewModel: CreateEstimateViewModel = koinViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val options by viewModel.options.collectAsStateWithLifecycle()
     val job = state.job
     val loaded = options.data?.takeIf { job != null && it.job.id == job.id }
 
-    GmPage(
-        topBar = {
-            GmTopBar(
-                "New Estimate",
-                subtitle = job?.let { "${it.jobNumber} · ${it.registrationNo}" },
-                onBack = if (job != null) ({ viewModel.pick(null) }) else onBack,
-            )
-        },
-        bottomBar = {
-            if (loaded != null) GmActionBar {
-                val fill = Modifier.weight(1f)
-                if (loaded.canSend) {
-                    GmButton("Save Draft", onClick = { viewModel.save(send = false) }, variant = ButtonVariant.Outline, size = ButtonSize.Large, enabled = !state.saving, modifier = fill)
-                    GmButton("Save & Send", onClick = { viewModel.save(send = true) }, size = ButtonSize.Large, loading = state.saving, modifier = fill)
-                } else {
-                    GmButton("Save Draft", onClick = { viewModel.save(send = false) }, size = ButtonSize.Large, loading = state.saving, modifier = fill)
-                }
+    GmFormSheet(
+        "New Estimate",
+        onDismiss = onDismiss,
+        unsaved = if (job != null && state.saved == null) "estimate" else null,
+        subtitle = job?.let { "${it.jobNumber} · ${it.registrationNo}" },
+        onBack = if (job != null) ({ viewModel.pick(null) }) else null,
+        actions = if (loaded != null) ({
+            val fill = Modifier.weight(1f)
+            if (loaded.canSend) {
+                GmButton("Save Draft", onClick = { viewModel.save(send = false) }, variant = ButtonVariant.Outline, size = ButtonSize.Large, enabled = !state.saving, modifier = fill)
+                GmButton("Save & Send", onClick = { viewModel.save(send = true) }, size = ButtonSize.Large, loading = state.saving, modifier = fill)
+            } else {
+                GmButton("Save Draft", onClick = { viewModel.save(send = false) }, size = ButtonSize.Large, loading = state.saving, modifier = fill)
             }
-        },
+        }) else null,
     ) {
         when {
             job == null -> JobPicker(viewModel)
@@ -87,7 +89,7 @@ fun CreateEstimateScreen(onBack: () -> Unit, viewModel: CreateEstimateViewModel 
     }
 
     state.saved?.let { message ->
-        GmDialog("Estimate saved", onDismiss = onBack, description = message, buttons = { GmButton("Done", onClick = onBack) })
+        GmDialog("Estimate saved", onDismiss = onDismiss, description = message, buttons = { GmButton("Done", onClick = onDismiss) })
     }
 }
 
