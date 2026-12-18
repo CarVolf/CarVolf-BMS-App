@@ -218,6 +218,10 @@ private fun PartsCatalogue(
     toasts: SnackbarHostState? = null,
 ) {
     val colors = GmTheme.colors
+    // false: the garage doesn't count stock. Only In Stock / Out of Stock, never a number, and no Low Stock filter.
+    val trackQuantity = parts.data?.trackQuantity ?: true
+    LaunchedEffect(trackQuantity, stock) { if (!trackQuantity && stock == StockFilter.LowStock) onStock(null) }
+    val stockFilters = if (trackQuantity) StockFilter.entries else StockFilter.entries - StockFilter.LowStock
     GmPage(toasts = toasts, floatingActionButton = { if (onAdd != null) GmFab("Add part", onClick = onAdd) }, topBar = {
         GmTopBar("Parts Catalogue", subtitle = branch?.let { "Stock shown for $it." }, onBack = nav.backAction, actions = {
             // Adding and adjusting parts needs the inventory write API; until then only the demo shows them.
@@ -237,7 +241,7 @@ private fun PartsCatalogue(
                 GmSearchField(search, "Name, part number or brand")
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
                     GmFilterChip("Stock: All", selected = stock == null, onClick = { onStock(null) })
-                    StockFilter.entries.forEach { f -> GmFilterChip(f.label, selected = stock == f, onClick = { onStock(f) }) }
+                    stockFilters.forEach { f -> GmFilterChip(f.label, selected = stock == f, onClick = { onStock(f) }) }
                 }
                 val categories = parts.data?.categories.orEmpty()
                 GmSelectField(
@@ -274,11 +278,14 @@ private fun PartsCatalogue(
                                         p.name,
                                         description = listOfNotNull(fits, p.category, p.brand).joinToString(" · "),
                                         meta = p.partNumber,
-                                        titleTrailing = { StatusBadge(Statuses.stockStatus, p.stockStatus) },
+                                        titleTrailing = {
+                                            if (trackQuantity) StatusBadge(Statuses.stockStatus, p.stockStatus)
+                                            else StatusBadge(Statuses.stockStatus, if (p.isInStock) "in_stock" else "out_of_stock")
+                                        },
                                         trailing = {
                                             Column(horizontalAlignment = Alignment.End) {
                                                 Text(formatRupees(p.sellingPrice), style = GmType.numeric, color = colors.textPrimary)
-                                                Text("${formatQuantity(p.available)} ${p.unit}", style = GmType.bodySmall, color = colors.textMuted)
+                                                if (trackQuantity) Text("${formatQuantity(p.available)} ${p.unit}", style = GmType.bodySmall, color = colors.textMuted)
                                             }
                                         },
                                     )

@@ -50,11 +50,13 @@ import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
 import com.carvolf.carvolfbms.app.modules.LocalModuleNav
 import com.carvolf.carvolfbms.app.modules.Module
 import com.carvolf.carvolfbms.app.modules.ScreenDef
+import com.carvolf.carvolfbms.app.modules.backAction
 import com.carvolf.carvolfbms.app.ui.StatusBadge
 import com.carvolf.carvolfbms.app.ui.Statuses
 import com.carvolf.carvolfbms.app.ui.formatNumber
 
-// Design: CRM Reference / "05 — Vehicle Management (Mobile)". Sample data until the vehicles API exists.
+// Design: CRM Reference / "05 — Vehicle Management (Mobile)". Sample data for the demo; signed in, the Vehicles tab
+// shows app/vehicles (VehiclesScreen, VehicleScreen) from /api/v1/vehicles.
 val VehiclesModule = Module(
     "05", "Vehicle Management", GmIcons.Car,
     listOf(
@@ -92,7 +94,7 @@ private fun VehicleListScreen(startAdding: Boolean = false) {
     var adding by rememberSaveable { mutableStateOf(startAdding) }
     if (adding) AddVehicleSheet(onDismiss = { adding = false })
     GmPage(floatingActionButton = { GmFab("Add vehicle", onClick = { adding = true }) }, topBar = {
-        GmTopBar("Vehicles", onBack = nav::back, actions = {
+        GmTopBar("Vehicles", onBack = nav.backAction, actions = {
             GmIconButton(GmIcons.SlidersHorizontal, "Filters", onClick = {})
         })
     }) {

@@ -148,7 +148,12 @@ data class ServicePart(
     val unitPrice: Long,
     val taxRate: Int,
     val available: String = "0",
-)
+    /** The server's in-stock flag; when the garage doesn't track quantity [available] is "0", so read this. */
+    val inStock: Boolean? = null,
+) {
+    /** [inStock], or for older servers anything available. */
+    val isInStock: Boolean get() = inStock ?: ((available.toDoubleOrNull() ?: 0.0) > 0.0)
+}
 
 @Serializable
 data class JobCardRef(val id: String, val number: String)
@@ -156,6 +161,8 @@ data class JobCardRef(val id: String, val number: String)
 /**
  * GET /api/v1/options/job-card-lines: what the line picker offers at one branch, cut to the parts that fit the car.
  * [servicesEnabled] false: the garage adds work as labour, and service lines are refused.
+ * [trackQuantity] false: the garage doesn't count stock; show [CataloguePart.isInStock] / [ServicePart.isInStock]
+ * only, never a quantity. Older servers don't send it: they always count.
  */
 @Serializable
 data class JobCardLineOptions(
@@ -165,6 +172,7 @@ data class JobCardLineOptions(
     val parts: List<CataloguePart> = emptyList(),
     val chargeKinds: List<Choice> = emptyList(),
     val gstRates: List<Int> = GST_RATES,
+    val trackQuantity: Boolean = true,
 )
 
 @Serializable

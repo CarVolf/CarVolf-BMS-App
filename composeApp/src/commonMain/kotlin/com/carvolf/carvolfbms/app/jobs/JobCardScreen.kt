@@ -56,10 +56,18 @@ import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 
 @Composable
-fun JobCardScreen(id: String, onBack: () -> Unit, viewModel: JobCardViewModel = koinViewModel(key = id) { parametersOf(id) }) {
+fun JobCardScreen(id: String, onBack: () -> Unit, created: String? = null, viewModel: JobCardViewModel = koinViewModel(key = id) { parametersOf(id) }) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val toasts = remember { SnackbarHostState() }
     LaunchedEffect(viewModel) { viewModel.messages.collect { toasts.showSnackbar(it) } }
+    // Shown once: not again on rotation or on coming back to this card.
+    var createdShown by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(created) {
+        if (created != null && !createdShown) {
+            createdShown = true
+            toasts.showSnackbar(created)
+        }
+    }
     var confirmComplete by rememberSaveable { mutableStateOf(false) }
     // What a Remove asked about: line or point, its id and its name. Removing waits for the confirm dialog.
     var confirmRemove by rememberSaveable { mutableStateOf<List<String>?>(null) }
