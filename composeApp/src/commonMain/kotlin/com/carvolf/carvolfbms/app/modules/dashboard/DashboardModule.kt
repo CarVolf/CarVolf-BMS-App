@@ -274,7 +274,8 @@ private fun OverviewTab(nav: ModuleNav, o: Overview, period: OverviewPeriod) {
         }
     }
 
-    o.activity?.let { activity ->
+    // The server sends the newest entries first; the dashboard shows only the latest few.
+    o.activity?.take(RECENT_ACTIVITY_SHOWN)?.let { activity ->
         GmCard(title = "Recent Activity", contentPadding = false) {
             if (activity.isEmpty()) InlineNote("No activity yet.")
             activity.forEachIndexed { i, a ->
@@ -284,6 +285,9 @@ private fun OverviewTab(nav: ModuleNav, o: Overview, period: OverviewPeriod) {
         }
     }
 }
+
+/** How many Recent Activity entries the dashboard shows: the latest ones. */
+internal const val RECENT_ACTIVITY_SHOWN = 6
 
 /** A one-line message inside a list card (not GmEmptyState: the page around it scrolls). */
 @Composable
