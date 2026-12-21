@@ -40,6 +40,8 @@ import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
 import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
 import com.carvolf.carvolfbms.app.gatepass.formatMobile
+import com.carvolf.carvolfbms.app.ui.Remote
+import com.carvolf.carvolfbms.shared.api.CustomerVehicleOptions
 import com.carvolf.carvolfbms.shared.api.JobCardFormOptions
 import com.carvolf.carvolfbms.shared.api.OwnerOption
 import com.carvolf.carvolfbms.shared.api.VehicleOption
@@ -64,16 +66,20 @@ fun CreateJobCardSheet(
     onCreated: (id: String, message: String?) -> Unit,
     canFindCustomer: Boolean = true,
     canChangeOwner: Boolean = false,
+    canRegisterVehicle: Boolean = false,
+    canCreateCustomer: Boolean = false,
 ) {
-    CreateSheetScope { JobCardSheet(onDismiss, onCreated, Rights(canFindCustomer, canChangeOwner)) }
+    CreateSheetScope { JobCardSheet(onDismiss, onCreated, Rights(canFindCustomer, canChangeOwner, canRegisterVehicle, canCreateCustomer)) }
 }
 
-private data class Rights(val findCustomer: Boolean, val changeOwner: Boolean)
+/** [registerVehicle]: vehicles/create; [createCustomer]: customers/create, for a new owner when registering. */
+private data class Rights(val findCustomer: Boolean, val changeOwner: Boolean, val registerVehicle: Boolean = false, val createCustomer: Boolean = false)
 
 @Composable
 private fun JobCardSheet(onDismiss: () -> Unit, onCreated: (id: String, message: String?) -> Unit, rights: Rights, viewModel: CreateJobCardViewModel = koinViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val options by viewModel.options.collectAsStateWithLifecycle()
+    val registerOptions by viewModel.registerOptions.collectAsStateWithLifecycle()
     LaunchedEffect(state.createdId) { state.createdId?.let { onCreated(it, state.createdMessage) } }
     val loaded = options.data
 
@@ -81,25 +87,39 @@ private fun JobCardSheet(onDismiss: () -> Unit, onCreated: (id: String, message:
         "New Job Card",
         onDismiss = onDismiss,
         unsaved = with(state.form) { vehicle != null || odometer.isNotBlank() || workRequested.isNotBlank() || notes.isNotBlank() }.let { if (it) "job card" else null },
-        actions = if (loaded != null) ({
-            GmButton("Create Job Card", onClick = viewModel::create, size = ButtonSize.Large, loading = state.saving, modifier = Modifier.weight(1f))
-        }) else null,
+        actions = when {
+            loaded == null -> null
+            // Registering: the sheet's one primary button saves the vehicle; the job card comes after.
+            state.register.open -> ({
+                GmButton("Register Vehicle", onClick = { viewModel.register() }, size = ButtonSize.Large, loading = state.register.saving, enabled = registerOptions.data != null, modifier = Modifier.weight(1f))
+            })
+            else -> ({
+                GmButton("Create Job Card", onClick = viewModel::create, size = ButtonSize.Large, loading = state.saving, modifier = Modifier.weight(1f))
+            })
+        },
     ) {
         when {
             loaded == null && options.loading -> GmLoadingState()
             loaded == null -> GmErrorState(options.error ?: "Create Job Card couldn't be opened.", onRetry = viewModel::loadOptions)
-            else -> Form(state, loaded, rights, viewModel)
+            else -> Form(state, loaded, rights, registerOptions, viewModel)
         }
     }
 }
 
 @Composable
-private fun Form(state: JobCardCreateState, options: JobCardFormOptions, rights: Rights, viewModel: CreateJobCardViewModel) {
+private fun Form(state: JobCardCreateState, options: JobCardFormOptions, rights: Rights, registerOptions: Remote<CustomerVehicleOptions>, viewModel: CreateJobCardViewModel) {
     val f = state.form
     val errors = state.fieldErrors
     val staff = listOf(GmOption("", "Not assigned")) + options.staff.map { GmOption(it.id, it.name) }
     GmPageColumn {
         state.error?.let { GmAlert(it, tone = Tone.Error) }
+        state.notice?.let { GmAlert(it, tone = Tone.Success) }
+        if (state.register.open) {
+            // As the web: Find Vehicle stays a step away, and the visit waits until the vehicle exists.
+            GmButton("Back to Vehicle Search", onClick = viewModel::closeRegister, variant = ButtonVariant.Ghost)
+            RegisterVehicleForm(state, registerOptions, rights.findCustomer, rights.createCustomer, viewModel)
+            return@GmPageColumn
+        }
         GmSection("Vehicle") {
             val vehicle = f.vehicle
             if (vehicle != null) {
@@ -121,7 +141,7 @@ private fun Form(state: JobCardCreateState, options: JobCardFormOptions, rights:
                 VisitCustomer(state, vehicle, rights, viewModel)
                 f.customer?.let { Ownership(f, vehicle, it, rights, errors, viewModel) }
             } else {
-                VehicleSearch(state, onQuery = viewModel::search, onPick = viewModel::pick, error = errors["vehicleId"])
+                VehicleSearch(state, onQuery = viewModel::search, onPick = viewModel::pick, error = errors["vehicleId"], onRegister = if (rights.registerVehicle) viewModel::openRegister else null)
             }
         }
         GmSection("Visit") {
@@ -157,7 +177,7 @@ private fun Form(state: JobCardCreateState, options: JobCardFormOptions, rights:
 }
 
 @Composable
-private fun VehicleSearch(state: JobCardCreateState, onQuery: (String) -> Unit, onPick: (VehicleOption) -> Unit, error: String?) {
+private fun VehicleSearch(state: JobCardCreateState, onQuery: (String) -> Unit, onPick: (VehicleOption) -> Unit, error: String?, onRegister: (() -> Unit)?) {
     val query = rememberTextFieldState(state.query)
     LaunchedEffect(query) { snapshotFlow { query.text.toString() }.collect(onQuery) }
     Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
@@ -172,7 +192,7 @@ private fun VehicleSearch(state: JobCardCreateState, onQuery: (String) -> Unit, 
                 style = GmType.caption, color = GmTheme.colors.textMuted,
             )
             results.isEmpty() -> Text(
-                "No vehicle matches. Register it on the web, then search again.",
+                if (onRegister != null) "No vehicle matches. Register it below." else "No vehicle matches. Registering a new vehicle needs the Vehicles create right.",
                 style = GmType.body, color = GmTheme.colors.textMuted,
             )
             else -> GmCard(contentPadding = false) {
@@ -187,6 +207,8 @@ private fun VehicleSearch(state: JobCardCreateState, onQuery: (String) -> Unit, 
                 }
             }
         }
+        // As the web: a vehicle not in the garage is registered here, with its owner, then picked.
+        if (onRegister != null) GmButton("Register New Vehicle", onClick = onRegister, variant = ButtonVariant.Outline)
     }
 }
 

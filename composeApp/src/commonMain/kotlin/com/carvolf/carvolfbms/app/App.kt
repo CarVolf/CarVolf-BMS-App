@@ -449,6 +449,8 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
                 },
                 canFindCustomer = access.can(AppScope.VEHICLES),
                 canChangeOwner = access.can(AppScope.VEHICLES, Right.Edit),
+                canRegisterVehicle = access.can(AppScope.VEHICLES, Right.Create),
+                canCreateCustomer = access.can(AppScope.CUSTOMERS, Right.Create),
             )
             Creating.Estimate -> if (newEstimate) CreateEstimateSheet(onDismiss = closeSheet)
             Creating.Invoice -> if (newInvoice) CreateInvoiceSheet(onDismiss = closeSheet)

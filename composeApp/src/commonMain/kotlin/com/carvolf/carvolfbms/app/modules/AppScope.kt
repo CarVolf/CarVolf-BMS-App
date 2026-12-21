@@ -32,6 +32,8 @@ class ScopedModule(
 object AppScope {
     /** Web module key for vehicles: the Vehicles tab (vehicles/view, as the web's Vehicles list). */
     const val VEHICLES = "vehicles"
+    /** Customers: Register Vehicle adds a new owner with customers/create. */
+    const val CUSTOMERS = "customers"
 
     /** Web module key for job cards: the Job Cards tab. */
     const val JOB_CARDS = "job_sheets"

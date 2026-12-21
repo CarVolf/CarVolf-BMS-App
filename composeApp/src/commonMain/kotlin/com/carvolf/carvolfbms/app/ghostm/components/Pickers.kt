@@ -15,6 +15,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.ui.Alignment
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmControlSize
 import androidx.compose.foundation.layout.Row
@@ -105,6 +107,60 @@ fun <T> GmSelectField(
                         enabled = option.enabled,
                         trailingIcon = if (option.value == selected) GmIcons.Check else null,
                     )
+                }
+            }
+        }
+    }
+}
+
+/**
+ * One value from a long list (brands, models, states, cities): the same box as [GmSelectField], opening a
+ * [GmBottomSheet] with a search over the labels. Shows up to [shownLimit] matches; typing narrows them.
+ */
+@Composable
+fun <T> GmSearchSelectField(
+    options: List<GmOption<T>>,
+    selected: T?,
+    onSelect: (T) -> Unit,
+    label: String?,
+    modifier: Modifier = Modifier,
+    placeholder: String = "Select",
+    searchPlaceholder: String = "Search",
+    helper: String? = null,
+    error: String? = null,
+    required: Boolean = false,
+    enabled: Boolean = true,
+    emptyText: String = "No match.",
+    shownLimit: Int = 100,
+) {
+    var open by remember { mutableStateOf(false) }
+    val current = options.firstOrNull { it.value == selected }
+    GmFormField(label, modifier, helper = helper, error = error, required = required, enabled = enabled) {
+        PickerTrigger(
+            text = current?.label, placeholder = placeholder, icon = GmIcons.ChevronDown, focused = open,
+            error = error, enabled = enabled, size = FieldSize.Large, label = label, onClick = { open = true },
+        )
+    }
+    if (open) {
+        val query = rememberTextFieldState()
+        GmBottomSheet(label ?: placeholder, onDismiss = { open = false }) {
+            GmSearchField(query, placeholder = searchPlaceholder)
+            val q = query.text.toString().trim()
+            val shown = options.filter { it.enabled && (q.isEmpty() || it.label.contains(q, ignoreCase = true)) }.take(shownLimit)
+            if (shown.isEmpty()) {
+                Text(emptyText, style = GmType.body, color = GmTheme.colors.textMuted)
+            } else {
+                LazyColumn(Modifier.fillMaxWidth().weight(1f, fill = false)) {
+                    items(shown.size) { i ->
+                        val option = shown[i]
+                        GmListRow(
+                            title = option.label,
+                            description = option.description,
+                            trailing = if (option.value == selected) ({ Icon(GmIcons.Check, contentDescription = "Selected", tint = GmTheme.colors.textLink, modifier = Modifier.size(GmIconSize.md)) }) else null,
+                            onClick = { open = false; onSelect(option.value) },
+                        )
+                        GmDivider()
+                    }
                 }
             }
         }

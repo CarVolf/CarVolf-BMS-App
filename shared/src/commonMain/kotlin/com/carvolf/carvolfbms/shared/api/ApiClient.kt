@@ -258,6 +258,16 @@ class ApiClient(
         http.post("api/v1/job-cards") { jsonBody(body) }
     }
 
+    /** Register Vehicle's vehicle master and locations (vehicles/view). */
+    suspend fun customerVehicleOptions(): CustomerVehicleOptions = call(CustomerVehicleOptions.serializer(), authenticated = true) {
+        http.get("api/v1/options/customer-vehicle") { withSession() }
+    }
+
+    /** Registers a vehicle, with a new customer when [CustomerVehicleBody.customer] is set. A used mobile or a known registration comes back instead, creating nothing. */
+    suspend fun registerVehicle(body: CustomerVehicleBody): Saved<RegisteredVehicle> = saved(RegisteredVehicle.serializer()) {
+        http.post("api/v1/customer-vehicles") { jsonBody(body) }
+    }
+
     // ---------- Create Estimate ----------
 
     /** Open visits at the chosen branch to quote for (estimates, create). */

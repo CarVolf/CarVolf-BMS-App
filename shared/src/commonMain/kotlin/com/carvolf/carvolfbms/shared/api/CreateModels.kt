@@ -280,3 +280,117 @@ fun rupeeText(paise: Long): String {
     val rest = paise % 100
     return if (rest == 0L) rupees.toString() else "$rupees.${rest.toString().padStart(2, '0')}"
 }
+
+// ---------- Register Vehicle (Create Job Card) ----------
+
+@Serializable
+data class MasterMake(val id: String, val name: String)
+
+@Serializable
+data class MasterModel(val id: String, val makeId: String, val name: String)
+
+/** A Vehicle Master variant: picking it fills the fuel and transmission. */
+@Serializable
+data class MasterVariant(val id: String, val modelId: String, val name: String, val fuel: String = "", val transmission: String = "")
+
+/** A fuel or transmission option; inactive ones are kept so old records show their name, but aren't offered. */
+@Serializable
+data class MasterOption(val code: String, val name: String, val active: Boolean = true)
+
+@Serializable
+data class VehicleMaster(
+    val makes: List<MasterMake> = emptyList(),
+    val models: List<MasterModel> = emptyList(),
+    val variants: List<MasterVariant> = emptyList(),
+    val fuels: List<MasterOption> = emptyList(),
+    val transmissions: List<MasterOption> = emptyList(),
+)
+
+@Serializable
+data class CityOption(val id: String, val stateId: String, val name: String)
+
+@Serializable
+data class Locations(val states: List<StateOption> = emptyList(), val cities: List<CityOption> = emptyList())
+
+/** GET /api/v1/options/customer-vehicle: what Register Vehicle offers. */
+@Serializable
+data class CustomerVehicleOptions(val master: VehicleMaster = VehicleMaster(), val locations: Locations = Locations())
+
+/** A new customer, the web's newCustomerSchema. Text as typed; the server checks and formats it. */
+@Serializable
+data class NewCustomerBody(
+    val type: String,
+    val name: String,
+    val companyName: String,
+    val gstin: String,
+    val phone: String,
+    val whatsappSame: Boolean,
+    val whatsapp: String,
+    val email: String,
+    val preferredChannel: String,
+    val addressLine1: String,
+    val stateId: String,
+    val cityId: String,
+    val pincode: String,
+)
+
+/** The vehicle, the web's newVehicleSchema. [variantId] only when picked from the Vehicle Master. */
+@Serializable
+data class NewVehicleBody(
+    val registrationNo: String,
+    val make: String,
+    val model: String,
+    val variant: String,
+    val variantId: String,
+    val fuel: String,
+    val transmission: String,
+    val colour: String,
+    val year: String,
+    val odometerKm: String,
+    val vin: String,
+    val engineNo: String,
+)
+
+/** POST /api/v1/customer-vehicles: for an existing customer ([existingCustomerId]) or a new one ([customer]). */
+@Serializable
+data class CustomerVehicleBody(
+    val existingCustomerId: String,
+    val vehicle: NewVehicleBody,
+    val customer: NewCustomerBody? = null,
+    val allowDuplicatePhone: Boolean = false,
+)
+
+@Serializable
+data class DuplicateCustomer(val id: String, val name: String, val code: String = "")
+
+@Serializable
+data class ExistingVehicle(val id: String, val registrationNo: String, val make: String, val model: String, val ownerName: String = "")
+
+/**
+ * POST /api/v1/customer-vehicles' answer: the registered vehicle and its owner, or, with nothing created,
+ * [duplicates] (customers already using the new customer's mobile) or [existing] (the registration is in the garage).
+ */
+@Serializable
+data class RegisteredVehicle(
+    val customerId: String? = null,
+    val customerName: String? = null,
+    val customerCode: String? = null,
+    val customerPhone: String? = null,
+    val vehicleId: String? = null,
+    val registrationNo: String? = null,
+    val make: String? = null,
+    val model: String? = null,
+    val odometerKm: Long? = null,
+    val duplicates: List<DuplicateCustomer>? = null,
+    val existing: ExistingVehicle? = null,
+) {
+    /** The new vehicle as Create Job Card's vehicle search would show it, ready to pick. */
+    fun asVehicleOption(): VehicleOption? {
+        val id = vehicleId ?: return null
+        return VehicleOption(
+            id = id, registrationNo = registrationNo.orEmpty(), make = make.orEmpty(), model = model.orEmpty(),
+            customerId = customerId.orEmpty(), customerName = customerName.orEmpty(), customerPhone = customerPhone.orEmpty(),
+            lastOdometerKm = odometerKm,
+        )
+    }
+}

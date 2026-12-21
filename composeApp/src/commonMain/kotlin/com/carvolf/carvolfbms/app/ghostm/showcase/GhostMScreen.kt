@@ -92,6 +92,7 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmProgressRing
 import com.carvolf.carvolfbms.app.ghostm.components.GmRadioGroup
 import com.carvolf.carvolfbms.app.ghostm.components.GmSearchField
 import com.carvolf.carvolfbms.app.ghostm.components.GmSection
+import com.carvolf.carvolfbms.app.ghostm.components.GmSearchSelectField
 import com.carvolf.carvolfbms.app.ghostm.components.GmSelectField
 import com.carvolf.carvolfbms.app.ghostm.components.GmSkeleton
 import com.carvolf.carvolfbms.app.ghostm.components.GmSpinner
@@ -352,6 +353,11 @@ private fun Forms() {
                 GmSelectField(
                     options = listOf(GmOption("petrol", "Petrol"), GmOption("diesel", "Diesel"), GmOption("cng", "CNG"), GmOption("ev", "Electric")),
                     selected = fuel, onSelect = { fuel = it }, label = "Fuel Type", placeholder = "Select fuel", required = true,
+                )
+                var make by remember { mutableStateOf<String?>(null) }
+                GmSearchSelectField(
+                    options = listOf("Hyundai", "Kia", "Mahindra", "Maruti Suzuki", "Renault", "Skoda", "Tata", "Toyota", "Volkswagen").map { GmOption(it, it) },
+                    selected = make, onSelect = { make = it }, label = "Brand / Make", placeholder = "Select brand", searchPlaceholder = "Search brand", required = true,
                 )
                 GmDateField(delivery, { delivery = it }, label = "Expected Delivery")
                 GmTextField(notes, label = "Customer Complaint", optional = true, lines = 3, placeholder = "Noise from the front left wheel while braking.")
