@@ -461,16 +461,17 @@ private fun DataDisplay() {
             phone = "97856 69666", email = "sufiyan@carvolf.com", address = "F157 M. D. Road, Adarsh Nagar, Jaipur 302004",
         )
         GmServiceCard(
-            "CVG-JS-816", "Periodic Service (Major)", registration = "RJ45-CG-8733",
+            "CVG-JS-816", title = null, registration = "RJ45-CG-8733",
             status = { GmStatusBadge("In Progress", Tone.Info) },
-            facts = listOf("Owner" to "Sufiyan Jin", "Vehicle" to "Hyundai Creta", "Advisor" to "Sarah Khan", "Technician" to "Imran Khan"),
-            timeValue = "2h 36m", progress = 0.8f,
+            requests = listOf("Brake Noise", "Suspension Bush Loose", "Rear Bumper Damaged"),
+            facts = listOf("Owner" to "Sufiyan Jin", "Vehicle" to "Hyundai Creta", "Advisor" to "Sarah Khan", "Engineer" to "Imran Khan"),
+            timeValue = "2:36", timeUnit = "Hours", progress = 0.8f,
         )
         GmServiceCard(
             "CVG-JS-790", "Brake Pad Replacement", registration = "RJ14-CD-5302",
             status = { GmStatusBadge("Awaiting Parts", Tone.Warning) },
-            facts = listOf("Owner" to "Sapna Yadav", "Technician" to "Hemant Sharma"),
-            timeValue = "Overdue by 1h 10m", progress = 1f, overdue = true,
+            facts = listOf("Owner" to "Sapna Yadav", "Engineer" to "Hemant Sharma"),
+            timeValue = "Overdue by 1:10", timeUnit = "Hours", progress = 1f, overdue = true,
         )
     }
     GmSection("Stat Cards", description = "Two per row on phones, four from 600dp.") {

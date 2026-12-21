@@ -1,6 +1,7 @@
 package com.carvolf.carvolfbms.app.ghostm.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -27,6 +28,7 @@ import com.carvolf.carvolfbms.app.ghostm.GmTheme
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmIconSize
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmRadius
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
+import com.carvolf.carvolfbms.app.ghostm.tokens.GmStroke
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
 import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
 
@@ -128,20 +130,24 @@ fun GmCustomerCard(
 }
 
 /**
- * A service job: job number, registration, [status], the service, label–value facts two to a row
- * (Owner, Vehicle, Advisor, Technician; null values are left out) and, with [timeValue], the time to completion
- * over a bar at [progress]. [overdue] turns the time and the bar red.
+ * A service job: job number, registration, [status], the service ([title], optional), the numbered [requests] in a
+ * bordered "Service Requested" box, label–value facts two to a row (Owner, Vehicle, Advisor, Engineer; null values
+ * are left out) and, with [timeValue], the time to completion over a bar at [progress], with [timeUnit] beside it
+ * ("2:36 Hours"). [overdue] turns the time and the bar red.
  */
 @Composable
 fun GmServiceCard(
     jobNumber: String,
-    title: String,
+    title: String?,
     modifier: Modifier = Modifier,
     registration: String? = null,
     status: (@Composable () -> Unit)? = null,
+    requests: List<String> = emptyList(),
+    requestsLabel: String = "Service Requested",
     facts: List<Pair<String, String?>> = emptyList(),
     timeLabel: String = "Approx Completion Time",
     timeValue: String? = null,
+    timeUnit: String? = null,
     progress: Float? = null,
     overdue: Boolean = false,
     onClick: (() -> Unit)? = null,
@@ -153,7 +159,17 @@ fun GmServiceCard(
             if (registration != null) Tag(registration, mono = true)
             Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) { status?.invoke() }
         }
-        CardTitle(title)
+        if (title != null) CardTitle(title)
+        if (requests.isNotEmpty()) {
+            Column(
+                Modifier.fillMaxWidth().border(GmStroke.hairline, colors.border, GmRadius.controlShape).padding(horizontal = GmSpacing.md, vertical = GmSpacing.sm),
+                verticalArrangement = Arrangement.spacedBy(GmSpacing.xxs),
+            ) {
+                Text("$requestsLabel:", style = GmType.body, color = colors.textLink)
+                requests.forEachIndexed { i, r -> Text("${i + 1}.  $r", style = GmType.body, color = colors.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis) }
+            }
+            GmDivider()
+        }
         val shown = facts.mapNotNull { (label, value) -> value?.let { label to it } }
         if (shown.isNotEmpty()) {
             Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
@@ -166,13 +182,15 @@ fun GmServiceCard(
             }
         }
         if (timeValue != null) {
-            GmDivider()
+            // With a requests box the divider sits above the facts; without one it separates the time.
+            if (requests.isEmpty()) GmDivider()
             Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(timeLabel, style = GmType.bodySmall, color = colors.textSecondary, modifier = Modifier.weight(1f))
                     Text(timeValue, style = GmType.label, color = if (overdue) colors.errorText else colors.textLink, maxLines = 1)
+                    if (timeUnit != null) Text(" $timeUnit", style = GmType.caption, color = colors.textMuted, maxLines = 1)
                 }
-                if (progress != null) GmProgressBar(progress, "$timeLabel: $timeValue", tone = if (overdue) Tone.Error else null)
+                if (progress != null) GmProgressBar(progress, "$timeLabel: $timeValue${timeUnit?.let { " $it" }.orEmpty()}", tone = if (overdue) Tone.Error else null)
             }
         }
     }
