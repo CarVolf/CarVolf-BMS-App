@@ -31,6 +31,7 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmLoadingState
 import com.carvolf.carvolfbms.app.ghostm.components.GmOption
 import com.carvolf.carvolfbms.app.ghostm.components.GmPageColumn
 import com.carvolf.carvolfbms.app.ghostm.components.GmPlate
+import com.carvolf.carvolfbms.app.ghostm.components.GmRadioGroup
 import com.carvolf.carvolfbms.app.ghostm.components.GmSearchField
 import com.carvolf.carvolfbms.app.ghostm.components.GmSection
 import com.carvolf.carvolfbms.app.ghostm.components.GmSelectField
@@ -38,22 +39,39 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmSpinner
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
 import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
+import com.carvolf.carvolfbms.app.gatepass.formatMobile
 import com.carvolf.carvolfbms.shared.api.JobCardFormOptions
+import com.carvolf.carvolfbms.shared.api.OwnerOption
 import com.carvolf.carvolfbms.shared.api.VehicleOption
+import com.carvolf.carvolfbms.shared.create.BROUGHT_BY_RELATIONS
+import com.carvolf.carvolfbms.shared.create.Party
+import com.carvolf.carvolfbms.shared.create.ownerOf
+import com.carvolf.carvolfbms.shared.create.partyChoices
+import com.carvolf.carvolfbms.shared.create.partyLabel
+import com.carvolf.carvolfbms.shared.create.sharesMobile
 import org.koin.compose.viewmodel.koinViewModel
 
 /**
- * Create Job Card, as the web's, in a [GmFormSheet] over the screen it was started from: the vehicle, then the visit
- * and notes. Opens the Job ID and its job card at the chosen branch; services, parts and charges are added on the
- * job card afterwards. [onCreated] gets the new job card's id and the server's "Job Card … created." message.
+ * Create Job Card, as the web's, in a [GmFormSheet] over the screen it was started from: the vehicle and who the visit
+ * is for, then the visit and notes. Opens the Job ID and its job card at the chosen branch; services, parts and charges
+ * are added on the job card afterwards. [onCreated] gets the new job card's id and the server's "Job Card … created."
+ * message. [canFindCustomer] (vehicles/view) offers a customer other than the owner; [canChangeOwner] (vehicles/edit)
+ * allows "Sold to …".
  */
 @Composable
-fun CreateJobCardSheet(onDismiss: () -> Unit, onCreated: (id: String, message: String?) -> Unit) {
-    CreateSheetScope { JobCardSheet(onDismiss, onCreated) }
+fun CreateJobCardSheet(
+    onDismiss: () -> Unit,
+    onCreated: (id: String, message: String?) -> Unit,
+    canFindCustomer: Boolean = true,
+    canChangeOwner: Boolean = false,
+) {
+    CreateSheetScope { JobCardSheet(onDismiss, onCreated, Rights(canFindCustomer, canChangeOwner)) }
 }
 
+private data class Rights(val findCustomer: Boolean, val changeOwner: Boolean)
+
 @Composable
-private fun JobCardSheet(onDismiss: () -> Unit, onCreated: (id: String, message: String?) -> Unit, viewModel: CreateJobCardViewModel = koinViewModel()) {
+private fun JobCardSheet(onDismiss: () -> Unit, onCreated: (id: String, message: String?) -> Unit, rights: Rights, viewModel: CreateJobCardViewModel = koinViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val options by viewModel.options.collectAsStateWithLifecycle()
     LaunchedEffect(state.createdId) { state.createdId?.let { onCreated(it, state.createdMessage) } }
@@ -70,13 +88,13 @@ private fun JobCardSheet(onDismiss: () -> Unit, onCreated: (id: String, message:
         when {
             loaded == null && options.loading -> GmLoadingState()
             loaded == null -> GmErrorState(options.error ?: "Create Job Card couldn't be opened.", onRetry = viewModel::loadOptions)
-            else -> Form(state, loaded, viewModel)
+            else -> Form(state, loaded, rights, viewModel)
         }
     }
 }
 
 @Composable
-private fun Form(state: JobCardCreateState, options: JobCardFormOptions, viewModel: CreateJobCardViewModel) {
+private fun Form(state: JobCardCreateState, options: JobCardFormOptions, rights: Rights, viewModel: CreateJobCardViewModel) {
     val f = state.form
     val errors = state.fieldErrors
     val staff = listOf(GmOption("", "Not assigned")) + options.staff.map { GmOption(it.id, it.name) }
@@ -100,6 +118,8 @@ private fun Form(state: JobCardCreateState, options: JobCardFormOptions, viewMod
                     GmAlert("${vehicle.registrationNo} already has an open job, $number. Continue only if this is a separate visit.", tone = Tone.Warning)
                     GmCheckbox(f.allowSecondOpenJob, { v -> viewModel.edit { it.copy(allowSecondOpenJob = v) } }, label = "Start a second job for this vehicle")
                 }
+                VisitCustomer(state, vehicle, rights, viewModel)
+                f.customer?.let { Ownership(f, vehicle, it, rights, errors, viewModel) }
             } else {
                 VehicleSearch(state, onQuery = viewModel::search, onPick = viewModel::pick, error = errors["vehicleId"])
             }
@@ -167,5 +187,98 @@ private fun VehicleSearch(state: JobCardCreateState, onQuery: (String) -> Unit, 
                 }
             }
         }
+    }
+}
+
+/** Step 2, as the web's: the customer for this visit, the owner unless the person searches for someone else. */
+@Composable
+private fun VisitCustomer(state: JobCardCreateState, vehicle: VehicleOption, rights: Rights, viewModel: CreateJobCardViewModel) {
+    val customer = state.form.customer
+    val colors = GmTheme.colors
+    if (customer != null) {
+        val owner = customer.id == vehicle.customerId
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
+                Text("Customer for this visit: ${if (owner) "The owner" else customer.name}", style = GmType.body, color = colors.textPrimary)
+                if (!owner) Text(listOf(customer.code, formatMobile(customer.phone)).filter { it.isNotBlank() }.joinToString(" · "), style = GmType.caption, color = colors.textMuted)
+            }
+            if (rights.findCustomer) GmButton(if (owner) "Different Customer" else "Change", onClick = { viewModel.chooseCustomer(null) }, variant = ButtonVariant.Ghost)
+        }
+        return
+    }
+    val query = rememberTextFieldState(state.ownerQuery)
+    LaunchedEffect(query) { snapshotFlow { query.text.toString() }.collect(viewModel::searchOwners) }
+    Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
+        Text("Find Customer", style = GmType.label, color = colors.textPrimary)
+        GmSearchField(query, placeholder = "98290 12345 or Ravi Sharma")
+        state.fieldErrors["customer"]?.let { Text(it, style = GmType.caption, color = colors.errorText) }
+        Text("Mobile number or name. Customers sharing a number are all listed: check the name before choosing.", style = GmType.caption, color = colors.textMuted)
+        GmButton("Use Current Owner", onClick = { viewModel.chooseCustomer(ownerOf(vehicle)) }, variant = ButtonVariant.Outline)
+        val results = state.ownerResults
+        when {
+            state.ownerSearching -> GmSpinner()
+            state.ownerSearchError != null -> GmAlert(state.ownerSearchError, tone = Tone.Error)
+            results == null -> Unit
+            results.isEmpty() -> Text("No customer matches.", style = GmType.body, color = colors.textMuted)
+            else -> {
+                if (sharesMobile(results)) GmAlert("Several customers share this mobile number. Choose the right person by name and customer ID.", tone = Tone.Warning)
+                GmCard(contentPadding = false) {
+                    results.forEachIndexed { i, c ->
+                        if (i > 0) GmDivider()
+                        GmListRow(
+                            title = c.name,
+                            description = listOf(c.code, formatMobile(c.phone)).filter { it.isNotBlank() }.joinToString(" · "),
+                            onClick = { viewModel.chooseCustomer(c) },
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** Step 3, as the web's: how [customer] relates to the vehicle, and who brought it when it isn't the owner. */
+@Composable
+private fun Ownership(f: JobCardForm, vehicle: VehicleOption, customer: OwnerOption, rights: Rights, errors: Map<String, String>, viewModel: CreateJobCardViewModel) {
+    val owner = customer.id == vehicle.customerId
+    GmRadioGroup(
+        partyChoices(vehicle, customer).map { p ->
+            GmOption(
+                p, partyLabel(p, vehicle, customer),
+                description = if (p == Party.NewOwner && !rights.changeOwner) "Changing a vehicle's owner needs the Vehicles edit right." else null,
+                enabled = p != Party.NewOwner || rights.changeOwner,
+            )
+        },
+        f.party, viewModel::chooseParty, label = "Who brought the vehicle", required = true,
+        error = errors["party"] ?: errors["partyCustomerId"],
+    )
+    when (f.party) {
+        Party.NewOwner -> GmCheckbox(
+            f.confirmedNewOwner, viewModel::confirmNewOwner,
+            label = "Make ${customer.name} the owner of ${vehicle.registrationNo}",
+            description = "${vehicle.customerName} is kept in the ownership history. Earlier job cards and invoices don't change.",
+            error = errors["confirm"],
+        )
+        Party.BroughtBy -> GmFieldGroup {
+            if (owner) {
+                BoundTextField(
+                    f.broughtBy.name, { v -> viewModel.editBroughtBy { it.copy(name = v) } }, label = "Name", id = "brought-name",
+                    kind = FieldKind.Name, placeholder = "Suresh Kumar", required = true, error = errors["broughtByName"],
+                )
+                BoundTextField(
+                    f.broughtBy.phone, { v -> viewModel.editBroughtBy { it.copy(phone = v) } }, label = "Mobile Number", id = "brought-phone",
+                    kind = FieldKind.Phone, inputTransformation = DigitsOnly(10), prefix = "+91", placeholder = "98290 12345", required = true,
+                    error = errors["broughtByPhone"],
+                )
+            }
+            GmSelectField(
+                BROUGHT_BY_RELATIONS.map { (key, label) -> GmOption(key, label) },
+                f.broughtBy.relation.ifEmpty { null }, { v -> viewModel.editBroughtBy { it.copy(relation = v) } },
+                label = "Relationship With Owner", required = true, error = errors["broughtByRelation"],
+            )
+            GmCheckbox(f.broughtBy.authorized, { v -> viewModel.editBroughtBy { it.copy(authorized = v) } }, label = "Authorised by owner")
+            Text("${vehicle.customerName} stays the owner and is billed.", style = GmType.caption, color = GmTheme.colors.textMuted)
+        }
+        else -> Unit
     }
 }

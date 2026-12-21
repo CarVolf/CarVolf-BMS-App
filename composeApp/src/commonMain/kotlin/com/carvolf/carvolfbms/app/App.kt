@@ -83,6 +83,7 @@ import com.carvolf.carvolfbms.app.ghostm.tokens.GmControlSize
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
 import com.carvolf.carvolfbms.app.modules.AppScope
+import com.carvolf.carvolfbms.shared.api.Right
 import com.carvolf.carvolfbms.app.gatepass.GatePassListScreen
 import com.carvolf.carvolfbms.app.gatepass.GateScreen
 import com.carvolf.carvolfbms.app.modules.ModuleScreenHost
@@ -439,11 +440,16 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
         // Create flows open as sheets over the screen they were started from.
         val closeSheet = { creating = null }
         when (creating) {
-            Creating.JobCard -> if (newJobCard) CreateJobCardSheet(onDismiss = closeSheet, onCreated = { id, message ->
-                closeSheet()
-                // As on the web: open the new job card and say it was created.
-                if (JOBS in tabs) nav.navigate(JobCardRoute(id, created = message))
-            })
+            Creating.JobCard -> if (newJobCard) CreateJobCardSheet(
+                onDismiss = closeSheet,
+                onCreated = { id, message ->
+                    closeSheet()
+                    // As on the web: open the new job card and say it was created.
+                    if (JOBS in tabs) nav.navigate(JobCardRoute(id, created = message))
+                },
+                canFindCustomer = access.can(AppScope.VEHICLES),
+                canChangeOwner = access.can(AppScope.VEHICLES, Right.Edit),
+            )
             Creating.Estimate -> if (newEstimate) CreateEstimateSheet(onDismiss = closeSheet)
             Creating.Invoice -> if (newInvoice) CreateInvoiceSheet(onDismiss = closeSheet)
             null -> Unit

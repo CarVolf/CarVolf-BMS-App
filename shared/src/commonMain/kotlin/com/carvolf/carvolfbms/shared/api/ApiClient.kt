@@ -247,6 +247,12 @@ class ApiClient(
             http.post("api/v1/check-ins/vehicle-search") { jsonBody(SearchBody(query)) }
         }
 
+    /** Customers by mobile number or name (vehicles/view), for Create Job Card's Different Customer. In the body, never the URL. */
+    suspend fun searchOwners(query: String): List<OwnerOption> =
+        call(ListSerializer(OwnerOption.serializer()), authenticated = true) {
+            http.post("api/v1/vehicles/owner-search") { jsonBody(SearchBody(query)) }
+        }
+
     /** Opens the visit and its job card. A vehicle with an open job comes back as [CreatedJobCard.openJob], creating nothing. */
     suspend fun createJobCard(body: CreateJobCardBody): Saved<CreatedJobCard> = saved(CreatedJobCard.serializer()) {
         http.post("api/v1/job-cards") { jsonBody(body) }

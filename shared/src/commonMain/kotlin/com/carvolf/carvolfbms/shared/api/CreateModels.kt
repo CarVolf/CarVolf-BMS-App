@@ -37,11 +37,17 @@ data class VehicleOption(
     val registrationNo: String,
     val make: String,
     val model: String,
+    /** The owner's customer id; Create Job Card sends it back as expectedOwnerId. */
+    val customerId: String = "",
     val customerName: String,
     val customerPhone: String,
     val lastOdometerKm: Long? = null,
     val openJob: OpenJobRef? = null,
 )
+
+/** A customer from POST /api/v1/vehicles/owner-search, or a vehicle's owner. [phone] is +91 and 10 digits. */
+@Serializable
+data class OwnerOption(val id: String, val name: String, val code: String = "", val phone: String = "")
 
 @Serializable
 data class CreateJobCardBody(
@@ -63,6 +69,17 @@ data class CreateJobCardBody(
     val discountValue: String,
     val withGst: Boolean,
     val notes: String,
+    /**
+     * Who the visit is for, as the web's steps 2 and 3 ([com.carvolf.carvolfbms.shared.create.VisitParty]). Null
+     * fields aren't sent; with none the server takes it that the owner brought the vehicle.
+     */
+    val party: String? = null,
+    val expectedOwnerId: String? = null,
+    val partyCustomerId: String? = null,
+    val broughtByName: String? = null,
+    val broughtByPhone: String? = null,
+    val broughtByRelation: String? = null,
+    val broughtByAuthorized: Boolean? = null,
 )
 
 @Serializable
