@@ -33,7 +33,7 @@ import com.carvolf.carvolfbms.app.ui.WorkOrderBadge
 import com.carvolf.carvolfbms.app.ui.formatDateTime
 import com.carvolf.carvolfbms.shared.api.JobCardRow
 import com.carvolf.carvolfbms.shared.format.completion
-import com.carvolf.carvolfbms.shared.format.formatDuration
+import com.carvolf.carvolfbms.shared.format.formatHours
 import org.koin.compose.viewmodel.koinViewModel
 
 private val SCOPES = listOf(JobScope.Mine to GmTab("My Jobs"), JobScope.All to GmTab("All Open"))
@@ -82,25 +82,28 @@ fun JobCardsScreen(onOpen: (String) -> Unit, onCreate: (() -> Unit)? = null, vie
 }
 
 /**
- * The list's service card. The list API has no service name or advisor yet, so the card is titled with the
- * vehicle and shows the technician and bay; the time to completion runs from the start to the promised delivery.
+ * The list's service card, as the design: job card number, registration and status, the requested services, then
+ * Owner, Vehicle, Advisor and Engineer, and the hours left to the promised delivery over a bar from Start Work.
  */
 @Composable
 private fun JobCardItem(row: JobCardRow, onClick: () -> Unit) {
     val done = completion(row.startedAt, row.expectedDeliveryAt)
     val overdue = done?.overdue ?: row.overdue
     GmServiceCard(
-        row.number, row.vehicle,
+        row.number, title = null,
         registration = row.registrationNo,
         status = { WorkOrderBadge(row.status) },
+        requests = row.requests,
         facts = listOf(
             "Owner" to row.customerName,
-            "Technician" to row.engineer,
-            "Bay" to row.bay,
+            "Vehicle" to row.vehicle,
+            "Advisor" to row.advisor,
+            "Engineer" to row.engineer,
             // Without a start time there is no bar, so the due time goes with the facts.
             "Due" to formatDateTime(row.expectedDeliveryAt).takeIf { done == null },
         ),
-        timeValue = done?.let { if (it.overdue) "Overdue by ${formatDuration(it.remaining)}" else formatDuration(it.remaining) },
+        timeValue = done?.let { if (it.overdue) "Overdue by ${formatHours(it.remaining)}" else formatHours(it.remaining) },
+        timeUnit = done?.let { "Hours" },
         progress = done?.progress,
         overdue = overdue,
         onClick = onClick,

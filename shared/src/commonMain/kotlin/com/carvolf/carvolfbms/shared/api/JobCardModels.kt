@@ -18,6 +18,10 @@ data class JobCardRow(
     val expectedDeliveryAt: String? = null,
     val overdue: Boolean = false,
     val status: String,
+    /** Requested services: the job card's tasks, in order. Older servers send none. */
+    val requests: List<String> = emptyList(),
+    /** The visit's service advisor. */
+    val advisor: String? = null,
 )
 
 @Serializable
