@@ -52,6 +52,23 @@ carvolf.apiBaseUrl=http://localhost:6002
 
 Only debug builds allow plain HTTP (to `10.0.2.2` and `localhost`).
 
+## Building a release
+
+```bash
+./gradlew :androidApp:assembleRelease   # APK, to install directly
+./gradlew :androidApp:bundleRelease     # AAB, for Google Play
+```
+
+Releases are signed when `~/.gradle/gradle.properties` (outside the project, never committed) names the key; without it they build unsigned:
+
+```properties
+carvolf.release.storeFile=/Users/<you>/carvolf-bms-release.jks
+carvolf.release.storePassword=<password>
+carvolf.release.keyAlias=carvolf-bms
+```
+
+Keep the key and its password backed up: phones accept an update only when it is signed with the same key.
+
 ## What works today
 
 - Sign-in and sign-out; a 401 from any call returns to sign-in. Accounts with two-step sign-in get a message to use the web.
