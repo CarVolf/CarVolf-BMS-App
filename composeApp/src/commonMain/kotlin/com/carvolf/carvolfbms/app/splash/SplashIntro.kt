@@ -17,10 +17,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipPath
-import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.graphicsLayer
@@ -37,22 +38,24 @@ import kotlin.math.min
  * The launch intro: design/splash-animated.json redrawn in Compose, so the app needs no Lottie player.
  * Times are that file's frames (60 a second) and lengths its artwork units, so the two can be compared.
  */
-private const val LAST_FRAME = 132f
-private const val LAST_FRAME_MS = 2_200
+private const val LAST_FRAME = 180f
+private const val LAST_FRAME_MS = 3_000
 /** Everything has arrived; from here the picture only holds. */
-private const val SETTLED_FRAME = 96f
+private const val SETTLED_FRAME = 140f
 
-private const val ART_WIDTH = 1600f
-private const val ART_HEIGHT = 3523f
-private val LOGO_CENTER = Offset(800f, 879.6f)
-private val CREDIT_CENTER = Offset(800f, 3227.7f)
-private const val CREDIT_HALF_HEIGHT = 86f
-/** The credit sits this much higher than in the SVG, clear of the navigation bar. */
-private const val CREDIT_RAISE = 100f
-private val EYE_CENTER = Offset(1148.4f, 743.9f)
+private const val ART_WIDTH = 432f
+private const val ART_HEIGHT = 920f
+private const val LOGO_RIGHT = 396f
+private val LOGO_CENTER = Offset(216f, 291.9f)
+private val CREDIT_CENTER = Offset(216f, 787.4f)
+private const val CREDIT_HALF_HEIGHT = 26f
+/** On tablets the artwork stops growing here, at a logo about 500dp wide. */
+private const val MAX_ZOOM = 1.4f
 
 private val EaseOut = CubicBezierEasing(0.33f, 1f, 0.68f, 1f)
 private val EaseInOut = CubicBezierEasing(0.42f, 0f, 0.58f, 1f)
+/** The car arriving: most of the way at once, then a long brake. */
+private val EaseBrake = CubicBezierEasing(0.12f, 0.8f, 0.3f, 1f)
 
 /**
  * Plays the CarVolf intro once over the app, then fades away. [onSettled] comes when the picture stops moving
@@ -88,44 +91,40 @@ fun SplashIntro(onSettled: () -> Unit, onFinished: () -> Unit, modifier: Modifie
 
 /**
  * The intro at [frame]. The logo and the credit are placed separately, as shares of the height, so tablets and
- * landscape keep both; on a phone the logo lands where the artwork has it and the credit [CREDIT_RAISE] above.
+ * landscape keep both; on a phone they land where the artwork has them.
  */
 internal fun DrawScope.drawSplash(art: SplashArt, frame: Float, bottomInset: Float = 0f) {
-    val zoom = min(size.width, size.height) / ART_WIDTH
-    val creditY = min(size.height * (CREDIT_CENTER.y - CREDIT_RAISE) / ART_HEIGHT, size.height - bottomInset - CREDIT_HALF_HEIGHT * zoom)
-    artwork(LOGO_CENTER, Offset(size.width / 2, size.height * LOGO_CENTER.y / ART_HEIGHT), zoom) { logo(art, frame) }
-    artwork(CREDIT_CENTER, Offset(size.width / 2, creditY), zoom) { arriving(art.credit, frame, start = 72f, fade = 24f, slide = 24f, from = Offset(0f, 30f)) }
-}
-
-private fun DrawScope.logo(art: SplashArt, frame: Float) {
-    // The car and wolf, uncovered from the tail light to the nose, then the eye lights up.
-    val drift = -50f * (1f - progress(frame, 0f, 48f, EaseOut))
-    translate(left = drift) {
-        wipe(progress(frame, 0f, 39f, EaseInOut), top = 590f, bottom = 910f, fromX = 330f, toX = 1420f, slant = 110f) { paths(art.wolf) }
+    val zoom = min(min(size.width, size.height) / ART_WIDTH, MAX_ZOOM * density)
+    val creditY = min(size.height * CREDIT_CENTER.y / ART_HEIGHT, size.height - bottomInset - CREDIT_HALF_HEIGHT * zoom)
+    // The car starts with its nose at the left edge of the screen, however wide that is.
+    val run = LOGO_RIGHT - LOGO_CENTER.x + size.width / 2 / zoom
+    artwork(LOGO_CENTER, Offset(size.width / 2, size.height * LOGO_CENTER.y / ART_HEIGHT), zoom) { logo(art, frame, run) }
+    artwork(CREDIT_CENTER, Offset(size.width / 2, creditY), zoom) {
+        val left = 1f - progress(frame, 105f, 140f, EaseOut)
+        translate(top = 8f * left) { paths(art.credit, alpha = 1f - left) }
     }
-    scale(0.3f + 0.7f * progress(frame, 42f, 57f, EaseOut), pivot = EYE_CENTER) { paths(art.eye, progress(frame, 42f, 49.2f, EaseOut)) }
-
-    // The two arms of the V come together among the letters.
-    arriving(art.vRight, frame, start = 36f, fade = 12f, slide = 24f, from = Offset(56f, -79f))
-    arriving(art.vLeft, frame, start = 36f, fade = 12f, slide = 24f, from = Offset(-46f, -78f))
-    letter(art.letterC, frame, start = 25.2f)
-    letter(art.letterA, frame, start = 28.2f)
-    letter(art.letterR, frame, start = 31.2f)
-    letter(art.letterO, frame, start = 37.2f)
-    letter(art.letterL, frame, start = 40.2f)
-    letter(art.letterF, frame, start = 43.2f)
-
-    // Bars, stripes and GARAGE.
-    wipe(progress(frame, 51f, 78f, EaseInOut), top = 1075f, bottom = 1155f, fromX = 285f, toX = 1330f, slant = 25f) { paths(art.underline) }
 }
 
-private fun DrawScope.letter(paths: List<SplashPath>, frame: Float, start: Float) =
-    arriving(paths, frame, start, fade = 15f, slide = 24f, from = Offset(-50f, 0f))
+private fun DrawScope.logo(art: SplashArt, frame: Float, run: Float) {
+    // The car drives in from the left and brakes, with three streaks fading behind its tail light.
+    val (white, red) = art.car.map { it.color }
+    val blue = art.underline.first().color
+    streak(frame, run, lag = 0f, y = 227.6f, length = 210f, thickness = 2.6f, blue)
+    streak(frame, run, lag = 3f, y = 257.6f, length = 300f, thickness = 3.4f, red)
+    streak(frame, run, lag = 6f, y = 282f, length = 172.5f, thickness = 2.2f, white)
+    translate(left = -run * (1f - progress(frame, 0f, 75f, EaseBrake))) { paths(art.car) }
 
-/** Draws [paths] fading in over [fade] frames while they slide home from [from] over [slide] frames. */
-private fun DrawScope.arriving(paths: List<SplashPath>, frame: Float, start: Float, fade: Float, slide: Float, from: Offset) {
-    val left = 1f - progress(frame, start, start + slide, EaseOut)
-    translate(from.x * left, from.y * left) { paths(paths, progress(frame, start, start + fade, EaseOut)) }
+    // The name, then the bars, stripes and GARAGE, are uncovered in its wake.
+    wipe(progress(frame, 40f, 90f, EaseInOut), top = 299f, bottom = 364f, fromX = 21f, toX = 441f, slant = 19f) { paths(art.wordmark) }
+    wipe(progress(frame, 60f, 105f, EaseInOut), top = 370f, bottom = 395f, fromX = 23f, toX = 415f, slant = 9f) { paths(art.underline) }
+}
+
+/** A line that follows the car, [lag] frames behind it, and fades before the car stops. */
+private fun DrawScope.streak(frame: Float, run: Float, lag: Float, y: Float, length: Float, thickness: Float, color: Color) {
+    val alpha = 0.9f * (1f - progress(frame, 20f + lag, 60f + lag, LinearEasing))
+    if (alpha <= 0f) return
+    val end = 25f - run * (1f - progress(frame, 0f, 75f + lag, EaseBrake))
+    drawRect(color, topLeft = Offset(end - length, y - thickness / 2), size = Size(length, thickness), alpha = alpha)
 }
 
 /** Uncovers [content] left to right behind a slanted edge; [progress] 1 draws it whole. */
@@ -134,10 +133,10 @@ private fun DrawScope.wipe(progress: Float, top: Float, bottom: Float, fromX: Fl
     if (progress >= 1f) return content()
     val x = fromX + (toX - fromX) * progress
     val edge = Path().apply {
-        moveTo(0f, top)
+        moveTo(-LOGO_RIGHT, top)
         lineTo(x + slant, top)
         lineTo(x - slant, bottom)
-        lineTo(0f, bottom)
+        lineTo(-LOGO_RIGHT, bottom)
         close()
     }
     clipPath(edge) { content() }

@@ -216,7 +216,7 @@ Built in, so screens get it by using the components:
 - Error and warning alerts are polite live regions; dialogs and sheets announce their title.
 - Focus: fields draw a 2dp blue stroke; buttons draw a halo under keyboard focus.
 - Contrast: text tokens meet 4.5:1 on their surfaces, except `textPlaceholder` (examples only, never information), and field strokes follow the web's open decision on WCAG 1.4.11 (see the web doc).
-- Motion is feedback only and under 200ms; the skeleton pulse is the one repeating animation. The one exception is the launch intro (`app/splash/SplashIntro.kt`, 2.2s, black in both themes): once per fresh launch, never on rotation, and skipped when the phone's animations are off. `design/splash-animated.json` is its motion reference.
+- Motion is feedback only and under 200ms; the skeleton pulse is the one repeating animation. The one exception is the launch intro (`app/splash/SplashIntro.kt`, 3s, black in both themes): once per fresh launch, never on rotation, and skipped when the phone's animations are off. `design/splash-animated.json` is its motion reference.
 
 ## Differences from the web, and open items
 
