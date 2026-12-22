@@ -42,6 +42,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -92,6 +93,7 @@ import com.carvolf.carvolfbms.app.modules.ScopedModule
 import com.carvolf.carvolfbms.app.signin.BiometricLock
 import com.carvolf.carvolfbms.app.signin.SignInScreen
 import com.carvolf.carvolfbms.app.signin.UnlockScreen
+import com.carvolf.carvolfbms.app.splash.SplashIntro
 import com.carvolf.carvolfbms.shared.settings.ThemeStore
 import com.carvolf.carvolfbms.shared.api.Access
 import com.carvolf.carvolfbms.shared.api.ApiException
@@ -169,12 +171,17 @@ private fun canSettings() = true
  * [startScreen] (a design id such as "14.2", from the launch intent) opens one directly in that demo.
  * Light or Dark comes from [ThemeStore] (Settings → Appearance). [onSystemBarsChange] tells the
  * platform what sits behind the status and navigation bars, so it can draw their icons light or dark.
+ * [playIntro] plays the CarVolf intro over the app first: a fresh launch only, never a recreated activity.
  */
 @Composable
-fun App(startScreen: String? = null, onSystemBarsChange: (SystemBars) -> Unit = {}) {
+fun App(startScreen: String? = null, playIntro: Boolean = false, onSystemBarsChange: (SystemBars) -> Unit = {}) {
     val themeMode by koinInject<ThemeStore>().mode.collectAsStateWithLifecycle()
     val dark = themeMode.isDark()
-    val bars = SystemBars(statusBarDark = dark, navigationBarDark = dark)
+    var introShowing by remember { mutableStateOf(playIntro) }
+    // The app is built once the intro's picture has settled, so its first composition can't stutter the motion.
+    var appVisible by remember { mutableStateOf(!playIntro) }
+    val barsDark = dark || introShowing
+    val bars = SystemBars(statusBarDark = barsDark, navigationBarDark = barsDark)
     LaunchedEffect(bars) { onSystemBarsChange(bars) }
     val auth = koinInject<AuthRepository>()
     val signedIn by auth.signedIn.collectAsStateWithLifecycle()
@@ -183,12 +190,17 @@ fun App(startScreen: String? = null, onSystemBarsChange: (SystemBars) -> Unit = 
         val lock = koinInject<BiometricLock>()
         val locked by lock.locked.collectAsStateWithLifecycle()
         var demo by rememberSaveable { mutableStateOf(environment.developerTools && startScreen != null) }
-        when {
-            signedIn && locked -> UnlockScreen(lock, onUsePassword = auth::forgetOnThisDevice)
-            signedIn -> SignedIn(startScreen = startScreen)
-            demo -> Main(access = null, startScreen = startScreen, onExitDemo = { demo = false })
-            else -> SignInScreen(onExploreDemo = if (environment.developerTools) ({ demo = true }) else null)
+        // Behind the intro the app loads, but TalkBack doesn't read it.
+        Box(if (introShowing) Modifier.clearAndSetSemantics {} else Modifier) {
+            when {
+                !appVisible -> Unit
+                signedIn && locked -> UnlockScreen(lock, onUsePassword = auth::forgetOnThisDevice, ready = !introShowing)
+                signedIn -> SignedIn(startScreen = startScreen)
+                demo -> Main(access = null, startScreen = startScreen, onExitDemo = { demo = false })
+                else -> SignInScreen(onExploreDemo = if (environment.developerTools) ({ demo = true }) else null)
+            }
         }
+        if (introShowing) SplashIntro(onSettled = { appVisible = true }, onFinished = { introShowing = false })
     }
 }
 

@@ -13,16 +13,15 @@ import androidx.lifecycle.lifecycleScope
 import com.carvolf.carvolfbms.app.App
 import com.carvolf.carvolfbms.shared.settings.ThemeMode
 import com.carvolf.carvolfbms.shared.settings.ThemeStore
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
-import kotlin.time.Duration.Companion.milliseconds
 
 /**
- * The only activity, and the launcher entry. It starts in Theme.CarVolf.Starting, so the branded system splash
- * (AndroidX SplashScreen) shows once, stays for SPLASH_DURATION_MS on a fresh launch, then uncovers the first
- * Compose frame.
+ * The only activity, and the launcher entry. It starts in Theme.CarVolf.Starting: the system splash (AndroidX
+ * SplashScreen) is plain black, because Android can't play a full-screen animation there, and uncovers the first
+ * Compose frame, where the CarVolf intro (SplashIntro) plays on the same black. The intro plays on a fresh launch
+ * only; a recreated activity (rotation, theme change) goes straight on.
  *
  * Don't add a separate splash activity: two launch activities show the splash twice (once for each window).
  */
@@ -47,19 +46,11 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        val splashScreen = installSplashScreen()
-        enableEdgeToEdge()
+        installSplashScreen()
+        val startScreen = if (BuildConfig.DEBUG) intent.getStringExtra(EXTRA_SCREEN) else null
+        val playIntro = savedInstanceState == null && startScreen == null
+        if (playIntro) enableEdgeToEdge(statusBarStyle = style(dark = true), navigationBarStyle = style(dark = true)) else enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-
-        // Hold the splash on a fresh launch only; a recreated activity (rotation, theme change) goes straight on.
-        if (savedInstanceState == null) {
-            var holding = true
-            splashScreen.setKeepOnScreenCondition { holding }
-            lifecycleScope.launch {
-                delay(SPLASH_DURATION_MS.milliseconds)
-                holding = false
-            }
-        }
 
         // The configuration above is fixed for this activity's life. When the choice changes in Profile → Appearance,
         // recreate so the window, the next splash and isSystemInDarkTheme() all follow it.
@@ -68,12 +59,11 @@ class MainActivity : ComponentActivity() {
         }
 
         // Debug only: `adb shell am start -n com.carvolf.carvolfbms.debug/com.carvolf.carvolfbms.android.MainActivity --es screen 14.2`
-        // opens that module screen in the demo, without signing in.
-        val startScreen = if (BuildConfig.DEBUG) intent.getStringExtra(EXTRA_SCREEN) else null
+        // opens that module screen in the demo, without signing in or the intro.
         setContent {
             // Bar icons follow what the app draws behind them, not the phone's theme: Light Mode on a phone set to
             // dark would otherwise draw white icons on a white bar, and the matte app bar needs white ones in Light Mode.
-            App(startScreen = startScreen, onSystemBarsChange = { bars ->
+            App(startScreen = startScreen, playIntro = playIntro, onSystemBarsChange = { bars ->
                 enableEdgeToEdge(statusBarStyle = style(bars.statusBarDark), navigationBarStyle = style(bars.navigationBarDark))
             })
         }
@@ -86,6 +76,5 @@ class MainActivity : ComponentActivity() {
         const val EXTRA_SCREEN = "screen"
         private const val THEME_PREFS = "carvolf_settings"
         private const val THEME_MODE_KEY = "theme_mode"
-        private const val SPLASH_DURATION_MS = 1_200L
     }
 }
