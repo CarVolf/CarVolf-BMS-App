@@ -170,14 +170,14 @@ private fun TabLabel(tab: GmTab, color: androidx.compose.ui.graphics.Color) {
 
 /**
  * Screens show no heading: the bottom navigation and the screen's own content say where you are. Set to true to
- * bring back the title and subtitle text in every [GmTopBar].
+ * bring back the title and subtitle text in every [GmTopBar]; one screen can ask for its own with showTitle.
  */
 private const val SHOW_SCREEN_TITLES = false
 
 /**
  * The screen's top bar: surface fill, a hairline under it (none when [GmTabs] follow and draw their own),
  * an optional Back button and up to two actions at the end (more go in a GmOverflowMenu). The title and
- * subtitle are not drawn (see [SHOW_SCREEN_TITLES]); [title] still names the screen for screen readers. With
+ * subtitle are drawn only with [showTitle] (off by default, see [SHOW_SCREEN_TITLES]); [title] still names the screen for screen readers. With
  * no Back button and no actions the bar has no height.
  */
 @Composable
@@ -188,6 +188,7 @@ fun GmTopBar(
     subtitle: String? = null,
     monoTitle: Boolean = false,
     divider: Boolean = true,
+    showTitle: Boolean = SHOW_SCREEN_TITLES,
     actions: @Composable RowScope.() -> Unit = {},
 ) {
     val colors = GmTheme.colors
@@ -197,7 +198,7 @@ fun GmTopBar(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (onBack != null) GmIconButton(GmIcons.ArrowLeft, "Back", onClick = onBack)
-            if (SHOW_SCREEN_TITLES) Column(Modifier.weight(1f).padding(start = if (onBack != null) GmSpacing.xs else 0.dp)) {
+            if (showTitle) Column(Modifier.weight(1f).padding(start = if (onBack != null) GmSpacing.xs else 0.dp)) {
                 Text(
                     title,
                     style = if (monoTitle) GmType.codeLarge else GmType.h3,

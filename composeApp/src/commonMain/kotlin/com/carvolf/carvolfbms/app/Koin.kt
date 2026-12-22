@@ -29,8 +29,11 @@ import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 
-/** Build facts the screens need. [developerTools] is true only in debug builds: it allows the sample-data demo. */
-data class AppEnvironment(val developerTools: Boolean = false)
+/**
+ * Build facts the screens need. [developerTools] is true only in debug builds: it allows the sample-data demo. [version] is the
+ * platform's version name, shown in Settings → About; blank when the platform doesn't give one.
+ */
+data class AppEnvironment(val developerTools: Boolean = false, val version: String = "")
 
 /** Everything the screens need. The platform supplies [ApiConfig], [SessionStore], [AppEnvironment] and [ThemeStore]. */
 fun appModule(
