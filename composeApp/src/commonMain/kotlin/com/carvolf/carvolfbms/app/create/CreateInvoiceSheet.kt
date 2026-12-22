@@ -120,6 +120,7 @@ private fun Form(state: InvoiceCreateState, options: InvoiceFormOptions, viewMod
                 lines = state.lines,
                 services = options.services,
                 parts = options.parts,
+                forVehicle = false,
                 errors = state.lineErrors,
                 withQuantity = { true },
                 trackQuantity = options.trackQuantity,

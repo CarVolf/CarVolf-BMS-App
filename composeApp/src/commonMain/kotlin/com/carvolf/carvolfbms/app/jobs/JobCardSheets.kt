@@ -23,6 +23,8 @@ import androidx.compose.ui.Modifier
 import com.carvolf.carvolfbms.app.create.BoundTextField
 import com.carvolf.carvolfbms.app.create.DecimalOnly
 import com.carvolf.carvolfbms.app.create.GST_OPTIONS
+import com.carvolf.carvolfbms.app.create.PartSearch
+import com.carvolf.carvolfbms.app.create.partDetail
 import com.carvolf.carvolfbms.app.create.stockLabel
 import com.carvolf.carvolfbms.app.ghostm.GmIcons
 import com.carvolf.carvolfbms.app.ghostm.GmTheme
@@ -145,21 +147,18 @@ internal fun PartSheet(sheet: SheetState, options: Remote<JobCardLineOptions>, o
             loaded == null && options.loading -> GmSpinner()
             loaded == null -> GmErrorState(options.error ?: "The parts catalogue couldn't be loaded.", onRetry = onRetry)
             partId == null -> {
-                CatalogueList(
-                    items = loaded.parts.map { PickItem(it.id, it.name, partDetail(it, loaded.trackQuantity)) },
-                    empty = "No parts in inventory fit this car. Type an outside part instead.",
-                    onPick = { partId = it },
-                    modifier = Modifier.weight(1f, fill = false),
+                // Without the car's brand the server can't tell what fits: say so rather than call every part a fit.
+                if (!loaded.filteredByVehicle) GmAlert(
+                    "This car's brand isn't in the Vehicle Master, so parts for every car show. Edit the vehicle and pick its brand and model from the list to see only parts that fit.",
+                    tone = Tone.Warning,
                 )
+                PartSearch(loaded.parts, loaded.trackQuantity, forVehicle = loaded.filteredByVehicle, onPick = { partId = it.id })
                 GmButton("Type an Outside Part", onClick = { partId = "" }, variant = ButtonVariant.Ghost, fullWidth = true)
             }
             else -> PartForm(loaded.parts.firstOrNull { it.id == partId }, loaded.trackQuantity, sheet, onAdd, onTyped, onChange = { partId = null })
         }
     }
 }
-
-private fun partDetail(p: CataloguePart, trackQuantity: Boolean) =
-    listOfNotNull(p.partNumber, p.brand, formatRupees(p.unitPrice), stockLabel(p.available, p.unit, p.isInStock, trackQuantity)).joinToString(" · ")
 
 @Composable
 private fun ColumnScope.PartForm(part: CataloguePart?, trackQuantity: Boolean, sheet: SheetState, onAdd: (AddLineBody) -> Unit, onTyped: (String) -> Unit, onChange: () -> Unit) {

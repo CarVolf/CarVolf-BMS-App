@@ -144,6 +144,10 @@ data class CataloguePart(
     val available: String = "0",
     /** The server's in-stock flag; when the garage doesn't track quantity [available] is "0", so read this. */
     val inStock: Boolean? = null,
+    /** The cars it fits, as text: "Maruti Suzuki Swift, Dzire", "Universal", or "" when none are recorded. */
+    val fits: String = "",
+    /** It fits the document's car or is universal. True too when there is no car, or the Vehicle Master doesn't have it. */
+    val fitsVehicle: Boolean = true,
 ) {
     /** [inStock], or for older servers anything available. */
     val isInStock: Boolean get() = inStock ?: ((available.toDoubleOrNull() ?: 0.0) > 0.0)

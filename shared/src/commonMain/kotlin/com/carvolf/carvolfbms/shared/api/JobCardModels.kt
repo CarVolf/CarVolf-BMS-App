@@ -177,6 +177,8 @@ data class JobCardLineOptions(
     val chargeKinds: List<Choice> = emptyList(),
     val gstRates: List<Int> = GST_RATES,
     val trackQuantity: Boolean = true,
+    /** false: the car's brand isn't in the Vehicle Master, so the server can't tell which parts fit and sends them all. */
+    val filteredByVehicle: Boolean = true,
 )
 
 @Serializable

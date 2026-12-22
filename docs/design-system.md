@@ -106,7 +106,7 @@ H5 and H6 are not defined: a phone screen has no use for six heading levels, and
 | `GmRadius` | `xs 4` (checkbox, thumb), `control 6` (every control), `card 16` (cards, dialogs, sheets), `surface 20` |
 | `GmStroke` | `hairline` (1px), `default 1dp`, `focus 2dp`, `focusHalo 3dp` |
 | `GmControlSize` | `xs 28`, `sm 32`, `md 40`, `lg 48`; every touch target is at least 48dp |
-| `GmCardSize` | `stat 96`, `vehicleThumbnail 96`, `vehicleTile 260` | minimum height for consistent stat cards; the picture on a vehicle row card; the width of a vehicle tile |
+| `GmCardSize` | `stat 96` | minimum height for consistent stat cards |
 | `GmIconSize` | `xs 14`, `sm 16`, `md 20`, `lg 24`, `xl 40` |
 | `GmElevation` | `none`, `overlay 6dp` (menus), `floating 6dp` (FAB), `modal 12dp` (dialogs, sheets) |
 | `GmMotion` | `fast 120ms` (press, colour), `medium 180ms` (tabs, switch), `slow 200ms` (overlays, sliding highlight), `chart 900ms` (bars grow in, `chartDelay 80` + `chartStagger 60` per bar); easings `easeOut` (standard), `easeExit`, `easeEmphasized` |
@@ -141,12 +141,11 @@ Z-order needs no tokens in Compose: dialogs, sheets, menus and toasts are window
 | `GmFilterChip` | FilterChips | `selected`, `count` |
 | `GmCard` | `.cn-card` | `title`, `description`, `headerAction`, `footer`, `compact`, `onClick`, `contentPadding` |
 | `GmListRow` | `.cn-item` | `title`, `description`, `meta` (`metaIsError`), `leading`, `trailing`, `titleTrailing`, `showChevron`, `onClick` |
-| `GmVehicleCard` | — | The full card, top of a vehicle's page. `model`, `registration`, `makeYear`, `facts` (up to three: Last Service, Fuel Type, Mileage), `status` slot, `image` painter (the whole car, never cropped; car glyph on muted without one), `onClick` |
-| `GmVehicleRowCard` | — | One vehicle in a list: a 96dp picture beside `model`, `registration`, `owner`, `makeYear` and `fuel` (null values left out), `image`, `onClick`. `GmSpacing.stack` apart |
-| `GmVehicleTile` | — | 260dp tile for a sideways-scrolling strip: `image` over `model` and `registration`, `onClick` |
+| `GmVehicleCard` | — | The full card, top of a vehicle's page. `model`, `registration`, `makeYear`, `facts` (up to three: Last Service, Fuel Type, Mileage), `status` slot, `onClick` |
+| `GmVehicleRowCard` | — | One vehicle in a list: `model`, `registration`, `owner`, `makeYear` and `fuel` (null values left out), `onClick`. `GmSpacing.stack` apart |
 | `GmCustomerCard` | — | `name`, `tier` slot, `vehicles`, `lastVisit`, `phone`, `email`, `address` (null lines left out), `onClick` |
 | `GmServiceCard` | — | `jobNumber`, `title` (optional), `registration`, `status` slot, `requests` (numbered, in a bordered "Service Requested" box, a divider below), `facts` two to a row (null values left out), `timeValue` + `timeUnit` + `progress` (time to completion, e.g. "2:36 Hours", over a bar), `overdue` (red), `onClick`. Lists show one card per item, `GmSpacing.stack` apart |
-| `GmKeyValue` | — | `label`, `value`, `mono`, `numeric`, `trailing` |
+| `GmKeyValue` | — | `label`, `value`, `mono`, `numeric`, `trailing` (an icon button, icon or badge, at the end of the value column, or right after the value with `trailingBeside`; it never moves the value or makes the row taller) |
 | `GmStatCard`, `GmStatGrid` | StatCard | one 20sp figure size, 96dp minimum card height; 2 per row on phones, 4 from 600dp, or a fixed `columns` (3 counts in one row); `hintTone` for a trend, optional `icon`, `onClick` |
 | `GmBarChart`, `GmLineChart`, `GmDonutChart`, `GmProgressRing`, `GmMeter`, `GmLegend` | charts | series colours `chart1`…`chart5` in order (`GmColors.series(i)`), earlier periods `chartMuted`; a `GmChartSegment` can bring its own `color` (a status donut) and `legendValue` (a count); bars grow in with `GmMotion.chart`; `contentDescription` (required) says what the chart shows |
 | `GmIconTile` | — | icon on a 6dp tinted square; `tone` only when it means something, else muted |

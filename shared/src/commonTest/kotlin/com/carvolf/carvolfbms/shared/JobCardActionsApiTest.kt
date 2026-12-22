@@ -194,6 +194,7 @@ class JobCardActionsApiTest {
         assertTrue(older.trackQuantity)
         assertFalse(older.services.single().parts.single().isInStock)
         assertTrue(older.parts.single().isInStock)
+        assertTrue(older.parts.single().fitsVehicle && older.filteredByVehicle)
 
         // The garage doesn't count stock: available is "0" everywhere, so the server's flag decides.
         val untracked = client {

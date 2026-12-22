@@ -50,6 +50,12 @@ class VehiclesViewModel(private val api: ApiClient, auth: AuthRepository) : View
 
     fun refresh() = load(refreshing = true)
 
+    /** Back on the list (after adding or editing a vehicle): reload, keeping the rows shown. */
+    fun reloadQuietly() {
+        val now = vehicles.value
+        if (now.data != null && !now.loading && !now.refreshing) load()
+    }
+
     private fun load(refreshing: Boolean = false, clear: Boolean = false) {
         val q = query
         val status = _status.value

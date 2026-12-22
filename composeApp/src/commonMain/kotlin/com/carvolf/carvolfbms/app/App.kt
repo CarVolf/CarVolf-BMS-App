@@ -78,6 +78,7 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmSpinner
 import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
 import com.carvolf.carvolfbms.app.jobs.JobCardScreen
 import com.carvolf.carvolfbms.app.jobs.JobCardsScreen
+import com.carvolf.carvolfbms.app.vehicles.AddVehicleSheet
 import com.carvolf.carvolfbms.app.vehicles.VehicleScreen
 import com.carvolf.carvolfbms.app.vehicles.VehiclesScreen
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmControlSize
@@ -108,7 +109,8 @@ import org.koin.compose.koinInject
 /** [created]: the "Job Card … created." message to show once, when the card was just created. */
 @Serializable data class JobCardRoute(val id: String, val created: String? = null)
 @Serializable data object VehiclesRoute
-@Serializable data class VehicleRoute(val id: String)
+/** [added]: the "… added." message to show once, when the vehicle was just added. */
+@Serializable data class VehicleRoute(val id: String, val added: String? = null)
 @Serializable data object InventoryRoute
 @Serializable data object AccountRoute
 @Serializable data object AllScreensRoute
@@ -118,7 +120,7 @@ import org.koin.compose.koinInject
 @Serializable data class ModuleScreenRoute(val id: String)
 
 /** What a create sheet is making; it opens over the current screen ([Main]), not as a screen of its own. */
-private enum class Creating { JobCard, Estimate, Invoice }
+private enum class Creating { JobCard, Vehicle, Estimate, Invoice }
 
 /** One entry in the Dashboard's Create sheet. */
 private class CreateChoice(val label: String, val description: String, val icon: ImageVector, val kind: Creating)
@@ -310,14 +312,16 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
     val settings = canSettings()
     // Creating needs a live session: demo mode (null access) has nothing to save to.
     val newJobCard = access != null && AppScope.canCreateJobCard(access)
+    val newVehicle = access != null && AppScope.canCreateVehicle(access)
     val newEstimate = access != null && AppScope.canCreateEstimate(access)
     val newInvoice = access != null && AppScope.canCreateInvoice(access)
     var creating by rememberSaveable { mutableStateOf<Creating?>(null) }
     var choosing by rememberSaveable { mutableStateOf(false) }
-    // What this person may create (job card, estimate, counter sale), each by its module's create right. Started
-    // from the Dashboard's + button (and New job card from the Job Cards list too).
+    // What this person may create (job card, vehicle, estimate, counter sale), each by its module's create right. Started
+    // from the Dashboard's + button (and New job card from the Job Cards list, Add vehicle from the Vehicles list).
     val creates = listOfNotNull(
         if (newJobCard) CreateChoice("New Job Card", "Check in a vehicle and open a job", GmIcons.Wrench, Creating.JobCard) else null,
+        if (newVehicle) CreateChoice("New Vehicle", "Add a vehicle and its owner", GmIcons.Car, Creating.Vehicle) else null,
         if (newEstimate) CreateChoice("New Estimate", "Quote an open job for the customer", GmIcons.FileText, Creating.Estimate) else null,
         if (newInvoice) CreateChoice("New Counter Sale", "Sell parts or services without a job card", GmIcons.Receipt, Creating.Invoice) else null,
     )
@@ -407,10 +411,13 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
                 if (VEHICLES in tabs) {
                     // Signed in: the garage's vehicles from the API. The demo shows the sample Vehicle List (05.1).
                     composable<VehiclesRoute> {
-                        if (access != null) VehiclesScreen(onOpen = { nav.navigate(VehicleRoute(it)) })
+                        if (access != null) VehiclesScreen(onOpen = { nav.navigate(VehicleRoute(it)) }, onAdd = if (newVehicle) ({ creating = Creating.Vehicle }) else null)
                         else ModuleScreenHost(id = "05.1", onOpen = openScreen, onBack = back, canOpen = canOpen, isTab = true, live = false)
                     }
-                    composable<VehicleRoute> { VehicleScreen(id = it.toRoute<VehicleRoute>().id, onBack = back) }
+                    composable<VehicleRoute> {
+                        val route = it.toRoute<VehicleRoute>()
+                        VehicleScreen(id = route.id, onBack = back, canEdit = access?.can(AppScope.VEHICLES, Right.Edit) == true, added = route.added)
+                    }
                 }
                 if (INVENTORY_SECTION in tabs) composable<InventoryRoute> { moduleTab(INVENTORY_SECTION) }
                 if (JOBS in tabs) {
@@ -462,6 +469,14 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
                 canFindCustomer = access.can(AppScope.VEHICLES),
                 canChangeOwner = access.can(AppScope.VEHICLES, Right.Edit),
                 canRegisterVehicle = access.can(AppScope.VEHICLES, Right.Create),
+                canCreateCustomer = access.can(AppScope.CUSTOMERS, Right.Create),
+            )
+            Creating.Vehicle -> if (newVehicle) AddVehicleSheet(
+                onDismiss = closeSheet,
+                onOpen = { id, message ->
+                    closeSheet()
+                    nav.navigate(VehicleRoute(id, added = message))
+                },
                 canCreateCustomer = access.can(AppScope.CUSTOMERS, Right.Create),
             )
             Creating.Estimate -> if (newEstimate) CreateEstimateSheet(onDismiss = closeSheet)
