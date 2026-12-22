@@ -73,7 +73,7 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmEmptyState
 import com.carvolf.carvolfbms.app.ghostm.components.GmMenu
 import com.carvolf.carvolfbms.app.ghostm.components.GmMenuItem
 import com.carvolf.carvolfbms.app.ghostm.components.GmPage
-import com.carvolf.carvolfbms.app.ghostm.components.GmSpinner
+import com.carvolf.carvolfbms.app.ghostm.components.GmLoadingState
 import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
 import com.carvolf.carvolfbms.app.jobs.JobCardScreen
 import com.carvolf.carvolfbms.app.jobs.JobCardsScreen
@@ -218,7 +218,7 @@ private fun SignedIn(startScreen: String?) {
         loaded != null -> {
             val access = loaded.rights
             // New tabs can need a new start destination: rebuild navigation when the set changes.
-            // A paid garage's own colour replaces CarVolf blue once signed in (sign-in and this spinner stay blue).
+            // A paid garage's own colour replaces CarVolf blue once signed in (sign-in and the loading logo keep CarVolf's colours).
             GmBrandTheme(loaded.garage?.brandColor) {
                 key(tabsFor(access).map { it.item.label } + canGatePass(access)) { Main(access = access, startScreen = startScreen) }
             }
@@ -233,7 +233,7 @@ private fun SignedIn(startScreen: String?) {
                 }
             })
         }
-        else -> GmPage { Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { GmSpinner() } }
+        else -> GmPage { GmLoadingState() }
     }
 }
 

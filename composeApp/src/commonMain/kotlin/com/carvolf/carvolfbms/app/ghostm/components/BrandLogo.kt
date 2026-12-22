@@ -12,7 +12,7 @@ import com.carvolf.carvolfbms.app.ghostm.tokens.LOGO_INK_LIGHT
 import com.carvolf.carvolfbms.app.ghostm.tokens.carVolfLogo
 
 /**
- * The only way to show the CarVolf wordmark. The lettering follows light and dark like the web's
+ * The only way to show the CarVolf wordmark, except while something loads ([GmLogoLoader]). The lettering follows light and dark like the web's
  * dark and white logo files; never recolour, crop or redraw it. Minimum width 112dp.
  */
 /** The wordmark. [onDark] draws the white ink: on a dark theme by default, and always on the matte side menu. */

@@ -80,6 +80,7 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmKeyValue
 import com.carvolf.carvolfbms.app.ghostm.components.GmLineChart
 import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
 import com.carvolf.carvolfbms.app.ghostm.components.GmListSkeleton
+import com.carvolf.carvolfbms.app.ghostm.components.GmLogoLoader
 import com.carvolf.carvolfbms.app.ghostm.components.GmMenuItem
 import com.carvolf.carvolfbms.app.ghostm.components.GmMeter
 import com.carvolf.carvolfbms.app.ghostm.components.GmOption
@@ -573,6 +574,7 @@ private fun DataDisplay() {
         }
     }
     GmSection("Loading") {
+        GmLogoLoader()
         GmCard(contentPadding = false) { GmListSkeleton(rows = 2) }
         Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.lg), verticalAlignment = Alignment.CenterVertically) {
             GmSpinner()
