@@ -3,6 +3,6 @@
     <color name="launcher_background">#F6F8F9</color>
     <!-- Behind the app before it draws: the app background (GmColors.background), dark in values-night. -->
     <color name="window_background">#F6F8F9</color>
-    <!-- Black in light and dark mode: the launch intro (SplashIntro.kt, SPLASH_BACKGROUND) starts on it. -->
-    <color name="splash_background">#000000</color>
+    <!-- White in light and dark mode: the launch intro (SplashIntro.kt, SPLASH_BACKGROUND) starts on it. -->
+    <color name="splash_background">#FFFFFF</color>
 </resources>

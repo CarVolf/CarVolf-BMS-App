@@ -9,7 +9,7 @@ import androidx.compose.ui.unit.dp
 
 /*
  * The CarVolf Garage wordmark, generated from design/splash-logo.svg (Splash_Garage.svg, 1568x451), cropped to
- * the logo (1444x323 from 60,64). The launch intro has its own artwork, with the car and wolf: SplashVector.kt.
+ * the logo (1444x323 from 60,64). The launch intro has its own artwork: SplashVector.kt.
  * Brand colours are fixed; the dark lettering takes [ink] so the logo reads in dark mode.
  * Regenerate rather than hand-edit the path data.
  */

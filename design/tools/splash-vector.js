@@ -6,11 +6,15 @@ const svg = fs.readFileSync('design/splash-screen.svg', 'utf8');
 const paths = [...svg.matchAll(/<path d="([^"]+)"([^>]*)>/g)].map(m => ({
   d: m[1], fill: /fill="#([0-9A-Fa-f]{6})"/.exec(m[2])[1].toUpperCase(), evenOdd: /fill-rule="evenodd"/.test(m[2]),
 }));
-// The parts that move together, as path positions in the SVG (first, last).
-const parts = { car: [0, 4], wordmark: [5, 13], underline: [14, 23], credit: [24, 37] };
-if (paths.length !== 38) throw new Error(`Expected 38 paths, found ${paths.length}: check the parts table`);
+// The parts that move together, as path positions in the SVG. The V is a tick: its short left arm, then its right one.
+const parts = {
+  tickDown: [8], tickUp: [4], left: [0, 1, 2, 3], right: [5, 6, 7],
+  underline: range(9, 18), credit: range(19, 32),
+};
+function range(first, last) { return Array.from({ length: last - first + 1 }, (_, i) => first + i); }
+if (paths.length !== 33) throw new Error(`Expected 33 paths, found ${paths.length}: check the parts table`);
 const line = p => `        SplashPath("${p.d}", Color(0xFF${p.fill})${p.evenOdd ? ', evenOdd = true' : ''}),\n`;
-const body = Object.entries(parts).map(([name, [a, b]]) => `    val ${name} = listOf(\n${paths.slice(a, b + 1).map(line).join('')}    )\n`).join('');
+const body = Object.entries(parts).map(([name, positions]) => `    val ${name} = listOf(\n${positions.map(i => line(paths[i])).join('')}    )\n`).join('');
 fs.writeFileSync(OUT, `package com.carvolf.carvolfbms.app.ghostm.tokens
 
 import androidx.compose.ui.graphics.Color
@@ -20,11 +24,11 @@ import androidx.compose.ui.graphics.vector.PathParser
 
 /*
  * The launch intro's artwork, generated from design/splash-screen.svg (432x920) by design/tools/splash-vector.js.
- * Regenerate rather than hand-edit. Colours are fixed: the splash is black in light and dark mode.
+ * Regenerate rather than hand-edit. Colours are fixed: the splash is white in light and dark mode.
  */
 
-/** Behind the intro. The Android system splash uses the same black (values/colors.xml, splash_background). */
-val SPLASH_BACKGROUND = Color(0xFF000000)
+/** Behind the intro. The Android system splash uses the same white (values/colors.xml, splash_background). */
+val SPLASH_BACKGROUND = Color(0xFFFFFFFF)
 
 /** One filled outline, in the SVG's coordinates. */
 class SplashPath(d: String, val color: Color, evenOdd: Boolean = false) {

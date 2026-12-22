@@ -19,8 +19,8 @@ import org.koin.android.ext.android.inject
 
 /**
  * The only activity, and the launcher entry. It starts in Theme.CarVolf.Starting: the system splash (AndroidX
- * SplashScreen) is plain black, because Android can't play a full-screen animation there, and uncovers the first
- * Compose frame, where the CarVolf intro (SplashIntro) plays on the same black. The intro plays on a fresh launch
+ * SplashScreen) is plain white, because Android can't play a full-screen animation there, and uncovers the first
+ * Compose frame, where the CarVolf intro (SplashIntro) plays on the same white. The intro plays on a fresh launch
  * only; a recreated activity (rotation, theme change) goes straight on.
  *
  * Don't add a separate splash activity: two launch activities show the splash twice (once for each window).
@@ -49,7 +49,7 @@ class MainActivity : ComponentActivity() {
         installSplashScreen()
         val startScreen = if (BuildConfig.DEBUG) intent.getStringExtra(EXTRA_SCREEN) else null
         val playIntro = savedInstanceState == null && startScreen == null
-        if (playIntro) enableEdgeToEdge(statusBarStyle = style(dark = true), navigationBarStyle = style(dark = true)) else enableEdgeToEdge()
+        if (playIntro) enableEdgeToEdge(statusBarStyle = style(dark = false), navigationBarStyle = style(dark = false)) else enableEdgeToEdge()
         super.onCreate(savedInstanceState)
 
         // The configuration above is fixed for this activity's life. When the choice changes in Profile → Appearance,
