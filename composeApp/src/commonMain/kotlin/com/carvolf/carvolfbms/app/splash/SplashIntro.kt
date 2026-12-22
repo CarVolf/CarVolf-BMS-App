@@ -47,6 +47,8 @@ private const val ART_HEIGHT = 3523f
 private val LOGO_CENTER = Offset(800f, 879.6f)
 private val CREDIT_CENTER = Offset(800f, 3227.7f)
 private const val CREDIT_HALF_HEIGHT = 86f
+/** The credit sits this much higher than in the SVG, clear of the navigation bar. */
+private const val CREDIT_RAISE = 100f
 private val EYE_CENTER = Offset(1148.4f, 743.9f)
 
 private val EaseOut = CubicBezierEasing(0.33f, 1f, 0.68f, 1f)
@@ -86,11 +88,11 @@ fun SplashIntro(onSettled: () -> Unit, onFinished: () -> Unit, modifier: Modifie
 
 /**
  * The intro at [frame]. The logo and the credit are placed separately, as shares of the height, so tablets and
- * landscape keep both; on a phone they land where the artwork has them.
+ * landscape keep both; on a phone the logo lands where the artwork has it and the credit [CREDIT_RAISE] above.
  */
 internal fun DrawScope.drawSplash(art: SplashArt, frame: Float, bottomInset: Float = 0f) {
     val zoom = min(size.width, size.height) / ART_WIDTH
-    val creditY = min(size.height * CREDIT_CENTER.y / ART_HEIGHT, size.height - bottomInset - CREDIT_HALF_HEIGHT * zoom)
+    val creditY = min(size.height * (CREDIT_CENTER.y - CREDIT_RAISE) / ART_HEIGHT, size.height - bottomInset - CREDIT_HALF_HEIGHT * zoom)
     artwork(LOGO_CENTER, Offset(size.width / 2, size.height * LOGO_CENTER.y / ART_HEIGHT), zoom) { logo(art, frame) }
     artwork(CREDIT_CENTER, Offset(size.width / 2, creditY), zoom) { arriving(art.credit, frame, start = 72f, fade = 24f, slide = 24f, from = Offset(0f, 30f)) }
 }
