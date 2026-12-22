@@ -44,6 +44,7 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmStatGrid
 import com.carvolf.carvolfbms.app.ghostm.components.GmTextField
 import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
 import com.carvolf.carvolfbms.app.ghostm.components.GmVehicleCard
+import com.carvolf.carvolfbms.app.ghostm.components.GmVehicleRowCard
 import com.carvolf.carvolfbms.app.ghostm.components.UpperCase
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmLayout
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
@@ -51,9 +52,13 @@ import com.carvolf.carvolfbms.app.modules.LocalModuleNav
 import com.carvolf.carvolfbms.app.modules.Module
 import com.carvolf.carvolfbms.app.modules.ScreenDef
 import com.carvolf.carvolfbms.app.modules.backAction
+import com.carvolf.carvolfbms.app.resources.Res
+import com.carvolf.carvolfbms.app.resources.sample_vehicle
 import com.carvolf.carvolfbms.app.ui.StatusBadge
 import com.carvolf.carvolfbms.app.ui.Statuses
 import com.carvolf.carvolfbms.app.ui.formatNumber
+import org.jetbrains.compose.resources.DrawableResource
+import org.jetbrains.compose.resources.painterResource
 
 // Design: CRM Reference / "05 — Vehicle Management (Mobile)". Sample data for the demo; signed in, the Vehicles tab
 // shows app/vehicles (VehiclesScreen, VehicleScreen) from /api/v1/vehicles.
@@ -66,14 +71,15 @@ val VehiclesModule = Module(
     ),
 )
 
-/** [status] is a key of Statuses.vehicleStatus. */
+/** [status] is a key of Statuses.vehicleStatus; [photo] is null where the sample has no picture of that car. */
 private data class Vehicle(
     val model: String, val plate: String, val owner: String, val status: String,
     val year: Int, val fuel: String, val mileageKm: Int, val lastService: String,
+    val photo: DrawableResource? = null,
 )
 
 private val vehicles = listOf(
-    Vehicle("Volkswagen Polo GT", "RJ14-UF-0666", "Sufiyan Saifi", "active", 2020, "Diesel", 67897, "16 Jul 2025"),
+    Vehicle("Volkswagen Polo GT", "RJ14-UF-0666", "Sufiyan Saifi", "active", 2020, "Diesel", 67897, "16 Jul 2025", Res.drawable.sample_vehicle),
     Vehicle("Hyundai Creta", "MH-12-CD-5678", "Rahul Sharma", "active", 2022, "Diesel", 32410, "2 Oct 2026"),
     Vehicle("BMW 3 Series", "MH-01-GH-3456", "Priya Nair", "inactive", 2019, "Petrol", 58120, "11 Jan 2026"),
     Vehicle("Toyota Fortuner", "MH-14-IJ-7890", "Anjali Desai", "active", 2021, "Diesel", 81300, "24 Aug 2026"),
@@ -119,11 +125,12 @@ private fun VehicleListScreen(startAdding: Boolean = false) {
                 GmEmptyState("No vehicles match this search or filter.", title = "No Vehicles", icon = GmIcons.Car)
             } else GmPageColumn(fabClearance = true) {
                 shown.forEach { v ->
-                    GmVehicleCard(
+                    GmVehicleRowCard(
                         v.model, v.plate,
+                        owner = v.owner,
                         makeYear = v.year.toString(),
-                        facts = v.facts(),
-                        status = { StatusBadge(Statuses.vehicleStatus, v.status) },
+                        fuel = v.fuel,
+                        image = v.photo?.let { painterResource(it) },
                         onClick = { nav.open("05.2") },
                     )
                 }
@@ -146,9 +153,14 @@ private fun VehicleDetailsScreen() {
         },
     ) {
         GmPageColumn {
-            // Until vehicles have photos, the card shows the car glyph where the design has the picture.
             val v = vehicles.first()
-            GmVehicleCard(v.model, v.plate, makeYear = v.year.toString(), facts = v.facts(), status = { StatusBadge(Statuses.vehicleStatus, v.status) })
+            GmVehicleCard(
+                v.model, v.plate,
+                makeYear = v.year.toString(),
+                facts = v.facts(),
+                status = { StatusBadge(Statuses.vehicleStatus, v.status) },
+                image = v.photo?.let { painterResource(it) },
+            )
             GmCard(title = "Engine Specification") {
                 GmKeyValue("Engine", "3.8L-V6 Twin Turbo Diesel")
                 GmDivider()

@@ -38,12 +38,11 @@ private fun Details(v: VehicleDetail) {
         v.registrationNo,
         makeYear = v.year?.toString(),
         facts = listOfNotNull(
-            v.fuelName?.let { "Fuel Type" to it },
-            v.odometerKm?.let { "Odometer" to "${formatNumber(it)} km" },
             "Last Service" to (formatDay(v.lastService) ?: "None yet"),
+            v.fuelName?.let { "Fuel Type" to it },
+            v.odometerKm?.let { "Mileage" to "${formatNumber(it)} km" },
         ),
         status = { StatusBadge(Statuses.vehicleStatus, v.status) },
-        showImage = false,
     )
     GmCard(title = "Owner", contentPadding = false) {
         GmListRow(v.owner.name, description = v.owner.phone, meta = v.owner.code, leading = { GmAvatar(v.owner.name, size = AvatarSize.Medium) })

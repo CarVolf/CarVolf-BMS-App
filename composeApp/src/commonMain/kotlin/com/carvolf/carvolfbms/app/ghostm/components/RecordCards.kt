@@ -1,22 +1,25 @@
 package com.carvolf.carvolfbms.app.ghostm.components
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
@@ -25,6 +28,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import com.carvolf.carvolfbms.app.ghostm.GmIcons
 import com.carvolf.carvolfbms.app.ghostm.GmTheme
+import com.carvolf.carvolfbms.app.ghostm.tokens.GmCardSize
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmIconSize
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmRadius
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
@@ -37,12 +41,14 @@ import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
  * They take plain values; the screen passes its status badge (from Status.kt) through `status`.
  */
 
-/** Width to height of the vehicle picture area. */
-private const val VEHICLE_IMAGE_RATIO = 2.4f
+/** Width to height of the picture on the full card and on the tile, as the design. */
+private const val VEHICLE_CARD_RATIO = 392f / 150f
+private const val VEHICLE_TILE_RATIO = 236f / 136f
 
 /**
- * A vehicle: picture, model, registration, make year and up to three facts in a row
- * (Last Service, Fuel Type, Mileage). [image] draws the photo; without one the card shows the car glyph.
+ * A vehicle in full, for the top of its page: a wide picture, the name with its [status] badge, registration,
+ * make year and up to three [facts] in a row (Last Service, Fuel Type, Mileage). Without an [image] the picture
+ * area shows the car glyph, as on the row and tile cards.
  */
 @Composable
 fun GmVehicleCard(
@@ -52,39 +58,111 @@ fun GmVehicleCard(
     makeYear: String? = null,
     facts: List<Pair<String, String>> = emptyList(),
     status: (@Composable () -> Unit)? = null,
-    showImage: Boolean = true,
-    image: (@Composable BoxScope.() -> Unit)? = null,
+    image: Painter? = null,
     onClick: (() -> Unit)? = null,
 ) {
     val colors = GmTheme.colors
-    GmCard(modifier, onClick = onClick) {
-        if (showImage) {
-            Box(
-                Modifier.fillMaxWidth().aspectRatio(VEHICLE_IMAGE_RATIO).background(colors.muted, GmRadius.controlShape),
-                contentAlignment = Alignment.Center,
-            ) {
-                if (image != null) image() else Icon(GmIcons.Car, contentDescription = null, tint = colors.textMuted, modifier = Modifier.size(GmIconSize.xl))
+    GmCard(modifier, onClick = onClick, contentPadding = false) {
+        VehiclePicture(image, Modifier.fillMaxWidth().padding(start = GmSpacing.xs, end = GmSpacing.xs, top = GmSpacing.xs).aspectRatio(VEHICLE_CARD_RATIO))
+        Column(
+            Modifier.fillMaxWidth().padding(start = GmSpacing.card, end = GmSpacing.card, bottom = GmSpacing.card),
+            verticalArrangement = Arrangement.spacedBy(GmSpacing.md),
+        ) {
+            Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
+                    CardTitle(model)
+                    Registration(registration)
+                    if (makeYear != null) Fact("Make Year", makeYear)
+                }
+                status?.invoke()
             }
-        }
-        Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
-                CardTitle(model)
-                Text(registration, style = GmType.code, color = colors.textLink, maxLines = 1)
-                if (makeYear != null) Fact("Make Year", makeYear)
-            }
-            status?.invoke()
-        }
-        if (facts.isNotEmpty()) {
-            Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-                facts.forEach { (label, value) ->
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GmSpacing.xxs)) {
-                        Text(label, style = GmType.bodySmall, color = colors.textMuted, maxLines = 1)
-                        Text(value, style = GmType.body, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (facts.isNotEmpty()) {
+                Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
+                    facts.forEach { (label, value) ->
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GmSpacing.xxs)) {
+                            Text(label, style = GmType.bodySmall, color = colors.textMuted, maxLines = 1)
+                            Text(value, style = GmType.body, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        }
                     }
                 }
             }
         }
     }
+}
+
+/**
+ * A vehicle in a list: a small picture beside the name, registration, owner, then the model year and fuel on one
+ * line. Lines whose value is null are left out.
+ */
+@Composable
+fun GmVehicleRowCard(
+    model: String,
+    registration: String,
+    modifier: Modifier = Modifier,
+    owner: String? = null,
+    makeYear: String? = null,
+    fuel: String? = null,
+    image: Painter? = null,
+    onClick: (() -> Unit)? = null,
+) {
+    GmCard(modifier, onClick = onClick, contentPadding = false) {
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = GmSpacing.rowHorizontal, vertical = GmSpacing.rowVertical),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(GmSpacing.md),
+        ) {
+            VehiclePicture(image, Modifier.size(GmCardSize.vehicleThumbnail))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
+                CardTitle(model)
+                Registration(registration)
+                if (owner != null) Fact("Owner", owner)
+                if (makeYear != null || fuel != null) {
+                    // The year keeps its width; a long fuel name takes what is left and ellipsizes.
+                    Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.lg)) {
+                        if (makeYear != null) Fact("Model", makeYear)
+                        if (fuel != null) Fact("Fuel", fuel, Modifier.weight(1f))
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** A vehicle as a tile, for a sideways-scrolling strip: the picture over the name and registration. */
+@Composable
+fun GmVehicleTile(
+    model: String,
+    registration: String,
+    modifier: Modifier = Modifier,
+    image: Painter? = null,
+    onClick: (() -> Unit)? = null,
+) {
+    GmCard(modifier.width(GmCardSize.vehicleTile), onClick = onClick) {
+        VehiclePicture(image, Modifier.fillMaxWidth().aspectRatio(VEHICLE_TILE_RATIO))
+        Column {
+            CardTitle(model, maxLines = 1)
+            Registration(registration)
+        }
+    }
+}
+
+/** The whole car, never cropped, on the card itself; without a photo, the car glyph on muted. The name beside it says what it is. */
+@Composable
+private fun VehiclePicture(image: Painter?, modifier: Modifier) {
+    val colors = GmTheme.colors
+    if (image != null) {
+        Image(image, contentDescription = null, contentScale = ContentScale.Fit, modifier = modifier)
+    } else {
+        // The padding in [modifier] comes first, so the muted fill stays inside it.
+        Box(modifier.background(colors.muted, GmRadius.controlShape), contentAlignment = Alignment.Center) {
+            Icon(GmIcons.Car, contentDescription = null, tint = colors.textMuted, modifier = Modifier.size(GmIconSize.xl))
+        }
+    }
+}
+
+@Composable
+private fun Registration(text: String) {
+    Text(text, style = GmType.code, color = GmTheme.colors.textLink, maxLines = 1, overflow = TextOverflow.Ellipsis)
 }
 
 /**
@@ -197,9 +275,9 @@ fun GmServiceCard(
 }
 
 @Composable
-private fun CardTitle(text: String, modifier: Modifier = Modifier) {
+private fun CardTitle(text: String, modifier: Modifier = Modifier, maxLines: Int = 2) {
     Text(
-        text, style = GmType.h3, color = GmTheme.colors.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis,
+        text, style = GmType.h3, color = GmTheme.colors.textPrimary, maxLines = maxLines, overflow = TextOverflow.Ellipsis,
         modifier = modifier.semantics { heading() },
     )
 }

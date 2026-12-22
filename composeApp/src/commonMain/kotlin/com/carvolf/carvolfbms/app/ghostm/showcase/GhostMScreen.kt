@@ -3,6 +3,7 @@ package com.carvolf.carvolfbms.app.ghostm.showcase
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -15,6 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SnackbarHostState
@@ -61,6 +63,8 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmCard
 import com.carvolf.carvolfbms.app.ghostm.components.GmServiceCard
 import com.carvolf.carvolfbms.app.ghostm.components.GmCustomerCard
 import com.carvolf.carvolfbms.app.ghostm.components.GmVehicleCard
+import com.carvolf.carvolfbms.app.ghostm.components.GmVehicleRowCard
+import com.carvolf.carvolfbms.app.ghostm.components.GmVehicleTile
 import com.carvolf.carvolfbms.app.ghostm.components.GmChartSegment
 import com.carvolf.carvolfbms.app.ghostm.components.GmCheckbox
 import com.carvolf.carvolfbms.app.ghostm.components.GmColumn
@@ -121,8 +125,11 @@ import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmStroke
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
 import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
+import com.carvolf.carvolfbms.app.resources.Res
+import com.carvolf.carvolfbms.app.resources.sample_vehicle
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
+import org.jetbrains.compose.resources.painterResource
 
 /**
  * The design system on one screen: tokens and every component in its variants and states, with a
@@ -461,7 +468,17 @@ private fun DataDisplay() {
             "Volkswagen Polo GT", "RJ14-UF-0666", makeYear = "2020",
             facts = listOf("Last Service" to "16 Jul 2025", "Fuel Type" to "Diesel", "Mileage" to "67,897 km"),
             status = { GmStatusBadge("Active", Tone.Success) },
+            image = painterResource(Res.drawable.sample_vehicle),
         )
+        GmVehicleRowCard(
+            "Volkswagen Polo GT", "RJ14-UF-0666", owner = "Sufiyan Jin", makeYear = "2020", fuel = "Diesel",
+            image = painterResource(Res.drawable.sample_vehicle),
+        )
+        GmVehicleRowCard("Hyundai Creta", "MH-12-CD-5678", owner = "Rahul Sharma", makeYear = "2022", fuel = "Diesel")
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(GmSpacing.stack)) {
+            GmVehicleTile("Volkswagen Polo GT", "RJ14-UF-0666", image = painterResource(Res.drawable.sample_vehicle))
+            GmVehicleTile("Hyundai Creta", "MH-12-CD-5678")
+        }
         GmCustomerCard(
             "Sufiyan Jin", tier = { GmStatusBadge("Premium Pro", Tone.Neutral) }, vehicles = 2, lastVisit = "15 Jul 2026",
             phone = "97856 69666", email = "sufiyan@carvolf.com", address = "F157 M. D. Road, Adarsh Nagar, Jaipur 302004",
