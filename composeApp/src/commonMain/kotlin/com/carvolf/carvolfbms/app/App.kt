@@ -98,6 +98,7 @@ import com.carvolf.carvolfbms.app.splash.SplashIntro
 import com.carvolf.carvolfbms.shared.settings.ThemeStore
 import com.carvolf.carvolfbms.shared.api.Access
 import com.carvolf.carvolfbms.shared.api.ApiException
+import com.carvolf.carvolfbms.shared.api.Me
 import com.carvolf.carvolfbms.shared.api.rights
 import com.carvolf.carvolfbms.shared.auth.AuthRepository
 import kotlinx.coroutines.launch
@@ -182,7 +183,8 @@ fun App(startScreen: String? = null, playIntro: Boolean = false, onSystemBarsCha
     var introShowing by remember { mutableStateOf(playIntro) }
     // The app is built once the intro's picture has settled, so its first composition can't stutter the motion.
     var appVisible by remember { mutableStateOf(!playIntro) }
-    val barsDark = dark || introShowing
+    // The intro is white in both themes, so the bars need dark icons while it shows.
+    val barsDark = dark && !introShowing
     val bars = SystemBars(statusBarDark = barsDark, navigationBarDark = barsDark)
     LaunchedEffect(bars) { onSystemBarsChange(bars) }
     val auth = koinInject<AuthRepository>()
@@ -191,41 +193,52 @@ fun App(startScreen: String? = null, playIntro: Boolean = false, onSystemBarsCha
         val environment = koinInject<AppEnvironment>()
         val lock = koinInject<BiometricLock>()
         val locked by lock.locked.collectAsStateWithLifecycle()
+        // Signed in, every screen needs /me. It is read here, not in SignedIn, so it starts with the intro rather than
+        // after it. The intro stays up until it answers. A locked session reads nothing until it is unlocked.
+        val me by auth.current.collectAsStateWithLifecycle()
+        val needsMe = signedIn && !locked
+        var meError by remember { mutableStateOf<String?>(null) }
+        var attempt by remember { mutableIntStateOf(0) }
+        LaunchedEffect(needsMe, attempt) {
+            meError = null
+            if (!needsMe || auth.current.value != null) return@LaunchedEffect
+            try {
+                auth.me()
+            } catch (e: ApiException) {
+                meError = e.message
+            }
+        }
         var demo by rememberSaveable { mutableStateOf(environment.developerTools && startScreen != null) }
         // Behind the intro the app loads, but TalkBack doesn't read it.
         Box(if (introShowing) Modifier.clearAndSetSemantics {} else Modifier) {
             when {
                 !appVisible -> Unit
                 signedIn && locked -> UnlockScreen(lock, onUsePassword = auth::forgetOnThisDevice, ready = !introShowing)
-                signedIn -> SignedIn(startScreen = startScreen)
+                signedIn -> SignedIn(me, error = meError, onRetry = { attempt++ }, startScreen = startScreen)
                 demo -> Main(access = null, startScreen = startScreen, onExitDemo = { demo = false })
                 else -> SignInScreen(onExploreDemo = if (environment.developerTools) ({ demo = true }) else null)
             }
         }
-        if (introShowing) SplashIntro(onSettled = { appVisible = true }, onFinished = { introShowing = false })
+        if (introShowing) {
+            SplashIntro(
+                ready = !needsMe || me != null || meError != null,
+                onSettled = { appVisible = true },
+                onFinished = { introShowing = false },
+            )
+        }
     }
 }
 
 /** What is behind the system bars: dark means they need light icons. */
 data class SystemBars(val statusBarDark: Boolean, val navigationBarDark: Boolean)
 
-/** Reads /me before the tabs, since they depend on its access; rebuilds them when a garage or branch switch changes it. */
+/**
+ * The tabs, once /me has answered ([loaded]), since they depend on its access; rebuilds them when a garage or branch
+ * switch changes it. The loading logo here is for after sign-in or unlocking: on a launch the intro covers it.
+ */
 @Composable
-private fun SignedIn(startScreen: String?) {
+private fun SignedIn(loaded: Me?, error: String?, onRetry: () -> Unit, startScreen: String?) {
     val auth = koinInject<AuthRepository>()
-    val me by auth.current.collectAsStateWithLifecycle()
-    var error by remember { mutableStateOf<String?>(null) }
-    var attempt by remember { mutableIntStateOf(0) }
-    LaunchedEffect(attempt) {
-        if (auth.current.value != null) return@LaunchedEffect
-        error = null
-        try {
-            auth.me()
-        } catch (e: ApiException) {
-            error = e.message
-        }
-    }
-    val loaded = me
     when {
         loaded != null -> {
             val access = loaded.rights
@@ -238,9 +251,9 @@ private fun SignedIn(startScreen: String?) {
         // Sign Out too: a saved garage or branch the server now refuses would otherwise leave no way out.
         error != null -> GmPage {
             val scope = rememberCoroutineScope()
-            GmEmptyState(error ?: "", icon = GmIcons.CircleAlert, action = {
+            GmEmptyState(error, icon = GmIcons.CircleAlert, action = {
                 Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-                    GmButton("Try Again", onClick = { attempt++ }, variant = ButtonVariant.Outline)
+                    GmButton("Try Again", onClick = onRetry, variant = ButtonVariant.Outline)
                     GmButton("Sign Out", onClick = { scope.launch { auth.signOut() } }, variant = ButtonVariant.Ghost)
                 }
             })

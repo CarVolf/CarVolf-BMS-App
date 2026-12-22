@@ -1,14 +1,17 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- windowBackground follows light/dark (values-night/colors.xml) so the screen never flashes white in dark mode. -->
     <style name="Theme.CarVolf" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/window_background</item>
     </style>
 
-    <!-- Launch theme: the system splash (AndroidX SplashScreen, API 23+), then Theme.CarVolf. Plain black: the logo
+    <!-- Launch theme: the system splash (AndroidX SplashScreen, API 23+), then Theme.CarVolf. Plain white: the logo
          arrives in the intro that follows. The empty icon is needed, or Android 12+ shows the launcher icon. -->
     <style name="Theme.CarVolf.Starting" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/splash_background</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/splash_empty</item>
         <item name="postSplashScreenTheme">@style/Theme.CarVolf</item>
+        <!-- Dark bar icons on the white, also on a phone set to dark. -->
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
     </style>
 </resources>
