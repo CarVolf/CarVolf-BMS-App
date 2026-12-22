@@ -22,3 +22,14 @@ node design/tools/splash-vector.js
 
 It writes `SplashVector.kt`. If the SVG's paths change, update the parts table in the script. The motion is in
 `SplashIntro.kt`. `design/splash-animated.json` is the earlier intro, with the car, and no longer matches.
+
+# Regenerating the app icon
+
+From the repository root, after changing `design/app-icon.svg`:
+
+```bash
+node design/tools/app-icon.js
+```
+
+It writes `ic_launcher_foreground.xml` and `ic_launcher_monochrome.xml`. The first path in the SVG is the background
+circle; its colour must match `launcher_background` in `values/colors.xml`.
