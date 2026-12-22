@@ -29,14 +29,12 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmFilterChip
 import com.carvolf.carvolfbms.app.ghostm.components.GmListSkeleton
 import com.carvolf.carvolfbms.app.ghostm.components.GmSearchField
 import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
-import com.carvolf.carvolfbms.app.ghostm.components.GmVehicleCard
+import com.carvolf.carvolfbms.app.ghostm.components.GmVehicleRowCard
 import com.carvolf.carvolfbms.app.ghostm.components.LocalGmBottomBarClearance
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
 import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
-import com.carvolf.carvolfbms.app.ui.StatusBadge
 import com.carvolf.carvolfbms.app.ui.Statuses
-import com.carvolf.carvolfbms.app.ui.formatDay
 import com.carvolf.carvolfbms.app.ui.formatNumber
 import com.carvolf.carvolfbms.shared.api.VehicleRow
 import com.carvolf.carvolfbms.shared.api.VehicleStatusFilter
@@ -93,17 +91,12 @@ fun VehiclesScreen(onOpen: (String) -> Unit, viewModel: VehiclesViewModel = koin
 
 @Composable
 private fun VehicleItem(v: VehicleRow, onClick: () -> Unit) {
-    GmVehicleCard(
+    GmVehicleRowCard(
         listOfNotNull(v.make, v.model, v.variant).joinToString(" "),
         v.registrationNo,
+        owner = v.owner.name,
         makeYear = v.year?.toString(),
-        facts = listOfNotNull(
-            "Owner" to v.owner.name,
-            v.fuelName?.let { "Fuel Type" to it },
-            "Last Service" to (formatDay(v.lastService) ?: "None yet"),
-        ),
-        status = { StatusBadge(Statuses.vehicleStatus, v.status) },
-        showImage = false,
+        fuel = v.fuelName,
         onClick = onClick,
     )
 }
