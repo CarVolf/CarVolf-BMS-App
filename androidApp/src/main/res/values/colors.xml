@@ -1,7 +1,8 @@
 <resources>
     <!-- Launcher icon background, the circle of App_Icon.svg (design/app-icon.svg). -->
     <color name="launcher_background">#F6F8F9</color>
-    <!-- Splash: matches the app background (ui/Theme.kt) so the hand-off to the first screen is seamless. -->
-    <color name="splash_background">#F6F8F9</color>
-    <color name="splash_ink">#202020</color>
+    <!-- Behind the app before it draws: the app background (GmColors.background), dark in values-night. -->
+    <color name="window_background">#F6F8F9</color>
+    <!-- Black in light and dark mode: the launch intro (SplashIntro.kt, SPLASH_BACKGROUND) starts on it. -->
+    <color name="splash_background">#000000</color>
 </resources>

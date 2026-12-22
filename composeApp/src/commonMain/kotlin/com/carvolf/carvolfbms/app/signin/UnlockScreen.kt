@@ -36,10 +36,11 @@ import kotlinx.coroutines.launch
 /**
  * Shown instead of the app while a fingerprint-locked session waits. It asks for the fingerprint as soon as it
  * opens; the buttons are only for after the person closes the prompt. "Use Password Instead" forgets the
- * session on this phone and goes to sign-in.
+ * session on this phone and goes to sign-in. [ready] is false while the launch intro still covers it, so the
+ * fingerprint prompt waits for the intro to end.
  */
 @Composable
-fun UnlockScreen(lock: BiometricLock, onUsePassword: () -> Unit) {
+fun UnlockScreen(lock: BiometricLock, onUsePassword: () -> Unit, ready: Boolean = true) {
     val colors = GmTheme.colors
     val scope = rememberCoroutineScope()
     var busy by remember { mutableStateOf(false) }
@@ -60,7 +61,7 @@ fun UnlockScreen(lock: BiometricLock, onUsePassword: () -> Unit) {
         }
     }
 
-    LaunchedEffect(Unit) { unlock() }
+    LaunchedEffect(ready) { if (ready) unlock() }
 
     GmPage {
         Box(Modifier.fillMaxSize().padding(it).padding(GmSpacing.page), contentAlignment = Alignment.Center) {
