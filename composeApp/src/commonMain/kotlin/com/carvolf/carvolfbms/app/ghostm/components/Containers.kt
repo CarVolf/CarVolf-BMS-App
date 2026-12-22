@@ -165,7 +165,11 @@ fun GmListRow(
     }
 }
 
-/** A label and its value. Values that are codes (Job ID, phone, part number) pass [mono]. */
+/**
+ * A label and its value. Values that are codes (Job ID, phone, part number) pass [mono]. [trailing] sits at the end
+ * of the value's own column, or right after the value with [trailingBeside], so values line up from row to row with or
+ * without it; keep it to an icon button, icon or badge.
+ */
 @Composable
 fun GmKeyValue(
     label: String,
@@ -174,22 +178,34 @@ fun GmKeyValue(
     mono: Boolean = false,
     numeric: Boolean = false,
     trailing: (@Composable () -> Unit)? = null,
+    trailingBeside: Boolean = false,
 ) {
     val colors = GmTheme.colors
     Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(GmSpacing.md), verticalAlignment = Alignment.CenterVertically) {
         Text(label, style = GmType.body, color = colors.textMuted, modifier = Modifier.weight(0.4f))
-        Text(
-            value,
-            style = when {
-                mono -> GmType.code.copy(fontWeight = GmType.body.fontWeight)
-                numeric -> GmType.numeric
-                else -> GmType.body
-            },
-            color = colors.textPrimary,
-            modifier = Modifier.weight(0.6f),
-        )
-        trailing?.invoke()
+        Row(Modifier.weight(0.6f), horizontalArrangement = Arrangement.spacedBy(GmSpacing.xs), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                value,
+                style = when {
+                    mono -> GmType.code.copy(fontWeight = GmType.body.fontWeight)
+                    numeric -> GmType.numeric
+                    else -> GmType.body
+                },
+                color = colors.textPrimary,
+                modifier = Modifier.weight(1f, fill = !trailingBeside),
+            )
+            if (trailing != null) Box(Modifier.withoutHeight()) { trailing() }
+        }
     }
+}
+
+/**
+ * Centred on the row but not counted in its height: a button keeps its 48dp touch target, reaching into the space
+ * above and below, while the row stays as tall as its text and the rows stay evenly spaced.
+ */
+private fun Modifier.withoutHeight(): Modifier = layout { measurable, constraints ->
+    val placeable = measurable.measure(constraints.copy(minHeight = 0))
+    layout(placeable.width, 0) { placeable.place(0, -placeable.height / 2) }
 }
 
 /**

@@ -79,7 +79,8 @@ private data class Rights(val findCustomer: Boolean, val changeOwner: Boolean, v
 private fun JobCardSheet(onDismiss: () -> Unit, onCreated: (id: String, message: String?) -> Unit, rights: Rights, viewModel: CreateJobCardViewModel = koinViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val options by viewModel.options.collectAsStateWithLifecycle()
-    val registerOptions by viewModel.registerOptions.collectAsStateWithLifecycle()
+    val registerOptions by viewModel.registrar.options.collectAsStateWithLifecycle()
+    val register by viewModel.registrar.state.collectAsStateWithLifecycle()
     LaunchedEffect(state.createdId) { state.createdId?.let { onCreated(it, state.createdMessage) } }
     val loaded = options.data
 
@@ -90,8 +91,8 @@ private fun JobCardSheet(onDismiss: () -> Unit, onCreated: (id: String, message:
         actions = when {
             loaded == null -> null
             // Registering: the sheet's one primary button saves the vehicle; the job card comes after.
-            state.register.open -> ({
-                GmButton("Register Vehicle", onClick = { viewModel.register() }, size = ButtonSize.Large, loading = state.register.saving, enabled = registerOptions.data != null, modifier = Modifier.weight(1f))
+            state.registering -> ({
+                GmButton("Register Vehicle", onClick = { viewModel.registrar.register() }, size = ButtonSize.Large, loading = register.saving, enabled = registerOptions.data != null, modifier = Modifier.weight(1f))
             })
             else -> ({
                 GmButton("Create Job Card", onClick = viewModel::create, size = ButtonSize.Large, loading = state.saving, modifier = Modifier.weight(1f))
@@ -101,23 +102,23 @@ private fun JobCardSheet(onDismiss: () -> Unit, onCreated: (id: String, message:
         when {
             loaded == null && options.loading -> GmLoadingState()
             loaded == null -> GmErrorState(options.error ?: "Create Job Card couldn't be opened.", onRetry = viewModel::loadOptions)
-            else -> Form(state, loaded, rights, registerOptions, viewModel)
+            else -> Form(state, loaded, rights, register, registerOptions, viewModel)
         }
     }
 }
 
 @Composable
-private fun Form(state: JobCardCreateState, options: JobCardFormOptions, rights: Rights, registerOptions: Remote<CustomerVehicleOptions>, viewModel: CreateJobCardViewModel) {
+private fun Form(state: JobCardCreateState, options: JobCardFormOptions, rights: Rights, register: RegisterState, registerOptions: Remote<CustomerVehicleOptions>, viewModel: CreateJobCardViewModel) {
     val f = state.form
     val errors = state.fieldErrors
     val staff = listOf(GmOption("", "Not assigned")) + options.staff.map { GmOption(it.id, it.name) }
     GmPageColumn {
         state.error?.let { GmAlert(it, tone = Tone.Error) }
         state.notice?.let { GmAlert(it, tone = Tone.Success) }
-        if (state.register.open) {
+        if (state.registering) {
             // As the web: Find Vehicle stays a step away, and the visit waits until the vehicle exists.
             GmButton("Back to Vehicle Search", onClick = viewModel::closeRegister, variant = ButtonVariant.Ghost)
-            RegisterVehicleForm(state, registerOptions, rights.findCustomer, rights.createCustomer, viewModel)
+            RegisterVehicleForm(register, registerOptions, rights.findCustomer, rights.createCustomer, viewModel.registrar, useExistingLabel = "Use This Vehicle", onUseExisting = viewModel::useExisting)
             return@GmPageColumn
         }
         GmSection("Vehicle") {

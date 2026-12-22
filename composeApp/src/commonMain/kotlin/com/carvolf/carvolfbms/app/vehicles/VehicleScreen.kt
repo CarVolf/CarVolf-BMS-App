@@ -1,10 +1,20 @@
 package com.carvolf.carvolfbms.app.vehicles
 
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.carvolf.carvolfbms.app.ghostm.GmIcons
 import com.carvolf.carvolfbms.app.ghostm.components.AvatarSize
+import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
 import com.carvolf.carvolfbms.app.ghostm.components.GmAvatar
+import com.carvolf.carvolfbms.app.ghostm.components.GmButton
 import com.carvolf.carvolfbms.app.ghostm.components.GmCard
 import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
 import com.carvolf.carvolfbms.app.ghostm.components.GmKeyValue
@@ -19,16 +29,47 @@ import com.carvolf.carvolfbms.app.ui.formatDay
 import com.carvolf.carvolfbms.app.ui.formatNumber
 import com.carvolf.carvolfbms.shared.api.VehicleDetail
 import com.carvolf.carvolfbms.shared.format.formatDate
+import kotlinx.coroutines.launch
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 
-/** The vehicle page when signed in, as the web's: the car, its owner, document dates and its visits. Read only. */
+/**
+ * The vehicle page when signed in, as the web's: the car, its owner, document dates and its visits. [canEdit]
+ * (vehicles/edit) offers Edit Vehicle. [added]: the message to show once, when the vehicle was just added.
+ */
 @Composable
-fun VehicleScreen(id: String, onBack: () -> Unit, viewModel: VehicleViewModel = koinViewModel(key = id) { parametersOf(id) }) {
+fun VehicleScreen(id: String, onBack: () -> Unit, canEdit: Boolean = false, added: String? = null, viewModel: VehicleViewModel = koinViewModel(key = id) { parametersOf(id) }) {
     val vehicle by viewModel.vehicle.collectAsStateWithLifecycle()
-    GmPage(topBar = { GmTopBar(vehicle.data?.registrationNo ?: "Vehicle", onBack = onBack, monoTitle = vehicle.data != null) }) {
+    val toasts = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    var editing by rememberSaveable { mutableStateOf(false) }
+    var shownAdded by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(added) {
+        if (added != null && !shownAdded) {
+            shownAdded = true
+            toasts.showSnackbar(added)
+        }
+    }
+    GmPage(
+        topBar = {
+            GmTopBar(vehicle.data?.registrationNo ?: "Vehicle", onBack = onBack, monoTitle = vehicle.data != null, actions = {
+                if (canEdit && vehicle.data != null) GmButton("Edit", onClick = { editing = true }, variant = ButtonVariant.Ghost, leadingIcon = GmIcons.Pencil)
+            })
+        },
+        toasts = toasts,
+    ) {
         RemotePage(vehicle, onRetry = viewModel::load, onRefresh = viewModel::refresh) { v -> Details(v) }
     }
+    val data = vehicle.data
+    if (editing && data != null) EditVehicleSheet(
+        data,
+        onDismiss = { editing = false },
+        onSaved = { message ->
+            editing = false
+            viewModel.refresh()
+            scope.launch { toasts.showSnackbar(message) }
+        },
+    )
 }
 
 @Composable

@@ -2,6 +2,7 @@ package com.carvolf.carvolfbms.app.create
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
@@ -11,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -36,6 +38,7 @@ import com.carvolf.carvolfbms.shared.api.CataloguePart
 import com.carvolf.carvolfbms.shared.api.CatalogueService
 import com.carvolf.carvolfbms.shared.create.DraftLine
 import com.carvolf.carvolfbms.shared.create.LineKind
+import com.carvolf.carvolfbms.shared.create.searchParts
 import com.carvolf.carvolfbms.shared.format.formatRupees
 
 /** Which kind of line the Add buttons are picking. */
@@ -63,6 +66,8 @@ internal fun LinesEditor(
     trackQuantity: Boolean = true,
     /** false: the garage has services switched off for job cards; work goes on as labour. */
     allowServices: Boolean = true,
+    /** The lines are for one car, so Add Part offers only what fits it; false for a counter sale. */
+    forVehicle: Boolean = true,
 ) {
     var picking by rememberSaveable { mutableStateOf<Picking?>(null) }
     Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
@@ -89,17 +94,10 @@ internal fun LinesEditor(
             onPick = { id -> picking = null; onAddService(id?.let { services.first { s -> s.id == it } }) },
             onDismiss = { picking = null },
         )
-        Picking.Part -> CataloguePicker(
-            title = "Add Part",
-            items = parts.map {
-                CatalogueItem(it.id, it.name, listOfNotNull(it.partNumber, it.brand, formatRupees(it.unitPrice),
-                    stockLabel(it.available, it.unit, it.isInStock, trackQuantity),
-                ).joinToString(" · "))
-            },
-            typeLabel = "Type an outside part instead",
-            onPick = { id -> picking = null; onAddPart(id?.let { parts.first { p -> p.id == it } }) },
-            onDismiss = { picking = null },
-        )
+        Picking.Part -> GmBottomSheet("Add Part", onDismiss = { picking = null }) {
+            PartSearch(parts, trackQuantity, forVehicle = forVehicle, onPick = { picking = null; onAddPart(it) })
+            GmButton("Type an outside part instead", onClick = { picking = null; onAddPart(null) }, variant = ButtonVariant.Ghost, fullWidth = true)
+        }
         null -> Unit
     }
 }
@@ -147,6 +145,43 @@ private fun LineCard(line: DraftLine, withQuantity: Boolean, error: String?, onC
         }
     }
 }
+
+/**
+ * Add Part's search, for a job card, an estimate and a counter sale: empty until something is typed, then the matching
+ * parts that fit the car ([forVehicle]), each with the cars it fits.
+ */
+@Composable
+internal fun ColumnScope.PartSearch(parts: List<CataloguePart>, trackQuantity: Boolean, forVehicle: Boolean, onPick: (CataloguePart) -> Unit) {
+    val query = rememberTextFieldState()
+    GmSearchField(query, placeholder = "Search by name or number")
+    val typed = query.text.toString().trim()
+    val shown = remember(parts, typed) { searchParts(parts, typed) }
+    val note = when {
+        typed.isEmpty() -> if (forVehicle) "Start typing to find a part. Only parts that fit this car show." else "Start typing to find a part."
+        shown.isEmpty() -> if (forVehicle) "No part that fits this car matches \"$typed\"." else "No match for \"$typed\"."
+        else -> null
+    }
+    if (note != null) {
+        Text(note, style = GmType.body, color = GmTheme.colors.textMuted)
+    } else {
+        // Takes what the sheet has left, so the button below stays on screen.
+        LazyColumn(Modifier.fillMaxWidth().weight(1f, fill = false)) {
+            items(shown, key = { it.id }) { p ->
+                GmListRow(
+                    title = p.name,
+                    description = partDetail(p, trackQuantity),
+                    meta = p.fits.takeIf { it.isNotEmpty() }?.let { if (it == "Universal") "Fits every car" else "Fits $it" },
+                    onClick = { onPick(p) },
+                )
+                GmDivider()
+            }
+        }
+    }
+}
+
+/** "F-101 · Bosch · ₹450 · In stock" */
+internal fun partDetail(p: CataloguePart, trackQuantity: Boolean): String =
+    listOfNotNull(p.partNumber, p.brand, formatRupees(p.unitPrice), stockLabel(p.available, p.unit, p.isInStock, trackQuantity)).joinToString(" · ")
 
 private data class CatalogueItem(val id: String, val name: String, val detail: String)
 

@@ -15,10 +15,13 @@ import com.carvolf.carvolfbms.shared.settings.InMemoryThemeStore
 import com.carvolf.carvolfbms.shared.settings.ThemeStore
 import com.carvolf.carvolfbms.shared.api.ApiClient
 import com.carvolf.carvolfbms.shared.api.ApiConfig
+import com.carvolf.carvolfbms.shared.api.VehicleDetail
 import com.carvolf.carvolfbms.shared.auth.AuthRepository
 import com.carvolf.carvolfbms.shared.auth.SessionStore
 import com.carvolf.carvolfbms.app.modules.dashboard.OverviewViewModel
 import com.carvolf.carvolfbms.app.modules.inventory.PartsViewModel
+import com.carvolf.carvolfbms.app.vehicles.AddVehicleViewModel
+import com.carvolf.carvolfbms.app.vehicles.EditVehicleViewModel
 import com.carvolf.carvolfbms.app.vehicles.VehicleViewModel
 import com.carvolf.carvolfbms.app.vehicles.VehiclesViewModel
 import com.carvolf.carvolfbms.app.modules.payments.PaymentsViewModel
@@ -57,5 +60,7 @@ fun appModule(
     viewModelOf(::PartsViewModel)
     viewModelOf(::VehiclesViewModel)
     viewModel { (id: String) -> VehicleViewModel(id, get()) }
+    viewModelOf(::AddVehicleViewModel)
+    viewModel { (vehicle: VehicleDetail) -> EditVehicleViewModel(vehicle, get()) }
     viewModel { (number: String) -> GateViewModel(get(), number.ifBlank { null }) }
 }
