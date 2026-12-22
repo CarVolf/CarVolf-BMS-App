@@ -312,7 +312,7 @@ class ApiClient(
         setBody(body)
     }
 
-    /** A create: the record and the server's message. Never retried here, so a slow answer can't make a second record. */
+    /** A create or edit: the record and the server's message. Never retried here, so a slow answer can't make a second record. */
     private suspend fun <T> saved(serializer: KSerializer<T>, request: suspend () -> HttpResponse): Saved<T> =
         decode(authenticated = true, request) { text, _ ->
             val envelope = json.decodeFromString(Envelope.serializer(serializer), text)
@@ -361,6 +361,11 @@ class ApiClient(
     /** The vehicle page; another garage's vehicle is a not-found error. */
     suspend fun vehicle(id: String): VehicleDetail = call(VehicleDetail.serializer(), authenticated = true) {
         http.get("api/v1/vehicles/$id") { withSession() }
+    }
+
+    /** Edits a vehicle (vehicles/edit). [changes] holds only the changed fields, by the server's names; "" clears one. */
+    suspend fun updateVehicle(id: String, changes: Map<String, String>): Saved<UpdatedVehicle> = saved(UpdatedVehicle.serializer()) {
+        http.patch("api/v1/vehicles/$id") { jsonBody(changes) }
     }
 
     /** No search: names and plates stay out of the URL, as the server asks. */

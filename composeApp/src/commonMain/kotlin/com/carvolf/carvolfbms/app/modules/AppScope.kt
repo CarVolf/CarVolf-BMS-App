@@ -71,6 +71,9 @@ object AppScope {
     /** Create Job Card (job_sheets, create), as the web's Job Cards page. */
     fun canCreateJobCard(access: Access): Boolean = access.can(JOB_CARDS, Right.Create)
 
+    /** Add Vehicle: vehicles create, plus view for its vehicle master and owner search. */
+    fun canCreateVehicle(access: Access): Boolean = access.can(VEHICLES) && access.can(VEHICLES, Right.Create)
+
     /** Create Estimate: estimates create, plus view for its list of open jobs (the web's /estimates/new). */
     fun canCreateEstimate(access: Access): Boolean = access.can(ESTIMATES) && access.can(ESTIMATES, Right.Create)
 

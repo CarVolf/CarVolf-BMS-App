@@ -75,6 +75,10 @@ data class VehicleDetail(
     val jobs: List<VehicleVisit> = emptyList(),
 )
 
+/** PATCH /api/v1/vehicles/{id}'s answer: the saved vehicle, or [existing], which already has the new registration; then nothing was saved. */
+@Serializable
+data class UpdatedVehicle(val id: String? = null, val existing: ExistingVehicle? = null)
+
 /** POST /api/v1/vehicles/search: the search text stays in the body, never the URL. */
 @Serializable
 internal data class VehicleSearchBody(val q: String, val status: String? = null, val page: Int = 1, val size: Int = 25)

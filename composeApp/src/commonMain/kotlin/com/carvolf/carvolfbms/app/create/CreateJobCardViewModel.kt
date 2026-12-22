@@ -6,12 +6,7 @@ import com.carvolf.carvolfbms.app.ui.Loader
 import com.carvolf.carvolfbms.shared.api.ApiClient
 import com.carvolf.carvolfbms.shared.api.ApiException
 import com.carvolf.carvolfbms.shared.api.CreateJobCardBody
-import com.carvolf.carvolfbms.shared.api.CustomerVehicleBody
-import com.carvolf.carvolfbms.shared.api.CustomerVehicleOptions
-import com.carvolf.carvolfbms.shared.api.DuplicateCustomer
 import com.carvolf.carvolfbms.shared.api.ExistingVehicle
-import com.carvolf.carvolfbms.shared.api.NewCustomerBody
-import com.carvolf.carvolfbms.shared.api.NewVehicleBody
 import com.carvolf.carvolfbms.shared.api.JobCardFormOptions
 import com.carvolf.carvolfbms.shared.api.OwnerOption
 import com.carvolf.carvolfbms.shared.api.VehicleOption
@@ -49,55 +44,6 @@ data class JobCardForm(
     val broughtBy: BroughtBy = BroughtBy(),
 )
 
-/** Register Vehicle, as typed: the vehicle, then its owner (an existing customer or a new one). Empty text means not given. */
-data class RegisterForm(
-    val registrationNo: String = "",
-    /** Typing the brand and model by hand, for one not in the Vehicle Master. */
-    val manual: Boolean = false,
-    val makeId: String? = null,
-    val make: String = "",
-    val modelId: String? = null,
-    val model: String = "",
-    val variantId: String? = null,
-    val variant: String = "",
-    val fuel: String = "",
-    val transmission: String = "",
-    val colour: String = "",
-    val year: String = "",
-    val odometer: String = "",
-    val vin: String = "",
-    val engineNo: String = "",
-    /** An existing customer who owns it; null with [newCustomer] for someone new. */
-    val owner: OwnerOption? = null,
-    val newCustomer: Boolean = false,
-    val type: String = "individual",
-    val name: String = "",
-    val companyName: String = "",
-    val gstin: String = "",
-    val phone: String = "",
-    val whatsappSame: Boolean = true,
-    val whatsapp: String = "",
-    val email: String = "",
-    val channel: String = "whatsapp",
-    val address: String = "",
-    val stateId: String? = null,
-    val cityId: String? = null,
-    val pincode: String = "",
-)
-
-data class RegisterState(
-    val open: Boolean = false,
-    val form: RegisterForm = RegisterForm(),
-    val saving: Boolean = false,
-    val error: String? = null,
-    /** Keyed as the server sends them: vehicle.make, customer.phone… */
-    val fieldErrors: Map<String, String> = emptyMap(),
-    /** Customers already using the new customer's mobile; nothing was created. */
-    val duplicates: List<DuplicateCustomer>? = null,
-    /** The registration is already in the garage; nothing was created. */
-    val existing: ExistingVehicle? = null,
-)
-
 data class JobCardCreateState(
     val form: JobCardForm = JobCardForm(),
     val query: String = "",
@@ -114,7 +60,8 @@ data class JobCardCreateState(
     val ownerResults: List<OwnerOption>? = null,
     val ownerSearching: Boolean = false,
     val ownerSearchError: String? = null,
-    val register: RegisterState = RegisterState(),
+    /** Register Vehicle is open in place of the visit; its form is in the registrar. */
+    val registering: Boolean = false,
     /** "RJ14-UF-9666 added for Ravi Sharma.", after Register Vehicle. */
     val notice: String? = null,
     /** The new job card's id, once created. */
@@ -133,8 +80,12 @@ class CreateJobCardViewModel(private val api: ApiClient) : ViewModel() {
     val options = optionsLoader.state
     private var search: Job? = null
     private var ownerSearch: Job? = null
-    private val registerLoader = Loader<CustomerVehicleOptions>(viewModelScope)
-    val registerOptions = registerLoader.state
+
+    /** Register Vehicle: the new vehicle is picked for the job card. */
+    val registrar = VehicleRegistrar(api, viewModelScope) { vehicle, message ->
+        _state.update { it.copy(registering = false, notice = message ?: "${vehicle.registrationNo} added for ${vehicle.customerName}.") }
+        pick(vehicle)
+    }
 
     init {
         loadOptions()
@@ -298,113 +249,25 @@ class CreateJobCardViewModel(private val api: ApiClient) : ViewModel() {
 
     /** Opens Register Vehicle with what was searched as the registration, as the web's form below the search. */
     fun openRegister() {
-        if (registerLoader.state.value.data == null) loadRegisterOptions()
-        _state.update {
-            val typed = it.query.trim().uppercase()
-            it.copy(register = RegisterState(open = true, form = RegisterForm(registrationNo = typed))).withoutOwnerSearch()
-        }
+        registrar.start(registrationNo = _state.value.query.trim().uppercase())
+        _state.update { it.copy(registering = true) }
     }
 
-    fun loadRegisterOptions() = registerLoader.load { api.customerVehicleOptions() }
-
-    fun closeRegister() = _state.update { it.copy(register = RegisterState()).withoutOwnerSearch() }
-
-    fun editRegister(change: (RegisterForm) -> RegisterForm) = _state.update {
-        it.copy(register = it.register.copy(form = change(it.register.form), duplicates = null, existing = null))
-    }
-
-    fun pickMake(id: String) = editRegister { it.copy(makeId = id, modelId = null, variantId = null, variant = "") }
-
-    fun pickModel(id: String) = editRegister { it.copy(modelId = id, variantId = null, variant = "") }
-
-    /** A Vehicle Master variant fills the fuel and transmission, as on the web. */
-    fun pickVariant(id: String) {
-        val v = registerLoader.state.value.data?.master?.variants?.firstOrNull { it.id == id } ?: return
-        editRegister { it.copy(variantId = v.id, variant = v.name, fuel = v.fuel.ifEmpty { it.fuel }, transmission = v.transmission.ifEmpty { it.transmission }) }
-    }
-
-    /** The owner: an existing customer, or null to search again. */
-    fun chooseOwner(owner: OwnerOption?) = _state.update {
-        it.copy(register = it.register.copy(form = it.register.form.copy(owner = owner, newCustomer = false), duplicates = null)).withoutOwnerSearch()
-    }
-
-    fun startNewCustomer() = _state.update {
-        it.copy(register = it.register.copy(form = it.register.form.copy(owner = null, newCustomer = true), duplicates = null)).withoutOwnerSearch()
-    }
-
-    /** A customer already using the mobile: register the vehicle to them instead of adding someone new. */
-    fun useDuplicate(c: DuplicateCustomer) {
-        val phone = _state.value.register.form.phone
-        chooseOwner(OwnerOption(c.id, c.name, c.code, phone))
-        register()
-    }
+    fun closeRegister() = _state.update { it.copy(registering = false) }
 
     /** The registration is already in the garage: find it and pick it for the job card. */
-    fun useExisting() {
-        val existing = _state.value.register.existing ?: return
+    fun useExisting(existing: ExistingVehicle) {
         viewModelScope.launch {
             try {
                 val found = api.searchVehicles(existing.registrationNo).firstOrNull { it.id == existing.id }
                 if (found != null) {
-                    _state.update { it.copy(register = RegisterState()) }
+                    _state.update { it.copy(registering = false) }
                     pick(found)
                 } else {
-                    _state.update { it.copy(register = it.register.copy(error = "Search for ${existing.registrationNo} instead.")) }
+                    registrar.fail("Search for ${existing.registrationNo} instead.")
                 }
             } catch (e: ApiException) {
-                _state.update { it.copy(register = it.register.copy(error = e.message)) }
-            }
-        }
-    }
-
-    /** Saves the vehicle (and a new customer), then picks it for the job card. [allowDuplicatePhone] after the person confirms. */
-    fun register(allowDuplicatePhone: Boolean = false) {
-        val r = _state.value.register
-        if (r.saving) return
-        val f = r.form
-        val master = registerLoader.state.value.data?.master
-        if (f.owner == null && !f.newCustomer) {
-            _state.update { it.copy(register = r.copy(error = "Choose the owner: search an existing customer, or add a new one.", fieldErrors = mapOf("owner" to "Choose the owner."))) }
-            return
-        }
-        val make = if (f.manual) f.make else master?.makes?.firstOrNull { it.id == f.makeId }?.name.orEmpty()
-        val model = if (f.manual) f.model else master?.models?.firstOrNull { it.id == f.modelId }?.name.orEmpty()
-        val body = CustomerVehicleBody(
-            existingCustomerId = f.owner?.id.orEmpty(),
-            vehicle = NewVehicleBody(
-                registrationNo = f.registrationNo.trim(), make = make.trim(), model = model.trim(),
-                variant = f.variant.trim(), variantId = if (f.manual) "" else f.variantId.orEmpty(),
-                fuel = f.fuel, transmission = f.transmission, colour = f.colour.trim(), year = f.year.trim(),
-                odometerKm = f.odometer.trim(), vin = f.vin.trim(), engineNo = f.engineNo.trim(),
-            ),
-            customer = if (f.owner == null) NewCustomerBody(
-                type = f.type, name = f.name.trim(), companyName = f.companyName.trim(), gstin = f.gstin.trim(), phone = f.phone.trim(),
-                whatsappSame = f.whatsappSame, whatsapp = if (f.whatsappSame) "" else f.whatsapp.trim(), email = f.email.trim(),
-                preferredChannel = f.channel, addressLine1 = f.address.trim(), stateId = f.stateId.orEmpty(), cityId = f.cityId.orEmpty(),
-                pincode = f.pincode.trim(),
-            ) else null,
-            allowDuplicatePhone = allowDuplicatePhone,
-        )
-        _state.update { it.copy(register = r.copy(saving = true, error = null, fieldErrors = emptyMap(), duplicates = null, existing = null)) }
-        viewModelScope.launch {
-            try {
-                val saved = api.registerVehicle(body)
-                val d = saved.data
-                val vehicle = d.asVehicleOption()
-                when {
-                    d.duplicates != null -> _state.update { it.copy(register = it.register.copy(saving = false, duplicates = d.duplicates)) }
-                    d.existing != null -> _state.update { it.copy(register = it.register.copy(saving = false, existing = d.existing)) }
-                    vehicle != null -> {
-                        _state.update { it.copy(register = RegisterState(), notice = saved.message ?: "${vehicle.registrationNo} added for ${vehicle.customerName}.") }
-                        pick(vehicle)
-                    }
-                    else -> _state.update { it.copy(register = it.register.copy(saving = false, error = "The vehicle couldn't be read back. Search for it.")) }
-                }
-            } catch (e: ApiException) {
-                val message = if (e.code == ApiException.NETWORK) "The connection dropped. Search for this vehicle before registering it again: it may have been added." else e.message
-                _state.update {
-                    it.copy(register = it.register.copy(saving = false, error = message, fieldErrors = e.fieldErrors.mapValues { (_, v) -> v.first() }))
-                }
+                registrar.fail(e.message)
             }
         }
     }

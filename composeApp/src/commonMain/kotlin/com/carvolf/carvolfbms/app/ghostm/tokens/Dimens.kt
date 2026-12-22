@@ -90,14 +90,9 @@ object GmControlSize {
     val fab = 56.dp
 }
 
-/** Fixed sizes of cards and of the pictures inside them. */
+/** Standard minimum height for a stat card so dashboard grid rows stay visually consistent. */
 object GmCardSize {
-    /** Standard minimum height for a stat card so dashboard grid rows stay visually consistent. */
     val stat = 96.dp
-    /** The square picture on a vehicle's list card. */
-    val vehicleThumbnail = 96.dp
-    /** Width of a vehicle tile. */
-    val vehicleTile = 260.dp
 }
 
 object GmIconSize {

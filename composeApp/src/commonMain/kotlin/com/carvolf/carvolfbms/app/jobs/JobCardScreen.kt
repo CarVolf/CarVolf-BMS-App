@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material3.SnackbarHostState
@@ -184,8 +185,9 @@ private fun Details(
         card("Job") {
             GmKeyValue("Job ID", d.job.jobNumber, mono = true)
             GmKeyValue("Customer", d.customer.name)
-            GmKeyValue("Phone", d.customer.phone, mono = true, trailing = {
-                GmButton("Call", onClick = { phone.openUri("tel:${d.customer.phone}") }, variant = ButtonVariant.Outline, size = ButtonSize.Small, leadingIcon = GmIcons.Phone)
+            GmKeyValue("Phone", d.customer.phone, mono = true, trailingBeside = true, trailing = {
+                // The icon is centred in a 48dp touch target; the offset brings it up to the number.
+                GmIconButton(GmIcons.Phone, "Call ${d.customer.name}", onClick = { phone.openUri("tel:${d.customer.phone}") }, variant = ButtonVariant.Link, size = ButtonSize.Small, modifier = Modifier.offset(x = -GmSpacing.sm))
             })
             d.job.odometerIn?.let { GmKeyValue("Odometer In", "${formatNumber(it)} km", numeric = true) }
             formatDateTime(d.job.checkedInAt)?.let { GmKeyValue("Checked In", it) }
