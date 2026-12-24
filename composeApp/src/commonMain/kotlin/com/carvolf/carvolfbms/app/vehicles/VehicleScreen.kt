@@ -9,14 +9,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.carvolf.carvolfbms.app.ghostm.GmIcons
 import com.carvolf.carvolfbms.app.ghostm.components.AvatarSize
+import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
 import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
 import com.carvolf.carvolfbms.app.ghostm.components.GmAvatar
 import com.carvolf.carvolfbms.app.ghostm.components.GmButton
 import com.carvolf.carvolfbms.app.ghostm.components.GmCard
 import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
+import com.carvolf.carvolfbms.app.ghostm.components.GmIconButton
 import com.carvolf.carvolfbms.app.ghostm.components.GmKeyValue
 import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
 import com.carvolf.carvolfbms.app.ghostm.components.GmPage
@@ -74,24 +77,32 @@ fun VehicleScreen(id: String, onBack: () -> Unit, canEdit: Boolean = false, adde
 
 @Composable
 private fun Details(v: VehicleDetail) {
+    val phone = LocalUriHandler.current
     GmVehicleCard(
         listOfNotNull(v.make, v.model, v.variant).joinToString(" "),
         v.registrationNo,
         owner = v.owner.name,
         makeYear = v.year?.toString(),
-        facts = vehicleFacts(v.lastService, v.fuelName, v.odometerKm),
+        facts = vehicleFacts(v.lastService, v.fuelName, v.odometerKm) + listOf(
+            "Transmission" to v.transmissionName,
+            "Colour" to v.colour,
+            "VIN" to v.vin,
+            "Engine Number" to v.engineNo,
+        ).mapNotNull { (label, value) -> value?.takeIf { it.isNotBlank() }?.let { label to it } },
+        factColumns = 2,
         status = { StatusBadge(Statuses.vehicleStatus, v.status) },
     )
     GmCard(title = "Owner", contentPadding = false) {
-        GmListRow(v.owner.name, description = v.owner.phone, meta = v.owner.code, leading = { GmAvatar(v.owner.name, size = AvatarSize.Medium) })
+        GmListRow(
+            v.owner.name,
+            description = v.owner.phone,
+            meta = v.owner.code,
+            leading = { GmAvatar(v.owner.name, size = AvatarSize.Medium) },
+            trailing = {
+                GmIconButton(GmIcons.Phone, "Call ${v.owner.name}", onClick = { phone.openUri("tel:${v.owner.phone}") }, variant = ButtonVariant.Outline, size = ButtonSize.Small)
+            },
+        )
     }
-    KeyValues(
-        "Vehicle",
-        "Transmission" to v.transmissionName,
-        "Colour" to v.colour,
-        "VIN" to v.vin,
-        "Engine Number" to v.engineNo,
-    )
     KeyValues(
         "Documents and Service",
         "Insurance" to listOfNotNull(v.insurance.provider, v.insurance.expiry?.let { "expires ${formatDate(it)}" }).joinToString(", ").ifEmpty { null },

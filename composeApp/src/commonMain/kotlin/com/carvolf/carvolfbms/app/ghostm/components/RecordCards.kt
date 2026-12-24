@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -37,8 +38,9 @@ import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
 
 /**
  * A vehicle, in a list and at the top of its page, as design/car-card.svg: the name with its [status] badge, the
- * registration, [owner] with the [makeYear] at the end, then up to three [facts] in equal columns (Last Service, Fuel
- * Type, Mileage). Null values are left out; give a list the same facts on every card so its columns line up.
+ * registration, [owner] with the [makeYear] at the end, then [facts] in [factColumns] equal columns: three in a list
+ * (Last Service, Fuel Type, Mileage), two on the vehicle's page, where the card holds every detail and a long value
+ * (a VIN) wraps. Null values are left out; give a list the same facts on every card so its columns line up.
  */
 @Composable
 fun GmVehicleCard(
@@ -48,6 +50,7 @@ fun GmVehicleCard(
     owner: String? = null,
     makeYear: String? = null,
     facts: List<Pair<String, String>> = emptyList(),
+    factColumns: Int = 3,
     status: (@Composable () -> Unit)? = null,
     onClick: (() -> Unit)? = null,
 ) {
@@ -67,14 +70,16 @@ fun GmVehicleCard(
                 }
             }
         }
-        if (facts.isNotEmpty()) {
+        facts.chunked(factColumns).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-                facts.forEach { (label, value) ->
+                row.forEach { (label, value) ->
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GmSpacing.xxs)) {
                         Text(label, style = GmType.bodySmall, color = colors.textMuted, maxLines = 1)
-                        Text(value, style = GmType.label, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(value, style = GmType.label, color = colors.textPrimary, maxLines = if (factColumns > 2) 1 else 2, overflow = TextOverflow.Ellipsis)
                     }
                 }
+                // A short last row keeps its columns under the ones above.
+                repeat(factColumns - row.size) { Spacer(Modifier.weight(1f)) }
             }
         }
     }
