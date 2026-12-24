@@ -53,6 +53,7 @@ data class JobCardDetail(
     val expectedDeliveryAt: String? = null,
     val completedAt: String? = null,
     val engineer: String? = null,
+    val engineerStaffId: String? = null,
     val bay: String? = null,
     val job: JobInfo,
     val customer: CustomerBrief,
@@ -133,7 +134,17 @@ data class JobCardActions(
     val editLines: Boolean = false,
     /** Add or remove inspection points (any job card not closed or locked). */
     val inspect: Boolean = false,
+    /** Change the engineer (any job card not delivered, returned or cancelled). Older servers can't, and don't send it. */
+    val assign: Boolean = false,
 )
+
+/** GET /api/v1/options/job-card-engineers: who Assign Engineer offers. */
+@Serializable
+data class EngineerOptions(val staff: List<StaffOption>)
+
+/** "" for nobody. */
+@Serializable
+internal data class EngineerBody(val engineerStaffId: String)
 
 @Serializable
 internal data class TaskStatusBody(val status: String)

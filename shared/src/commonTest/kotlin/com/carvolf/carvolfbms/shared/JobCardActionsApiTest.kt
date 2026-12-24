@@ -75,6 +75,32 @@ class JobCardActionsApiTest {
     }
 
     @Test
+    fun assignEngineerPutsOnlyTheEngineer() = runTest {
+        val sent = mutableListOf<String>()
+        val api = client { request ->
+            assertEquals(HttpMethod.Put, request.method)
+            assertEquals("/api/v1/job-cards/w1/engineer", request.url.encodedPath)
+            request.assertSession()
+            sent += request.body.toByteArray().decodeToString()
+            answer()
+        }
+        assertEquals("Done.", api.assignEngineer("w1", "s1"))
+        api.assignEngineer("w1", "")
+        // "" must reach the server: that is how the engineer is cleared.
+        assertEquals(listOf("""{"engineerStaffId":"s1"}""", """{"engineerStaffId":""}"""), sent)
+    }
+
+    @Test
+    fun engineerOptionsListsTheStaff() = runTest {
+        val staff = client { request ->
+            assertEquals("/api/v1/options/job-card-engineers", request.url.encodedPath)
+            request.assertSession()
+            answer("""{"data":{"staff":[{"id":"s1","name":"Imran Shaikh"}]}}""")
+        }.engineerOptions().staff
+        assertEquals("Imran Shaikh", staff.single().name)
+    }
+
+    @Test
     fun eachLineKindSendsExactlyTheFieldsTheServerExpects() = runTest {
         val sent = mutableListOf<Set<String>>()
         val api = client { request ->
