@@ -107,8 +107,8 @@ private fun WorkOrderCard(wo: WorkOrder, onClick: () -> Unit) = GmServiceCard(
     registration = wo.registration,
     time = wo.started,
     status = { WorkOrderBadge(wo.status, fill = BadgeFill.None) },
-    facts = listOf("Owner" to wo.owner, "Vehicle" to wo.vehicle),
-    people = listOf("Advisor" to wo.advisor, "Engineer" to wo.technician),
+    facts = listOf("Vehicle" to wo.vehicle, "Owner" to wo.owner),
+    people = listOf("Engineer" to wo.technician, "Advisor" to wo.advisor),
     tag = { JobCardTag(assigned = true, overdue = false) },
     onClick = onClick,
 )

@@ -23,6 +23,8 @@ data class VehicleRow(
     val owner: VehicleOwnerRef,
     /** ISO time its last (not cancelled) visit checked in. */
     val lastService: String? = null,
+    /** The last odometer reading. Older servers don't send it. */
+    val odometerKm: Int? = null,
 )
 
 @Serializable

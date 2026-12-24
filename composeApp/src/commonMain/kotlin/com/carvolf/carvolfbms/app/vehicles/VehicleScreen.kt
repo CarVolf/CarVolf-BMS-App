@@ -77,12 +77,9 @@ private fun Details(v: VehicleDetail) {
     GmVehicleCard(
         listOfNotNull(v.make, v.model, v.variant).joinToString(" "),
         v.registrationNo,
+        owner = v.owner.name,
         makeYear = v.year?.toString(),
-        facts = listOfNotNull(
-            "Last Service" to (formatDay(v.lastService) ?: "None yet"),
-            v.fuelName?.let { "Fuel Type" to it },
-            v.odometerKm?.let { "Mileage" to "${formatNumber(it)} km" },
-        ),
+        facts = vehicleFacts(v.lastService, v.fuelName, v.odometerKm),
         status = { StatusBadge(Statuses.vehicleStatus, v.status) },
     )
     GmCard(title = "Owner", contentPadding = false) {
