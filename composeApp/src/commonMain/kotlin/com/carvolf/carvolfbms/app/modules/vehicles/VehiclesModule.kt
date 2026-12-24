@@ -25,14 +25,12 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmActionBar
 import com.carvolf.carvolfbms.app.ghostm.components.GmAvatar
 import com.carvolf.carvolfbms.app.ghostm.components.GmButton
 import com.carvolf.carvolfbms.app.ghostm.components.GmCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
 import com.carvolf.carvolfbms.app.ghostm.components.GmEmptyState
 import com.carvolf.carvolfbms.app.ghostm.components.GmFab
 import com.carvolf.carvolfbms.app.ghostm.components.GmFormSheet
 import com.carvolf.carvolfbms.app.ghostm.components.GmFieldGroup
 import com.carvolf.carvolfbms.app.ghostm.components.GmFilterChip
 import com.carvolf.carvolfbms.app.ghostm.components.GmIconButton
-import com.carvolf.carvolfbms.app.ghostm.components.GmKeyValue
 import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
 import com.carvolf.carvolfbms.app.ghostm.components.GmOption
 import com.carvolf.carvolfbms.app.ghostm.components.GmPage
@@ -152,21 +150,22 @@ private fun VehicleDetailsScreen() {
                 v.model, v.plate,
                 owner = v.owner,
                 makeYear = v.year.toString(),
-                facts = v.facts(),
+                facts = v.facts() + listOf(
+                    "Transmission" to "5 Speed Manual",
+                    "Colour" to "Candy White",
+                    "Engine" to "3.8L-V6 Twin Turbo Diesel",
+                    "VIN" to "WVWZZZ6RZLY123456",
+                    "Engine Number" to "CWX 123456",
+                ),
+                factColumns = 2,
                 status = { StatusBadge(Statuses.vehicleStatus, v.status) },
             )
-            GmCard(title = "Engine Specification") {
-                GmKeyValue("Engine", "3.8L-V6 Twin Turbo Diesel")
-                GmDivider()
-                GmKeyValue("Transmission", "5 Speed Manual")
-                GmDivider()
-                GmKeyValue("Fuel Type", v.fuel)
-            }
             GmCard(title = "Owner Details", contentPadding = false) {
                 GmListRow(
                     v.owner,
                     description = "+91 98230 12345",
                     leading = { GmAvatar(v.owner, size = AvatarSize.Medium) },
+                    trailing = { GmIconButton(GmIcons.Phone, "Call ${v.owner}", onClick = {}, variant = ButtonVariant.Outline, size = ButtonSize.Small) },
                 )
             }
             GmStatGrid(content = listOf(

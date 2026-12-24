@@ -469,6 +469,12 @@ private fun DataDisplay() {
             facts = listOf("Last Service" to "None yet", "Fuel Type" to "Diesel", "Mileage" to "—"),
             status = { GmStatusBadge("In Workshop", Tone.Info) },
         )
+        GmVehicleCard(
+            "Hyundai Creta", "MH-12-CD-5678", owner = "Rahul Sharma", makeYear = "2022",
+            facts = listOf("Last Service" to "None yet", "Fuel Type" to "Diesel", "Mileage" to "32,410 km", "Transmission" to "Manual", "Colour" to "Polar White"),
+            factColumns = 2,
+            status = { GmStatusBadge("Active", Tone.Success) },
+        )
         GmCustomerCard(
             "Sufiyan Jin", tier = { GmStatusBadge("Premium Pro", Tone.Neutral) }, vehicles = 2, lastVisit = "15 Jul 2026",
             phone = "97856 69666", email = "sufiyan@carvolf.com", address = "F157 M. D. Road, Adarsh Nagar, Jaipur 302004",

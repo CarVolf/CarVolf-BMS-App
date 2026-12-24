@@ -136,7 +136,7 @@ private fun VehicleItem(v: VehicleRow, onClick: () -> Unit) {
     )
 }
 
-/** The vehicle card's three facts, on the list and the vehicle's page. Always all three, so the columns line up. */
+/** The vehicle card's three facts in the list, and the first ones on the vehicle's page. Always all three, so the columns line up. */
 internal fun vehicleFacts(lastService: String?, fuel: String?, odometerKm: Int?) = listOf(
     "Last Service" to (formatDay(lastService) ?: "None yet"),
     "Fuel Type" to (fuel ?: "—"),
