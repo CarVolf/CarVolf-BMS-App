@@ -44,8 +44,8 @@ android {
         applicationId = "com.carvolf.carvolfbms"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 2
-        versionName = "1.6.0"
+        versionCode = 3
+        versionName = "1.6.1"
     }
 
     val releaseStore = releaseSigning("storeFile")

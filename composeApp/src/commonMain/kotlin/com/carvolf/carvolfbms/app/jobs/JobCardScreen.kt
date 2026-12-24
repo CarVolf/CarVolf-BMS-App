@@ -192,7 +192,7 @@ private fun Details(
         }) else null) {
             GmKeyValue("Job ID", d.job.jobNumber, mono = true)
             GmKeyValue("Customer", d.customer.name)
-            GmKeyValue("Phone", d.customer.phone, mono = true, labelTrailing = {
+            GmKeyValue("Phone", d.customer.phone, mono = true, trailing = {
                 GmIconButton(GmIcons.Phone, "Call ${d.customer.name}", onClick = { phone.openUri("tel:${d.customer.phone}") }, variant = ButtonVariant.Outline, size = ButtonSize.Small)
             })
             d.job.odometerIn?.let { GmKeyValue("Odometer In", "${formatNumber(it)} km", numeric = true) }
