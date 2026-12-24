@@ -68,6 +68,13 @@ object AppScope {
     const val ESTIMATES = "estimates"
     const val INVOICES = "invoices"
 
+    /** Web module key for Settings, and the switch a CarVolf Super Admin turns on per garage for its own services. */
+    const val SETTINGS = "settings"
+    const val SERVICES_FEATURE = "job_services"
+
+    /** Settings → Services: settings view while Services is on for the garage. The server says who may edit. */
+    fun canSeeServices(access: Access): Boolean = access.hasFeature(SERVICES_FEATURE) && access.can(SETTINGS)
+
     /** Create Job Card (job_sheets, create), as the web's Job Cards page. */
     fun canCreateJobCard(access: Access): Boolean = access.can(JOB_CARDS, Right.Create)
 

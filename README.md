@@ -81,6 +81,9 @@ Keep the key and its password backed up: phones accept an update only when it is
 - Job card: vehicle, job, customer (with Call), complaint, requested service (tick or skip), services and parts with stock status, inspection points, and Start Work, Pause, Resume and Work Complete as the person's rights and the job card's status allow.
 - Profile: garage, branch and role, garage and branch switching, fingerprint unlock, and Appearance (Light Mode, the
   default, Dark Mode or System Default).
+- Settings → Services, as on the web: the garage's own services by category with search. Add, edit, turn on or off and
+  delete a service, set the parts that go with it, and rename or delete a category. Shown with settings/view while
+  CarVolf has Services on for the garage; read-only without the settings right.
 
 Attendance, check-in and inspections, QC and delivery, and customers, vehicles and estimates follow, in that order.
 

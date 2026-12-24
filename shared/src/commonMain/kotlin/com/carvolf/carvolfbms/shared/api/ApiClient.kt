@@ -407,6 +407,41 @@ class ApiClient(
             }
         }
 
+    // ---------- Settings → Services ----------
+
+    /** The garage's own services, on and off (settings, view, while Services is on for the garage; 403 otherwise). */
+    suspend fun garageServices(): GarageServices = call(GarageServices.serializer(), authenticated = true) {
+        http.get("api/v1/services") { withSession() }
+    }
+
+    suspend fun serviceFormOptions(): ServiceFormOptions = call(ServiceFormOptions.serializer(), authenticated = true) {
+        http.get("api/v1/options/service") { withSession() }
+    }
+
+    /** Adds a service, or with [id] saves that one's whole form. */
+    suspend fun saveService(id: String?, body: ServiceBody): Saved<SavedService> = saved(SavedService.serializer()) {
+        if (id == null) http.post("api/v1/services") { jsonBody(body) } else http.put("api/v1/services/$id") { jsonBody(body) }
+    }
+
+    /** Off keeps the service in the list and out of every picker. */
+    suspend fun setServiceActive(id: String, active: Boolean): String? = message(authenticated = true) {
+        http.post("api/v1/services/$id/status") { jsonBody(ServiceStatusBody(active)) }
+    }
+
+    /** One that documents use is archived instead; the server's message says so. */
+    suspend fun deleteService(id: String): String? = message(authenticated = true) {
+        http.delete("api/v1/services/$id") { withSession() }
+    }
+
+    suspend fun renameServiceCategory(from: String, to: String): String? = message(authenticated = true) {
+        http.post("api/v1/services/categories/rename") { jsonBody(RenameServiceCategoryBody(from, to)) }
+    }
+
+    /** Its services stay, under Other Services. */
+    suspend fun deleteServiceCategory(name: String): String? = message(authenticated = true) {
+        http.post("api/v1/services/categories/delete") { jsonBody(ServiceCategoryBody(name)) }
+    }
+
     private suspend fun <T> call(
         serializer: KSerializer<T>,
         authenticated: Boolean,

@@ -33,6 +33,15 @@ class AccessTest {
     }
 
     @Test
+    fun aFeatureNeedsOnlyTheGaragesSwitch() {
+        val a = access("""{"modules":["settings","job_services"],"permissions":{"settings":["view"]}}""")
+        assertTrue(a.hasFeature("job_services"))
+        // Features carry no role rights, so can() is never the way to ask.
+        assertFalse(a.can("job_services"))
+        assertFalse(access("""{"modules":["settings"],"permissions":{"settings":["view"]}}""").hasFeature("job_services"))
+    }
+
+    @Test
     fun checksTheRequestedRight() {
         val a = access("""{"modules":["delivery"],"permissions":{"delivery":["view"]}}""")
         assertTrue(a.can("delivery", Right.View))
