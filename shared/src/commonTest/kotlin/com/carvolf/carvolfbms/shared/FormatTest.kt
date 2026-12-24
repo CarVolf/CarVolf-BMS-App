@@ -6,10 +6,12 @@ import com.carvolf.carvolfbms.shared.format.formatMonthShort
 import com.carvolf.carvolfbms.shared.format.formatOneDecimal
 import com.carvolf.carvolfbms.shared.format.formatRange
 import com.carvolf.carvolfbms.shared.format.formatRework
+import com.carvolf.carvolfbms.shared.format.formatTimeOrDay
 import com.carvolf.carvolfbms.shared.format.formatTurnaround
 import com.carvolf.carvolfbms.shared.format.plural
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 import kotlin.time.Instant
 
 class FormatTest {
@@ -38,6 +40,19 @@ class FormatTest {
         assertEquals("yesterday", formatAgo("2027-01-14T08:00:00Z", now))
         assertEquals("4 days ago", formatAgo("2027-01-11T10:00:00Z", now))
         assertEquals("1 Nov 2026", formatAgo("2026-11-01T06:00:00Z", now))
+    }
+
+    @Test
+    fun aTimeTodayAndADayBefore() {
+        // 00:30 on 15 Jan in India, still 14 Jan in UTC.
+        val now = Instant.parse("2027-01-14T19:00:00Z")
+        assertEquals("12:05 am", formatTimeOrDay("2027-01-14T18:35:00Z", now))
+        assertEquals("14 Jan", formatTimeOrDay("2027-01-14T03:30:00Z", now))
+        assertEquals("31 Dec 2026", formatTimeOrDay("2026-12-31T06:00:00Z", now))
+        val noon = Instant.parse("2027-01-15T12:00:00Z")
+        assertEquals("9:00 am", formatTimeOrDay("2027-01-15T03:30:00Z", noon))
+        assertEquals("12:00 pm", formatTimeOrDay("2027-01-15T06:30:00Z", noon))
+        assertNull(formatTimeOrDay("not a time", noon))
     }
 
     @Test

@@ -13,6 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.carvolf.carvolfbms.app.ghostm.GmIcons
 import com.carvolf.carvolfbms.app.ghostm.GmTheme
+import com.carvolf.carvolfbms.app.ghostm.components.BadgeFill
 import com.carvolf.carvolfbms.app.ghostm.components.AvatarSize
 import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
 import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
@@ -36,6 +37,8 @@ import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
 import com.carvolf.carvolfbms.app.modules.LocalModuleNav
 import com.carvolf.carvolfbms.app.modules.Module
 import com.carvolf.carvolfbms.app.modules.ScreenDef
+import com.carvolf.carvolfbms.app.ui.JobCardTag
+import com.carvolf.carvolfbms.app.ui.WorkOrderBadge
 import com.carvolf.carvolfbms.app.ui.StatusBadge
 import com.carvolf.carvolfbms.app.ui.Statuses
 import com.carvolf.carvolfbms.app.ui.localStatusGroup
@@ -69,17 +72,15 @@ private data class WorkOrder(
     val vehicle: String,
     val advisor: String,
     val technician: String,
-    /** Time left as the card shows it, and the share of the promised time used. */
-    val remaining: String,
-    val progress: Float,
+    val started: String,
 )
 
 // Active jobs only: completed work orders are counted in the stats, not listed.
 private val activeJobs = listOf(
-    WorkOrder("CVG-JS-816", "RJ14-UF-0666", "in_progress", "Brake Service", "Sufiyan Jin", "Volkswagen Polo - 1.5 TDI", "Rahul Sharma", "Mohseen Khan", "2h 36m", 0.7f),
-    WorkOrder("CVG-JS-817", "RJ14-AB-2418", "in_progress", "Deep Cleaning & General Service", "Sameer Khan", "Volkswagen Virtus", "Manish Jain", "Amir Ali", "4h 10m", 0.35f),
+    WorkOrder("CVG-JS-816", "RJ14-UF-0666", "in_progress", "Brake Service", "Sufiyan Jin", "Volkswagen Polo - 1.5 TDI", "Rahul Sharma", "Mohseen Khan", "9:00 am"),
+    WorkOrder("CVG-JS-817", "RJ14-AB-2418", "in_progress", "Deep Cleaning & General Service", "Sameer Khan", "Volkswagen Virtus", "Manish Jain", "Amir Ali", "10:30 am"),
     // The design's "On Hold" is the web's "paused" status; its label comes from Status.kt, so it reads "Paused".
-    WorkOrder("CVG-JS-818", "RJ14-CD-5302", "paused", "AC Service & Wheel Alignment", "Sapna Yadav", "Hyundai i20", "Umesh Dinda", "Hemant Sharma", "5h 45m", 0.1f),
+    WorkOrder("CVG-JS-818", "RJ14-CD-5302", "paused", "AC Service & Wheel Alignment", "Sapna Yadav", "Hyundai i20", "Umesh Dinda", "Hemant Sharma", "11:15 am"),
 )
 
 @Composable
@@ -104,10 +105,11 @@ private fun WorkOrderDashboardScreen() {
 private fun WorkOrderCard(wo: WorkOrder, onClick: () -> Unit) = GmServiceCard(
     wo.number, wo.service,
     registration = wo.registration,
-    status = { StatusBadge(Statuses.workOrderStatus, wo.status) },
-    facts = listOf("Owner" to wo.owner, "Vehicle" to wo.vehicle, "Advisor" to wo.advisor, "Technician" to wo.technician),
-    timeValue = wo.remaining,
-    progress = wo.progress,
+    time = wo.started,
+    status = { WorkOrderBadge(wo.status, fill = BadgeFill.None) },
+    facts = listOf("Owner" to wo.owner, "Vehicle" to wo.vehicle),
+    people = listOf("Advisor" to wo.advisor, "Engineer" to wo.technician),
+    tag = { JobCardTag(assigned = true, overdue = false) },
     onClick = onClick,
 )
 

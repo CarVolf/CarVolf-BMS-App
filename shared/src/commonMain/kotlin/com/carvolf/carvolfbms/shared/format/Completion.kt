@@ -34,9 +34,3 @@ fun formatDuration(duration: Duration): String {
         else -> "${mins}m"
     }
 }
-
-/** "2:36", "0:45", "30:05": whole hours and minutes, rounded down to the minute, for "… Hours". */
-fun formatHours(duration: Duration): String {
-    val minutes = duration.inWholeMinutes.coerceAtLeast(0)
-    return "${minutes / 60}:${(minutes % 60).toString().padStart(2, '0')}"
-}

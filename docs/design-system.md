@@ -144,7 +144,7 @@ Z-order needs no tokens in Compose: dialogs, sheets, menus and toasts are window
 | `GmVehicleCard` | — | The full card, top of a vehicle's page. `model`, `registration`, `makeYear`, `facts` (up to three: Last Service, Fuel Type, Mileage), `status` slot, `onClick` |
 | `GmVehicleRowCard` | — | One vehicle in a list: `model`, `registration`, `owner`, `makeYear` and `fuel` (null values left out), `onClick`. `GmSpacing.stack` apart |
 | `GmCustomerCard` | — | `name`, `tier` slot, `vehicles`, `lastVisit`, `phone`, `email`, `address` (null lines left out), `onClick` |
-| `GmServiceCard` | — | `jobNumber`, `title` (optional), `registration`, `status` slot, `requests` (numbered, in a bordered "Service Requested" box, a divider below), `facts` two to a row (null values left out), `timeValue` + `timeUnit` + `progress` (time to completion, e.g. "2:36 Hours", over a bar), `overdue` (red), `onClick`. Lists show one card per item, `GmSpacing.stack` apart |
+| `GmServiceCard` | — | laid out as `design/service-card.svg`: `jobNumber`, `time` (optional), `registration` and the `status` slot (a badge with `BadgeFill.None`); `title` over `facts` (Owner, Vehicle); `people` (Advisor, Engineer) with the `tag` slot at the end (Assigned or Overdue, a `BadgeFill.Muted` badge); null values and empty parts left out; `onClick`. Lists show one card per item, `GmSpacing.stack` apart |
 | `GmKeyValue` | — | `label`, `value`, `mono`, `numeric`, `trailing` (an icon button, icon or badge, at the end of the row; it never moves the value or makes the row taller) |
 | `GmStatCard`, `GmStatGrid` | StatCard | one 20sp figure size, 96dp minimum card height; 2 per row on phones, 4 from 600dp, or a fixed `columns` (3 counts in one row); `hintTone` for a trend, optional `icon`, `onClick` |
 | `GmBarChart`, `GmLineChart`, `GmDonutChart`, `GmProgressRing`, `GmMeter`, `GmLegend` | charts | series colours `chart1`…`chart5` in order (`GmColors.series(i)`), earlier periods `chartMuted`; a `GmChartSegment` can bring its own `color` (a status donut) and `legendValue` (a count); bars grow in with `GmMotion.chart`; `contentDescription` (required) says what the chart shows |
@@ -152,7 +152,7 @@ Z-order needs no tokens in Compose: dialogs, sheets, menus and toasts are window
 | `GmTimeline`, `GmTimelineEntry` | — | events joined by a hairline; square markers coloured by `tone`, the title carries the meaning |
 | `GmTable`, `GmColumn` | `.cn-table-*` | a table from 600dp, stacked rows below; `align` End for numbers |
 | `GmSection`, `GmInset`, `GmDivider`, `GmIconText` | — | page groups, muted inner block, hairline |
-| `GmStatusBadge` | StatusBadge | `label`, `tone`, `icon` |
+| `GmStatusBadge` | StatusBadge | `label`, `tone`, `icon`, `fill` (`Tinted`; `Muted` and `None` for the service card) |
 | `GmPlate` | PlateNumber | registration on a white plate |
 | `GmAvatar`, `GmAvatarGroup` | `.cn-avatar` | initials, 6dp corners, sizes 24/32/40 |
 | `GmProgressBar`, `GmSpinner`, `GmSkeleton`, `GmListSkeleton` | `.cn-progress`, `.cn-skeleton` | progress has a required description |

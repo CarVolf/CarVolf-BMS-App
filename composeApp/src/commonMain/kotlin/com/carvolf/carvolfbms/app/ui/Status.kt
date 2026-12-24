@@ -2,6 +2,7 @@ package com.carvolf.carvolfbms.app.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import com.carvolf.carvolfbms.app.ghostm.components.BadgeFill
 import com.carvolf.carvolfbms.app.ghostm.components.GmStatusBadge
 import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
 
@@ -163,8 +164,8 @@ object Statuses {
 
 /** A status from [group] as a badge: the label always shows, so colour is never the only signal. */
 @Composable
-fun StatusBadge(group: StatusGroup, key: String, modifier: Modifier = Modifier) {
-    GmStatusBadge(group.label(key), group.tone(key), modifier)
+fun StatusBadge(group: StatusGroup, key: String, modifier: Modifier = Modifier, fill: BadgeFill = BadgeFill.Tinted) {
+    GmStatusBadge(group.label(key), group.tone(key), modifier, fill = fill)
 }
 
 private fun String.humanised() = replace('_', ' ').split(' ').joinToString(" ") { w -> w.replaceFirstChar { it.uppercase() } }
@@ -172,7 +173,16 @@ private fun String.humanised() = replace('_', ' ').split(' ').joinToString(" ") 
 fun workOrderLabel(status: String) = Statuses.workOrderStatus.label(status)
 
 @Composable
-fun WorkOrderBadge(status: String, modifier: Modifier = Modifier) = StatusBadge(Statuses.workOrderStatus, status, modifier)
+fun WorkOrderBadge(status: String, modifier: Modifier = Modifier, fill: BadgeFill = BadgeFill.Tinted) = StatusBadge(Statuses.workOrderStatus, status, modifier, fill)
+
+/** The tag on a job card in a list: past its promised time, else whether it has an engineer. Not in status.ts yet. */
+private val jobCardTag = localStatusGroup(
+    "overdue" to ("Overdue" tone Tone.Error), "assigned" to ("Assigned" tone Tone.Success), "unassigned" to ("Not Assigned" tone Tone.Neutral),
+)
+
+@Composable
+fun JobCardTag(assigned: Boolean, overdue: Boolean, modifier: Modifier = Modifier) =
+    StatusBadge(jobCardTag, if (overdue) "overdue" else if (assigned) "assigned" else "unassigned", modifier, BadgeFill.Muted)
 
 @Composable
 fun PartBadge(availability: String, modifier: Modifier = Modifier) = StatusBadge(Statuses.partAvailability, availability, modifier)

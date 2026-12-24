@@ -1,10 +1,10 @@
 package com.carvolf.carvolfbms.app.ghostm.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -18,7 +18,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import com.carvolf.carvolfbms.app.ghostm.GmIcons
@@ -26,9 +28,7 @@ import com.carvolf.carvolfbms.app.ghostm.GmTheme
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmIconSize
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmRadius
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
-import com.carvolf.carvolfbms.app.ghostm.tokens.GmStroke
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
-import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
 
 /*
  * Record cards: one card per vehicle, customer or service job, for lists and the top of a detail screen.
@@ -147,68 +147,74 @@ fun GmCustomerCard(
 }
 
 /**
- * A service job: job number, registration, [status], the service ([title], optional), the numbered [requests] in a
- * bordered "Service Requested" box, label–value facts two to a row (Owner, Vehicle, Advisor, Engineer; null values
- * are left out) and, with [timeValue], the time to completion over a bar at [progress], with [timeUnit] beside it
- * ("2:36 Hours"). [overdue] turns the time and the bar red.
+ * A service job in a list, as design/service-card.svg: its number, [time] and [registration] with the [status] at the
+ * end; the service ([title]) over [facts] (Owner, Vehicle); then [people] (Advisor, Engineer) with [tag] at the end
+ * (Assigned). Null values are left out, and so is a part of the card with nothing in it.
  */
 @Composable
 fun GmServiceCard(
     jobNumber: String,
     title: String?,
     modifier: Modifier = Modifier,
+    time: String? = null,
     registration: String? = null,
     status: (@Composable () -> Unit)? = null,
-    requests: List<String> = emptyList(),
-    requestsLabel: String = "Service Requested",
     facts: List<Pair<String, String?>> = emptyList(),
-    timeLabel: String = "Approx Completion Time",
-    timeValue: String? = null,
-    timeUnit: String? = null,
-    progress: Float? = null,
-    overdue: Boolean = false,
+    people: List<Pair<String, String?>> = emptyList(),
+    tag: (@Composable () -> Unit)? = null,
     onClick: (() -> Unit)? = null,
 ) {
     val colors = GmTheme.colors
     GmCard(modifier, onClick = onClick) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-            Text(jobNumber, style = GmType.code, color = colors.textLink, maxLines = 1)
-            if (registration != null) Tag(registration, mono = true)
-            Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) { status?.invoke() }
-        }
-        if (title != null) CardTitle(title)
-        if (requests.isNotEmpty()) {
-            Column(
-                Modifier.fillMaxWidth().border(GmStroke.hairline, colors.border, GmRadius.controlShape).padding(horizontal = GmSpacing.md, vertical = GmSpacing.sm),
-                verticalArrangement = Arrangement.spacedBy(GmSpacing.xxs),
-            ) {
-                Text("$requestsLabel:", style = GmType.body, color = colors.textLink)
-                requests.forEachIndexed { i, r -> Text("${i + 1}.  $r", style = GmType.body, color = colors.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis) }
+        Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
+                // Wraps when a long number, the time and the registration don't fit beside the status.
+                FlowRow(
+                    Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm),
+                    verticalArrangement = Arrangement.spacedBy(GmSpacing.xs), itemVerticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(jobNumber, style = GmType.label.copy(fontWeight = FontWeight.SemiBold), color = colors.textLink, maxLines = 1)
+                    if (time != null) Text(time, style = GmType.label, color = colors.textLink, maxLines = 1)
+                    if (registration != null) Tag(registration)
+                }
+                status?.invoke()
             }
-            GmDivider()
-        }
-        val shown = facts.mapNotNull { (label, value) -> value?.let { label to it } }
-        if (shown.isNotEmpty()) {
-            Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
-                shown.chunked(2).forEach { pair ->
-                    Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-                        pair.forEach { (label, value) -> Fact(label, value, Modifier.weight(1f)) }
-                        if (pair.size == 1) Box(Modifier.weight(1f))
-                    }
+            val main = facts.known()
+            if (title != null || main.isNotEmpty()) {
+                GmDivider()
+                Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.xxs)) {
+                    if (title != null) CardTitle(title)
+                    if (main.isNotEmpty()) FactLine(main, GmType.body, valueWeight = FontWeight.Medium)
+                }
+            }
+            val team = people.known()
+            if (team.isNotEmpty() || tag != null) {
+                GmDivider()
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
+                    Box(Modifier.weight(1f)) { if (team.isNotEmpty()) FactLine(team, GmType.bodySmall) }
+                    tag?.invoke()
                 }
             }
         }
-        if (timeValue != null) {
-            // With a requests box the divider sits above the facts; without one it separates the time.
-            if (requests.isEmpty()) GmDivider()
-            Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(timeLabel, style = GmType.bodySmall, color = colors.textSecondary, modifier = Modifier.weight(1f))
-                    Text(timeValue, style = GmType.label, color = if (overdue) colors.errorText else colors.textLink, maxLines = 1)
-                    if (timeUnit != null) Text(" $timeUnit", style = GmType.caption, color = colors.textMuted, maxLines = 1)
-                }
-                if (progress != null) GmProgressBar(progress, "$timeLabel: $timeValue${timeUnit?.let { " $it" }.orEmpty()}", tone = if (overdue) Tone.Error else null)
-            }
+    }
+}
+
+private fun List<Pair<String, String?>>.known(): List<Pair<String, String>> = mapNotNull { (label, value) -> value?.let { label to it } }
+
+/** "Owner: Sufiyan Jin • Vehicle: Hyundai Creta", the labels muted. A fact that doesn't fit moves to the next line whole. */
+@Composable
+private fun FactLine(facts: List<Pair<String, String>>, style: TextStyle, valueWeight: FontWeight = FontWeight.Normal) {
+    val colors = GmTheme.colors
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
+        facts.forEachIndexed { i, (label, value) ->
+            Text(
+                buildAnnotatedString {
+                    withStyle(SpanStyle(color = colors.textMuted)) { append("$label: ") }
+                    withStyle(SpanStyle(color = colors.textPrimary, fontWeight = valueWeight)) { append(value) }
+                    if (i < facts.lastIndex) withStyle(SpanStyle(color = colors.textMuted)) { append(" •") }
+                },
+                style = style, maxLines = 2, overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }
@@ -239,10 +245,10 @@ private fun Fact(label: String, value: String, modifier: Modifier = Modifier, sm
 
 /** A small blue label: a vehicle count, a registration. */
 @Composable
-private fun Tag(text: String, mono: Boolean = false) {
+private fun Tag(text: String) {
     val colors = GmTheme.colors
     Box(Modifier.background(colors.primarySubtle, GmRadius.xsShape).padding(horizontal = GmSpacing.sm, vertical = GmSpacing.xxs)) {
-        Text(text, style = if (mono) GmType.code else GmType.labelSmall, color = colors.textLink, maxLines = 1)
+        Text(text, style = GmType.labelSmall, color = colors.textLink, maxLines = 1)
     }
 }
 

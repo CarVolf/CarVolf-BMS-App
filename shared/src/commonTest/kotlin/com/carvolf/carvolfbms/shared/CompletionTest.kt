@@ -2,7 +2,6 @@ package com.carvolf.carvolfbms.shared
 
 import com.carvolf.carvolfbms.shared.format.completion
 import com.carvolf.carvolfbms.shared.format.formatDuration
-import com.carvolf.carvolfbms.shared.format.formatHours
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -56,13 +55,5 @@ class CompletionTest {
         assertEquals("3h", formatDuration(3.hours))
         assertEquals("1d 4h", formatDuration(28.hours + 59.minutes))
         assertEquals("2d", formatDuration(48.hours))
-    }
-
-    @Test
-    fun hoursAsTheJobCardsListShowsThem() {
-        assertEquals("2:36", formatHours(2.hours + 36.minutes))
-        assertEquals("0:45", formatHours(45.minutes))
-        assertEquals("30:05", formatHours(30.hours + 5.minutes + 40.minutes / 60))
-        assertEquals("0:00", formatHours(-5.minutes))
     }
 }

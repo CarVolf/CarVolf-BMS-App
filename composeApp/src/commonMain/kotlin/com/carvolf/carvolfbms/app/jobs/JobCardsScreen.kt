@@ -16,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.carvolf.carvolfbms.app.ghostm.components.BadgeFill
 import com.carvolf.carvolfbms.app.ghostm.components.GmAlert
 import com.carvolf.carvolfbms.app.ghostm.components.GmEmptyState
 import com.carvolf.carvolfbms.app.ghostm.components.GmErrorState
@@ -29,11 +30,11 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmTabs
 import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
 import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
+import com.carvolf.carvolfbms.app.ui.JobCardTag
 import com.carvolf.carvolfbms.app.ui.WorkOrderBadge
-import com.carvolf.carvolfbms.app.ui.formatDateTime
 import com.carvolf.carvolfbms.shared.api.JobCardRow
 import com.carvolf.carvolfbms.shared.format.completion
-import com.carvolf.carvolfbms.shared.format.formatHours
+import com.carvolf.carvolfbms.shared.format.formatTimeOrDay
 import org.koin.compose.viewmodel.koinViewModel
 
 private val SCOPES = listOf(JobScope.Mine to GmTab("My Jobs"), JobScope.All to GmTab("All Open"))
@@ -82,30 +83,21 @@ fun JobCardsScreen(onOpen: (String) -> Unit, onCreate: (() -> Unit)? = null, vie
 }
 
 /**
- * The list's service card, as the design: job card number, registration and status, the requested services, then
- * Owner, Vehicle, Advisor and Engineer, and the hours left to the promised delivery over a bar from Start Work.
+ * The list's service card, as design/service-card.svg: number, when work started, registration and status; the first
+ * requested service (and how many more), Owner and Vehicle; Advisor and Engineer, and whether the job is overdue.
  */
 @Composable
 private fun JobCardItem(row: JobCardRow, onClick: () -> Unit) {
-    val done = completion(row.startedAt, row.expectedDeliveryAt)
-    val overdue = done?.overdue ?: row.overdue
+    val more = row.requests.size - 1
     GmServiceCard(
-        row.number, title = null,
+        row.number,
+        title = row.requests.firstOrNull()?.let { if (more > 0) "$it +$more more" else it },
+        time = row.startedAt?.let { formatTimeOrDay(it) },
         registration = row.registrationNo,
-        status = { WorkOrderBadge(row.status) },
-        requests = row.requests,
-        facts = listOf(
-            "Owner" to row.customerName,
-            "Vehicle" to row.vehicle,
-            "Advisor" to row.advisor,
-            "Engineer" to row.engineer,
-            // Without a start time there is no bar, so the due time goes with the facts.
-            "Due" to formatDateTime(row.expectedDeliveryAt).takeIf { done == null },
-        ),
-        timeValue = done?.let { if (it.overdue) "Overdue by ${formatHours(it.remaining)}" else formatHours(it.remaining) },
-        timeUnit = done?.let { "Hours" },
-        progress = done?.progress,
-        overdue = overdue,
+        status = { WorkOrderBadge(row.status, fill = BadgeFill.None) },
+        facts = listOf("Owner" to row.customerName, "Vehicle" to row.vehicle),
+        people = listOf("Advisor" to row.advisor, "Engineer" to row.engineer),
+        tag = { JobCardTag(assigned = row.engineer != null, overdue = completion(row.startedAt, row.expectedDeliveryAt)?.overdue ?: row.overdue) },
         onClick = onClick,
     )
 }
