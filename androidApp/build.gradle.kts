@@ -45,7 +45,7 @@ android {
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = 2
-        versionName = "CV-1.7"
+        versionName = "1.6.0"
     }
 
     val releaseStore = releaseSigning("storeFile")
