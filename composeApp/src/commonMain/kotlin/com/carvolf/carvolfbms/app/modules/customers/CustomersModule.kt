@@ -18,6 +18,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.carvolf.carvolfbms.app.ghostm.GmIcons
 import com.carvolf.carvolfbms.app.ghostm.GmTheme
+import com.carvolf.carvolfbms.app.ghostm.components.BadgeFill
 import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
 import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
 import com.carvolf.carvolfbms.app.ghostm.components.GmActionBar
@@ -45,7 +46,7 @@ import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
 import com.carvolf.carvolfbms.app.modules.LocalModuleNav
 import com.carvolf.carvolfbms.app.modules.Module
 import com.carvolf.carvolfbms.app.modules.ScreenDef
-import com.carvolf.carvolfbms.app.ui.StatusBadge
+import com.carvolf.carvolfbms.app.ui.WorkOrderBadge
 import com.carvolf.carvolfbms.app.ui.Statuses
 
 // Design: CRM Reference / "04 — Customer Management (Mobile)". Sample data until the customers API exists.
@@ -201,8 +202,9 @@ private fun ServiceHistoryScreen() {
             history.forEach { r ->
                 GmServiceCard(
                     r.id, r.title,
-                    status = { StatusBadge(Statuses.workOrderStatus, r.status) },
-                    facts = listOf("Date" to r.date, "Amount" to r.amount, "Vehicle" to r.vehicle, "Advisor" to r.advisor),
+                    status = { WorkOrderBadge(r.status, fill = BadgeFill.None) },
+                    facts = listOf("Date" to r.date, "Amount" to r.amount),
+                    people = listOf("Vehicle" to r.vehicle, "Advisor" to r.advisor),
                 )
             }
         }

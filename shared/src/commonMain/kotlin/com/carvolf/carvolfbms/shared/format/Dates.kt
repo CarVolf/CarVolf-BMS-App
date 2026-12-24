@@ -43,3 +43,14 @@ fun formatAgo(iso: String, now: Instant = Clock.System.now()): String {
         else -> then.toLocalDateTime(IST).date.text()
     }
 }
+
+/** When something happened, short: "9:00 am" today, "23 Dec" this year, else "23 Dec 2026". Null if it isn't a time. */
+fun formatTimeOrDay(iso: String, now: Instant = Clock.System.now()): String? {
+    val t = runCatching { Instant.parse(iso) }.getOrNull()?.toLocalDateTime(IST) ?: return null
+    val today = now.toLocalDateTime(IST).date
+    return when {
+        t.date == today -> "${if (t.hour % 12 == 0) 12 else t.hour % 12}:${t.minute.toString().padStart(2, '0')} ${if (t.hour < 12) "am" else "pm"}"
+        t.year == today.year -> "${t.day} ${MONTHS[t.month.ordinal]}"
+        else -> t.date.text()
+    }
+}

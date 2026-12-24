@@ -41,6 +41,7 @@ import com.carvolf.carvolfbms.app.ghostm.GmIcons
 import com.carvolf.carvolfbms.app.ghostm.GmTheme
 import com.carvolf.carvolfbms.app.ghostm.withBrand
 import com.carvolf.carvolfbms.app.ghostm.components.AvatarSize
+import com.carvolf.carvolfbms.app.ghostm.components.BadgeFill
 import com.carvolf.carvolfbms.app.ghostm.components.BrandLogo
 import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
 import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
@@ -473,17 +474,18 @@ private fun DataDisplay() {
             phone = "97856 69666", email = "sufiyan@carvolf.com", address = "F157 M. D. Road, Adarsh Nagar, Jaipur 302004",
         )
         GmServiceCard(
-            "CVG-JS-816", title = null, registration = "RJ45-CG-8733",
-            status = { GmStatusBadge("In Progress", Tone.Info) },
-            requests = listOf("Brake Noise", "Suspension Bush Loose", "Rear Bumper Damaged"),
-            facts = listOf("Owner" to "Sufiyan Jin", "Vehicle" to "Hyundai Creta", "Advisor" to "Sarah Khan", "Engineer" to "Imran Khan"),
-            timeValue = "2:36", timeUnit = "Hours", progress = 0.8f,
+            "CVG-JS-816", "Brake Service", time = "9:00 am", registration = "RJ14-UF-0666",
+            status = { GmStatusBadge("In Progress", Tone.Info, fill = BadgeFill.None) },
+            facts = listOf("Owner" to "Sufiyan Jin", "Vehicle" to "Volkswagen Polo - 1.5 TDI"),
+            people = listOf("Advisor" to "Rahul Sharma", "Engineer" to "Mohseen Khan"),
+            tag = { GmStatusBadge("Assigned", Tone.Success, fill = BadgeFill.Muted) },
         )
         GmServiceCard(
-            "CVG-JS-790", "Brake Pad Replacement", registration = "RJ14-CD-5302",
-            status = { GmStatusBadge("Awaiting Parts", Tone.Warning) },
-            facts = listOf("Owner" to "Sapna Yadav", "Engineer" to "Hemant Sharma"),
-            timeValue = "Overdue by 1:10", timeUnit = "Hours", progress = 1f, overdue = true,
+            "CVG-JS-790", "Brake Pad Replacement +2 more", time = "23 Dec", registration = "RJ14-CD-5302",
+            status = { GmStatusBadge("Awaiting Parts", Tone.Warning, fill = BadgeFill.None) },
+            facts = listOf("Owner" to "Sapna Yadav", "Vehicle" to "Hyundai i20"),
+            people = listOf("Engineer" to "Hemant Sharma"),
+            tag = { GmStatusBadge("Overdue", Tone.Error, fill = BadgeFill.Muted) },
         )
     }
     GmSection("Stat Cards", description = "Two per row on phones, four from 600dp.") {

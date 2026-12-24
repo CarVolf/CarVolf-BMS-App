@@ -28,6 +28,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
@@ -53,16 +54,24 @@ import com.carvolf.carvolfbms.app.ghostm.tokens.tone
  * Small display pieces: status badge, number plate, avatar, filter chip, progress bar, spinner, skeleton.
  */
 
+/** Behind a [GmStatusBadge]: its tone's tint, the plain muted fill, or nothing (the service card's status). */
+enum class BadgeFill { Tinted, Muted, None }
+
 /**
  * Status badge, as the web's StatusBadge (.cn-badge): 20dp tall, 6dp corners, subtle fill, tone text.
  * Colour is never the only signal: the label always says the status. Take label and tone from one
  * mapping per domain (app/ui/Status.kt), never inline.
  */
 @Composable
-fun GmStatusBadge(label: String, tone: Tone, modifier: Modifier = Modifier, icon: ImageVector? = null) {
+fun GmStatusBadge(label: String, tone: Tone, modifier: Modifier = Modifier, icon: ImageVector? = null, fill: BadgeFill = BadgeFill.Tinted) {
     val c = GmTheme.colors.tone(tone)
+    val background = when (fill) {
+        BadgeFill.Tinted -> c.subtle
+        BadgeFill.Muted -> GmTheme.colors.muted
+        BadgeFill.None -> Color.Transparent
+    }
     Row(
-        modifier.heightIn(min = 20.dp).background(c.subtle, GmRadius.controlShape).padding(horizontal = GmSpacing.sm, vertical = GmSpacing.xxs),
+        modifier.heightIn(min = 20.dp).background(background, GmRadius.controlShape).padding(horizontal = if (fill == BadgeFill.None) 0.dp else GmSpacing.sm, vertical = GmSpacing.xxs),
         horizontalArrangement = Arrangement.spacedBy(GmSpacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
