@@ -6,6 +6,7 @@ import com.carvolf.carvolfbms.app.ui.Loader
 import com.carvolf.carvolfbms.shared.api.AddLineBody
 import com.carvolf.carvolfbms.shared.api.ApiClient
 import com.carvolf.carvolfbms.shared.api.ApiException
+import com.carvolf.carvolfbms.shared.api.EngineerOptions
 import com.carvolf.carvolfbms.shared.api.JobCardDetail
 import com.carvolf.carvolfbms.shared.api.JobCardLineOptions
 import com.carvolf.carvolfbms.shared.api.JobCardStep
@@ -18,7 +19,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 /** The add forms the job card opens as bottom sheets. */
-enum class JobCardSheet { Request, Service, Part, Charge, InspectionPoint }
+enum class JobCardSheet { Request, Service, Part, Charge, InspectionPoint, Engineer }
 
 /** An open add form: whether it is saving and the server's refusal, with field errors under the server's keys. */
 data class SheetState(
@@ -51,6 +52,10 @@ class JobCardViewModel(private val id: String, private val api: ApiClient) : Vie
     private val lineOptionsLoader = Loader<JobCardLineOptions>(viewModelScope)
     val lineOptions = lineOptionsLoader.state
 
+    /** The staff Assign Engineer offers, read the first time it opens. */
+    private val engineersLoader = Loader<EngineerOptions>(viewModelScope)
+    val engineers = engineersLoader.state
+
     init {
         load()
     }
@@ -80,7 +85,10 @@ class JobCardViewModel(private val id: String, private val api: ApiClient) : Vie
     fun open(sheet: JobCardSheet) {
         _state.update { it.copy(sheet = SheetState(sheet), photo = if (sheet == JobCardSheet.InspectionPoint) null else it.photo) }
         if ((sheet == JobCardSheet.Service || sheet == JobCardSheet.Part) && lineOptions.value.data == null) loadLineOptions()
+        if (sheet == JobCardSheet.Engineer && engineers.value.data == null) loadEngineers()
     }
+
+    fun loadEngineers() = engineersLoader.load { api.engineerOptions() }
 
     fun loadLineOptions() = lineOptionsLoader.load { api.jobCardLineOptions(id) }
 
@@ -95,6 +103,8 @@ class JobCardViewModel(private val id: String, private val api: ApiClient) : Vie
     fun clearFieldError(key: String) = _state.update { s -> s.copy(sheet = s.sheet?.let { it.copy(fieldErrors = it.fieldErrors - key) }) }
 
     fun addRequest(text: String) = submit { api.addRequest(id, text) }
+
+    fun assignEngineer(staffId: String) = submit { api.assignEngineer(id, staffId) }
 
     fun addLine(line: AddLineBody) = submit { api.addLine(id, line) }
 
@@ -169,6 +179,7 @@ class JobCardViewModel(private val id: String, private val api: ApiClient) : Vie
         JobCardSheet.Part -> setOf("partId", "description", "quantity", "unitPrice", "discount", "taxRate")
         JobCardSheet.Charge -> setOf("description", "unitPrice", "discount", "taxRate")
         JobCardSheet.InspectionPoint -> setOf("title", "result", "note", "photo")
+        JobCardSheet.Engineer -> setOf("engineerStaffId")
     }
 
     private companion object {

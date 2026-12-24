@@ -73,6 +73,7 @@ fun JobCardScreen(id: String, onBack: () -> Unit, created: String? = null, viewM
     // What a Remove asked about: line or point, its id and its name. Removing waits for the confirm dialog.
     var confirmRemove by rememberSaveable { mutableStateOf<List<String>?>(null) }
     val lineOptions by viewModel.lineOptions.collectAsStateWithLifecycle()
+    val engineers by viewModel.engineers.collectAsStateWithLifecycle()
     val photos = rememberPhotoPicker(onPhoto = viewModel::setPhoto, onError = viewModel::photoProblem)
     val detail = state.detail
 
@@ -102,6 +103,7 @@ fun JobCardScreen(id: String, onBack: () -> Unit, created: String? = null, viewM
             JobCardSheet.Service -> ServiceSheet(sheet, lineOptions, viewModel::loadLineOptions, viewModel::addLine, viewModel::clearFieldError, viewModel::close)
             JobCardSheet.Part -> PartSheet(sheet, lineOptions, viewModel::loadLineOptions, viewModel::addLine, viewModel::clearFieldError, viewModel::close)
             JobCardSheet.Charge -> ChargeSheet(sheet, viewModel::addLine, viewModel::clearFieldError, viewModel::close)
+            JobCardSheet.Engineer -> detail?.let { EngineerSheet(sheet, it, engineers, viewModel::loadEngineers, viewModel::assignEngineer, viewModel::clearFieldError, viewModel::close) }
             JobCardSheet.InspectionPoint -> InspectionPointSheet(
                 sheet, hasPhoto = state.photo != null, photos = photos, onRemovePhoto = { viewModel.setPhoto(null) },
                 onAdd = viewModel::addInspectionPoint, onTyped = viewModel::clearFieldError, onDismiss = viewModel::close,
@@ -182,7 +184,13 @@ private fun Details(
                 )
             }
         }
-        card("Job") {
+        card("Job", action = if (d.actions.assign) ({
+            GmButton(
+                if (d.engineer == null) "Assign Engineer" else "Change Engineer",
+                onClick = { onAdd(JobCardSheet.Engineer) }, variant = ButtonVariant.Ghost, size = ButtonSize.Small,
+                leadingIcon = if (d.engineer == null) GmIcons.UserPlus else GmIcons.Pencil, enabled = !busy,
+            )
+        }) else null) {
             GmKeyValue("Job ID", d.job.jobNumber, mono = true)
             GmKeyValue("Customer", d.customer.name)
             GmKeyValue("Phone", d.customer.phone, mono = true, trailingBeside = true, trailing = {
