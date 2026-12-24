@@ -540,6 +540,9 @@ private fun DataDisplay() {
             footer = { GmButton("Print", onClick = {}, variant = ButtonVariant.Outline, size = ButtonSize.Small); GmButton("Start Work", onClick = {}, size = ButtonSize.Small) }) {
             GmKeyValue("Job ID", "JC-0019", mono = true)
             GmKeyValue("Vehicle", "Maruti Suzuki Brezza")
+            GmKeyValue("Phone", "98290 12345", mono = true, labelTrailing = {
+                GmIconButton(GmIcons.Phone, "Call customer", onClick = {}, variant = ButtonVariant.Outline, size = ButtonSize.Small)
+            })
             GmKeyValue("Odometer In", "45,210 km", numeric = true)
             GmInset { Text("Brake pads — front, noise while braking.", style = GmType.body, color = GmTheme.colors.textPrimary) }
             GmProgressBar(0.6f, "3 of 5 tasks done")

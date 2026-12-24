@@ -167,8 +167,8 @@ fun GmListRow(
 
 /**
  * A label and its value. Values that are codes (Job ID, phone, part number) pass [mono]. [trailing] sits at the end
- * of the value's own column, or right after the value with [trailingBeside], so values line up from row to row with or
- * without it; keep it to an icon button, icon or badge.
+ * of the value's own column and [labelTrailing] right after the label, so labels and values line up from row to row
+ * with or without them; keep each to an icon button, icon or badge.
  */
 @Composable
 fun GmKeyValue(
@@ -178,11 +178,14 @@ fun GmKeyValue(
     mono: Boolean = false,
     numeric: Boolean = false,
     trailing: (@Composable () -> Unit)? = null,
-    trailingBeside: Boolean = false,
+    labelTrailing: (@Composable () -> Unit)? = null,
 ) {
     val colors = GmTheme.colors
     Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(GmSpacing.md), verticalAlignment = Alignment.CenterVertically) {
-        Text(label, style = GmType.body, color = colors.textMuted, modifier = Modifier.weight(0.4f))
+        Row(Modifier.weight(0.4f), horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm), verticalAlignment = Alignment.CenterVertically) {
+            Text(label, style = GmType.body, color = colors.textMuted, modifier = Modifier.weight(1f, fill = labelTrailing == null))
+            if (labelTrailing != null) Box(Modifier.withoutHeight()) { labelTrailing() }
+        }
         Row(Modifier.weight(0.6f), horizontalArrangement = Arrangement.spacedBy(GmSpacing.xs), verticalAlignment = Alignment.CenterVertically) {
             Text(
                 value,
@@ -192,7 +195,7 @@ fun GmKeyValue(
                     else -> GmType.body
                 },
                 color = colors.textPrimary,
-                modifier = Modifier.weight(1f, fill = !trailingBeside),
+                modifier = Modifier.weight(1f),
             )
             if (trailing != null) Box(Modifier.withoutHeight()) { trailing() }
         }
