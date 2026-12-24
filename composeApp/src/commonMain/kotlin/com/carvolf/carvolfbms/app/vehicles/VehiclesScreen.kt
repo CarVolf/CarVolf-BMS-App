@@ -35,13 +35,15 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmFilterChip
 import com.carvolf.carvolfbms.app.ghostm.components.GmListSkeleton
 import com.carvolf.carvolfbms.app.ghostm.components.GmSearchField
 import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
-import com.carvolf.carvolfbms.app.ghostm.components.GmVehicleRowCard
+import com.carvolf.carvolfbms.app.ghostm.components.GmVehicleCard
 import com.carvolf.carvolfbms.app.ghostm.components.LocalGmBottomBarClearance
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
 import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
 import com.carvolf.carvolfbms.app.ui.Remote
+import com.carvolf.carvolfbms.app.ui.StatusBadge
 import com.carvolf.carvolfbms.app.ui.Statuses
+import com.carvolf.carvolfbms.app.ui.formatDay
 import com.carvolf.carvolfbms.app.ui.formatNumber
 import com.carvolf.carvolfbms.shared.api.VehiclePage
 import com.carvolf.carvolfbms.shared.api.VehicleRow
@@ -123,12 +125,20 @@ private fun VehicleList(
 
 @Composable
 private fun VehicleItem(v: VehicleRow, onClick: () -> Unit) {
-    GmVehicleRowCard(
+    GmVehicleCard(
         listOfNotNull(v.make, v.model, v.variant).joinToString(" "),
         v.registrationNo,
         owner = v.owner.name,
         makeYear = v.year?.toString(),
-        fuel = v.fuelName,
+        facts = vehicleFacts(v.lastService, v.fuelName, v.odometerKm),
+        status = { StatusBadge(Statuses.vehicleStatus, v.status) },
         onClick = onClick,
     )
 }
+
+/** The vehicle card's three facts, on the list and the vehicle's page. Always all three, so the columns line up. */
+internal fun vehicleFacts(lastService: String?, fuel: String?, odometerKm: Int?) = listOf(
+    "Last Service" to (formatDay(lastService) ?: "None yet"),
+    "Fuel Type" to (fuel ?: "—"),
+    "Mileage" to (odometerKm?.let { "${formatNumber(it)} km" } ?: "—"),
+)

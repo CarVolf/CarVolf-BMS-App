@@ -36,14 +36,16 @@ import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
  */
 
 /**
- * A vehicle in full, for the top of its page: the name with its [status] badge, registration, make year and up to
- * three [facts] in a row (Last Service, Fuel Type, Mileage).
+ * A vehicle, in a list and at the top of its page, as design/car-card.svg: the name with its [status] badge, the
+ * registration, [owner] with the [makeYear] at the end, then up to three [facts] in equal columns (Last Service, Fuel
+ * Type, Mileage). Null values are left out; give a list the same facts on every card so its columns line up.
  */
 @Composable
 fun GmVehicleCard(
     model: String,
     registration: String,
     modifier: Modifier = Modifier,
+    owner: String? = null,
     makeYear: String? = null,
     facts: List<Pair<String, String>> = emptyList(),
     status: (@Composable () -> Unit)? = null,
@@ -51,48 +53,27 @@ fun GmVehicleCard(
 ) {
     val colors = GmTheme.colors
     GmCard(modifier, onClick = onClick) {
-        Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
-                CardTitle(model)
-                Registration(registration)
-                if (makeYear != null) Fact("Make Year", makeYear)
+        Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
+            Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
+                CardTitle(model, Modifier.weight(1f))
+                status?.invoke()
             }
-            status?.invoke()
+            Registration(registration)
+            if (owner != null || makeYear != null) {
+                // The year keeps its width; a long name wraps beside it.
+                Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
+                    Box(Modifier.weight(1f)) { if (owner != null) Fact("Owner Name", owner, valueWeight = FontWeight.Medium, maxLines = 2) }
+                    if (makeYear != null) Fact("Make Year", makeYear, valueWeight = FontWeight.Medium)
+                }
+            }
         }
         if (facts.isNotEmpty()) {
             Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
                 facts.forEach { (label, value) ->
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GmSpacing.xxs)) {
                         Text(label, style = GmType.bodySmall, color = colors.textMuted, maxLines = 1)
-                        Text(value, style = GmType.body, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(value, style = GmType.label, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
-                }
-            }
-        }
-    }
-}
-
-/** A vehicle in a list: the name, registration, owner, then the model year and fuel on one line. Null values are left out. */
-@Composable
-fun GmVehicleRowCard(
-    model: String,
-    registration: String,
-    modifier: Modifier = Modifier,
-    owner: String? = null,
-    makeYear: String? = null,
-    fuel: String? = null,
-    onClick: (() -> Unit)? = null,
-) {
-    GmCard(modifier, onClick = onClick) {
-        Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
-            CardTitle(model)
-            Registration(registration)
-            if (owner != null) Fact("Owner", owner)
-            if (makeYear != null || fuel != null) {
-                // The year keeps its width; a long fuel name takes what is left and ellipsizes.
-                Row(horizontalArrangement = Arrangement.spacedBy(GmSpacing.lg)) {
-                    if (makeYear != null) Fact("Model", makeYear)
-                    if (fuel != null) Fact("Fuel", fuel, Modifier.weight(1f))
                 }
             }
         }
@@ -101,7 +82,7 @@ fun GmVehicleRowCard(
 
 @Composable
 private fun Registration(text: String) {
-    Text(text, style = GmType.code, color = GmTheme.colors.textLink, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    Text(text, style = GmType.label, color = GmTheme.colors.textLink, maxLines = 1, overflow = TextOverflow.Ellipsis)
 }
 
 /**
@@ -148,7 +129,7 @@ fun GmCustomerCard(
 
 /**
  * A service job in a list, as design/service-card.svg: its number, [time] and [registration] with the [status] at the
- * end; the service ([title]) over [facts] (Owner, Vehicle); then [people] (Advisor, Engineer) with [tag] at the end
+ * end; the service ([title]) over [facts] (Vehicle, Owner); then [people] (Engineer, Advisor) with [tag] at the end
  * (Assigned). Null values are left out, and so is a part of the card with nothing in it.
  */
 @Composable
@@ -201,7 +182,7 @@ fun GmServiceCard(
 
 private fun List<Pair<String, String?>>.known(): List<Pair<String, String>> = mapNotNull { (label, value) -> value?.let { label to it } }
 
-/** "Owner: Sufiyan Jin • Vehicle: Hyundai Creta", the labels muted. A fact that doesn't fit moves to the next line whole. */
+/** "Vehicle: Hyundai Creta • Owner: Sufiyan Jin", the labels muted. A fact that doesn't fit moves to the next line whole. */
 @Composable
 private fun FactLine(facts: List<Pair<String, String>>, style: TextStyle, valueWeight: FontWeight = FontWeight.Normal) {
     val colors = GmTheme.colors
@@ -229,15 +210,22 @@ private fun CardTitle(text: String, modifier: Modifier = Modifier) {
 
 /** "Owner: Sufiyan Jin", the label muted. */
 @Composable
-private fun Fact(label: String, value: String, modifier: Modifier = Modifier, small: Boolean = false) {
+private fun Fact(
+    label: String,
+    value: String,
+    modifier: Modifier = Modifier,
+    small: Boolean = false,
+    valueWeight: FontWeight = FontWeight.Normal,
+    maxLines: Int = 1,
+) {
     val colors = GmTheme.colors
     Text(
         buildAnnotatedString {
             withStyle(SpanStyle(color = colors.textMuted)) { append("$label: ") }
-            withStyle(SpanStyle(color = colors.textPrimary)) { append(value) }
+            withStyle(SpanStyle(color = colors.textPrimary, fontWeight = valueWeight)) { append(value) }
         },
         style = if (small) GmType.bodySmall else GmType.body,
-        maxLines = 1,
+        maxLines = maxLines,
         overflow = TextOverflow.Ellipsis,
         modifier = modifier,
     )

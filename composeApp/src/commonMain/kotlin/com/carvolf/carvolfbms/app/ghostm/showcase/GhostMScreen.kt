@@ -62,7 +62,6 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmCard
 import com.carvolf.carvolfbms.app.ghostm.components.GmServiceCard
 import com.carvolf.carvolfbms.app.ghostm.components.GmCustomerCard
 import com.carvolf.carvolfbms.app.ghostm.components.GmVehicleCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmVehicleRowCard
 import com.carvolf.carvolfbms.app.ghostm.components.GmChartSegment
 import com.carvolf.carvolfbms.app.ghostm.components.GmCheckbox
 import com.carvolf.carvolfbms.app.ghostm.components.GmColumn
@@ -461,14 +460,15 @@ private fun DataDisplay() {
     }
     GmSection("Record Cards", description = "One card per vehicle, customer or service job; the screen passes the status badge.") {
         GmVehicleCard(
-            "Volkswagen Polo GT", "RJ14-UF-0666", makeYear = "2020",
+            "Volkswagen Polo GT", "RJ14-UF-0666", owner = "Sufiyan Jin", makeYear = "2020",
             facts = listOf("Last Service" to "16 Jul 2025", "Fuel Type" to "Diesel", "Mileage" to "67,897 km"),
             status = { GmStatusBadge("Active", Tone.Success) },
         )
-        GmVehicleRowCard(
-            "Volkswagen Polo GT", "RJ14-UF-0666", owner = "Sufiyan Jin", makeYear = "2020", fuel = "Diesel",
+        GmVehicleCard(
+            "Hyundai Creta", "MH-12-CD-5678", owner = "Rahul Sharma", makeYear = "2022",
+            facts = listOf("Last Service" to "None yet", "Fuel Type" to "Diesel", "Mileage" to "—"),
+            status = { GmStatusBadge("In Workshop", Tone.Info) },
         )
-        GmVehicleRowCard("Hyundai Creta", "MH-12-CD-5678", owner = "Rahul Sharma", makeYear = "2022", fuel = "Diesel")
         GmCustomerCard(
             "Sufiyan Jin", tier = { GmStatusBadge("Premium Pro", Tone.Neutral) }, vehicles = 2, lastVisit = "15 Jul 2026",
             phone = "97856 69666", email = "sufiyan@carvolf.com", address = "F157 M. D. Road, Adarsh Nagar, Jaipur 302004",
@@ -476,14 +476,14 @@ private fun DataDisplay() {
         GmServiceCard(
             "CVG-JS-816", "Brake Service", time = "9:00 am", registration = "RJ14-UF-0666",
             status = { GmStatusBadge("In Progress", Tone.Info, fill = BadgeFill.None) },
-            facts = listOf("Owner" to "Sufiyan Jin", "Vehicle" to "Volkswagen Polo - 1.5 TDI"),
-            people = listOf("Advisor" to "Rahul Sharma", "Engineer" to "Mohseen Khan"),
+            facts = listOf("Vehicle" to "Volkswagen Polo - 1.5 TDI", "Owner" to "Sufiyan Jin"),
+            people = listOf("Engineer" to "Mohseen Khan", "Advisor" to "Rahul Sharma"),
             tag = { GmStatusBadge("Assigned", Tone.Success, fill = BadgeFill.Muted) },
         )
         GmServiceCard(
             "CVG-JS-790", "Brake Pad Replacement +2 more", time = "23 Dec", registration = "RJ14-CD-5302",
             status = { GmStatusBadge("Awaiting Parts", Tone.Warning, fill = BadgeFill.None) },
-            facts = listOf("Owner" to "Sapna Yadav", "Vehicle" to "Hyundai i20"),
+            facts = listOf("Vehicle" to "Hyundai i20", "Owner" to "Sapna Yadav"),
             people = listOf("Engineer" to "Hemant Sharma"),
             tag = { GmStatusBadge("Overdue", Tone.Error, fill = BadgeFill.Muted) },
         )

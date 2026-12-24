@@ -84,7 +84,7 @@ fun JobCardsScreen(onOpen: (String) -> Unit, onCreate: (() -> Unit)? = null, vie
 
 /**
  * The list's service card, as design/service-card.svg: number, when work started, registration and status; the first
- * requested service (and how many more), Owner and Vehicle; Advisor and Engineer, and whether the job is overdue.
+ * requested service (and how many more), Vehicle and Owner; Engineer and Advisor, and whether the job is overdue.
  */
 @Composable
 private fun JobCardItem(row: JobCardRow, onClick: () -> Unit) {
@@ -95,8 +95,8 @@ private fun JobCardItem(row: JobCardRow, onClick: () -> Unit) {
         time = row.startedAt?.let { formatTimeOrDay(it) },
         registration = row.registrationNo,
         status = { WorkOrderBadge(row.status, fill = BadgeFill.None) },
-        facts = listOf("Owner" to row.customerName, "Vehicle" to row.vehicle),
-        people = listOf("Advisor" to row.advisor, "Engineer" to row.engineer),
+        facts = listOf("Vehicle" to row.vehicle, "Owner" to row.customerName),
+        people = listOf("Engineer" to row.engineer, "Advisor" to row.advisor),
         tag = { JobCardTag(assigned = row.engineer != null, overdue = completion(row.startedAt, row.expectedDeliveryAt)?.overdue ?: row.overdue) },
         onClick = onClick,
     )

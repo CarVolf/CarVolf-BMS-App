@@ -27,7 +27,7 @@ class VehicleApiTest {
     }
     private val page = """{"data":{"rows":[{"id":"v1","registrationNo":"MH 12 AB 3456","make":"Maruti","model":"Swift","variant":null,"year":2021,
         "fuel":"petrol","fuelName":"Petrol","status":"in_workshop","owner":{"id":"c1","name":"Priya Kulkarni","phone":"+919822012345"},
-        "lastService":"2026-11-02T04:30:00.000Z"}],"total":1,"page":1,"size":25}}"""
+        "lastService":"2026-11-02T04:30:00.000Z","odometerKm":45210}],"total":1,"page":1,"size":25}}"""
 
     private fun client(engine: MockEngine) = ApiClient(ApiConfig("https://garage.example"), session, engine)
 
@@ -48,6 +48,7 @@ class VehicleApiTest {
         assertEquals("Priya Kulkarni", row.owner.name)
         assertEquals("in_workshop", row.status)
         assertNull(row.variant)
+        assertEquals(45210, row.odometerKm)
     }
 
     @Test

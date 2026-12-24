@@ -44,7 +44,6 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmStatGrid
 import com.carvolf.carvolfbms.app.ghostm.components.GmTextField
 import com.carvolf.carvolfbms.app.ghostm.components.GmTopBar
 import com.carvolf.carvolfbms.app.ghostm.components.GmVehicleCard
-import com.carvolf.carvolfbms.app.ghostm.components.GmVehicleRowCard
 import com.carvolf.carvolfbms.app.ghostm.components.UpperCase
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmLayout
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
@@ -120,11 +119,12 @@ private fun VehicleListScreen(startAdding: Boolean = false) {
                 GmEmptyState("No vehicles match this search or filter.", title = "No Vehicles", icon = GmIcons.Car)
             } else GmPageColumn(fabClearance = true) {
                 shown.forEach { v ->
-                    GmVehicleRowCard(
+                    GmVehicleCard(
                         v.model, v.plate,
                         owner = v.owner,
                         makeYear = v.year.toString(),
-                        fuel = v.fuel,
+                        facts = v.facts(),
+                        status = { StatusBadge(Statuses.vehicleStatus, v.status) },
                         onClick = { nav.open("05.2") },
                     )
                 }
@@ -150,6 +150,7 @@ private fun VehicleDetailsScreen() {
             val v = vehicles.first()
             GmVehicleCard(
                 v.model, v.plate,
+                owner = v.owner,
                 makeYear = v.year.toString(),
                 facts = v.facts(),
                 status = { StatusBadge(Statuses.vehicleStatus, v.status) },
