@@ -53,7 +53,9 @@ import com.carvolf.carvolfbms.app.ui.formatQuantity
 import com.carvolf.carvolfbms.shared.api.AddLineBody
 import com.carvolf.carvolfbms.shared.api.CataloguePart
 import com.carvolf.carvolfbms.shared.api.CatalogueService
+import com.carvolf.carvolfbms.shared.api.EngineerOptions
 import com.carvolf.carvolfbms.shared.api.INSPECTION_RESULTS
+import com.carvolf.carvolfbms.shared.api.JobCardDetail
 import com.carvolf.carvolfbms.shared.api.JobCardLineOptions
 import com.carvolf.carvolfbms.shared.api.ServicePartBody
 import com.carvolf.carvolfbms.shared.api.rupeeText
@@ -74,6 +76,30 @@ internal fun RequestSheet(sheet: SheetState, onAdd: (String) -> Unit, onTyped: (
             helper = "Becomes a task to tick off and is added to Work Requested.", error = sheet.fieldErrors["text"],
         )
         GmButton("Add Request", onClick = { onAdd(text) }, size = ButtonSize.Large, loading = sheet.saving, enabled = text.trim().length >= 2, fullWidth = true)
+    }
+}
+
+/** Assign Engineer: one of the garage's active staff, or nobody. The bay and expected delivery are set on the web. */
+@Composable
+internal fun EngineerSheet(sheet: SheetState, card: JobCardDetail, options: Remote<EngineerOptions>, onRetry: () -> Unit, onAssign: (String) -> Unit, onTyped: (String) -> Unit, onDismiss: () -> Unit) {
+    val current = card.engineerStaffId.orEmpty()
+    var staffId by rememberSaveable { mutableStateOf(current) }
+    GmBottomSheet("Assign Engineer", onDismiss = onDismiss) {
+        val loaded = options.data
+        when {
+            loaded == null && options.loading -> GmSpinner()
+            loaded == null -> GmErrorState(options.error ?: "The staff list couldn't be loaded.", onRetry = onRetry)
+            else -> {
+                sheet.error?.let { GmAlert(it, tone = Tone.Error) }
+                // An engineer who has left isn't in the list any more: still show who has the job.
+                val gone = if (current.isNotEmpty() && loaded.staff.none { it.id == current }) listOf(GmOption(current, card.engineer.orEmpty(), enabled = false)) else emptyList()
+                GmSelectField(
+                    listOf(GmOption("", "Not assigned")) + gone + loaded.staff.map { GmOption(it.id, it.name) },
+                    staffId, { staffId = it; onTyped("engineerStaffId") }, label = "Engineer", error = sheet.fieldErrors["engineerStaffId"],
+                )
+                GmButton("Save Engineer", onClick = { onAssign(staffId) }, size = ButtonSize.Large, loading = sheet.saving, enabled = staffId != current, fullWidth = true)
+            }
+        }
     }
 }
 

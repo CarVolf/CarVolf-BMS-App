@@ -18,6 +18,7 @@ import io.ktor.client.request.header
 import io.ktor.client.request.parameter
 import io.ktor.client.request.patch
 import io.ktor.client.request.post
+import io.ktor.client.request.put
 import io.ktor.client.request.setBody
 import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsText
@@ -119,6 +120,16 @@ class ApiClient(
             contentType(ContentType.Application.Json)
             setBody(TaskStatusBody(status))
         }
+    }
+
+    /** Sets the job card's engineer, or nobody with "". The bay and expected delivery stay as they are. */
+    suspend fun assignEngineer(id: String, staffId: String): String? = message(authenticated = true) {
+        http.put("api/v1/job-cards/$id/engineer") { jsonBody(EngineerBody(staffId)) }
+    }
+
+    /** The garage's active staff, for Assign Engineer (job_sheets, edit). */
+    suspend fun engineerOptions(): EngineerOptions = call(EngineerOptions.serializer(), authenticated = true) {
+        http.get("api/v1/options/job-card-engineers") { withSession() }
     }
 
     // ---------- Job card lines, requests and inspection points ----------
