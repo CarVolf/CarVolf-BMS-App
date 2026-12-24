@@ -8,6 +8,8 @@ import com.carvolf.carvolfbms.app.gatepass.GatePassListViewModel
 import com.carvolf.carvolfbms.app.gatepass.GateViewModel
 import com.carvolf.carvolfbms.app.jobs.JobCardViewModel
 import com.carvolf.carvolfbms.app.jobs.JobCardsViewModel
+import com.carvolf.carvolfbms.app.services.EditServiceViewModel
+import com.carvolf.carvolfbms.app.services.ServicesViewModel
 import com.carvolf.carvolfbms.app.signin.BiometricLock
 import com.carvolf.carvolfbms.app.signin.SignInViewModel
 import com.carvolf.carvolfbms.app.signin.NoBiometricLock
@@ -15,6 +17,7 @@ import com.carvolf.carvolfbms.shared.settings.InMemoryThemeStore
 import com.carvolf.carvolfbms.shared.settings.ThemeStore
 import com.carvolf.carvolfbms.shared.api.ApiClient
 import com.carvolf.carvolfbms.shared.api.ApiConfig
+import com.carvolf.carvolfbms.shared.api.GarageService
 import com.carvolf.carvolfbms.shared.api.VehicleDetail
 import com.carvolf.carvolfbms.shared.auth.AuthRepository
 import com.carvolf.carvolfbms.shared.auth.SessionStore
@@ -65,5 +68,7 @@ fun appModule(
     viewModel { (id: String) -> VehicleViewModel(id, get()) }
     viewModelOf(::AddVehicleViewModel)
     viewModel { (vehicle: VehicleDetail) -> EditVehicleViewModel(vehicle, get()) }
+    viewModelOf(::ServicesViewModel)
+    viewModel { params -> EditServiceViewModel(params.getOrNull<GarageService>(), get()) }
     viewModel { (number: String) -> GateViewModel(get(), number.ifBlank { null }) }
 }

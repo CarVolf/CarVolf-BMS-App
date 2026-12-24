@@ -91,6 +91,7 @@ import com.carvolf.carvolfbms.app.gatepass.GateScreen
 import com.carvolf.carvolfbms.app.modules.ModuleScreenHost
 import com.carvolf.carvolfbms.app.modules.AllScreensScreen
 import com.carvolf.carvolfbms.app.modules.ScopedModule
+import com.carvolf.carvolfbms.app.services.ServicesScreen
 import com.carvolf.carvolfbms.app.signin.BiometricLock
 import com.carvolf.carvolfbms.app.signin.SignInScreen
 import com.carvolf.carvolfbms.app.signin.UnlockScreen
@@ -116,6 +117,7 @@ import org.koin.compose.koinInject
 @Serializable data object AccountRoute
 @Serializable data object AllScreensRoute
 @Serializable data object SettingsRoute
+@Serializable data object ServicesRoute
 @Serializable data object GatePassRoute
 @Serializable data class GateRoute(val number: String = "")
 @Serializable data class ModuleScreenRoute(val id: String)
@@ -450,7 +452,11 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
                 if (access != null && AppScope.canScanGatePass(access)) composable<GateRoute> {
                     GateScreen(onBack = back, startNumber = it.toRoute<GateRoute>().number)
                 }
-                if (settings) composable<SettingsRoute> { AppSettingsScreen(onBack = back) }
+                if (settings) composable<SettingsRoute> {
+                    AppSettingsScreen(onBack = back, onOpenServices = if (access != null && AppScope.canSeeServices(access)) ({ nav.navigate(ServicesRoute) }) else null)
+                }
+                // Reached only from the row above; it says so itself if Services is switched off while it is open.
+                if (access != null) composable<ServicesRoute> { ServicesScreen(onBack = back) }
                 composable<AccountRoute> {
                     GmPage(topBar = { GmTopBar(PROFILE.item.label) }, systemBarInsets = false) {
                         AccountScreen(

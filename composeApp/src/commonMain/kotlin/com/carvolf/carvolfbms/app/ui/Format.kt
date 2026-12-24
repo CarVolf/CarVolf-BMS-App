@@ -33,6 +33,17 @@ fun formatNumber(value: Int): String {
     return "$grouped,${digits.takeLast(3)}"
 }
 
+/** Minutes as the web's formatDuration: "45 min", "2 hr 10 min", "3 d 4 hr". */
+fun formatDuration(minutes: Int): String {
+    val hours = minutes / 60
+    return when {
+        minutes < 60 -> "$minutes min"
+        hours < 24 -> if (minutes % 60 == 0) "$hours hr" else "$hours hr ${minutes % 60} min"
+        hours % 24 == 0 -> "${hours / 24} d"
+        else -> "${hours / 24} d ${hours % 24} hr"
+    }
+}
+
 /** "1.000" → "1", "2.500" → "2.5": quantities arrive as numeric strings. */
 fun formatQuantity(value: String): String = if ('.' in value) value.trimEnd('0').trimEnd('.') else value
 

@@ -18,6 +18,9 @@ class Access(val modules: Set<String>, val permissions: Map<String, Set<String>>
     fun can(module: String, right: Right = Right.View): Boolean =
         module in modules && (owner || permissions[module]?.contains(right.key) == true)
 
+    /** A feature switch the garage has on (the web's `hasFeature`), such as job_services. Features carry no role rights. */
+    fun hasFeature(feature: String): Boolean = feature in modules
+
     companion object {
         /** Grants nothing: used while access is unknown or can't be read. */
         val None = Access(emptySet(), emptyMap())

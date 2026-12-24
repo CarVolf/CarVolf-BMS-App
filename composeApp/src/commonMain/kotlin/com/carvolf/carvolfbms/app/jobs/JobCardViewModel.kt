@@ -48,7 +48,7 @@ class JobCardViewModel(private val id: String, private val api: ApiClient) : Vie
     private val _messages = Channel<String>(Channel.BUFFERED)
     val messages = _messages.receiveAsFlow()
 
-    /** The service and part catalogue for Add Service and Add Part, read the first time either opens. */
+    /** The service and part catalogue for Add Service and Add Part, read when the job card opens and again for each Add Service. */
     private val lineOptionsLoader = Loader<JobCardLineOptions>(viewModelScope)
     val lineOptions = lineOptionsLoader.state
 
@@ -84,7 +84,8 @@ class JobCardViewModel(private val id: String, private val api: ApiClient) : Vie
 
     fun open(sheet: JobCardSheet) {
         _state.update { it.copy(sheet = SheetState(sheet), photo = if (sheet == JobCardSheet.InspectionPoint) null else it.photo) }
-        if ((sheet == JobCardSheet.Service || sheet == JobCardSheet.Part) && lineOptions.value.data == null) loadLineOptions()
+        // Read again for each Add Service: the garage may have changed its services (Settings → Services) since.
+        if (sheet == JobCardSheet.Service || (sheet == JobCardSheet.Part && lineOptions.value.data == null)) loadLineOptions()
         if (sheet == JobCardSheet.Engineer && engineers.value.data == null) loadEngineers()
     }
 

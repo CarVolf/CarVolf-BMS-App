@@ -115,7 +115,7 @@ fun <T> GmSelectField(
 
 /**
  * One value from a long list (brands, models, states, cities): the same box as [GmSelectField], opening a
- * [GmBottomSheet] with a search over the labels. Shows up to [shownLimit] matches; typing narrows them.
+ * [GmBottomSheet] with a search over the labels and descriptions. Shows up to [shownLimit] matches; typing narrows them.
  */
 @Composable
 fun <T> GmSearchSelectField(
@@ -146,7 +146,7 @@ fun <T> GmSearchSelectField(
         GmBottomSheet(label ?: placeholder, onDismiss = { open = false }) {
             GmSearchField(query, placeholder = searchPlaceholder)
             val q = query.text.toString().trim()
-            val shown = options.filter { it.enabled && (q.isEmpty() || it.label.contains(q, ignoreCase = true)) }.take(shownLimit)
+            val shown = options.filter { it.enabled && (q.isEmpty() || it.label.contains(q, ignoreCase = true) || it.description?.contains(q, ignoreCase = true) == true) }.take(shownLimit)
             if (shown.isEmpty()) {
                 Text(emptyText, style = GmType.body, color = GmTheme.colors.textMuted)
             } else {

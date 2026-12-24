@@ -127,7 +127,7 @@ Z-order needs no tokens in Compose: dialogs, sheets, menus and toasts are window
 | `GmPasswordField` | `.cn-input` + show/hide | `state`, Show/Hide button built in |
 | `GmSearchField` | input group | magnifier, clear button, Search key |
 | `GmSelectField` | `.cn-select-*` | `options: List<GmOption>`, `selected`, `onSelect`; popup list with a check on the current value |
-| `GmSearchSelectField` | `.cn-select-*` + search | For long lists (brands, models, states, cities): the same box, opening a `GmBottomSheet` with a search over the labels and a check on the current value; `searchPlaceholder`, `emptyText` |
+| `GmSearchSelectField` | `.cn-select-*` + search | For long lists (brands, models, states, cities): the same box, opening a `GmBottomSheet` with a search over the labels and descriptions and a check on the current value; `searchPlaceholder`, `emptyText` |
 | `GmDateField` | date picker | `LocalDate`, shown as "12 Jan 2027"; picked in a GhostM calendar dialog (a month at a time with Lucide chevrons, Sunday first, picked day filled blue, today ringed), not Material's date picker, whose arrows are Material icons |
 | `GmCheckbox`, `GmRadioGroup`, `GmSwitch` | `.cn-checkbox`, `.cn-radio-group-item`, `.cn-switch` | whole row is the target; `description`, `error`, `enabled` |
 | `GmFieldGroup` | `.cn-field-group` | fields 20dp apart |
