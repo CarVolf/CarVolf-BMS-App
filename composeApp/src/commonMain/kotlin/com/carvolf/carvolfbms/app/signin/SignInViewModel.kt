@@ -31,7 +31,12 @@ class SignInViewModel(private val auth: AuthRepository) : ViewModel() {
     fun onEmailChanged() = _state.update { if (it.emailError == null && it.error == null) it else it.copy(emailError = null, error = null) }
     fun onPasswordChanged() = _state.update { if (it.passwordError == null && it.error == null) it else it.copy(passwordError = null, error = null) }
 
-    fun signIn() {
+    /**
+     * [onAccepted] runs once the server accepts the password and before the field is cleared, so the phone's password
+     * manager can offer to save it. It must run here, not from an effect: the screen leaves as soon as the session is
+     * stored. It never runs after a refused sign-in, so a wrong password is never offered.
+     */
+    fun signIn(onAccepted: () -> Unit) {
         val current = _state.value
         if (current.busy) return
         val emailValue = email.text.toString().trim()
@@ -47,6 +52,7 @@ class SignInViewModel(private val auth: AuthRepository) : ViewModel() {
         viewModelScope.launch {
             try {
                 auth.signIn(emailValue, passwordValue)
+                onAccepted()
                 password.clearText()
                 _state.update {
                     it.copy(

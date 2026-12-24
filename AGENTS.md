@@ -16,7 +16,8 @@ CarVolf BMS, the staff app for CarVolf garages. Kotlin Multiplatform with Compos
 - **Package and application ID: `com.carvolf.carvolfbms`** everywhere (debug: `com.carvolf.carvolfbms.debug`). Never
   rename it, never reintroduce `carvolfgarage`.
 - **App name: CarVolf BMS.**
-- **App version:** `versionName` in `androidApp/build.gradle.kts` is three plain numbers, with no "CV-". Each release
+- **App version:** change it only when the owner asks for a new version, never as part of another change or pull
+  request. `versionName` in `androidApp/build.gradle.kts` is three plain numbers, with no "CV-". Each new version
   adds one to the last number only: 1.6.0, 1.6.1, 1.6.2 … 1.6.10, 1.6.11. Don't move to 1.7.0 unless the owner asks.
   Add one to `versionCode` in the same change and never lower it, or Android refuses the update.
 - The server is the garage web app's `/api/v1` in the `CarVolf/BMS-CarVolf` repository. Change the API there first,

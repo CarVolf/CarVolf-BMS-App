@@ -36,6 +36,7 @@ import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalAutofillManager
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.contentType
 import androidx.compose.ui.semantics.heading
@@ -76,6 +77,10 @@ private enum class LoginPage { SignIn, ForgotPassword, NewPassword, Verification
 fun SignInScreen(viewModel: SignInViewModel = koinViewModel(), onExploreDemo: (() -> Unit)? = null) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val focus = LocalFocusManager.current
+    // Compose offers to save the login when the fields leave the screen, whatever the reason. Offer it only when the
+    // server accepted the password (commit), and drop it when the person leaves without signing in (cancel).
+    val autofill = LocalAutofillManager.current
+    val signIn = { focus.clearFocus(); viewModel.signIn(onAccepted = { autofill?.commit() }) }
     val colors = GmTheme.colors
     var page by rememberSaveable { mutableStateOf(LoginPage.SignIn) }
     var notice by rememberSaveable { mutableStateOf<String?>(null) }
@@ -160,19 +165,19 @@ fun SignInScreen(viewModel: SignInViewModel = koinViewModel(), onExploreDemo: ((
                         GmPasswordField(
                             state = viewModel.password, label = "Password", placeholder = "Enter password",
                             enabled = !state.busy, error = state.passwordError,
-                            onImeAction = { focus.clearFocus(); viewModel.signIn() },
+                            onImeAction = signIn,
                             fieldModifier = Modifier.semantics { contentType = ContentType.Password },
                         )
                         state.error?.let { GmAlert(it, tone = Tone.Error) }
-                        GmButton("Sign In", onClick = { focus.clearFocus(); viewModel.signIn() },
+                        GmButton("Sign In", onClick = signIn,
                             size = ButtonSize.Large, loading = state.busy, fullWidth = true)
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GmSpacing.xs)) {
                             Text("Forgot password?", style = GmType.caption, color = colors.textMuted)
-                            GmButton("Contact your owner", onClick = { page = LoginPage.ForgotPassword; notice = null },
+                            GmButton("Contact your owner", onClick = { autofill?.cancel(); page = LoginPage.ForgotPassword; notice = null },
                                 variant = ButtonVariant.Link, size = ButtonSize.Small)
                         }
                         if (onExploreDemo != null) {
-                            GmButton("Explore Demo", onClick = onExploreDemo, variant = ButtonVariant.Ghost, fullWidth = true)
+                            GmButton("Explore Demo", onClick = { autofill?.cancel(); onExploreDemo() }, variant = ButtonVariant.Ghost, fullWidth = true)
                         }
                     }
 
