@@ -54,7 +54,7 @@ class ApiClient(
 ) {
     val json: Json = ApiJson
 
-    private val http: HttpClient = engine?.let { HttpClient(it) { setUp() } } ?: HttpClient { setUp() }
+    private val http: HttpClient = HttpClient(engine ?: apiEngine()) { setUp() }
 
     private fun HttpClientConfig<*>.setUp() {
         expectSuccess = false
