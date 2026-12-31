@@ -52,6 +52,10 @@ class JobCardViewModel(private val id: String, private val api: ApiClient) : Vie
     private val lineOptionsLoader = Loader<JobCardLineOptions>(viewModelScope)
     val lineOptions = lineOptionsLoader.state
 
+    /** Every part, for Add Part's Show All Parts: read the first time it is turned on. */
+    private val allPartsLoader = Loader<JobCardLineOptions>(viewModelScope)
+    val allParts = allPartsLoader.state
+
     /** The staff Assign Engineer offers, read the first time it opens. */
     private val engineersLoader = Loader<EngineerOptions>(viewModelScope)
     val engineers = engineersLoader.state
@@ -92,6 +96,8 @@ class JobCardViewModel(private val id: String, private val api: ApiClient) : Vie
     fun loadEngineers() = engineersLoader.load { api.engineerOptions() }
 
     fun loadLineOptions() = lineOptionsLoader.load { api.jobCardLineOptions(id) }
+
+    fun loadAllParts() = allPartsLoader.load { api.jobCardLineOptions(id, allParts = true) }
 
     fun close() = _state.update { it.copy(sheet = null, photo = null) }
 

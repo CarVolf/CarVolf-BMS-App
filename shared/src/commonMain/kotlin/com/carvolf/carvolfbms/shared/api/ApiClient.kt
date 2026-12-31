@@ -182,21 +182,25 @@ class ApiClient(
         http.delete("api/v1/job-cards/$id/inspection-points/$pointId") { withSession() }
     }
 
-    /** The line picker for an existing job card: its branch's catalogue, for its car (job_sheets, edit). */
-    suspend fun jobCardLineOptions(jobCardId: String): JobCardLineOptions = call(JobCardLineOptions.serializer(), authenticated = true) {
-        http.get("api/v1/options/job-card-lines") {
-            withSession()
-            parameter("jobCardId", jobCardId)
-        }
-    }
+    /**
+     * The line picker for an existing job card: its branch's catalogue, for its car (job_sheets, edit).
+     * [allParts] (Show All Parts) asks for every part, each still marked with whether it fits.
+     */
+    suspend fun jobCardLineOptions(jobCardId: String, allParts: Boolean = false): JobCardLineOptions =
+        lineOptions("jobCardId", jobCardId, allParts)
 
     /** The line picker for Create Job Card: the chosen branch's catalogue, for this vehicle (job_sheets, create). */
-    suspend fun createJobCardLineOptions(vehicleId: String): JobCardLineOptions = call(JobCardLineOptions.serializer(), authenticated = true) {
-        http.get("api/v1/options/job-card-lines") {
-            withSession()
-            parameter("vehicleId", vehicleId)
+    suspend fun createJobCardLineOptions(vehicleId: String, allParts: Boolean = false): JobCardLineOptions =
+        lineOptions("vehicleId", vehicleId, allParts)
+
+    private suspend fun lineOptions(key: String, id: String, allParts: Boolean): JobCardLineOptions =
+        call(JobCardLineOptions.serializer(), authenticated = true) {
+            http.get("api/v1/options/job-card-lines") {
+                withSession()
+                parameter(key, id)
+                if (allParts) parameter("all", "1")
+            }
         }
-    }
 
     /** Vehicles at Ready for Delivery at the chosen branch (delivery, view). */
     suspend fun deliveries(tab: DeliveryTab = DeliveryTab.GatePassIssued, page: Int = 1, size: Int = 50): DeliveryPage =

@@ -146,7 +146,10 @@ data class CataloguePart(
     val inStock: Boolean? = null,
     /** The cars it fits, as text: "Maruti Suzuki Swift, Dzire", "Universal", or "" when none are recorded. */
     val fits: String = "",
-    /** It fits the document's car or is universal. True too when there is no car, or the Vehicle Master doesn't have it. */
+    /**
+     * It fits the document's car or is universal. True too when there is no car. For a car whose brand isn't in the
+     * Vehicle Master, older servers say true for every part and newer ones only for universal parts.
+     */
     val fitsVehicle: Boolean = true,
 ) {
     /** [inStock], or for older servers anything available. */
@@ -161,11 +164,17 @@ data class JobRef(val id: String, val jobNumber: String)
 data class EstimateFormOptions(
     val job: JobRef,
     val services: List<CatalogueService>,
+    /** Every part, each marked with whether it fits the job's car. */
     val parts: List<CataloguePart>,
     val canSend: Boolean = false,
     /** false: the garage doesn't count stock; show [CataloguePart.isInStock] only, never a quantity. */
     val trackQuantity: Boolean = true,
-)
+    /** false: the car's brand isn't in the Vehicle Master. null: an older server that doesn't say. */
+    val vehicleInMaster: Boolean? = null,
+) {
+    /** The car's brand isn't in the Vehicle Master, so nothing says which parts fit it. An older server gives no sign of it. */
+    val brandNotInMaster: Boolean get() = vehicleInMaster == false
+}
 
 @Serializable
 data class EstimateServiceLine(

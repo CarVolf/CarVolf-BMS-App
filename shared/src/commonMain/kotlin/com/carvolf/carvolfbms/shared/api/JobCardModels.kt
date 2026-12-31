@@ -188,9 +188,17 @@ data class JobCardLineOptions(
     val chargeKinds: List<Choice> = emptyList(),
     val gstRates: List<Int> = GST_RATES,
     val trackQuantity: Boolean = true,
-    /** false: the car's brand isn't in the Vehicle Master, so the server can't tell which parts fit and sends them all. */
+    /** true: [parts] is cut to what fits the car. false: it holds every part, because all=1 asked for them or the server couldn't tell which fit. */
     val filteredByVehicle: Boolean = true,
-)
+    /** false: the car's brand isn't in the Vehicle Master. null: no vehicle was given, or an older server that doesn't say. */
+    val vehicleInMaster: Boolean? = null,
+) {
+    /**
+     * The car's brand isn't in the Vehicle Master, so nothing says which parts fit it. An older server only shows it
+     * by not cutting the list, so read this from an answer asked for without all=1, which is never cut.
+     */
+    val brandNotInMaster: Boolean get() = vehicleInMaster?.not() ?: !filteredByVehicle
+}
 
 @Serializable
 data class ServicePartBody(val partId: String, val quantity: String)
