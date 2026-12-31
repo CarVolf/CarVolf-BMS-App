@@ -35,11 +35,12 @@ import com.google.mlkit.vision.barcode.common.Barcode
 actual fun QrScanner(
     onScanned: (String) -> Unit,
     modifier: Modifier,
+    instead: String,
     unavailable: @Composable (reason: String) -> Unit,
 ) {
     val context = LocalContext.current
     if (!context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)) {
-        unavailable("This device has no camera. Enter the gate pass number and the receiver's OTP.")
+        unavailable("This device has no camera. $instead")
         return
     }
     var granted by remember {
@@ -53,8 +54,8 @@ actual fun QrScanner(
     LaunchedEffect(Unit) { if (!granted && !asked) request.launch(Manifest.permission.CAMERA) }
     if (!granted) {
         unavailable(
-            if (asked) "Camera access is off for CarVolf BMS. Allow it in Settings to scan, or enter the gate pass number and OTP."
-            else "Allow camera access to scan the QR on the gate pass.",
+            if (asked) "Camera access is off for CarVolf BMS. Allow it in the phone's settings to scan. $instead"
+            else "Allow camera access to scan the QR code.",
         )
         return
     }
@@ -86,7 +87,14 @@ actual fun QrScanner(
     }
     DisposableEffect(Unit) { onDispose { scanner.close() } }
     AndroidView(
-        factory = { PreviewView(it).apply { scaleType = PreviewView.ScaleType.FILL_CENTER; this.controller = controller } },
+        factory = {
+            PreviewView(it).apply {
+                // A TextureView: the default SurfaceView ignores clipping and drew over a sheet's header when scrolled.
+                implementationMode = PreviewView.ImplementationMode.COMPATIBLE
+                scaleType = PreviewView.ScaleType.FILL_CENTER
+                this.controller = controller
+            }
+        },
         modifier = modifier,
     )
 }

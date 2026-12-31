@@ -96,10 +96,14 @@ import com.carvolf.carvolfbms.app.signin.BiometricLock
 import com.carvolf.carvolfbms.app.signin.SignInScreen
 import com.carvolf.carvolfbms.app.signin.UnlockScreen
 import com.carvolf.carvolfbms.app.splash.SplashIntro
+import com.carvolf.carvolfbms.app.staff.StaffScreen
+import com.carvolf.carvolfbms.app.attendance.AttendanceScreen
 import com.carvolf.carvolfbms.shared.settings.ThemeStore
 import com.carvolf.carvolfbms.shared.api.Access
 import com.carvolf.carvolfbms.shared.api.ApiException
+import com.carvolf.carvolfbms.shared.api.LastTab
 import com.carvolf.carvolfbms.shared.api.Me
+import com.carvolf.carvolfbms.shared.api.lastTab
 import com.carvolf.carvolfbms.shared.api.rights
 import com.carvolf.carvolfbms.shared.auth.AuthRepository
 import kotlinx.coroutines.launch
@@ -115,6 +119,8 @@ import org.koin.compose.koinInject
 @Serializable data class VehicleRoute(val id: String, val added: String? = null)
 @Serializable data object InventoryRoute
 @Serializable data object AccountRoute
+@Serializable data object StaffRoute
+@Serializable data object AttendanceRoute
 @Serializable data object AllScreensRoute
 @Serializable data object SettingsRoute
 @Serializable data object ServicesRoute
@@ -139,18 +145,26 @@ private val JOBS = Section(GmNavItem("Job Cards", GmIcons.Wrench), JobsRoute)
 private val VEHICLES = Section(GmNavItem("Vehicles", GmIcons.Car), VehiclesRoute)
 private val INVENTORY_SECTION = Section(GmNavItem("Inventory", GmIcons.Package), InventoryRoute, AppScope.INVENTORY)
 private val PROFILE = Section(GmNavItem("Profile", GmIcons.User), AccountRoute)
+private val STAFF = Section(GmNavItem("Staff", GmIcons.Users), StaffRoute)
+private val ATTENDANCE = Section(GmNavItem("Attendance", GmIcons.CalendarDays), AttendanceRoute)
 
 /**
  * Bottom-navigation tabs [access] allows, in order, with Dashboard (the home screen) in the middle: Vehicles,
- * Job Cards, Dashboard, Inventory, Profile. With fewer tabs Dashboard stays as near the middle as it can. Every tab
+ * Job Cards, Dashboard, Inventory, then [last]: Staff for Garage Admins, Attendance for everyone else, or Profile when
+ * the garage has neither. With fewer tabs Dashboard stays as near the middle as it can. Every tab
  * but Job Cards in demo mode (null access), with sample data: the demo has no session for Job Cards to read.
- * Profile is never gated. Payments isn't in the app (since 18 Dec 2026).
- * Gate Pass and Settings open from Profile.
+ * The last tab is never gated here. Payments isn't in the app (since 18 Dec 2026).
+ * Profile always opens from the avatar's menu too, and Gate Pass and Settings from Profile.
  */
-private fun tabsFor(access: Access?): List<Section> {
-    val allowed = listOf(VEHICLES, JOBS, DASHBOARD, INVENTORY_SECTION, PROFILE).filter { tab ->
+private fun tabsFor(access: Access?, last: LastTab): List<Section> {
+    val lastTab = when (last) {
+        LastTab.Staff -> STAFF
+        LastTab.Attendance -> ATTENDANCE
+        LastTab.Profile -> PROFILE
+    }
+    val allowed = listOf(VEHICLES, JOBS, DASHBOARD, INVENTORY_SECTION, lastTab).filter { tab ->
         when {
-            tab === PROFILE -> true
+            tab === lastTab -> true
             access == null -> tab !== JOBS
             tab === JOBS -> access.can(AppScope.JOB_CARDS)
             tab === VEHICLES -> access.can(AppScope.VEHICLES)
@@ -217,7 +231,7 @@ fun App(startScreen: String? = null, playIntro: Boolean = false, onSystemBarsCha
                 !appVisible -> Unit
                 signedIn && locked -> UnlockScreen(lock, onUsePassword = auth::forgetOnThisDevice, ready = !introShowing)
                 signedIn -> SignedIn(me, error = meError, onRetry = { attempt++ }, startScreen = startScreen)
-                demo -> Main(access = null, startScreen = startScreen, onExitDemo = { demo = false })
+                demo -> Main(access = null, last = LastTab.Profile, startScreen = startScreen, onExitDemo = { demo = false })
                 else -> SignInScreen(onExploreDemo = if (environment.developerTools) ({ demo = true }) else null)
             }
         }
@@ -247,7 +261,7 @@ private fun SignedIn(loaded: Me?, error: String?, onRetry: () -> Unit, startScre
             // New tabs can need a new start destination: rebuild navigation when the set changes.
             // A paid garage's own colour replaces CarVolf blue once signed in (sign-in and the loading logo keep CarVolf's colours).
             GmBrandTheme(loaded.garage?.brandColor) {
-                key(tabsFor(access).map { it.item.label } + canGatePass(access)) { Main(access = access, startScreen = startScreen) }
+                key(tabsFor(access, loaded.lastTab).map { it.item.label } + canGatePass(access)) { Main(access = access, last = loaded.lastTab, startScreen = startScreen) }
             }
         }
         // Sign Out too: a saved garage or branch the server now refuses would otherwise leave no way out.
@@ -314,11 +328,11 @@ private fun AppHeader(
  * with sample data and lists every other module's screens under Profile.
  */
 @Composable
-private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -> Unit)? = null) {
+private fun Main(access: Access?, last: LastTab, startScreen: String? = null, onExitDemo: (() -> Unit)? = null) {
     val nav = rememberNavController()
     val entry by nav.currentBackStackEntryAsState()
     val destination = entry?.destination
-    val tabs = tabsFor(access)
+    val tabs = tabsFor(access, last)
     val current = tabs.indexOfFirst { destination?.hasRoute(it.route::class) == true }
     val canOpen: (String) -> Boolean = { id -> access == null || AppScope.canOpen(id, access) }
     val openScreen: (String) -> Unit = { id -> nav.navigate(ModuleScreenRoute(id)) }
@@ -384,7 +398,7 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
                 expanded = profileMenu,
                 onAvatarClick = { profileMenu = true },
                 onDismiss = { profileMenu = false },
-                onProfile = { profileMenu = false; nav.navigate(AccountRoute) },
+                onProfile = { profileMenu = false; nav.navigate(AccountRoute) { launchSingleTop = true } },
                 onSettings = { profileMenu = false; nav.navigate(SettingsRoute) },
                 onLogout = { profileMenu = false; confirmLogout = true },
                 logoutLabel = if (me != null) "Sign Out" else "Exit Demo",
@@ -457,12 +471,14 @@ private fun Main(access: Access?, startScreen: String? = null, onExitDemo: (() -
                 }
                 // Reached only from the row above; it says so itself if Services is switched off while it is open.
                 if (access != null) composable<ServicesRoute> { ServicesScreen(onBack = back) }
+                if (STAFF in tabs) composable<StaffRoute> { StaffScreen() }
+                if (ATTENDANCE in tabs) composable<AttendanceRoute> { AttendanceScreen() }
                 composable<AccountRoute> {
                     GmPage(topBar = { GmTopBar(PROFILE.item.label) }, systemBarInsets = false) {
                         AccountScreen(
                             onOpenGatePass = if (gatePass) ({ nav.navigate(GatePassRoute) }) else null,
                             onOpenSettings = if (settings) ({ nav.navigate(SettingsRoute) }) else null,
-                            noModules = tabs.size == 1 && !gatePass,
+                            noModules = tabs.size == 1 && PROFILE in tabs && !gatePass,
                             onExitDemo = onExitDemo,
                             onOpenAllScreens = if (onExitDemo != null) ({ nav.navigate(AllScreensRoute) }) else null,
                         )
