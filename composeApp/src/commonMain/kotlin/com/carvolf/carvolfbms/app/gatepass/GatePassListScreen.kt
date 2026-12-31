@@ -2,6 +2,7 @@ package com.carvolf.carvolfbms.app.gatepass
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -14,6 +15,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.carvolf.carvolfbms.app.ghostm.GmIcons
 import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
+import com.carvolf.carvolfbms.app.ghostm.components.GmActionBar
 import com.carvolf.carvolfbms.app.ghostm.components.GmAlert
 import com.carvolf.carvolfbms.app.ghostm.components.GmButton
 import com.carvolf.carvolfbms.app.ghostm.components.GmDivider
@@ -45,8 +47,8 @@ private fun DeliveryPage?.tab(tab: DeliveryTab): GmTab = when (tab) {
 
 /**
  * Gate Pass (delivery, view), a side-menu section: vehicles at the branch waiting to leave, as on the web's
- * Delivery list. With delivery edit ([canScan]) the bar offers the GP Scanner, and a pass row opens it on that pass
- * for the OTP.
+ * Delivery list. With delivery edit ([canScan]) the action bar at the bottom opens the GP Scanner, and a pass row
+ * opens it on that pass for the OTP.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -63,15 +65,13 @@ fun GatePassListScreen(
         onPauseOrDispose {}
     }
     Column(Modifier.fillMaxSize()) {
-        GmTopBar("Gate Pass", onBack = onBack, divider = false, actions = {
-            if (canScan) GmButton("Scan", onClick = onScan, leadingIcon = GmIcons.ScanLine, size = ButtonSize.Small)
-        })
+        GmTopBar("Gate Pass", onBack = onBack, divider = false)
         GmTabs(
             tabs = TABS.map { state.page.tab(it) },
             selectedIndex = TABS.indexOf(state.tab),
             onSelect = { viewModel.select(TABS[it]) },
         )
-        PullToRefreshBox(isRefreshing = state.refreshing, onRefresh = viewModel::refresh, modifier = Modifier.fillMaxSize()) {
+        PullToRefreshBox(isRefreshing = state.refreshing, onRefresh = viewModel::refresh, modifier = Modifier.weight(1f).fillMaxWidth()) {
             val rows = state.page?.rows
             when {
                 state.loading && rows == null -> GmListSkeleton()
@@ -93,6 +93,10 @@ fun GatePassListScreen(
                     }
                 }
             }
+        }
+        // At the bottom, in thumb reach, and there whatever the list shows.
+        if (canScan) GmActionBar {
+            GmButton("Scan Gate Pass", onClick = onScan, leadingIcon = GmIcons.ScanLine, size = ButtonSize.Large, modifier = Modifier.weight(1f))
         }
     }
 }
