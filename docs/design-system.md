@@ -132,7 +132,7 @@ Z-order needs no tokens in Compose: dialogs, sheets, menus and toasts are window
 | `GmCheckbox`, `GmRadioGroup`, `GmSwitch` | `.cn-checkbox`, `.cn-radio-group-item`, `.cn-switch` | whole row is the target; `description`, `error`, `enabled` |
 | `GmFieldGroup` | `.cn-field-group` | fields 20dp apart |
 | `GmTabs` | `.cn-tabs-*` | `style` Underline (sections) or Segmented (views of one list), `GmTab(label, count)` |
-| `GmTopBar` | page header | `title`, `onBack`, `subtitle`, `monoTitle`, `divider`, `showTitle` (off by default: screens show no heading; Settings turns it on), `actions` |
+| `GmTopBar` | page header | `title`, `onBack` (draws no arrow: the phone's back button or gesture goes back; `SHOW_BACK_BUTTON` in `Navigation.kt` turns the arrow on everywhere), `subtitle`, `monoTitle`, `divider`, `showTitle` (off by default: screens show no heading; Settings turns it on), `actions` |
 | `GmAppBar` | phone header in `app-shell.tsx` | not used by the app now (bottom navigation instead). Matte bar: menu button (`onMenu`), white wordmark, `actions` (`GmAppBarButton`); pads for the status bar |
 | `GmNavDrawer` | `mobile-nav.tsx` sheet + `sidebar-nav.tsx` | not used by the app now. Side menu around the content: `state`, `groups: List<GmMenuGroup>` of `GmMenuEntry(key, label, icon)`, `selectedKey`, `onSelect`, `context` (garage · branch), `gesturesEnabled`, `footer`; Back closes it |
 | `GmMenuRow` | `nav-link.tsx` | a 40dp menu row, blue fill when `selected`; for a drawer `footer` |
@@ -201,7 +201,7 @@ The app is designed and checked at 360dp (phone), 600dp (small tablet: the gate 
 - **Tabs:** underline tabs scroll sideways when they don't fit; segmented tabs share the width.
 - **Buttons:** sticky action bars split the width equally; `fullWidth` on phones for a form's main action.
 - **Dialogs and sheets:** dialogs keep a 16dp margin on phones; sheets are full width.
-- **Navigation:** `GmBottomNav` with up to five tabs (Job Cards, Payments, Dashboard, Inventory, Profile), Dashboard in the middle and the screen the app opens on, each drawing its own `GmTopBar`. The shared app shell places CarVolf branding and the signed-in profile menu above page bars. Screens opened from a tab, and Gate Pass and Settings, keep their own Back `GmTopBar`. `GmAppBar` and `GmNavDrawer` (the web's side menu) stay in the library for a later tablet layout.
+- **Navigation:** `GmBottomNav` with up to five tabs (Job Cards, Payments, Dashboard, Inventory, Profile), Dashboard in the middle and the screen the app opens on, each drawing its own `GmTopBar`. The shared app shell places CarVolf branding and the signed-in profile menu above page bars. Screens opened from a tab, and Gate Pass and Settings, show no Back arrow: people use the phone's back button or gesture. `GmAppBar` and `GmNavDrawer` (the web's side menu) stay in the library for a later tablet layout.
 
 ## Accessibility
 
