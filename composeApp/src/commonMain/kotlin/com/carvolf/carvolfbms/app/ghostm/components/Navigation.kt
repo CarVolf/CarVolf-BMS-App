@@ -175,10 +175,16 @@ private fun TabLabel(tab: GmTab, color: androidx.compose.ui.graphics.Color) {
 private const val SHOW_SCREEN_TITLES = false
 
 /**
+ * Screens show no Back arrow: the phone's own back button or gesture goes back. Set to true to bring the arrow back
+ * in every [GmTopBar] that has an onBack.
+ */
+private const val SHOW_BACK_BUTTON = false
+
+/**
  * The screen's top bar: surface fill, a hairline under it (none when [GmTabs] follow and draw their own),
- * an optional Back button and up to two actions at the end (more go in a GmOverflowMenu). The title and
- * subtitle are drawn only with [showTitle] (off by default, see [SHOW_SCREEN_TITLES]); [title] still names the screen for screen readers. With
- * no Back button and no actions the bar has no height.
+ * and up to two actions at the end (more go in a GmOverflowMenu). The title and subtitle are drawn only with
+ * [showTitle] (off by default, see [SHOW_SCREEN_TITLES]); [title] still names the screen for screen readers. [onBack]
+ * draws a Back arrow only when [SHOW_BACK_BUTTON] is on. With no arrow, title or actions the bar has no height.
  */
 @Composable
 fun GmTopBar(
@@ -192,13 +198,14 @@ fun GmTopBar(
     actions: @Composable RowScope.() -> Unit = {},
 ) {
     val colors = GmTheme.colors
+    val back = onBack.takeIf { SHOW_BACK_BUTTON }
     Column(modifier.fillMaxWidth().background(colors.surface).windowInsetsPadding(WindowInsets.statusBars).semantics { paneTitle = title }) {
         Row(
-            Modifier.fillMaxWidth().heightIn(min = if (onBack != null) 56.dp else 0.dp).padding(start = if (onBack != null) GmSpacing.xs else GmSpacing.page, end = GmSpacing.xs),
+            Modifier.fillMaxWidth().heightIn(min = if (back != null || showTitle) 56.dp else 0.dp).padding(start = if (back != null) GmSpacing.xs else GmSpacing.page, end = GmSpacing.xs),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (onBack != null) GmIconButton(GmIcons.ArrowLeft, "Back", onClick = onBack)
-            if (showTitle) Column(Modifier.weight(1f).padding(start = if (onBack != null) GmSpacing.xs else 0.dp)) {
+            if (back != null) GmIconButton(GmIcons.ArrowLeft, "Back", onClick = back)
+            if (showTitle) Column(Modifier.weight(1f).padding(start = if (back != null) GmSpacing.xs else 0.dp)) {
                 Text(
                     title,
                     style = if (monoTitle) GmType.codeLarge else GmType.h3,

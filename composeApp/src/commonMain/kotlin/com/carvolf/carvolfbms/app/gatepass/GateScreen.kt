@@ -44,15 +44,16 @@ import com.carvolf.carvolfbms.app.ghostm.tokens.GmStroke
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
 import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
 import com.carvolf.carvolfbms.app.ui.formatDateTime
+import com.carvolf.carvolfbms.shared.api.GATE_UNCONFIRMED
 import com.carvolf.carvolfbms.shared.api.GateOutcome
 import com.carvolf.carvolfbms.shared.api.GatePassLookup
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 
 /**
- * The GP Scanner (delivery, edit): one vehicle at a time, as the web's gate view. Scan the QR on the printed
- * pass, or enter the pass number and the receiver's OTP; check the plate and ID; release. [startNumber] opens
- * it on a pass from the Gate Pass list.
+ * The GP Scanner (delivery, edit): one vehicle at a time. Scanning the QR on the printed pass delivers the vehicle;
+ * or enter the pass number and the receiver's OTP, check the plate and ID, and release. [startNumber] opens it on
+ * a pass from the Gate Pass list.
  */
 @Composable
 fun GateScreen(
@@ -111,7 +112,7 @@ private fun Find(state: GateState, viewModel: GateViewModel) {
             }
             if (state.busy) GmSpinner()
         }
-        Text("Hold the QR on the printed gate pass inside the frame.", style = GmType.bodySmall, color = colors.textMuted)
+        Text("Check the plate and the receiver's ID, then scan the QR on the printed gate pass. The vehicle is marked delivered straight away.", style = GmType.bodySmall, color = colors.textMuted)
         GmCard(title = "Pass Number and OTP", description = "If the QR won't scan, find the pass by its number, then ask the receiver for the OTP.") {
             GmTextField(
                 viewModel.number,
@@ -165,19 +166,7 @@ private fun PassDetails(pass: GatePassLookup, state: GateState, otp: TextFieldSt
             GmPlate(pass.registrationNo, large = true)
             Text(pass.number, style = GmType.code, color = colors.textMuted)
         }
-        GmCard {
-            Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
-                GmKeyValue("Vehicle", listOfNotNull(pass.vehicle, pass.colour).joinToString(" · "))
-                GmKeyValue("Owner", pass.customerName)
-                GmKeyValue("Receiver", "${pass.receiverName} · ${RELATIONS[pass.relation] ?: pass.relation}")
-                GmKeyValue(
-                    "Check ID",
-                    pass.idProofType?.let { type -> (ID_PROOFS[type] ?: type) + (pass.idProofLast4?.let { " ending $it" } ?: "") } ?: "Not recorded",
-                )
-                GmKeyValue("Mobile", formatMobile(pass.receiverPhone), numeric = true)
-                GmKeyValue("Job ID", pass.jobNumber, mono = true)
-            }
-        }
+        ReceiverCard(pass)
         if (pass.isActive) {
             Text("Match the registration plate and the receiver's ID before releasing.", style = GmType.bodySmall, color = colors.textMuted)
             if (state.mode == GateMode.Otp) {
@@ -198,8 +187,26 @@ private fun PassDetails(pass: GatePassLookup, state: GateState, otp: TextFieldSt
                     )
                 }
             } else {
-                GmAlert("QR verified for ${pass.number}. Release when the plate and ID match.", tone = Tone.Info)
+                GmAlert("${pass.number} hasn't been delivered yet. Release when the plate and ID match.", tone = Tone.Info)
             }
+        }
+    }
+}
+
+/** Who may take which vehicle: what the guard checks against the plate and the receiver's ID. */
+@Composable
+private fun ReceiverCard(pass: GatePassLookup) {
+    GmCard {
+        Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.sm)) {
+            GmKeyValue("Vehicle", listOfNotNull(pass.vehicle, pass.colour).joinToString(" · "))
+            GmKeyValue("Owner", pass.customerName)
+            GmKeyValue("Receiver", "${pass.receiverName} · ${RELATIONS[pass.relation] ?: pass.relation}")
+            GmKeyValue(
+                "Check ID",
+                pass.idProofType?.let { type -> (ID_PROOFS[type] ?: type) + (pass.idProofLast4?.let { " ending $it" } ?: "") } ?: "Not recorded",
+            )
+            GmKeyValue("Mobile", formatMobile(pass.receiverPhone), numeric = true)
+            GmKeyValue("Job ID", pass.jobNumber, mono = true)
         }
     }
 }
@@ -212,11 +219,18 @@ private fun Outcome(outcome: GateOutcome, pass: GatePassLookup?) {
             GmAlert(
                 "$vehicle · ${outcome.number} verified by ${if (outcome.method == "otp") "OTP" else "QR scan"}. The visit is closed.",
                 tone = Tone.Success,
-                title = "Vehicle Released",
+                title = "Vehicle Delivered",
             )
         } else {
-            GmAlert(outcome.message ?: "The vehicle wasn't released. Send the customer to the service desk.", tone = Tone.Error, title = "Not Released")
+            GmAlert(
+                outcome.message ?: "The vehicle wasn't released. Send the customer to the service desk.",
+                tone = Tone.Error,
+                title = if (outcome.reason == GATE_UNCONFIRMED) "Not Confirmed" else "Not Released",
+            )
         }
-        pass?.let { GmPlate(it.registrationNo, large = true) }
+        pass?.let {
+            GmPlate(it.registrationNo, large = true)
+            ReceiverCard(it)
+        }
     }
 }
