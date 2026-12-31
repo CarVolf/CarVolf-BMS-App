@@ -210,6 +210,38 @@ class JobCardActionsApiTest {
     }
 
     @Test
+    fun showAllPartsAsksForEveryPart() = runTest {
+        val queries = mutableListOf<String>()
+        val api = client { request ->
+            queries += request.url.encodedQuery
+            answer("""{"data":{"filteredByVehicle":false,"vehicleInMaster":true,"parts":[
+                {"id":"p1","partNumber":"F-1","name":"Filter","unitPrice":20000,"taxRate":1800,"fits":"Volkswagen Polo","fitsVehicle":true},
+                {"id":"p2","partNumber":"F-2","name":"Filter","unitPrice":20000,"taxRate":1800,"fits":"Maruti Suzuki Swift","fitsVehicle":false}]}}""")
+        }
+        val options = api.jobCardLineOptions("w1", allParts = true)
+        api.createJobCardLineOptions("v1", allParts = true)
+        assertEquals(listOf("jobCardId=w1&all=1", "vehicleId=v1&all=1"), queries)
+        assertEquals(listOf(true, false), options.parts.map { it.fitsVehicle })
+        assertFalse(options.brandNotInMaster)
+    }
+
+    @Test
+    fun lineOptionsSayWhenTheBrandIsNotInTheVehicleMaster() = runTest {
+        suspend fun options(fields: String) = client { answer("""{"data":{$fields}}""") }.jobCardLineOptions("w1")
+        // A server that sends vehicleInMaster cuts the list to universal parts for such a car, so filteredByVehicle is true.
+        val missing = options(""""filteredByVehicle":true,"vehicleInMaster":false""")
+        assertEquals(false, missing.vehicleInMaster)
+        assertTrue(missing.brandNotInMaster)
+        assertFalse(options(""""filteredByVehicle":true,"vehicleInMaster":true""").brandNotInMaster)
+        // An older server doesn't send it: a list it didn't cut means it couldn't tell what fits.
+        val older = options(""""filteredByVehicle":false""")
+        assertEquals(null, older.vehicleInMaster)
+        assertTrue(older.brandNotInMaster)
+        assertFalse(options(""""filteredByVehicle":true""").brandNotInMaster)
+        assertFalse(options(""""filteredByVehicle":true,"vehicleInMaster":null""").brandNotInMaster)
+    }
+
+    @Test
     fun lineOptionsSayWhetherAPartIsInStock() = runTest {
         // An older server sends no trackQuantity or inStock: it counts stock, and a part is in stock when any is available.
         val older = client {

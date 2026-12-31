@@ -12,6 +12,7 @@ import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -20,6 +21,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.carvolf.carvolfbms.app.create.AllParts
 import com.carvolf.carvolfbms.app.create.BoundTextField
 import com.carvolf.carvolfbms.app.create.DecimalOnly
 import com.carvolf.carvolfbms.app.create.GST_OPTIONS
@@ -164,24 +166,44 @@ private fun ColumnScope.ServiceForm(service: CatalogueService, trackQuantity: Bo
 
 /** Add Part: an inventory part, which reserves stock, or an outside part typed by name, which doesn't. */
 @Composable
-internal fun PartSheet(sheet: SheetState, options: Remote<JobCardLineOptions>, onRetry: () -> Unit, onAdd: (AddLineBody) -> Unit, onTyped: (String) -> Unit, onDismiss: () -> Unit) {
+internal fun PartSheet(
+    sheet: SheetState,
+    options: Remote<JobCardLineOptions>,
+    onRetry: () -> Unit,
+    /** Every part, read with [onLoadAll] once Show All Parts is on. */
+    all: Remote<JobCardLineOptions>,
+    onLoadAll: () -> Unit,
+    onAdd: (AddLineBody) -> Unit,
+    onTyped: (String) -> Unit,
+    onDismiss: () -> Unit,
+) {
     // "" = outside part, typed by name; null = still choosing.
     var partId by rememberSaveable { mutableStateOf<String?>(null) }
+    // Kept here, not in the search, so Change on a picked part comes back to the same list.
+    var showAll by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(showAll) { if (showAll && all.data == null) onLoadAll() }
     GmBottomSheet("Add Part", onDismiss = onDismiss) {
         val loaded = options.data
         when {
             loaded == null && options.loading -> GmSpinner()
             loaded == null -> GmErrorState(options.error ?: "The parts catalogue couldn't be loaded.", onRetry = onRetry)
             partId == null -> {
-                // Without the car's brand the server can't tell what fits: say so rather than call every part a fit.
-                if (!loaded.filteredByVehicle) GmAlert(
-                    "This car's brand isn't in the Vehicle Master, so parts for every car show. Edit the vehicle and pick its brand and model from the list to see only parts that fit.",
-                    tone = Tone.Warning,
+                PartSearch(
+                    if (showAll) all.data?.parts.orEmpty() else loaded.parts, loaded.trackQuantity,
+                    // A list the server didn't cut to the car (an older one, for a brand it doesn't know) already has every part.
+                    allParts = if (loaded.filteredByVehicle) AllParts(showAll, { showAll = it }, loading = all.data == null && all.loading, error = all.error.takeIf { all.data == null }, onRetry = onLoadAll) else null,
+                    brandNotInMaster = loaded.brandNotInMaster,
+                    onPick = { partId = it.id },
                 )
-                PartSearch(loaded.parts, loaded.trackQuantity, forVehicle = loaded.filteredByVehicle, onPick = { partId = it.id })
                 GmButton("Type an Outside Part", onClick = { partId = "" }, variant = ButtonVariant.Ghost, fullWidth = true)
             }
-            else -> PartForm(loaded.parts.firstOrNull { it.id == partId }, loaded.trackQuantity, sheet, onAdd, onTyped, onChange = { partId = null })
+            partId == "" -> PartForm(null, loaded.trackQuantity, sheet, onAdd, onTyped, onChange = { partId = null })
+            else -> {
+                val part = loaded.parts.firstOrNull { it.id == partId } ?: all.data?.parts?.firstOrNull { it.id == partId }
+                if (part != null) PartForm(part, loaded.trackQuantity, sheet, onAdd, onTyped, onChange = { partId = null })
+                // Never fall back to the outside-part form: that would bill the part without taking it from stock.
+                else GmAlert("This part isn't in the catalogue any more.", tone = Tone.Error, action = { GmButton("Choose Another Part", onClick = { partId = null }, variant = ButtonVariant.Outline, size = ButtonSize.Small) })
+            }
         }
     }
 }

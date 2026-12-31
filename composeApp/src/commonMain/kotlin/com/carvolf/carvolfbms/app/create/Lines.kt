@@ -22,6 +22,7 @@ import com.carvolf.carvolfbms.app.ghostm.GmTheme
 import com.carvolf.carvolfbms.app.ghostm.components.ButtonSize
 import com.carvolf.carvolfbms.app.ghostm.components.ButtonVariant
 import com.carvolf.carvolfbms.app.ghostm.components.FieldKind
+import com.carvolf.carvolfbms.app.ghostm.components.GmAlert
 import com.carvolf.carvolfbms.app.ghostm.components.GmBottomSheet
 import com.carvolf.carvolfbms.app.ghostm.components.GmButton
 import com.carvolf.carvolfbms.app.ghostm.components.GmCard
@@ -31,8 +32,10 @@ import com.carvolf.carvolfbms.app.ghostm.components.GmListRow
 import com.carvolf.carvolfbms.app.ghostm.components.GmOption
 import com.carvolf.carvolfbms.app.ghostm.components.GmSearchField
 import com.carvolf.carvolfbms.app.ghostm.components.GmSelectField
+import com.carvolf.carvolfbms.app.ghostm.components.GmSpinner
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmSpacing
 import com.carvolf.carvolfbms.app.ghostm.tokens.GmType
+import com.carvolf.carvolfbms.app.ghostm.tokens.Tone
 import com.carvolf.carvolfbms.app.ui.formatQuantity
 import com.carvolf.carvolfbms.shared.api.CataloguePart
 import com.carvolf.carvolfbms.shared.api.CatalogueService
@@ -66,8 +69,10 @@ internal fun LinesEditor(
     trackQuantity: Boolean = true,
     /** false: the garage has services switched off for job cards; work goes on as labour. */
     allowServices: Boolean = true,
-    /** The lines are for one car, so Add Part offers only what fits it; false for a counter sale. */
+    /** The lines are for one car, so Add Part offers what fits it, and the rest with Show All Parts; false for a counter sale. */
     forVehicle: Boolean = true,
+    /** The car's brand isn't in the Vehicle Master, so Add Part warns that it can't tell which parts fit. */
+    brandNotInMaster: Boolean = false,
 ) {
     var picking by rememberSaveable { mutableStateOf<Picking?>(null) }
     Column(verticalArrangement = Arrangement.spacedBy(GmSpacing.md)) {
@@ -95,7 +100,15 @@ internal fun LinesEditor(
             onDismiss = { picking = null },
         )
         Picking.Part -> GmBottomSheet("Add Part", onDismiss = { picking = null }) {
-            PartSearch(parts, trackQuantity, forVehicle = forVehicle, onPick = { picking = null; onAddPart(it) })
+            // Off again each time Add Part opens. With no part left out there is nothing more to show, so no switch.
+            var showAll by rememberSaveable { mutableStateOf(false) }
+            val someDontFit = remember(parts) { parts.any { !it.fitsVehicle } }
+            PartSearch(
+                parts, trackQuantity,
+                allParts = if (forVehicle && someDontFit) AllParts(showAll, onChange = { showAll = it }) else null,
+                brandNotInMaster = brandNotInMaster,
+                onPick = { picking = null; onAddPart(it) },
+            )
             GmButton("Type an outside part instead", onClick = { picking = null; onAddPart(null) }, variant = ButtonVariant.Ghost, fullWidth = true)
         }
         null -> Unit
@@ -147,37 +160,83 @@ private fun LineCard(line: DraftLine, withQuantity: Boolean, error: String?, onC
 }
 
 /**
+ * The part search's Show All Parts switch: whether it is [on], and how reading every part is going where that takes a
+ * request of its own ([loading], or [error] with [onRetry]).
+ */
+internal class AllParts(
+    val on: Boolean,
+    val onChange: (Boolean) -> Unit,
+    val loading: Boolean = false,
+    val error: String? = null,
+    val onRetry: () -> Unit = {},
+)
+
+/**
  * Add Part's search, for a job card, an estimate and a counter sale: empty until something is typed, then the matching
- * parts that fit the car ([forVehicle]), each with the cars it fits.
+ * [parts], each with the cars it fits. With [allParts] the search is for one car: only parts that fit it show until
+ * Show All Parts is on. Without it every one of [parts] is searched and there is no switch.
  */
 @Composable
-internal fun ColumnScope.PartSearch(parts: List<CataloguePart>, trackQuantity: Boolean, forVehicle: Boolean, onPick: (CataloguePart) -> Unit) {
+internal fun ColumnScope.PartSearch(
+    parts: List<CataloguePart>,
+    trackQuantity: Boolean,
+    allParts: AllParts?,
+    brandNotInMaster: Boolean,
+    onPick: (CataloguePart) -> Unit,
+) {
     val query = rememberTextFieldState()
     GmSearchField(query, placeholder = "Search by name or number")
     val typed = query.text.toString().trim()
-    val shown = remember(parts, typed) { searchParts(parts, typed) }
+    val everyPart = allParts == null || allParts.on
+    val shown = remember(parts, typed, everyPart) { searchParts(parts, typed, includeNonFitting = everyPart) }
+    // For a car the Vehicle Master doesn't have, only universal parts are known to fit.
+    val fitting = if (brandNotInMaster) "fit every car" else "fit this car"
     val note = when {
-        typed.isEmpty() -> if (forVehicle) "Start typing to find a part. Only parts that fit this car show." else "Start typing to find a part."
-        shown.isEmpty() -> if (forVehicle) "No part that fits this car matches \"$typed\"." else "No match for \"$typed\"."
+        typed.isEmpty() -> "Start typing to find a part." + when {
+            allParts == null -> ""
+            allParts.on -> " Parts for every car show."
+            else -> " Only parts that $fitting show."
+        }
+        shown.isEmpty() -> if (everyPart) "No match for \"$typed\"." else "None of the parts that $fitting match \"$typed\"."
         else -> null
     }
-    if (note != null) {
+    val reading = allParts?.takeIf { it.on && (it.loading || it.error != null) }
+    // Under the search field, and only while no results need the room above the keyboard.
+    if (brandNotInMaster && (note != null || reading != null)) GmAlert(
+        "This car's brand isn't in the Vehicle Master, so the app can't tell which parts fit. Edit the vehicle and pick its brand and model from the list to fix it.",
+        tone = Tone.Warning,
+    )
+    if (reading?.error != null) {
+        GmAlert(reading.error, tone = Tone.Error, action = { GmButton("Try Again", onClick = reading.onRetry, variant = ButtonVariant.Outline, size = ButtonSize.Small) })
+    } else if (reading != null) {
+        GmSpinner()
+    } else if (note != null) {
         Text(note, style = GmType.body, color = GmTheme.colors.textMuted)
     } else {
-        // Takes what the sheet has left, so the button below stays on screen.
+        // Takes what the sheet has left, so the buttons below stay on screen.
         LazyColumn(Modifier.fillMaxWidth().weight(1f, fill = false)) {
             items(shown, key = { it.id }) { p ->
                 GmListRow(
                     title = p.name,
                     description = partDetail(p, trackQuantity),
-                    meta = p.fits.takeIf { it.isNotEmpty() }?.let { if (it == "Universal") "Fits every car" else "Fits $it" },
+                    meta = fitText(p),
                     onClick = { onPick(p) },
                 )
                 GmDivider()
             }
         }
     }
+    if (allParts != null) GmButton(
+        if (allParts.on) "Show Fitting Parts" else "Show All Parts",
+        onClick = { allParts.onChange(!allParts.on) }, variant = ButtonVariant.Outline, fullWidth = true,
+    )
 }
+
+/** The cars a part fits, after a plain warning when this car isn't known to be one of them. */
+private fun fitText(p: CataloguePart): String? = listOfNotNull(
+    "Not recorded as fitting this car".takeIf { !p.fitsVehicle },
+    p.fits.takeIf { it.isNotEmpty() }?.let { if (it == "Universal") "Fits every car" else "Fits $it" },
+).joinToString(" · ").ifEmpty { null }
 
 /** "F-101 · Bosch · ₹450 · In stock" */
 internal fun partDetail(p: CataloguePart, trackQuantity: Boolean): String =

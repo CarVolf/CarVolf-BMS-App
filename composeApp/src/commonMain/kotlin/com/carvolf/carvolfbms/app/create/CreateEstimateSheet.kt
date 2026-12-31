@@ -136,6 +136,7 @@ private fun Form(state: EstimateCreateState, options: EstimateFormOptions, viewM
                 errors = state.lineErrors,
                 withQuantity = { it == LineKind.Part },
                 trackQuantity = options.trackQuantity,
+                brandNotInMaster = options.brandNotInMaster,
                 onAddService = viewModel::addService,
                 onAddPart = viewModel::addPart,
                 onAddCharge = viewModel::addCharge,

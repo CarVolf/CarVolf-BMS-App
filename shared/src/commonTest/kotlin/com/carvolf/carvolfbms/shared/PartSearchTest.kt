@@ -39,6 +39,15 @@ class PartSearchTest {
     }
 
     @Test
+    fun showAllPartsSearchesEveryPartWithTheFittingOnesFirst() {
+        fun all(query: String, limit: Int = 50) = searchParts(parts.reversed(), query, limit, includeNonFitting = true).map { it.id }
+        assertEquals(listOf("1", "2"), all("brake"))
+        assertEquals(listOf("2"), all("swift"))
+        assertTrue(all("").isEmpty())
+        assertEquals(listOf("1"), all("brake", limit = 1))
+    }
+
+    @Test
     fun theListIsCapped() {
         assertEquals(50, searchParts(List(80) { part("$it", "Bulb") }, "bulb").size)
     }

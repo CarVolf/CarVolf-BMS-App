@@ -72,6 +72,7 @@ fun JobCardScreen(id: String, onBack: () -> Unit, created: String? = null, viewM
     // What a Remove asked about: line or point, its id and its name. Removing waits for the confirm dialog.
     var confirmRemove by rememberSaveable { mutableStateOf<List<String>?>(null) }
     val lineOptions by viewModel.lineOptions.collectAsStateWithLifecycle()
+    val allParts by viewModel.allParts.collectAsStateWithLifecycle()
     val engineers by viewModel.engineers.collectAsStateWithLifecycle()
     val photos = rememberPhotoPicker(onPhoto = viewModel::setPhoto, onError = viewModel::photoProblem)
     val detail = state.detail
@@ -100,7 +101,7 @@ fun JobCardScreen(id: String, onBack: () -> Unit, created: String? = null, viewM
         when (sheet.sheet) {
             JobCardSheet.Request -> RequestSheet(sheet, viewModel::addRequest, viewModel::clearFieldError, viewModel::close)
             JobCardSheet.Service -> ServiceSheet(sheet, lineOptions, viewModel::loadLineOptions, viewModel::addLine, viewModel::clearFieldError, viewModel::close)
-            JobCardSheet.Part -> PartSheet(sheet, lineOptions, viewModel::loadLineOptions, viewModel::addLine, viewModel::clearFieldError, viewModel::close)
+            JobCardSheet.Part -> PartSheet(sheet, lineOptions, viewModel::loadLineOptions, allParts, viewModel::loadAllParts, viewModel::addLine, viewModel::clearFieldError, viewModel::close)
             JobCardSheet.Charge -> ChargeSheet(sheet, viewModel::addLine, viewModel::clearFieldError, viewModel::close)
             JobCardSheet.Engineer -> detail?.let { EngineerSheet(sheet, it, engineers, viewModel::loadEngineers, viewModel::assignEngineer, viewModel::clearFieldError, viewModel::close) }
             JobCardSheet.InspectionPoint -> InspectionPointSheet(

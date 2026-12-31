@@ -108,6 +108,17 @@ class DashboardApiTest {
     }
 
     @Test
+    fun estimateOptionsSayWhenTheBrandIsNotInTheVehicleMaster() = runTest {
+        suspend fun options(field: String) = client("""{"data":{"job":{"id":"j1","jobNumber":"JC-1"},"services":[],"parts":[]$field}}""") {}.estimateFormOptions("j1")
+        assertTrue(options(""","vehicleInMaster":false""").brandNotInMaster)
+        assertFalse(options(""","vehicleInMaster":true""").brandNotInMaster)
+        // An older server doesn't send it, and nothing else in its answer says so.
+        val older = options("")
+        assertEquals(null, older.vehicleInMaster)
+        assertFalse(older.brandNotInMaster)
+    }
+
+    @Test
     fun readsStockWithoutQuantities() = runTest {
         val page = client("""{"data":{"rows":[{"id":"pt1","name":"Pads","partNumber":"BP-1","unit":"set","onHand":"0","available":"0",
             "reorderLevel":null,"status":"in_stock","inStock":true},{"id":"pt2","name":"Disc","partNumber":"BD-1","unit":"pc",
