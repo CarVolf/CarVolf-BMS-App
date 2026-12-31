@@ -9,6 +9,7 @@ import com.carvolf.carvolfbms.shared.api.ApiException
 import com.carvolf.carvolfbms.shared.api.AttendanceQr
 import com.carvolf.carvolfbms.shared.api.MyAttendance
 import com.carvolf.carvolfbms.shared.api.Place
+import com.carvolf.carvolfbms.shared.api.canRetryCheck
 import com.carvolf.carvolfbms.shared.auth.AuthRepository
 import com.carvolf.carvolfbms.shared.format.shiftMonth
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -21,6 +22,8 @@ data class CheckState(
     val busy: Boolean = false,
     /** Busy with the phone's location, before anything is sent. */
     val locating: Boolean = false,
+    /** Checking out, not in: fixed when the person starts, whatever the day looks like by the time it is sent. */
+    val out: Boolean = false,
     /** The code sheet is open. */
     val scanning: Boolean = false,
     /** What went wrong with the code, shown on its field. */
@@ -73,9 +76,12 @@ class AttendanceViewModel(private val api: ApiClient, auth: AuthRepository) : Vi
         load()
     }
 
-    fun openScanner() {
+    /** Starts a check-in, or a check-out when already checked in; [scan] opens the code sheet. */
+    fun start(scan: Boolean) {
+        val today = attendance.value.data?.today ?: return
         lastScanned = null
-        _check.value = CheckState(scanning = true)
+        pendingCode = null
+        _check.value = CheckState(out = today.next == "out", scanning = scan)
     }
 
     /** The sheet is gone. A check already sent carries on, and says how it went on the screen below. */
@@ -112,21 +118,24 @@ class AttendanceViewModel(private val api: ApiClient, auth: AuthRepository) : Vi
         if (_check.value.locating) _check.update { it.copy(busy = false, locating = false) }
     }
 
-    /** Sends the check-in, or the check-out when already checked in. Never retried here. */
+    /** Sends what [start] began. Never retried here. */
     fun submit(place: Place? = null) {
-        val today = attendance.value.data?.today ?: return
+        val out = _check.value.out
         val code = pendingCode
         _check.update { it.copy(busy = true, locating = false, codeError = null, error = null, done = null) }
         viewModelScope.launch {
             try {
-                val message = if (today.next == "out") api.checkOut(code, place) else api.checkIn(code, place)
-                _check.value = CheckState(done = message ?: if (today.next == "out") "Checked out." else "Checked in.")
+                val message = if (out) api.checkOut(code, place) else api.checkIn(code, place)
+                _check.value = CheckState(done = message ?: if (out) "Checked out." else "Checked in.")
                 pendingCode = null
             } catch (e: ApiException) {
                 val aboutCode = e.fieldErrors["code"]?.firstOrNull()
                 val message = aboutCode ?: e.fieldErrors["location"]?.firstOrNull() ?: e.message
                 // On the code's field while the sheet is open, otherwise on the screen.
-                _check.update { if (it.scanning && aboutCode != null) it.copy(busy = false, codeError = message) else it.copy(busy = false, error = message) }
+                _check.update {
+                    if (it.scanning && aboutCode != null) it.copy(busy = false, codeError = message)
+                    else it.copy(busy = false, error = message, scanning = it.scanning && e.canRetryCheck)
+                }
             }
             // After an error too: a lost answer may still have been recorded, and the button must match.
             month = null

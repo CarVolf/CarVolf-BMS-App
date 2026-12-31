@@ -111,8 +111,9 @@ fun AttendanceScreen(viewModel: AttendanceViewModel = koinViewModel()) {
                     check.done?.let { GmAlert(it, tone = Tone.Success) }
                     if (!check.scanning) check.error?.let { GmAlert(it, tone = Tone.Error) }
                     TodayCard(data.today, busy = check.busy && !check.scanning, onCheck = {
+                        viewModel.start(scan = data.today.requireQr)
                         when {
-                            data.today.requireQr -> viewModel.openScanner()
+                            data.today.requireQr -> Unit
                             // One tap would end the day, and it can't be undone here.
                             data.today.next == "out" -> confirming = true
                             else -> send()
@@ -177,7 +178,7 @@ private const val CAMERA_RATIO = 4f / 3f
 private fun CodeSheet(today: AttendanceToday, check: CheckState, viewModel: AttendanceViewModel, onSend: () -> Unit) {
     val colors = GmTheme.colors
     val code = rememberTextFieldState()
-    val action = if (today.next == "out") "Check Out" else "Check In"
+    val action = if (check.out) "Check Out" else "Check In"
     val sendTyped = { if (!check.busy && viewModel.useCode(code.text.toString())) onSend() }
     // Typing: the camera makes room, so the field and what's wrong with it stay above the keyboard.
     val typing = WindowInsets.ime.getBottom(LocalDensity.current) > 0

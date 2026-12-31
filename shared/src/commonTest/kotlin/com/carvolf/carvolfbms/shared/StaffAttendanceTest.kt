@@ -10,6 +10,7 @@ import com.carvolf.carvolfbms.shared.api.Place
 import com.carvolf.carvolfbms.shared.api.Staff
 import com.carvolf.carvolfbms.shared.api.StaffStatusFilter
 import com.carvolf.carvolfbms.shared.api.User
+import com.carvolf.carvolfbms.shared.api.canRetryCheck
 import com.carvolf.carvolfbms.shared.api.lastTab
 import com.carvolf.carvolfbms.shared.auth.InMemorySessionStore
 import com.carvolf.carvolfbms.shared.format.monthLabel
@@ -119,6 +120,19 @@ class StaffAttendanceTest {
         }
         val e = assertFailsWith<ApiException> { api(engine).checkIn("WRONG234", null) }
         assertEquals(listOf("That code doesn't match."), e.fieldErrors["code"])
+    }
+
+    @Test
+    fun onlyAWrongCodeOrPlaceCanBeSentAgain() {
+        fun refused(status: Int, code: String, vararg fields: String) = ApiException(status, code, "No.", fields.associateWith { listOf("No.") }).canRetryCheck
+        assertTrue(refused(422, "validation_failed", "code"))
+        assertTrue(refused(422, "validation_failed", "location"))
+        // The first try may have been recorded: sending again could check the person out.
+        assertFalse(refused(0, ApiException.NETWORK))
+        assertFalse(refused(200, ApiException.UNEXPECTED))
+        assertFalse(refused(409, "rejected"))
+        assertFalse(refused(429, "rate_limited"))
+        assertFalse(refused(500, "internal"))
     }
 
     @Test

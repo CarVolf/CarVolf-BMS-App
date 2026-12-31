@@ -73,6 +73,13 @@ data class Place(val latitude: Double, val longitude: Double)
 @Serializable
 internal data class SelfCheckBody(val code: String? = null, val latitude: Double? = null, val longitude: Double? = null)
 
+/**
+ * A refused check-in or check-out the person can put right and send again: a wrong code or the wrong place. After
+ * anything else (no answer, already checked in, too many tries) the day may have changed, so they start over from what
+ * the server now says; sending again blindly could check out someone who has just checked in.
+ */
+val ApiException.canRetryCheck: Boolean get() = status == 422 && ("code" in fieldErrors || "location" in fieldErrors)
+
 /** Reading the garage's attendance QR poster. */
 object AttendanceQr {
     private val CODE = Regex("^[A-Z0-9]{6,12}$")
