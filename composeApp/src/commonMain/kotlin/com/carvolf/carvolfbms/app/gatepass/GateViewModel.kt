@@ -9,6 +9,8 @@ import com.carvolf.carvolfbms.shared.api.ApiException
 import com.carvolf.carvolfbms.shared.api.GateOutcome
 import com.carvolf.carvolfbms.shared.api.GatePassLookup
 import com.carvolf.carvolfbms.shared.api.GatePassQr
+import com.carvolf.carvolfbms.shared.api.GateScanResult
+import com.carvolf.carvolfbms.shared.api.deliverByScan
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
@@ -33,9 +35,9 @@ data class GateState(
 )
 
 /**
- * The GP Scanner (delivery, edit), as the web's /delivery/gate: find the pass from its QR or its number, show
- * who may take which vehicle, then release on the scan token or the receiver's OTP. A scan only looks the pass
- * up; the release is a separate press after the guard has checked the plate and the receiver's ID.
+ * The GP Scanner (delivery, edit). Scanning the printed QR delivers the vehicle at once, with no second press (the
+ * web's /delivery/gate asks for one); the result shows the plate and receiver to check. A pass found by its number
+ * is released on the receiver's OTP.
  */
 class GateViewModel(private val api: ApiClient, startNumber: String? = null) : ViewModel() {
     val number = TextFieldState(startNumber.orEmpty())
@@ -61,7 +63,7 @@ class GateViewModel(private val api: ApiClient, startNumber: String? = null) : V
             _state.update { it.copy(notice = "This QR code isn't a CarVolf gate pass. Scan the QR on the printed pass.") }
             return
         }
-        lookUp(GateMode.Scan(token)) { api.gatePassByToken(token) }
+        lookUp(GateMode.Scan(token)) { api.deliverByScan(token) }
     }
 
     /** Find Pass: look the pass up by its printed number, for release by OTP. */
@@ -72,7 +74,7 @@ class GateViewModel(private val api: ApiClient, startNumber: String? = null) : V
             return
         }
         if (_state.value.busy) return
-        lookUp(GateMode.Otp) { api.gatePassByNumber(entered) }
+        lookUp(GateMode.Otp) { GateScanResult(api.gatePassByNumber(entered), outcome = null) }
     }
 
     fun release() {
@@ -94,7 +96,7 @@ class GateViewModel(private val api: ApiClient, startNumber: String? = null) : V
         }
     }
 
-    /** Back from a refusal to the pass, e.g. to try the OTP again. */
+    /** Back from a refusal to the pass, e.g. to try the OTP again. It only reads the pass: trying again is a press. */
     fun dismissOutcome() {
         val outcome = _state.value.outcome ?: return
         if (outcome.released) return nextVehicle()
@@ -103,14 +105,17 @@ class GateViewModel(private val api: ApiClient, startNumber: String? = null) : V
         _state.update { it.copy(outcome = null) }
         val pass = s.pass ?: return
         val mode = s.mode ?: return
-        lookUp(mode) { if (mode is GateMode.Scan) api.gatePassByToken(mode.token) else api.gatePassByNumber(pass.number) }
+        lookUp(mode) {
+            GateScanResult(if (mode is GateMode.Scan) api.gatePassByToken(mode.token) else api.gatePassByNumber(pass.number), outcome = null)
+        }
     }
 
     /** Clear the screen for the next vehicle and start scanning again. */
     fun nextVehicle() {
         number.clearText()
         otp.clearText()
-        lastScanned = null
+        // After a delivery the same pass is often still in front of the camera: don't read it again as "already used".
+        if (_state.value.outcome?.released != true) lastScanned = null
         _state.value = GateState()
     }
 
@@ -120,12 +125,12 @@ class GateViewModel(private val api: ApiClient, startNumber: String? = null) : V
         if (_state.value.otpError != null) _state.update { it.copy(otpError = null) }
     }
 
-    private fun lookUp(mode: GateMode, request: suspend () -> GatePassLookup) {
+    private fun lookUp(mode: GateMode, request: suspend () -> GateScanResult) {
         _state.update { it.copy(busy = true, notice = null, numberError = null, otpError = null) }
         viewModelScope.launch {
             try {
-                val pass = request()
-                _state.update { it.copy(busy = false, pass = pass, mode = mode) }
+                val result = request()
+                _state.update { it.copy(busy = false, pass = result.pass, mode = mode, outcome = result.outcome) }
             } catch (e: ApiException) {
                 // Not found and other refusals go above the scanner, which keeps scanning; a number error stays on the field.
                 _state.update {

@@ -4,7 +4,9 @@ import com.carvolf.carvolfbms.shared.api.ApiClient
 import com.carvolf.carvolfbms.shared.api.ApiConfig
 import com.carvolf.carvolfbms.shared.api.ApiException
 import com.carvolf.carvolfbms.shared.api.DeliveryTab
+import com.carvolf.carvolfbms.shared.api.GATE_UNCONFIRMED
 import com.carvolf.carvolfbms.shared.api.GatePassQr
+import com.carvolf.carvolfbms.shared.api.deliverByScan
 import com.carvolf.carvolfbms.shared.auth.InMemorySessionStore
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
@@ -107,6 +109,65 @@ class GatePassApiTest {
         assertFalse(refused.released)
         assertEquals("mismatch", refused.reason)
         assertEquals(2, refused.attemptsLeft)
+    }
+
+    /** A gate that answers the lookup with [lookup] and the release with [release]; [paths] records what was called. */
+    private fun gate(paths: MutableList<String>, lookup: String = lookupJson, release: () -> Pair<HttpStatusCode, String>) = ApiClient(
+        ApiConfig("https://garage.example"),
+        session,
+        MockEngine { request ->
+            val path = request.url.encodedPath.substringAfterLast('/')
+            paths += path
+            assertEquals("""{"token":"$token"}""", request.body.toByteArray().decodeToString())
+            val (status, body) = if (path == "lookup") HttpStatusCode.OK to lookup else release()
+            respond(body, status, jsonHeaders)
+        },
+    )
+
+    @Test
+    fun oneScanDeliversTheVehicle() = runTest {
+        val paths = mutableListOf<String>()
+        val result = gate(paths) {
+            HttpStatusCode.OK to """{"data":{"released":true,"number":"GP-0077","jobId":"j1","jobNumber":"CVG001_J0214","method":"scan"}}"""
+        }.deliverByScan(token)
+        assertEquals(listOf("lookup", "verify-scan"), paths)
+        assertEquals(true, result.outcome?.released)
+        assertEquals("MH 12 AB 3456", result.pass.registrationNo)
+    }
+
+    @Test
+    fun scanningAPassThatIsNotActiveTriesNoDelivery() = runTest {
+        for (state in listOf("used", "revoked", "not_ready")) {
+            val paths = mutableListOf<String>()
+            val result = gate(paths, lookupJson.replace("\"active\"", "\"$state\"")) { error("Must not release a $state pass") }.deliverByScan(token)
+            assertEquals(listOf("lookup"), paths)
+            assertEquals(state, result.pass.state)
+            assertNull(result.outcome)
+        }
+    }
+
+    @Test
+    fun aRefusedScanKeepsThePassAndTheReason() = runTest {
+        val unpaid = gate(mutableListOf()) {
+            HttpStatusCode.OK to """{"data":{"released":false,"reason":"unpaid","message":"The bill isn't paid."}}"""
+        }.deliverByScan(token)
+        assertEquals(false, unpaid.outcome?.released)
+        assertEquals("The bill isn't paid.", unpaid.outcome?.message)
+
+        val limited = gate(mutableListOf()) {
+            HttpStatusCode.TooManyRequests to """{"error":{"code":"rate_limited","message":"Too many tries. Wait a minute."}}"""
+        }.deliverByScan(token)
+        assertEquals("GP-0077", limited.pass.number)
+        assertEquals(false, limited.outcome?.released)
+        assertEquals("Too many tries. Wait a minute.", limited.outcome?.message)
+    }
+
+    @Test
+    fun aLostAnswerDoesNotClaimTheVehicleStayed() = runTest {
+        val result = gate(mutableListOf()) { throw IllegalStateException("connection lost") }.deliverByScan(token)
+        assertEquals(false, result.outcome?.released)
+        assertEquals(GATE_UNCONFIRMED, result.outcome?.reason)
+        assertTrue(result.outcome?.message.orEmpty().endsWith("Go back to see whether GP-0077 was delivered."))
     }
 
     @Test
