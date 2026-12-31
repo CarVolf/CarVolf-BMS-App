@@ -46,3 +46,20 @@ class Access(val modules: Set<String>, val permissions: Map<String, Set<String>>
 
 /** [Me.access] as a typed [Access]; grants nothing when the server sent none. */
 val Me.rights: Access get() = Access.from(access, owner = staff?.roleKey == "owner")
+
+/** The last tab on the bottom bar, which depends on who is signed in ([lastTab]). */
+enum class LastTab { Staff, Attendance, Profile }
+
+/**
+ * Garage Admins get Staff; everyone else gets their own Attendance, whatever their role, as the web's My Attendance.
+ * Without the module for it (the garage doesn't use Attendance, say) it stays Profile, which also opens from the avatar.
+ */
+val Me.lastTab: LastTab get() {
+    val access = rights
+    val admin = staff?.roleKey == "garage_admin" || staff?.roleKey == "owner"
+    return when {
+        admin && access.can("staff") -> LastTab.Staff
+        staff != null && access.hasFeature("attendance") -> LastTab.Attendance
+        else -> LastTab.Profile
+    }
+}

@@ -1,6 +1,7 @@
 package com.carvolf.carvolfbms.app
 
 import com.carvolf.carvolfbms.app.account.AccountViewModel
+import com.carvolf.carvolfbms.app.attendance.AttendanceViewModel
 import com.carvolf.carvolfbms.app.create.CreateEstimateViewModel
 import com.carvolf.carvolfbms.app.create.CreateInvoiceViewModel
 import com.carvolf.carvolfbms.app.create.CreateJobCardViewModel
@@ -23,6 +24,7 @@ import com.carvolf.carvolfbms.shared.auth.AuthRepository
 import com.carvolf.carvolfbms.shared.auth.SessionStore
 import com.carvolf.carvolfbms.app.modules.dashboard.OverviewViewModel
 import com.carvolf.carvolfbms.app.modules.inventory.PartsViewModel
+import com.carvolf.carvolfbms.app.staff.StaffViewModel
 import com.carvolf.carvolfbms.app.vehicles.AddVehicleViewModel
 import com.carvolf.carvolfbms.app.vehicles.EditVehicleViewModel
 import com.carvolf.carvolfbms.app.vehicles.VehicleViewModel
@@ -69,6 +71,8 @@ fun appModule(
     viewModelOf(::AddVehicleViewModel)
     viewModel { (vehicle: VehicleDetail) -> EditVehicleViewModel(vehicle, get()) }
     viewModelOf(::ServicesViewModel)
+    viewModelOf(::StaffViewModel)
+    viewModelOf(::AttendanceViewModel)
     viewModel { params -> EditServiceViewModel(params.getOrNull<GarageService>(), get()) }
     viewModel { (number: String) -> GateViewModel(get(), number.ifBlank { null }) }
 }

@@ -8,7 +8,8 @@ import androidx.compose.ui.Modifier
 actual fun QrScanner(
     onScanned: (String) -> Unit,
     modifier: Modifier,
+    instead: String,
     unavailable: @Composable (reason: String) -> Unit,
 ) {
-    unavailable("Scanning with the camera isn't available on iPhone yet. Enter the gate pass number and the receiver's OTP.")
+    unavailable("Scanning with the camera isn't available on iPhone yet. $instead")
 }

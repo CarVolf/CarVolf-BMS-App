@@ -17,6 +17,9 @@ fun formatDateTime(iso: String?): String? {
     return "${t.day} ${MONTHS[t.month.ordinal]} ${t.year}, ${if (hour == 0) 12 else hour}:$minute ${if (t.hour < 12) "am" else "pm"}"
 }
 
+/** The time of an ISO instant in India time: "9:05 am". */
+fun formatTime(iso: String?): String? = formatDateTime(iso)?.substringAfter(", ")
+
 /** The day of an ISO instant in India time: "2 Jan 2027". A UTC date would show the day before for an early-morning visit. */
 fun formatDay(iso: String?): String? {
     val instant = iso?.let { runCatching { Instant.parse(it) }.getOrNull() } ?: return null

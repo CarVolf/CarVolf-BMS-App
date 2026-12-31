@@ -369,6 +369,40 @@ class ApiClient(
             }
         }
 
+    /** The Staff list (staff/view), by name. With [query] it searches in a POST body, so names and phones stay out of URLs. */
+    suspend fun staff(query: String = "", status: StaffStatusFilter? = null, page: Int = 1, size: Int = 50): StaffPage =
+        call(StaffPage.serializer(), authenticated = true) {
+            val q = query.trim()
+            if (q.isEmpty()) {
+                http.get("api/v1/staff") {
+                    withSession()
+                    status?.let { parameter("status", it.key) }
+                    parameter("page", page)
+                    parameter("size", size)
+                }
+            } else {
+                http.post("api/v1/staff/search") { jsonBody(StaffSearchBody(q, status?.key, page, size)) }
+            }
+        }
+
+    /** The signed-in person's own attendance: [month] as "YYYY-MM", or this month. */
+    suspend fun myAttendance(month: String? = null): MyAttendance = call(MyAttendance.serializer(), authenticated = true) {
+        http.get("api/v1/attendance/me") {
+            withSession()
+            month?.let { parameter("month", it) }
+        }
+    }
+
+    /** Checks the signed-in person in for today. A wrong [code] or a [place] too far away is a field error: code or location. */
+    suspend fun checkIn(code: String?, place: Place?): String? = message(authenticated = true) {
+        http.post("api/v1/attendance/check-in") { jsonBody(SelfCheckBody(code, place?.latitude, place?.longitude)) }
+    }
+
+    /** Checks the signed-in person out for today, as [checkIn]. */
+    suspend fun checkOut(code: String?, place: Place?): String? = message(authenticated = true) {
+        http.post("api/v1/attendance/check-out") { jsonBody(SelfCheckBody(code, place?.latitude, place?.longitude)) }
+    }
+
     /** The vehicle page; another garage's vehicle is a not-found error. */
     suspend fun vehicle(id: String): VehicleDetail = call(VehicleDetail.serializer(), authenticated = true) {
         http.get("api/v1/vehicles/$id") { withSession() }

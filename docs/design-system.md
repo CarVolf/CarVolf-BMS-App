@@ -201,7 +201,7 @@ The app is designed and checked at 360dp (phone), 600dp (small tablet: the gate 
 - **Tabs:** underline tabs scroll sideways when they don't fit; segmented tabs share the width.
 - **Buttons:** sticky action bars split the width equally; `fullWidth` on phones for a form's main action.
 - **Dialogs and sheets:** dialogs keep a 16dp margin on phones; sheets are full width.
-- **Navigation:** `GmBottomNav` with up to five tabs (Job Cards, Payments, Dashboard, Inventory, Profile), Dashboard in the middle and the screen the app opens on, each drawing its own `GmTopBar`. The shared app shell places CarVolf branding and the signed-in profile menu above page bars. Screens opened from a tab, and Gate Pass and Settings, show no Back arrow: people use the phone's back button or gesture. `GmAppBar` and `GmNavDrawer` (the web's side menu) stay in the library for a later tablet layout.
+- **Navigation:** `GmBottomNav` with up to five tabs (Vehicles, Job Cards, Dashboard, Inventory, then Staff for Garage Admins or Attendance for everyone else), Dashboard in the middle and the screen the app opens on, each drawing its own `GmTopBar`. The shared app shell places CarVolf branding and the signed-in profile menu above page bars. Screens opened from a tab, and Gate Pass and Settings, show no Back arrow: people use the phone's back button or gesture. `GmAppBar` and `GmNavDrawer` (the web's side menu) stay in the library for a later tablet layout.
 
 ## Accessibility
 
@@ -223,7 +223,7 @@ Built in, so screens get it by using the components:
 | --- | --- | --- |
 | Font | SJ Pro, Latin subset; platform mono for codes | The subset keeps the app small (about 350 KB for five weights). **Open: confirm the SJ Pro licence covers embedding in a distributed app before a store release.** |
 | Default field height | 48dp | Phones are touch-only; the web uses 48 on tablets for the same reason |
-| Navigation | Bottom navigation (five tabs at most) | The web uses a side menu; the app keeps a bottom bar, and Gate Pass and Settings open from Profile |
+| Navigation | Bottom navigation (five tabs at most) | The web uses a side menu; the app keeps a bottom bar, Profile opens from the avatar, and Gate Pass and Settings from Profile |
 | Hover | Pressed state uses the web's hover colour | Touch screens have no hover |
 | Dark mode | Profile → Appearance: Light Mode (default), Dark Mode or System Default | The web has tokens but no toggle yet |
 | Tablet layout | Content capped and centred | A navigation rail and two-pane detail screens come with the first tablet screen |

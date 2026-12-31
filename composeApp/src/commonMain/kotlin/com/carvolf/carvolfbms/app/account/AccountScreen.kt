@@ -35,7 +35,7 @@ import com.carvolf.carvolfbms.shared.api.Me
 import org.koin.compose.viewmodel.koinViewModel
 
 /**
- * Profile tab: who is signed in and where, plus garage and branch switching. Sign-out and personal preferences are
+ * Profile (from the avatar's menu): who is signed in and where, plus garage and branch switching. Sign-out and personal preferences are
  * available from the shared header. Gate Pass ([onOpenGatePass]) remains role-gated; Settings ([onOpenSettings])
  * contains the functional device preferences. [onExitDemo] and [onOpenAllScreens] are set only in debug demo mode.
  */

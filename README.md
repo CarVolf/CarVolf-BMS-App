@@ -72,8 +72,13 @@ Keep the key and its password backed up: phones accept an update only when it is
 ## What works today
 
 - Sign-in and sign-out; a 401 from any call returns to sign-in. Accounts with two-step sign-in get a message to use the web.
-- Bottom navigation with **Dashboard, Job Cards, Payments, Inventory and Profile**, each shown only when the person's
-  role includes it (Profile always). **Gate Pass** opens from Profile's More card, again by role.
+- Bottom navigation with **Vehicles, Job Cards, Dashboard and Inventory**, each shown only when the person's role
+  includes it, then **Staff** for Garage Admins or **Attendance** for everyone else. **Profile** opens from the avatar
+  at the top (it is the last tab only when the garage has neither); **Gate Pass** opens from Profile's More card, by role.
+- Staff (Garage Admins): the garage's staff with search, a status filter and a call button. Read-only.
+- Attendance: the person's own month and totals, and checking in and out with the code on the garage's QR poster and,
+  where the garage asks for it, the phone's location (read once, at check-in). The server checks both. Leave requests
+  are on the website.
 - Dashboard (Overview and Engineer Performance), Payments & Outstanding, and the Parts Catalogue show the chosen
   branch's real numbers from `GET /api/v1/overview`, `/payments`, `/payments/outstanding` and `/parts`, with pull to
   refresh, and reload when Profile switches garage or branch.
